@@ -3,6 +3,10 @@
 
 #include "types.h"
 #include "pes6/bitset.h"
+typedef struct {
+    u8 reserved00[8], ready, reserved09[0x6f], player, reserved79[0x2ad], squadFlags[2];
+} MatchReportRoster;
+
 typedef struct MatchJob MatchJob;
 typedef s32 (*MatchJobStep)(MatchJob *);
 struct MatchJob {

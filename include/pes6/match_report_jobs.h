@@ -3,10 +3,6 @@
 
 #include "pes6/match_job_message.h"
 
-typedef struct {
-    u8 reserved00[8], ready, reserved09[0x6f], player, reserved79[0x2ad], squadFlags[2];
-} MatchReportRoster;
-
 s32 Pes6Job_SetField4(MatchJob *job, MatchJobStep next, const char *tag);
 MatchJob *Pes6Job_Create(u32 id, MatchJobStep run, s32 priority, const char *tag);
 s32 Pes6Job_CopyPayloadOut(void *dest, void *source);
