@@ -5,7 +5,7 @@ typedef struct {
     u8 reserved00[0x44];
     TeamCompetition *period;
 } PeriodMessageJob;
-extern s32 func_0032E980(s32 index);
+#include "pes6/match_random.h"
 extern s32 func_0030F130(void);
 
 s32 func_0033D730(PeriodMessageJob *job) {

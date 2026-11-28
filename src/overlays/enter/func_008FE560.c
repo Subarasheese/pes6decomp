@@ -2,7 +2,7 @@
 #include "types.h"
 
 extern s32 func_00325A40(u8 *);
-extern s32 func_0032E8D0(u32);
+#include "pes6/match_random.h"
 extern s32 Pes6Job_SetPayload(s32, s32);
 extern s32 Pes6Job_Create(s32, void *, s32, void *);
 extern void func_008FAB40(s32);
