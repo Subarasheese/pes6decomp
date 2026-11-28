@@ -1,1 +1,4 @@
-void func_00147010(int *a0, int a1) { *( int *)((char *)a0 + 0xC) = a1; }
+#include "pes6/texture_palette.h"
+void func_00147010(Pes6TextureFile *texture, s32 id) {
+    texture->cacheKey = id;
+}

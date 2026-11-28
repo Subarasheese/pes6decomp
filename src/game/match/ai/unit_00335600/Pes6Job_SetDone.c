@@ -1,3 +1,4 @@
-void Pes6Job_SetDone(int a0) {
-    *( signed char *)((char *)a0 + 0x19) = 1;
+#include "pes6/match_job_message.h"
+void Pes6Job_SetDone(MatchJob *job) {
+    job->done = 1;
 }

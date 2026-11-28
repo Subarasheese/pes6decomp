@@ -3,13 +3,20 @@
 
 #include "types.h"
 #include "pes6/bitset.h"
-typedef struct {
-    u8 reserved00[0x2c];
+typedef struct MatchJob MatchJob;
+typedef s32 (*MatchJobStep)(MatchJob *);
+struct MatchJob {
+    MatchJobStep current, next;
+    s32 priority;
+    u8 reserved0C[0x0d], done, reserved1A[0x12];
     union {
         u32 word;
         u8 byte;
-    } arg[2];
-} MatchJob;
+    } arg[4];
+    void *payload[8];
+};
+typedef char check_match_job_size[sizeof(MatchJob) == 0x5c ? 1 : -1];
+
 extern int Pes6Job_SendMessage(s32 id, struct Pes6BitSet *, s32 mode);
 extern void Pes6Job_SetDone(MatchJob *);
 

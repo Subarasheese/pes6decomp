@@ -1,14 +1,9 @@
 #ifndef PES6_KIT_H
 #define PES6_KIT_H
 
-#include "types.h"
+#include "pes6/texture_color.h"
 
-typedef struct {
-    u16 red : 5;
-    u16 green : 5;
-    u16 blue : 5;
-    u16 alpha : 1;
-} Pes6KitColor;
+typedef Pes6TextureColor16 Pes6KitColor;
 
 /* The team editor compares all 62 bytes of an option-file strip. */
 typedef struct {

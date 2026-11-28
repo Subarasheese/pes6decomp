@@ -1,1 +1,4 @@
-unsigned char Pes6Texture_GetPsm(int *a0) { return *( unsigned char *)((char *)a0 + 0x19); }
+#include "pes6/texture_palette.h"
+s32 Pes6Texture_GetPsm(Pes6TextureFile *texture) {
+    return texture->format;
+}

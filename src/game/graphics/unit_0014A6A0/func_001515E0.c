@@ -1,6 +1,5 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "types.h"
-s32 func_00151600(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-s32 func_001515E0(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
-    return func_00151600(a0, a1, a2, a3, a4, 0, 1);
+#include "pes6/texture_palette.h"
+Pes6TextureFile *func_001515E0(s32 group, s32 id, s32 format, s32 width, s32 height) {
+    return func_00151600(group, id, format, width, height, 0, 1);
 }
