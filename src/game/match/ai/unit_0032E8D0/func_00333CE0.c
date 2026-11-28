@@ -1,8 +1,8 @@
 /* compiler: mwcc-3.0.1b198 */
 #include "pes6/match_period_state.h"
+#include "pes6/match_result.h"
 #include "pes6/match_score_situation.h"
 
-extern s16 func_0030DAF0(s32 side);
 extern s32 func_00325C20(s32 event), func_00325C50(s32 event);
 static inline u8 evaluateSide(u8 side, s32 event) {
     s32 weighted[2], score[2];

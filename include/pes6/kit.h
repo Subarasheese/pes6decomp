@@ -20,13 +20,16 @@ typedef struct {
 /* Expanded strip used by the match display. */
 typedef struct {
     u8 model;
-    u8 flags[0x13];
+    u8 flags[13];
+    s16 partBase;
+    u8 mode, firstVariant, reserved12[2];
     s32 parts[8];
     u8 colorSet[3];
     u8 option37;
     Pes6KitColor colors[21];
     u8 option62, option63;
 } Pes6MatchKit;
+typedef char check_match_kit_size[sizeof(Pes6MatchKit) == 100 ? 1 : -1];
 
 Pes6KitDefinition *func_002F82B0(s32 team, s32 variant);
 const Pes6KitDefinition *func_002F8120(s32 team, s32 variant);

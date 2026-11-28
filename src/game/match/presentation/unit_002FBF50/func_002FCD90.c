@@ -1,12 +1,12 @@
 /* compiler: mwcc-3.0.1b210 */
 #include "pes6/m2c.h"
+#include "pes6/match_result.h"
 
 extern void func_00305E50(int);
 extern void func_002D4970(s32);
 s32 func_0023A110();
 s32 Pes6MatchFlow_GetState(M2C_UNK);
 s32 func_00B789F0();
-s32 func_00B78B60();
 extern s8 D_003E9E90;
 extern char D_00591DB7[];
 
