@@ -1,3 +1,4 @@
 /* compiler: mwcc-3.0.1b210 */
 #include "pes6/league_grid.h"
-s32 func_00993260(void) { return moveLeagueGridSelection(0); }
+#include "pes6/fixture_menu_actions.h"
+s32 func_00993260(s32 arg0, s32 arg1, s32 arg2, s32 arg3) { return moveLeagueGridSelection(0); }
