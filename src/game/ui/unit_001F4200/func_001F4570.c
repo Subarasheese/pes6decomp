@@ -1,7 +1,7 @@
 /* compiler: mwcc-3.0.1b210 */
-extern char D_0052B320[];
-extern char D_0052B324[];
-void func_001F4570(int a0, int a1) {
-    *( int *)(D_0052B320) = a0;
-    *( int *)(D_0052B324) = a1;
+#include "pes6/controller_label_text.h"
+
+void func_001F4570(const char *text, s32 byteLength) {
+    D_0052B320[0] = text;
+    D_0052B324[0] = byteLength;
 }
