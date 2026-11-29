@@ -1,12 +1,5 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "types.h"
-
-typedef struct {
-    f32 x, z;
-} PitchPoint;
-typedef struct {
-    f32 x, z, width, depth;
-} PitchRect;
+#include "pes6/match_event_pitch.h"
 
 s32 func_002C2A90(const PitchRect *rect, const PitchPoint *a, const PitchPoint *b) {
     s32 overlaps = 0;

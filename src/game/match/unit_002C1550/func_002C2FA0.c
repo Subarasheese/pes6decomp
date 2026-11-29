@@ -16,8 +16,8 @@ void func_002C2FA0(s32 unused, const PitchUpdate *tick) {
         for (side = 0; side < 2; ++side) {
             func_002C3580(weights, first, last, (u8)side);
             func_002C3260(counts, first, last, (u8)side, 255);
-            for (x = 0; x < PITCH_ROWS; ++x) {
-                for (z = 0; z < PITCH_COLS; ++z) {
+            for (x = 0; x < PITCH_COLUMNS; ++x) {
+                for (z = 0; z < PITCH_ROWS; ++z) {
                     s32 sum;
                     D_005E3420.weights[side][x][z] += weights[x][z];
                     sum = D_005E3420.counts[side][x][z] + counts[x][z];

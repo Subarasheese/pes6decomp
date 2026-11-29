@@ -1,12 +1,13 @@
 #ifndef PES6_MATCH_PITCH_HISTORY_H
 #define PES6_MATCH_PITCH_HISTORY_H
 #include "pes6/match_event_record.h"
-enum { PITCH_ROWS = 8, PITCH_COLS = 6 };
-typedef f32 PitchWeights[PITCH_ROWS][PITCH_COLS];
-typedef s32 PitchCounts[PITCH_ROWS][PITCH_COLS];
+#include "pes6/match_pitch_grid.h"
+
+typedef f32 PitchWeights[PITCH_COLUMNS][PITCH_ROWS];
+typedef s32 PitchCounts[PITCH_COLUMNS][PITCH_ROWS];
 typedef struct {
     PitchWeights weights[2];
-    u8 counts[2][PITCH_ROWS][PITCH_COLS];
+    u8 counts[2][PITCH_COLUMNS][PITCH_ROWS];
     s32 lastRecord;
 } PitchHistory;
 typedef char check_pitch_history_size[sizeof(PitchHistory) == 0x1e4 ? 1 : -1];
