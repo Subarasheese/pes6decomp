@@ -83750,22 +83750,6 @@
   },
   {
    "image": "netlib",
-   "address": "00869380",
-   "symbol": "func_00869380",
-   "original_sha256": "2fc489aecc58506efa535e9d38bc64996ee0634e6b45e17e3fadbe30965c44e6",
-   "source": "nonmatching/netlib/func_00869380.c",
-   "compiler": "ee-gcc-2.9",
-   "source_sha256": "0a0134f083513e30c49a753a5fb00539890f2616ca2967e0ac0a814afc714b2f",
-   "minimum_similarity": 0,
-   "confidence": "low",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Instruction similarity is below 50%; this is a low-confidence research draft."
-   ]
-  },
-  {
-   "image": "netlib",
    "address": "00869A30",
    "symbol": "func_00869A30",
    "original_sha256": "54a0fa2df4698479fa44a220e963b843fdccfbc223820f22339454bc15157e7b",
