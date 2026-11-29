@@ -57,6 +57,12 @@ name = "Sony ee-gcc 2.96 (2.96-ee-001003-1)"
 dir = "toolchains/ee-gcc2.96"
 command = "{dir}/bin/ee-gcc -c -B {dir}/bin/ee- -O2 -fno-exceptions -Iinclude"
 
+# The NTGUI keyboard value query and DMA end-tag initializer retain the
+# original pointer reload and store order at -O1.
+[compilers."ee-gcc-2.96-O1"]
+dir = "toolchains/ee-gcc2.96"
+command = "{dir}/bin/ee-gcc -c -B {dir}/bin/ee- -O1 -fno-exceptions -Iinclude"
+
 # Same compiler but with sibling-call optimization off: the original keeps a frame + `jal` + restore
 # for `void f(){ g(); }` wrappers (a sibling call would be a bare `j` and no frame).
 [compilers."ee-gcc-2.96-nosib"]

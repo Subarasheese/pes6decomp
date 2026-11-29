@@ -1,24 +1,6 @@
 /* compiler: ee-gcc-2.9-Os-G0 */
-#include "types.h"
-typedef struct {
-    u8 red, green, blue, alpha;
-} UiColor;
-typedef struct {
-    UiColor color;
-    u8 reserved[0x1c];
-} PacketVertex;
-typedef struct {
-    u8 prefix[0x160];
-    PacketVertex vertices[4];
-} VertexPacket;
-typedef struct {
-    u8 pad00[0x4ec];
-    s32 page;
-    u8 pad4f0[0xd0];
-    UiColor colors[4];
-    u8 pad5d0[0x48];
-    s32 alpha;
-} ColorWidget;
+#include "pes6/ntgui_color_packet.h"
+
 void func_00166AA8(ColorWidget *widget) {
     u8 *base = (u8 *)widget + ((widget->page << 9) + 0xd0);
     VertexPacket *packet = (VertexPacket *)(base + 0x10);
