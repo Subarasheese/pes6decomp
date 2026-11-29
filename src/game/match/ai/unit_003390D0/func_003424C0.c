@@ -1,7 +1,7 @@
 /* compiler: mwcc-3.0.1b210 */
 #include "pes6/m2c.h"
+#include "pes6/match_audio_queue.h"
 
-extern void func_0026E1A0(s32, s32, s32, s32, s32, s32, s32);
 extern s32 func_00332F70(void);
 extern s32 func_00333640(void);
 extern s32 func_0024ED50(void);

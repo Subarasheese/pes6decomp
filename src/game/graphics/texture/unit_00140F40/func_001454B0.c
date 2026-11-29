@@ -1,1 +1,4 @@
-unsigned short func_001454B0(int *a0) { return *( unsigned short *)((char *)a0 + 0x14); }
+#include "pes6/texture_palette.h"
+s32 func_001454B0(Pes6TextureFile *texture) {
+    return texture->width;
+}

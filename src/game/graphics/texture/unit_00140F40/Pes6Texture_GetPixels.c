@@ -1,6 +1,6 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "types.h"
-s32 Pes6Texture_GetPixels(s32 arg0) {
-    u16 v = *(u16 *)(arg0 + 0x10);
-    return v ? arg0 + (v & 0xFFFF) : 0;
+#include "pes6/texture_palette.h"
+void *Pes6Texture_GetPixels(Pes6TextureFile *texture) {
+    u16 offset = texture->pixelOffset;
+    return offset ? (void *)((u8 *)texture + (offset & 0xffff)) : 0;
 }

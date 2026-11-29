@@ -1,1 +1,4 @@
-int Pes6Texture_GetCacheKey(int *a0) { return *( int *)((char *)a0 + 0xC); }
+#include "pes6/texture_palette.h"
+s32 Pes6Texture_GetCacheKey(Pes6TextureFile *texture) {
+    return texture->cacheKey;
+}

@@ -1,7 +1,6 @@
 /* compiler: mwcc-3.0.1b210 */
-extern char D_00530C9C[];
-int func_00223A70() {
-    int v2;
-    v2 = *( int *)(D_00530C9C);
-    return v2;
+#include "pes6/option_grid.h"
+extern OptionGrid *D_00530C9C[];
+OptionGrid *func_00223A70(void) {
+    return D_00530C9C[0];
 }

@@ -1,15 +1,11 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
-
-s32 Pes6Texture_GetPsm(s32);
-
-s32 func_00150150(s32 id) {
-    s32 kind = Pes6Texture_GetPsm(id);
-
-    switch (kind) {
-    case 0x14:
+#include "pes6/texture_palette.h"
+s32 func_00150150(Pes6TextureFile *texture) {
+    s32 format = Pes6Texture_GetPsm(texture);
+    switch (format) {
+    case INDEXED4:
         return 0x40;
-    case 0x13:
+    case INDEXED8:
         return 0x400;
     }
     return 0;
