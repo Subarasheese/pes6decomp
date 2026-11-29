@@ -14241,22 +14241,6 @@
    ]
   },
   {
-   "image": "ending",
-   "address": "00900350",
-   "symbol": "func_00900350",
-   "original_sha256": "422de3a45865b7d6dc6d1b5d8e20f9443fee8fd8c67a3ed563a53be48120c3ae",
-   "source": "nonmatching/ending/func_00900350.c",
-   "compiler": "mwcc-3.0.1b210",
-   "source_sha256": "a7715e5daef3c3f72cbee2b423990794472a732021f86d164f24d637e9014bac",
-   "minimum_similarity": 0,
-   "confidence": "provisional",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Compiled instruction layout and ABI require independent review, even when instruction similarity reaches 100%."
-   ]
-  },
-  {
    "image": "enter",
    "address": "008F7E70",
    "symbol": "func_008F7E70",
@@ -98412,22 +98396,6 @@
    "source": "nonmatching/training_common/func_00CE8790.c",
    "compiler": "mwcc-3.0.1b210",
    "source_sha256": "4a92ab3c3434b30cd1f7a4c4acba8cf6c0a922f2dd9af56698f7c69fa306948c",
-   "minimum_similarity": 0,
-   "confidence": "provisional",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Compiled instruction layout and ABI require independent review, even when instruction similarity reaches 100%."
-   ]
-  },
-  {
-   "image": "training_common",
-   "address": "00CE8AE0",
-   "symbol": "func_00CE8AE0",
-   "original_sha256": "6b649ec18696ca7bb851c87e482be9283bbbdc7c1c6908e1503a8745f76f757e",
-   "source": "nonmatching/training_common/func_00CE8AE0.c",
-   "compiler": "ee-gcc-2.9",
-   "source_sha256": "0c769a0f2ae91bc10a20bfa143cfd55e7ebac0f643c074390190f55ecfdc63e1",
    "minimum_similarity": 0,
    "confidence": "provisional",
    "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
