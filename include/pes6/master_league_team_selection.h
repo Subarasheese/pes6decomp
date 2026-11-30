@@ -1,0 +1,73 @@
+#ifndef PES6_MASTER_LEAGUE_TEAM_SELECTION_H
+#define PES6_MASTER_LEAGUE_TEAM_SELECTION_H
+
+#include "types.h"
+
+typedef struct {
+    u8 reserved00[0x10], field10, reserved11, field12;
+    u8 reserved13[8], field1B, reserved1C[4];
+} MasterLeagueTeamEntry;
+
+typedef struct {
+    u16 teamId;
+    u8 field02, reserved03;
+} MasterLeagueTeamSlot;
+
+typedef struct {
+    MasterLeagueTeamSlot slots[8];
+    u8 field20, field21, field22;
+} MasterLeagueTeamChoices;
+
+typedef struct {
+    u8 reserved00[0x61AC4];
+    MasterLeagueTeamChoices choices;
+} MasterLeagueTeamSelection;
+
+extern MasterLeagueTeamEntry D_00B80B80[];
+extern MasterLeagueTeamSelection *func_00994760(void);
+
+static inline MasterLeagueTeamEntry *masterLeagueTeamRecord(s32 index)
+{
+    MasterLeagueTeamEntry *entry;
+    if (index >= 616)
+        entry = 0;
+    else
+        entry = &D_00B80B80[index];
+    return entry;
+}
+
+static inline MasterLeagueTeamEntry *masterLeagueSelectedTeam(s32 team)
+{
+    s32 index = (u32)team & 0xFFFF;
+    MasterLeagueTeamEntry *entry;
+    if ((u32)index >= 615)
+        entry = 0;
+    else
+        entry = masterLeagueTeamRecord(index);
+    return entry;
+}
+
+static inline MasterLeagueTeamSlot *masterLeagueTeamSlot(u8 slot)
+{
+    MasterLeagueTeamSlot *entry;
+    MasterLeagueTeamSelection *menu;
+
+    if (slot >= 8) {
+        entry = 0;
+    } else {
+        menu = func_00994760();
+        if (menu == 0)
+            entry = 0;
+        else
+            entry = &menu->choices.slots[slot];
+    }
+    return entry;
+}
+
+static inline MasterLeagueTeamChoices *masterLeagueTeamChoices(void)
+{
+    MasterLeagueTeamSelection *menu = func_00994760();
+    return menu == 0 ? 0 : &menu->choices;
+}
+
+#endif
