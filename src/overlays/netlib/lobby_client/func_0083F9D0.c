@@ -3,10 +3,5 @@
 
 s32 func_0083F9D0(s32 index)
 {
-    NetlibRoomRound *room = netlibCurrentRoom();
-    NetlibRoomSlot *entry = netlibRoomSlot(room, index);
-
-    if (entry == 0)
-        return 0;
-    return entry->id;
+    return netlibRoomSlotId(index);
 }

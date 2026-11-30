@@ -28,4 +28,14 @@ static inline NetlibRoomMemberDetails *netlibRoomMember(NetlibRoomRound *room, s
     return &room->members[index];
 }
 
+static inline s32 netlibRoomSlotId(s32 index)
+{
+    NetlibRoomRound *room = netlibCurrentRoom();
+    NetlibRoomSlot *entry = netlibRoomSlot(room, index);
+
+    if (entry == 0)
+        return 0;
+    return entry->id;
+}
+
 #endif
