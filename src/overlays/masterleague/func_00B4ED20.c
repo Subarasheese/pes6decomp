@@ -1,14 +1,13 @@
 /* compiler: mwcc-3.0.1b210 */
-extern unsigned char *func_00B526C0(void);
-extern void func_00B4ED70(int);
+#include "pes6/masterleague_option_page.h"
 
-int func_00B4ED20(void) {
-    unsigned char *state = func_00B526C0();
+s32 func_00B4ED20(void) {
+    MasterOptionsPage *page = func_00B526C0();
 
-    if (!state) {
+    if (!page) {
         return 0;
     }
-    if (state[0xD10]) {
+    if (page->busy) {
         return 0;
     }
     func_00B4ED70(-1);
