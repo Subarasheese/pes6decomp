@@ -1,17 +1,10 @@
 /* compiler: mwcc-3.0.1b210-sdata4 */
 #include "pes6/match_pad_setup.h"
 
-typedef struct {
-    s32 type, index, message;
-} PadHint;
-typedef struct {
-    PadHint **rows;
-    s32 count;
-} PadHintList;
+#include "pes6/pad_hint_list.h"
 
 extern PadHintList D_0053CB80;
 extern void func_001B9DD0(u8);
-extern void func_001B9E30(const void *list);
 
 void func_0024BA00(s32 pad) {
     PadHint hint09 = {2, 0, 0xC90009};
