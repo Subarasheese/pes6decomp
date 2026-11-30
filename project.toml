@@ -128,12 +128,12 @@ dir = "toolchains"
 command = "{dir}/wibo/wibo {dir}/tc/mwcps2-3.0.1b198-051011/mwccps2.exe -O3 -c -Iinclude"
 
 # NTGUI's font setters use size optimization with the default small-data threshold.
-    # Their loads of the shared font state are GP-relative.
-    [compilers."ee-gcc-2.96-Os"]
-    dir = "toolchains/ee-gcc2.96"
-    command = "{dir}/bin/ee-gcc -c -B {dir}/bin/ee- -Os -fno-exceptions -Iinclude"
+# Their loads of the shared font state are GP-relative.
+[compilers."ee-gcc-2.96-Os"]
+dir = "toolchains/ee-gcc2.96"
+command = "{dir}/bin/ee-gcc -c -B {dir}/bin/ee- -Os -fno-exceptions -Iinclude"
 
-    # NTGUI2EU's network code was built for size without small data: `-Os` gives the plain
+# NTGUI2EU's network code was built for size without small data: `-Os` gives the plain
 # `lui $v0; lw $v0,lo($v0)` loads and call-delay-slot `mflo` that `-O2` never produces.
 [compilers."ee-gcc-2.9-Os-G0"]
 dir = "toolchains/ee-gcc2.9-991111"
