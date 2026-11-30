@@ -1,7 +1,8 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/result_display_list.h"
+#include "pes6/m2c.h"
 
-s32 func_008F8470(s32 index)
-{
-    return D_00921C50.entries[(u8)index].value;
+extern char D_00921C50[];
+
+s32 func_008F8470(s32 arg0) {
+    return *(((u8 *)D_00921C50) + ((arg0 & 0xFF) * 4));
 }
