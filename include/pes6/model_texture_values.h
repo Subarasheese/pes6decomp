@@ -13,6 +13,8 @@ typedef struct {
     u8 reserved00[0x10];
     s32 *values;
     s32 *alternate;
+    u8 reserved18[4];
+    s32 field1c;
 } TextureValueOwner;
 
 typedef struct {
@@ -21,22 +23,23 @@ typedef struct {
 } ModelTexturePair;
 
 typedef struct {
-    u8 reserved00[4];
+    s32 enabled;
     TextureValueTable *table;
     TextureValueOwner *owner;
     u8 reserved0c[16];
 } ModelEntry28;
 
 typedef struct {
-    u8 reserved00[4];
+    s32 enabled;
     TextureValueTable *table;
     TextureValueOwner *owner;
-    u8 reserved0c[8];
+    s8 style, variant;
+    u8 reserved0e[6];
 } ModelEntry20;
 
 typedef struct {
     TextureValueOwner *owner;
-    u8 reserved04[4];
+    TextureValueOwner *linkedOwner;
     TextureValueTable *table;
     u8 reserved0c[8];
 } OptionalModelTexture;
@@ -49,6 +52,10 @@ typedef struct {
     ModelEntry28 *entries28;
     ModelEntry20 *entries20;
     OptionalModelTexture *optional;
+    u8 reserved24[8];
+    ModelTexturePair *activePair;
+    u8 reserved30[4];
+    OptionalModelTexture *activeOptional;
 } ModelValues;
 
 typedef void AssignTextureValue(TextureValueTable *table, TextureValueOwner *owner, s32 id, s32 value);
