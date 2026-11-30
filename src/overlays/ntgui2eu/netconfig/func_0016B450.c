@@ -1,16 +1,10 @@
-/* compiler: ee-gcc-2.9 */
-#include "pes6/m2c.h"
+/* compiler: ee-gcc-2.9-G0 */
+#include "pes6/ntgui_drawing_packets.h"
 
+extern s32 D_005BFF9C, D_005BFFA0, D_005BFFA4, D_005BFFA8, D_005BFFAC;
 
-M2C_UNK func_0018C928(M2C_UNK *, M2C_UNK *);        /* extern */
-M2C_UNK func_0018CB00(M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
-extern char D_005BFF9C[];
-extern char D_005BFFA0[];
-extern char D_005BFFA4[];
-extern char D_005BFFA8[];
-extern char D_005BFFAC[];
-
-void func_0016B450(void) {
-    func_0018CB00(((void *)D_005BFF9C), ((void *)D_005BFFA0), ((void *)D_005BFFA4));
-    func_0018C928(((void *)D_005BFFA8), ((void *)D_005BFFAC));
+void func_0016B450(void)
+{
+    func_0018CB00(&D_005BFF9C, &D_005BFFA0, &D_005BFFA4);
+    func_0018C928(&D_005BFFA8, &D_005BFFAC);
 }
