@@ -1,12 +1,11 @@
-/* compiler: mwcc-3.0.1b210 */
-#include "types.h"
+/* compiler: mwcc-3.0.1b210-sdata0-merged-sections */
+#include "pes6/edit_data_records.h"
 
-s32 func_00153FD0(s32, s32, s32);
-extern char D_00CE35B0[];
+extern void *func_00153FD0(s32 heap, s32 alignment, s32 size);
 
-s32 func_00B950E0(void) {
-    if ((*(s32 *)D_00CE35B0) == 0) {
-        (*(s32 *)D_00CE35B0) = func_00153FD0(0xA, 1, 0x11C840);
-    }
-    return (*(s32 *)D_00CE35B0);
+EditDataRecords *func_00B950E0(void)
+{
+    if (!D_00CE35B0)
+        D_00CE35B0 = func_00153FD0(10, 1, sizeof(*D_00CE35B0));
+    return D_00CE35B0;
 }
