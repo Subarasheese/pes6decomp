@@ -1,10 +1,5 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "types.h"
-typedef struct {
-    u32 kind;
-    s32 value;
-    u32 reserved08;
-} ResourceEntry;
+#include "pes6/ui_resource_release.h"
 
 extern s32 func_001D5C40(s32);
 extern void func_001DA4B0(s32);
@@ -15,10 +10,10 @@ extern void func_001F7B70(s32);
 extern s32 func_0021DF90(s32);
 extern s32 func_0021E000(u32);
 
-void func_001B92F0(ResourceEntry *entries, s32 count) {
+void func_001B92F0(UiResourceEntry *entries, s32 count) {
     u32 kind;
     s32 index;
-    ResourceEntry *entry;
+    UiResourceEntry *entry;
     s32 value;
     index = 0;
     if (count > 0) {
