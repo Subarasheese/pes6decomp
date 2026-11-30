@@ -14,8 +14,13 @@ typedef struct {
     s32 (*finishA)(TransformDelegate *, s32, s32, s32, s32, s32);
     s32 (*finishB)(TransformDelegate *, s32, s32, s32, s32, s32);
 } DelegateMethods;
+typedef struct {
+    s32 parameter, method;
+} DelegateSelection;
+
 struct TransformDelegate {
-    u8 reserved00[12];
+    u8 reserved00[8];
+    DelegateSelection *selection;
     const DelegateMethods *methods;
 };
 typedef struct {

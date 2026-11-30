@@ -1,13 +1,11 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/player_name_encoding.h"
 
-void func_001F8280(s32, u8 *);
-void func_001F85A0(u8 *, s32);
+u8 *func_001F8660(const u8 *src, u8 *dst)
+{
+    u16 decoded[0x200];
 
-s32 func_001F8660(s32 src, s32 dst) {
-    u8 buf[0x400];
-
-    func_001F8280(src, buf);
-    func_001F85A0(buf, dst);
+    func_001F8280(src, decoded);
+    func_001F85A0(decoded, dst);
     return dst;
 }

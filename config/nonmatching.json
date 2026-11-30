@@ -56707,22 +56707,6 @@
   },
   {
    "image": "main",
-   "address": "001F7FA0",
-   "symbol": "func_001F7FA0",
-   "original_sha256": "65f8c2713afdf0da5dcdac00378a1a871ce7121a199192d52342b862092155c6",
-   "source": "nonmatching/main/func_001F7FA0.c",
-   "compiler": "mwcc-3.0.1b210",
-   "source_sha256": "09e38d776e22745ebd8eddfbc93843f400dab2478ca3f0fb1062712085492b0d",
-   "minimum_similarity": 0,
-   "confidence": "low",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Instruction similarity is below 50%; this is a low-confidence research draft."
-   ]
-  },
-  {
-   "image": "main",
    "address": "001F8390",
    "symbol": "func_001F8390",
    "original_sha256": "6f32d038b6db02f35bf857fa06f25beccc1103e27cabb18001ed7487f69e2229",
@@ -164031,21 +164015,6 @@
    "compiler": "ee-gcc-2.9-G0",
    "source_sha256": "1695ca5cdbd2d9adff482fd09a7ee1c0c064320cf11308818261b2ee6542ecab",
    "original_sha256": "4826a080183fdfe12dfcacd3557b85354d39e0be86cf5694f8aa8e20a4940a9f",
-   "minimum_similarity": 0,
-   "review": "Lifted from the original instructions by tools/lift.py (registers as variables, one statement per instruction) and admitted because tools/equiv.py found it equivalent to the original on generated cases (see docs/equivalent.md); compiler/structural checks as for every draft. Not a readable reconstruction, and behavioural evidence on test cases, not a semantic-equivalence proof.",
-   "known_issues": [
-    "Compiled instruction layout differs from the original.",
-    "Types, local layouts, and call contracts remain provisional; equivalence holds only on the generated cases."
-   ]
-  },
-  {
-   "image": "main",
-   "address": "001F8280",
-   "symbol": "func_001F8280",
-   "source": "nonmatching/main/func_001F8280.c",
-   "compiler": "ee-gcc-2.9-G0",
-   "source_sha256": "d93c2fd18c00bc009df65b1768db6fa2ca00ac504c62fc9d7f962de1a9491677",
-   "original_sha256": "46abb50873863fc5e234384b5aeda7f5702cc8e45ddcca09564b5035c1158cc4",
    "minimum_similarity": 0,
    "review": "Lifted from the original instructions by tools/lift.py (registers as variables, one statement per instruction) and admitted because tools/equiv.py found it equivalent to the original on generated cases (see docs/equivalent.md); compiler/structural checks as for every draft. Not a readable reconstruction, and behavioural evidence on test cases, not a semantic-equivalence proof.",
    "known_issues": [
