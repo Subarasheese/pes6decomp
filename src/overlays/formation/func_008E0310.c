@@ -5,10 +5,10 @@
 
 extern void func_008DFD80(FormationChoicePanel *);
 extern s32 func_00220830(s32 side);
-extern void func_008DFE50(FormationChoicePanel *, const FormationWindowLayout *, u8, u8);
+extern void func_008DFE50(FormationChoicePanel *, const FormationWindowLayout *, s32, u8);
 extern void func_008DFBE0(FormationChoicePanel *, u8);
 
-void func_008E0310(FormationChoicePanel *panel, u8 side, u8 mode)
+void func_008E0310(FormationChoicePanel *panel, s32 side, u8 mode)
 {
     FormationWindowLayout layout;
 

@@ -70,7 +70,7 @@ void func_008D8210(FormationDiagram *, s32, const void *, u8, u8);
 void func_008E16C0(FormationLegend *), func_008E1660(FormationLegend *);
 void func_008E1EF0(FormationList *), func_008E1E50(FormationList *);
 void func_008B2E50(FormationMenuTeam *, const FormationTactics *);
-void func_008C5230(FormationWindowLayout *, s32, u8);
+void func_008C5230(FormationWindowLayout *, s32, s32);
 
 static inline void resetFormationList(FormationList *list) {
     s32 i;
