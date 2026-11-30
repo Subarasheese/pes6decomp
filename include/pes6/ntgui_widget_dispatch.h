@@ -10,7 +10,10 @@ typedef struct {
     NtguiWidgetMethod at74, at78, at7c, draw;
     u8 reserved84[0x18];
     void (*getOrigin)(NtguiDispatchWidget *, s32 *x, s32 *y);
-    u8 reservedA0[0x6c];
+    u8 reservedA0[0x60];
+    void (*setOpacity)(NtguiDispatchWidget *widget, s32 value);
+    void (*getOpacity)(NtguiDispatchWidget *widget, s32 *value);
+    u8 reserved108[4];
     NtguiWidgetMethod at10c, at110;
     u8 reserved114[4];
     NtguiWidgetMethod at118;
