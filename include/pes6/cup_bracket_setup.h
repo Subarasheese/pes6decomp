@@ -3,7 +3,7 @@
 #define PES6_CUP_BRACKET_SETUP_H
 
 #include "types.h"
-#include "pes6/widget_visibility.h"
+#include "pes6/ui_display_value.h"
 typedef struct {
     float x, y, z, w;
 } BracketPoint;
