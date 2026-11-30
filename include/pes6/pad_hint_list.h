@@ -4,16 +4,18 @@
 #include "types.h"
 
 typedef struct {
-    s32 type, index;
-    u32 message;
+    s32 type, index, message;
 } PadHint;
 
 typedef struct {
-    PadHint **rows;
+    const PadHint *hint;
+} PadHintRow;
+
+typedef struct {
+    const PadHintRow *rows;
     s32 count;
 } PadHintList;
 
-extern void func_001B9E30(const void *list);
-extern s32 func_001B9DF0(void);
+void func_001B9E30(const PadHintList *list);
 
 #endif
