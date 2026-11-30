@@ -1,5 +1,5 @@
 /* compiler: ee-gcc-2.9-as210-G0 */
-/* OpenSSL_0_9_1c, crypto/x509/x_all.c, PKCS7_dup. See THIRD_PARTY.md. */
+/* OpenSSL_0_9_1c, crypto/x509/x_all.c, ASN.1 duplication wrapper. See THIRD_PARTY.md. */
 /* Copyright (C) 1995-1998 Eric Young (eay@cryptsoft.com)
  * All rights reserved.
  *
@@ -57,10 +57,10 @@
  * [including the GNU Public Licence.]
  */
 extern char *func_00B9DAC0(int (*i2d)(), char *(*d2i)(), char *x);
-typedef struct pkcs7_st PKCS7;
-extern int D_00BB5BF8(PKCS7 *a, unsigned char **pp);
-extern PKCS7 *D_00BAE4B8(PKCS7 **a, unsigned char **pp, long length);
+typedef struct dsa_st DSA;
+extern int func_00BB5BF8(DSA *a, unsigned char **pp);
+extern DSA *func_00BAE4B8(DSA **a, unsigned char **pp, long length);
 
-PKCS7 *func_00BB25E0(PKCS7 *p7) {
-    return (PKCS7 *)func_00B9DAC0((int (*)())D_00BB5BF8, (char *(*)())D_00BAE4B8, (char *)p7);
+DSA *func_00BB25E0(DSA *params) {
+    return (DSA *)func_00B9DAC0((int (*)())func_00BB5BF8, (char *(*)())func_00BAE4B8, (char *)params);
 }

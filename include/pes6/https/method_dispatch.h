@@ -23,8 +23,13 @@ typedef struct {
 extern void func_00BE4AE8(TransformDelegate *);
 extern s32 func_00BECCA8(TransformWrapper *, void (*)(TransformDelegate *));
 typedef struct {
-    u8 reserved00[12];
-    s32 (*method0c)(void *, void *, void *, void *, u32 *, const void *, u32, void *);
+    u8 reserved00[8];
+    s32 (*update)(void *context, void *out, u32 *written, u32 capacity,
+                  const void *input, u32 size, void *options);
+    union {
+        s32 (*first)(void *, void *, void *, void *, u32 *, const void *, u32, void *);
+        s32 (*second)(void *context, void *out, u32 *written, u32 capacity, void *options);
+    } finish;
     s32 (*method10)(void *, u32 *size);
     s32 (*method14)(void *, u32 *size);
 } SlotMethods;
