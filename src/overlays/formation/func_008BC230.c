@@ -3,7 +3,7 @@
 extern u8 func_002374D0(u16);
 extern u16 Pes6Team_ResolveSpecialId(u16);
 extern const FormationClub *func_0021FBC0(u16);
-extern const char *func_0021E4B0(u16, s32, s32, u16);
+#include "pes6/team_name_lookup.h"
 extern char *strncpy(char *, const char *, u32);
 extern void func_003624F0(FormationTeam *, u16);
 void func_008BC230(u16 team, FormationTeam *dest) {
