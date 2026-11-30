@@ -3,13 +3,13 @@
 
 extern void func_00131560(void *, s32, s32, s32, s32);
 extern s32 func_00131580(s32 *);
-extern void func_0014FC20(s32, s32);
+extern void func_0014FC20(void *widget, s32 option);
 extern s32 func_0015E628(void);
 extern void func_00165AC0(void *);
 extern void func_0014FEC8(void);
 extern char D_00150038[];
 extern s32 D_011E0B14[];
-extern s32 D_011E0AD0[];
+extern void *D_011E0AD0[];
 extern u32 D_005B3704[];
 extern u32 D_005BD9BC[];
 extern u32 D_005BD9C0[];
