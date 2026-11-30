@@ -1,7 +1,8 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
-void func_001D7D60(void *arg0, s8 arg1) {
-    if (arg0 != NULL) {
-        M2C_FIELD(arg0, s8 *, 0xA4) = arg1;
-    }
+#include "pes6/ui_display_value.h"
+
+void func_001D7D60(UiDisplayValue *display, u8 value)
+{
+    if (display)
+        display->value = value;
 }
