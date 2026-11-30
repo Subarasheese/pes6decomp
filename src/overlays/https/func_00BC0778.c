@@ -56,8 +56,7 @@
  * copied and put under another distribution licence
  * [including the GNU Public Licence.]
  */
-extern int (*D_00C3F144)(int *pointer, int amount, int type, char *file, int line);
-extern int func_00BC0748(int mode, int type, char *file, int line);
+#include "pes6/https/locking.h"
 
 int func_00BC0778(int *pointer, int amount, int type, char *file, int line) {
     int ret;

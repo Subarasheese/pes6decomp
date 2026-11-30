@@ -145906,21 +145906,6 @@
   },
   {
    "image": "formation",
-   "address": "008CCDF0",
-   "symbol": "func_008CCDF0",
-   "source": "nonmatching/formation/func_008CCDF0.c",
-   "compiler": "ee-gcc-2.9-G0",
-   "source_sha256": "8144adb6fb4137e012c0f9e71c7cc4ab78be5a82ec0d13a24d5cb2dc70cbc539",
-   "original_sha256": "9e6ee349a9d4229cb5fa87566b1c27bbd23179e5cf14c880631a05dd23e47fee",
-   "minimum_similarity": 0,
-   "review": "Lifted from the original instructions by tools/lift.py (registers as variables, one statement per instruction) and admitted because tools/equiv.py found it equivalent to the original on generated cases (see docs/equivalent.md); compiler/structural checks as for every draft. Not a readable reconstruction, and behavioural evidence on test cases, not a semantic-equivalence proof.",
-   "known_issues": [
-    "Compiled instruction layout differs from the original.",
-    "Types, local layouts, and call contracts remain provisional; equivalence holds only on the generated cases."
-   ]
-  },
-  {
-   "image": "formation",
    "address": "008CCE50",
    "symbol": "func_008CCE50",
    "source": "nonmatching/formation/func_008CCE50.c",

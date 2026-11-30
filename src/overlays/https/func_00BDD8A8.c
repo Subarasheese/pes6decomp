@@ -60,7 +60,7 @@ extern char D_00C4E4F8[]; /* ./crypto/x509/../../crypto/x509/x509_st.c */
 typedef unsigned int size_t;
 extern void func_00BC0A88(void *);
 extern void *func_00BC0A38(size_t __size);
-extern void func_00BC0748(int mode, int type, char *file, int line);
+#include "pes6/https/locking.h"
 extern void func_00BB3380(int lib, int func, int reason, char *file, int line);
 typedef struct lhash_st LHASH;
 extern char *func_00BB61D0(LHASH *lh, char *data);
