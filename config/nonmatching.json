@@ -7586,102 +7586,6 @@
   },
   {
    "image": "bootset",
-   "address": "008F92C0",
-   "symbol": "func_008F92C0",
-   "original_sha256": "8e2cc42b75590ee3413e9c4f4d6b173438ffa06226719ef5bc59db7e5209c745",
-   "source": "nonmatching/bootset/func_008F92C0.c",
-   "compiler": "mwcc-3.0.1b210",
-   "source_sha256": "8f100afedc83c5989e8c103937e2414e4d4929cb673a52dfef5c4646ea3c6b5c",
-   "minimum_similarity": 0,
-   "confidence": "low",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Instruction similarity is below 50%; this is a low-confidence research draft."
-   ]
-  },
-  {
-   "image": "bootset",
-   "address": "008F9350",
-   "symbol": "func_008F9350",
-   "original_sha256": "9d8ce6b29778d3929b497eb2190c6d51b01fb7452d58cefcf5c9f7ffb0434ae2",
-   "source": "nonmatching/bootset/func_008F9350.c",
-   "compiler": "ee-gcc-2.9",
-   "source_sha256": "4eebb8daa919653418daa0055bebb86cc4e8ea11c981248e34d1126576145dee",
-   "minimum_similarity": 0,
-   "confidence": "low",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Instruction similarity is below 50%; this is a low-confidence research draft."
-   ]
-  },
-  {
-   "image": "bootset",
-   "address": "008F93B0",
-   "symbol": "func_008F93B0",
-   "original_sha256": "9f064a2bb55089cf84bbe26b41ae60884ad8e4059133b8ab05d2ccecebb4a768",
-   "source": "nonmatching/bootset/func_008F93B0.c",
-   "compiler": "mwcc-3.0.1b210",
-   "source_sha256": "aca0d6ade31f199263723bcbf2d399db8e040c5577a94252557a04f35a9ab66c",
-   "minimum_similarity": 0,
-   "confidence": "low",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Instruction similarity is below 50%; this is a low-confidence research draft."
-   ]
-  },
-  {
-   "image": "bootset",
-   "address": "008F9530",
-   "symbol": "func_008F9530",
-   "original_sha256": "331da147314749f17aaa8e6e8e5d40127f6a48555d6af863f5fe9dfe4c6926b0",
-   "source": "nonmatching/bootset/func_008F9530.c",
-   "compiler": "ee-gcc-2.9",
-   "source_sha256": "2bec1b7a41c0b138e4cb7eb670fbcebce181ab434b2f0b2a8245f5c2f6a2577e",
-   "minimum_similarity": 0,
-   "confidence": "low",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Instruction similarity is below 50%; this is a low-confidence research draft."
-   ]
-  },
-  {
-   "image": "bootset",
-   "address": "008F95B0",
-   "symbol": "func_008F95B0",
-   "original_sha256": "d8161e580e8483a2ebca19d5a0386522be11dab8a1ba19c2e9617318c5dafc36",
-   "source": "nonmatching/bootset/func_008F95B0.c",
-   "compiler": "ee-gcc-2.9",
-   "source_sha256": "4fe9b0d62de0a965bce568fa088da0ee9ebe71edaa30733a3a3f8a6e623023bf",
-   "minimum_similarity": 0,
-   "confidence": "low",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Instruction similarity is below 50%; this is a low-confidence research draft."
-   ]
-  },
-  {
-   "image": "bootset",
-   "address": "008F9610",
-   "symbol": "func_008F9610",
-   "original_sha256": "a37125c14b79a39ba746613ee1266562ec176c072d496aadbd48cde5a791f0e0",
-   "source": "nonmatching/bootset/func_008F9610.c",
-   "compiler": "ee-gcc-2.9",
-   "source_sha256": "4a927f53eb856bb7eabd6fa8e5d9896a946348d315d2aeb15f3b2c7457777ddd",
-   "minimum_similarity": 0,
-   "confidence": "low",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Instruction similarity is below 50%; this is a low-confidence research draft."
-   ]
-  },
-  {
-   "image": "bootset",
    "address": "008F9670",
    "symbol": "func_008F9670",
    "original_sha256": "43e801cf6301d81b257f892f6825f84e85ce1664e279e5779e431ab64b66b203",
@@ -76806,76 +76710,12 @@
   },
   {
    "image": "memorycard",
-   "address": "00655330",
-   "symbol": "func_00655330",
-   "original_sha256": "a085361ff3ffa66d03b31a487f9b359b56200892e41b1df99bb33e6485bae1d0",
-   "source": "nonmatching/memorycard/func_00655330.c",
-   "compiler": "ee-gcc-2.9",
-   "source_sha256": "d61af57d5dd83da88f2effc0d1a0577e37fcd1b9191f3c9b48270f50c3505289",
-   "minimum_similarity": 0,
-   "confidence": "low",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Instruction similarity is below 50%; this is a low-confidence research draft."
-   ]
-  },
-  {
-   "image": "memorycard",
-   "address": "00655370",
-   "symbol": "func_00655370",
-   "original_sha256": "725c5ccc5edffa51717fdd6fdb00466c46e163ec20025bc65183881dabbb954e",
-   "source": "nonmatching/memorycard/func_00655370.c",
-   "compiler": "mwcc-3.0.1b210",
-   "source_sha256": "da3a8571f14c7de255fa4491273bd19ca5f8dff5b07ffd6e11fc55b3f991affe",
-   "minimum_similarity": 0,
-   "confidence": "low",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Instruction similarity is below 50%; this is a low-confidence research draft."
-   ]
-  },
-  {
-   "image": "memorycard",
-   "address": "006553A0",
-   "symbol": "func_006553A0",
-   "original_sha256": "332846b231269868a20454c8adc86a7347afed53a1bded39acdb6a8a21d8711a",
-   "source": "nonmatching/memorycard/func_006553A0.c",
-   "compiler": "ee-gcc-2.9",
-   "source_sha256": "39ff18106036f9e6a0355f81448665c72fea58e0d865088222b4e49a8eba71a4",
-   "minimum_similarity": 0,
-   "confidence": "low",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Instruction similarity is below 50%; this is a low-confidence research draft."
-   ]
-  },
-  {
-   "image": "memorycard",
    "address": "006553D0",
    "symbol": "func_006553D0",
    "original_sha256": "4018459acf7fffdf0b212710f43ce225484852cfbff7dd5eda92a759686c001b",
    "source": "nonmatching/memorycard/func_006553D0.c",
    "compiler": "mwcc-3.0.1b210",
    "source_sha256": "25a45e50e2cea3e4c5c0c44e33ebe6124beb3e8ef3da3b32c5c636b1b6bf480f",
-   "minimum_similarity": 0,
-   "confidence": "low",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Instruction similarity is below 50%; this is a low-confidence research draft."
-   ]
-  },
-  {
-   "image": "memorycard",
-   "address": "00655410",
-   "symbol": "func_00655410",
-   "original_sha256": "92e164bb3002eee88a1b3ace30dcf23a43b52afbb85d722002eb56459a60bbb4",
-   "source": "nonmatching/memorycard/func_00655410.c",
-   "compiler": "ee-gcc-2.9",
-   "source_sha256": "f1b29b58cd41c92dfbb0f6561d8b139e99cf893e3b9fac3f671c11bc7d14c223",
    "minimum_similarity": 0,
    "confidence": "low",
    "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
@@ -76950,54 +76790,6 @@
   },
   {
    "image": "memorycard",
-   "address": "00655660",
-   "symbol": "func_00655660",
-   "original_sha256": "1480ea116389cbf5bfc501c35a5463853322bfe92416be6dc21c248bb9824f14",
-   "source": "nonmatching/memorycard/func_00655660.c",
-   "compiler": "mwcc-3.0.1b210",
-   "source_sha256": "dd2e47124e89bbecd73edc9ed4280fbd07c81b0e3fce24ad0b39b127d7d372d9",
-   "minimum_similarity": 0,
-   "confidence": "low",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Instruction similarity is below 50%; this is a low-confidence research draft."
-   ]
-  },
-  {
-   "image": "memorycard",
-   "address": "006556F0",
-   "symbol": "func_006556F0",
-   "original_sha256": "d70f9f8c86dac07ba9c7c6f9cac5bae8777d86e9b7cedf02f6cbce7e88dfda81",
-   "source": "nonmatching/memorycard/func_006556F0.c",
-   "compiler": "mwcc-3.0.1b210",
-   "source_sha256": "b8c9b55cab73e9b909b68e2102b0ee71142929b55f18f915caa8df3267abcceb",
-   "minimum_similarity": 0,
-   "confidence": "low",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Instruction similarity is below 50%; this is a low-confidence research draft."
-   ]
-  },
-  {
-   "image": "memorycard",
-   "address": "00655760",
-   "symbol": "func_00655760",
-   "original_sha256": "ef3b489e185c7c991afb59ec40cc3fa21ce8deca1b4f44ce09e54d45036c989b",
-   "source": "nonmatching/memorycard/func_00655760.c",
-   "compiler": "mwcc-3.0.1b210",
-   "source_sha256": "847b13f8d93b62669f14336cc1f73d197b7440b46fdd37d0b58779100f9b31f2",
-   "minimum_similarity": 0,
-   "confidence": "low",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Instruction similarity is below 50%; this is a low-confidence research draft."
-   ]
-  },
-  {
-   "image": "memorycard",
    "address": "00655A20",
    "symbol": "func_00655A20",
    "original_sha256": "c214a1f440f3c4a9f36434a8cee94a37dc6f1aeb8a40c6809564bcfa84162313",
@@ -77036,70 +76828,6 @@
    "source": "nonmatching/memorycard/func_00655C10.c",
    "compiler": "ee-gcc-2.9",
    "source_sha256": "98d7ba7e5aeb3b2a545bfa863af9d13448364e9df5adb94e659026cc88d4659e",
-   "minimum_similarity": 0,
-   "confidence": "low",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Instruction similarity is below 50%; this is a low-confidence research draft."
-   ]
-  },
-  {
-   "image": "memorycard",
-   "address": "00655D20",
-   "symbol": "func_00655D20",
-   "original_sha256": "5fd0f8c1eeb928036221822ef42da9f79f9b363b5196be8fe4df22ab615c6e35",
-   "source": "nonmatching/memorycard/func_00655D20.c",
-   "compiler": "ee-gcc-2.9",
-   "source_sha256": "b104295579c36d8e0aef6da5fff33258c66da3a953932083c4f05a1d69808734",
-   "minimum_similarity": 0,
-   "confidence": "low",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Instruction similarity is below 50%; this is a low-confidence research draft."
-   ]
-  },
-  {
-   "image": "memorycard",
-   "address": "00655D80",
-   "symbol": "func_00655D80",
-   "original_sha256": "95b6850c11cfc0cf1e0db27ee93f614ef0926241c668cb376479f0124bca1d85",
-   "source": "nonmatching/memorycard/func_00655D80.c",
-   "compiler": "ee-gcc-2.9",
-   "source_sha256": "a8ac562b8a1c953849cecc636685a6d12922130d4365a65b2770eced025f1b9f",
-   "minimum_similarity": 0,
-   "confidence": "low",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Instruction similarity is below 50%; this is a low-confidence research draft."
-   ]
-  },
-  {
-   "image": "memorycard",
-   "address": "00655E80",
-   "symbol": "func_00655E80",
-   "original_sha256": "f1862d9c5ea4f9f559d2a6db467ce57a9714b9f1bbb739fd41cf4caa06a14a53",
-   "source": "nonmatching/memorycard/func_00655E80.c",
-   "compiler": "ee-gcc-2.9",
-   "source_sha256": "a9c14457dbd36b5308855419fc481de53aa01672c6dc7f0ff4dd7ed38e131c52",
-   "minimum_similarity": 0,
-   "confidence": "low",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Instruction similarity is below 50%; this is a low-confidence research draft."
-   ]
-  },
-  {
-   "image": "memorycard",
-   "address": "00656020",
-   "symbol": "func_00656020",
-   "original_sha256": "88253d86116f55860abf72bfe2d20f4170131e1a1fd8318944dc9ed8faef554b",
-   "source": "nonmatching/memorycard/func_00656020.c",
-   "compiler": "ee-gcc-2.9",
-   "source_sha256": "5e98cd58b4e2e0dc4df649fbe5d9edc012204c35659909028dafef87edecde53",
    "minimum_similarity": 0,
    "confidence": "low",
    "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
