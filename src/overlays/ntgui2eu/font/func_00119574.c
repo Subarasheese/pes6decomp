@@ -1,9 +1,7 @@
-/* compiler: ee-gcc-2.9 */
-#include "pes6/m2c.h"
+/* compiler: ee-gcc-2.96-Os */
+#include "pes6/ntgui_font_metrics.h"
 
-
-extern void *D_006024F0;
-
-s32 func_00119574(void) {
-    return (s32) (M2C_FIELD(D_006024F0, f32 *, 0x60) * 16.0f);
+s32 func_00119574(void)
+{
+    return (s32)(NTGUI_FONT_MEMBER(f32, x) * 16.0f);
 }

@@ -1,14 +1,13 @@
 /* compiler: ee-gcc-2.9 */
-#include "pes6/m2c.h"
+#include "pes6/ntgui_font_text.h"
 
+s32 func_0011E2E0(NtguiFontText *text, const u8 *source)
+{
+    s32 active = text->active;
+    s32 result;
 
-M2C_UNK func_0011D090();                            /* extern */
-
-void func_0011E2E0(void *arg0) {
-    s32 temp_s1;
-
-    temp_s1 = M2C_FIELD(arg0, s32 *, 0x2C4);
-    M2C_FIELD(arg0, s32 *, 0x2C4) = 0;
-    func_0011D090();
-    M2C_FIELD(arg0, s32 *, 0x2C4) = temp_s1;
+    text->active = 0;
+    result = func_0011D090(text, source);
+    text->active = active;
+    return result;
 }
