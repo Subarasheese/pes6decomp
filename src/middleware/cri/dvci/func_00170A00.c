@@ -3,25 +3,11 @@
 
 typedef unsigned int size_t;
 extern void *memset(void *, int, size_t);
-typedef struct SrdObj SrdObj;
+#include "pes6/htci_file.h"
 extern void func_0016D5C0(int value);
 extern int func_0016D8D0(const char *name, int flags);
 extern void func_00161038(const char *format, ...);
-typedef struct HtCiFile {
-    signed char used;
-    signed char cached;
-    signed char state;
-    signed char rsv;
-    long long size;
-    int nsct;
-    int end_fg;
-    int fd;
-    int pos;
-    char *buf;
-    int req;
-    int done;
-    SrdObj *stm;
-} HtCiFile;
+
 typedef struct HtCiFileLoc {
     int fd;
     int size;
