@@ -83366,54 +83366,6 @@
   },
   {
    "image": "netlib",
-   "address": "00873FD0",
-   "symbol": "func_00873FD0",
-   "original_sha256": "08f7c4474938779f128bd2bcabf6bcf9a49785f5c41aa969233b2167db3c6c1b",
-   "source": "nonmatching/netlib/func_00873FD0.c",
-   "compiler": "ee-gcc-2.9",
-   "source_sha256": "40689768bd0077136df46fa481aa6d6da6cee0a9afe99c706bd48bd8515c84e9",
-   "minimum_similarity": 0,
-   "confidence": "low",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Instruction similarity is below 50%; this is a low-confidence research draft."
-   ]
-  },
-  {
-   "image": "netlib",
-   "address": "00874240",
-   "symbol": "func_00874240",
-   "original_sha256": "03fd70f1df1fa604fd6b2611814d0212ffd8732e4b6dff865093723482a71638",
-   "source": "nonmatching/netlib/func_00874240.c",
-   "compiler": "ee-gcc-2.9",
-   "source_sha256": "67763efc255fd60bf1a0ebef1f5293c9da68965e9bfc3180b581fb5ec7a90978",
-   "minimum_similarity": 0,
-   "confidence": "low",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Instruction similarity is below 50%; this is a low-confidence research draft."
-   ]
-  },
-  {
-   "image": "netlib",
-   "address": "008742B0",
-   "symbol": "func_008742B0",
-   "original_sha256": "04a9e3cbb9930be3f525d2e8ab7f26cec6cd4de30908fd45adadacff1b748f97",
-   "source": "nonmatching/netlib/func_008742B0.c",
-   "compiler": "ee-gcc-2.9",
-   "source_sha256": "0cfc25c80d387b46641c7ccd166afa4ebd56536b428675a786e68ac1f807d597",
-   "minimum_similarity": 0,
-   "confidence": "low",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Instruction similarity is below 50%; this is a low-confidence research draft."
-   ]
-  },
-  {
-   "image": "netlib",
    "address": "00874380",
    "symbol": "func_00874380",
    "original_sha256": "63aca872dcd0ddb7927baa89d2700a65d8b1cfe69fd466f36987d645b0af6eff",
