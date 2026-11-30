@@ -96422,22 +96422,6 @@
   },
   {
    "image": "select1",
-   "address": "008B31A0",
-   "symbol": "func_008B31A0",
-   "original_sha256": "039a37898b502f8653eae96c097695e1877b6e4695899accef51ac88cc4540c1",
-   "source": "nonmatching/select1/func_008B31A0.c",
-   "compiler": "mwcc-3.0.1b210",
-   "source_sha256": "d88a14ec54fc64c1a824dc95b03fb5a95198244cf34b962f09d69c81cda45a6b",
-   "minimum_similarity": 0,
-   "confidence": "provisional",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Compiled instruction layout and ABI require independent review, even when instruction similarity reaches 100%."
-   ]
-  },
-  {
-   "image": "select1",
    "address": "008B31E0",
    "symbol": "func_008B31E0",
    "original_sha256": "d116a04c25dd1f51c636c0ad23db4e92493bd323708cbb10bac69a08958213df",

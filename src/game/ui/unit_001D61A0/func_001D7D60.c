@@ -1,7 +1,14 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
-void func_001D7D60(void *arg0, s8 arg1) {
-    if (arg0 != NULL) {
-        M2C_FIELD(arg0, s8 *, 0xA4) = arg1;
-    }
+#include "pes6/widget_visibility.h"
+
+typedef struct {
+    u8 reserved[0xa4];
+    u8 visible;
+} SpriteVisibility;
+
+void func_001D7D60(void *widget, u8 visible)
+{
+    SpriteVisibility *sprite = widget;
+    if (sprite)
+        sprite->visible = visible;
 }
