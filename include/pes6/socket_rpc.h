@@ -6,6 +6,8 @@
 typedef union {
     s32 result;
     char text[0x51c];
+    u8 settings[0x51c];
+    s32 words[5];
     struct {
         s32 socket;
         u8 address[16];
