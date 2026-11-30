@@ -1,12 +1,12 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "types.h"
+#include "pes6/lobby_transition_panel.h"
 
-extern int D_00A7DEB0[];
+s32 func_009DAC50(s8 value)
+{
+    LobbyTransitionPanel *page = (LobbyTransitionPanel *)D_00A7DEB0[0];
 
-u32 func_009DAC50(u8 param_1) {
-    if (D_00A7DEB0[0] == 0) {
+    if (!page)
         return 0;
-    }
-    *(u8 *)(D_00A7DEB0[0] + 0x295) = param_1;
+    page->field295 = (u8)value;
     return 1;
 }
