@@ -70134,22 +70134,6 @@
   },
   {
    "image": "masterleague",
-   "address": "00B304F0",
-   "symbol": "func_00B304F0",
-   "original_sha256": "4e32f870226cb1ab888716dc80e731610c700f81658751971df0c816615d63f0",
-   "source": "nonmatching/masterleague/func_00B304F0.c",
-   "compiler": "mwcc-3.0.1b210",
-   "source_sha256": "65ab1f8d7253cf8929da14c15bf445c7cb09414ea3d46e6fc71a9e85ec8de4b9",
-   "minimum_similarity": 0,
-   "confidence": "low",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Instruction similarity is below 50%; this is a low-confidence research draft."
-   ]
-  },
-  {
-   "image": "masterleague",
    "address": "00B309F0",
    "symbol": "func_00B309F0",
    "original_sha256": "dd8f8ed0642b1e4b418b8fbb9d132523760904f2cb4d08e9a807ba4cfd1e9e6d",
