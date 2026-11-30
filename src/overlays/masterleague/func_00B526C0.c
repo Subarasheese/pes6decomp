@@ -1,9 +1,8 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "types.h"
+#include "pes6/masterleague_option_page.h"
 
-extern u32 D_003EAE98;
+extern MasterOptionsPage *D_003EAE98;
 
-u32 func_00B526C0(void)
-{
+MasterOptionsPage *func_00B526C0(void) {
     return D_003EAE98;
 }
