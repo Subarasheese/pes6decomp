@@ -1,9 +1,9 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "types.h"
+#include "pes6/masterleague_menu_status.h"
 
-extern u32 D_003EADD0;
+extern MasterLeagueSelection *D_003EADD0;
 
-u32 func_00AF7970(void)
+MasterLeagueSelection *func_00AF7970(void)
 {
     return D_003EADD0;
 }

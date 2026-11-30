@@ -1,40 +1,33 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/edit_resource_slots.h"
 
+extern void func_001DC980(void *resource);
+extern void *func_001C48E8(void *dest, s32 value, u32 size);
 
-M2C_UNK func_001C48E8(s32 *, M2C_UNK, M2C_UNK);     /* extern */
-M2C_UNK func_001DC980(s32);                         /* extern */
-extern char D_00CF2040[];
-extern char D_00CF2110[];
+void func_00C18F10(void)
+{
+    EditResourceSlot *slot, *otherSlot;
+    s32 i, j;
 
-void func_00C18F10(void) {
-    s32 *var_s1;
-    s32 *var_s1_2;
-    s32 temp_a0;
-    s32 temp_a0_2;
-    s32 var_s0;
-    s32 var_s0_2;
-
-    var_s0 = 0;
-    var_s1 = ((void *)D_00CF2040);
+    i = 0;
+    slot = D_00CF2040;
     do {
-        temp_a0 = *var_s1;
-        if (temp_a0 != 0) {
-            func_001DC980(temp_a0);
-        }
-        var_s0 += 1;
-        var_s1 += 13;
-    } while (var_s0 < 4);
-    func_001C48E8(((void *)D_00CF2040), 0, 0xD0);
-    var_s0_2 = 0;
-    var_s1_2 = ((void *)D_00CF2110);
+        void *resource = slot->resource;
+        if (resource)
+            func_001DC980(resource);
+        ++i;
+        ++slot;
+    } while (i < 4);
+    func_001C48E8(D_00CF2040, 0, sizeof(D_00CF2040));
+
+    j = 0;
+    otherSlot = D_00CF2110;
     do {
-        temp_a0_2 = *var_s1_2;
-        if (temp_a0_2 != 0) {
-            func_001DC980(temp_a0_2);
-        }
-        var_s0_2 += 1;
-        var_s1_2 += 13;
-    } while (var_s0_2 < 4);
-    func_001C48E8(((void *)D_00CF2110), 0, 0xD0);
+        void *resource = otherSlot->resource;
+        if (resource)
+            func_001DC980(resource);
+        ++j;
+        ++otherSlot;
+    } while (j < 4);
+    func_001C48E8(D_00CF2110, 0, sizeof(D_00CF2110));
 }
