@@ -1,8 +1,9 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "types.h"
+#include "pes6/lobby_ranking_callbacks.h"
 
-extern void func_009EF710(void *);
+extern s32 func_009EF710(s8 *widget);
 
-void func_009EDBF0(s8 *arg0) {
-    func_009EF710(((*(s8 * *)(arg0)) + 0xB0));
+s32 func_009EDBF0(s8 *panel)
+{
+    return func_009EF710(*(s8 **)panel + 0xb0);
 }

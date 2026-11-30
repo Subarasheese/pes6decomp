@@ -1,7 +1,7 @@
 /* compiler: ee-gcc-2.9-Os-G0 */
-#include "pes6/m2c.h"
+#include "pes6/ntgui_widget_placement.h"
 
-
-void func_001656D0(void *arg0) {
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), M2C_UNK (**)(), 0x84)();
+void func_001656D0(NetWidget *widget, s32 x, s32 y)
+{
+    widget->methods->setPosition(widget, x, y);
 }

@@ -1,6 +1,6 @@
-#include "types.h"
+#include "pes6/ntgui_widget_placement.h"
 
-void func_00167060(u32 *p, u32 *q)
+void func_00167060(const NetWidget *widget, s32 *out)
 {
-    *(u32 *)((u8 *)q + 0x0) = *(u32 *)((u8 *)p + 0x5D0);
+    *out = widget->value;
 }
