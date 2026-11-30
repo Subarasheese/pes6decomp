@@ -1,9 +1,8 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "types.h"
+#include "pes6/masterleague_page_selector.h"
 
-extern u32 D_003EAEF4;
+extern MasterPageSelector *D_003EAEF4;
 
-u32 func_00B6DB70(void)
-{
+MasterPageSelector *func_00B6DB70(void) {
     return D_003EAEF4;
 }
