@@ -168128,36 +168128,6 @@
   },
   {
    "image": "main",
-   "address": "002C9CA0",
-   "symbol": "func_002C9CA0",
-   "source": "nonmatching/main/func_002C9CA0.c",
-   "compiler": "ee-gcc-2.9-G0",
-   "source_sha256": "d30b9f5c2bf32260e760590ae57828c28be1a6fd9fe1d874b87b97e5b79a0923",
-   "original_sha256": "5623b2998661b73ba12857b28c4c944c5638dca524aa536870b7e38b7e827c3f",
-   "minimum_similarity": 0,
-   "review": "Lifted from the original instructions by tools/lift.py (registers as variables, one statement per instruction) and admitted because tools/equiv.py found it equivalent to the original on generated cases (see docs/equivalent.md); compiler/structural checks as for every draft. Not a readable reconstruction, and behavioural evidence on test cases, not a semantic-equivalence proof.",
-   "known_issues": [
-    "Compiled instruction layout differs from the original.",
-    "Types, local layouts, and call contracts remain provisional; equivalence holds only on the generated cases."
-   ]
-  },
-  {
-   "image": "main",
-   "address": "002C9CE0",
-   "symbol": "func_002C9CE0",
-   "source": "nonmatching/main/func_002C9CE0.c",
-   "compiler": "ee-gcc-2.9-G0",
-   "source_sha256": "ea0b0338052c819778f392be26635aa25bb484958f1adcff4daf9847be7f3542",
-   "original_sha256": "93ac5ed255440eeaa373884f2e09258cacdfbcfd3ae48906444957bd4c3a15f9",
-   "minimum_similarity": 0,
-   "review": "Lifted from the original instructions by tools/lift.py (registers as variables, one statement per instruction) and admitted because tools/equiv.py found it equivalent to the original on generated cases (see docs/equivalent.md); compiler/structural checks as for every draft. Not a readable reconstruction, and behavioural evidence on test cases, not a semantic-equivalence proof.",
-   "known_issues": [
-    "Compiled instruction layout differs from the original.",
-    "Types, local layouts, and call contracts remain provisional; equivalence holds only on the generated cases."
-   ]
-  },
-  {
-   "image": "main",
    "address": "002C9D20",
    "symbol": "func_002C9D20",
    "source": "nonmatching/main/func_002C9D20.c",
