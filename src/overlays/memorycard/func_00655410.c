@@ -7,11 +7,11 @@ void func_00655410(s32 value, s32 index)
     CardMenuContents *menu = &D_0065EA44;
 
     if (index >= 0 && index < 8) {
-        menu->pages[index].mode = 3;
-        menu->pages[index].first = value;
-        menu->pages[index].second = 0;
+        menu->pages[index].selection.mode = 3;
+        menu->pages[index].selection.first = value;
+        menu->pages[index].selection.second = 0;
         state->pageState[index] = 0;
         state->dirty = 1;
-        menu->pages[index].enabled = 1;
+        menu->pages[index].selection.enabled = 1;
     }
 }

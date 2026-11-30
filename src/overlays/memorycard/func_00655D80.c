@@ -7,9 +7,9 @@ void func_00655D80(s32 value, s32 index)
     CardMenuContents *menu = &D_0065EC94;
 
     if (index >= 0 && index < 10) {
-        menu->items[index].mode = 1;
-        menu->items[index].first = value;
-        menu->items[index].second = 0;
+        menu->items[index].selection.mode = 1;
+        menu->items[index].selection.first = value;
+        menu->items[index].selection.second = 0;
         state->itemState[index] = 0;
         state->dirty = 1;
     }

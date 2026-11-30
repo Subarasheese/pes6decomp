@@ -4,11 +4,25 @@
 #include "pes6/widget_color.h"
 
 typedef struct {
-    s32 mode, first, second;
+    f32 x, y, z;
+} CardMenuItemValues;
+
+typedef union {
+    struct {
+        s32 mode, first, second;
+    } selection;
+    CardMenuItemValues defaults;
 } CardMenuItem;
 
 typedef struct {
-    s32 mode, first, second, enabled;
+    f32 x, y, z, w;
+} CardMenuPageValues;
+
+typedef union {
+    struct {
+        s32 mode, first, second, enabled;
+    } selection;
+    CardMenuPageValues defaults;
 } CardMenuPage;
 
 typedef struct {
@@ -31,6 +45,11 @@ typedef struct {
 
 extern CardMenuDisplay D_0065EDC0[2], D_0065EE84;
 extern CardMenuContents D_0065EA44, D_0065EB70, D_0065EC94;
+/* The PAL object addresses the primary item and page arrays by their own symbols. */
+extern CardMenuItem D_0065ED34[10];
+extern CardMenuPage D_0065ECB4[8];
+extern const CardMenuItemValues D_0065E890;
+extern const CardMenuPageValues D_0065E810;
 extern s32 func_002F3850(u8 *widget);
 
 #endif
