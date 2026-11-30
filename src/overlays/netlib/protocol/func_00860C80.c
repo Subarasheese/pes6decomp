@@ -1,4 +1,5 @@
 /* compiler: mwcc-3.0.1b151 */
+#include "pes6/netlib_room_reply.h"
 #include "pes6/netlib_connection.h"
 #include "pes6/netlib_room.h"
 #include "pes6/netlib_room_summary.h"
@@ -24,7 +25,6 @@ extern s32 func_00868E80(NetlibPacket *, s32 *);
 extern s32 func_00868EF0(NetlibPacket *, s32 *);
 extern s32 func_00868DA0(NetlibPacket *, s32 *);
 extern s32 func_00868D20(NetlibPacket *, s32 *);
-extern s32 func_0086B570(NetlibPacket *, s32 *, void *);
 extern s32 func_0086B200(NetlibPacket *, s32 *);
 #define REPORT_REPLY(call, tag)                                                                    \
     do {                                                                                           \
@@ -121,7 +121,7 @@ s32 func_00860C80(NetlibConnection *connection, NetlibPacket *packet) {
         REPORT_REPLY(func_00868D20(packet, &connection->error), packet->tag);
         break;
     case 0x60d1:
-        func_0086B570(packet, &connection->error, (u8 *)connection + 0x16144);
+        func_0086B570(packet, &connection->error, (RoomReply *)((u8 *)connection + 0x16144));
         event = 0x60d1;
         break;
     case 0x60e0:
