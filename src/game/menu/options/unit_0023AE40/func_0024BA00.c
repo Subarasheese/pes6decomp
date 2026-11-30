@@ -1,17 +1,9 @@
 /* compiler: mwcc-3.0.1b210-sdata4 */
 #include "pes6/match_pad_setup.h"
-
-typedef struct {
-    s32 type, index, message;
-} PadHint;
-typedef struct {
-    PadHint **rows;
-    s32 count;
-} PadHintList;
+#include "pes6/pad_hint_list.h"
 
 extern PadHintList D_0053CB80;
 extern void func_001B9DD0(u8);
-extern void func_001B9E30(const void *list);
 
 void func_0024BA00(s32 pad) {
     PadHint hint09 = {2, 0, 0xC90009};
@@ -19,8 +11,8 @@ void func_0024BA00(s32 pad) {
     PadHint hint0B = {2, 0, 0xC9000B};
     PadHint hint0C = {2, 0, 0xC9000C};
     PadHint hint10 = {2, 0, 0xC90010};
-    PadHint *standardHints[4] = {&hint09, &hint0D, &hint0B, &hint0C};
-    PadHint *alternateHints[2] = {&hint10, &hint0B};
+    PadHintRow standardHints[4] = {{&hint09}, {&hint0D}, {&hint0B}, {&hint0C}};
+    PadHintRow alternateHints[2] = {{&hint10}, {&hint0B}};
     if (Pes6SaveData_GetUnavailableFlag() == 1) {
         D_0053CB80.rows = alternateHints;
         D_0053CB80.count = 2;
