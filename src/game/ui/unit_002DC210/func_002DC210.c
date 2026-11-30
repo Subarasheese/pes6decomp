@@ -1,14 +1,13 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "pes6/m2c.h"
+#include "pes6/scrollbar.h"
 
-s32 func_002DC240(s32, s32, s32, s32);
+extern Scrollbar *func_002DC240(s32 horizontal, s32 total, s32 visible, s32 flags,
+                                f32 origin, f32 interval);
 
-s32 func_002DC210(s32 a, s32 b, s32 c) {
-    s32 var_v0;
-
-    var_v0 = func_002DC240(a, b, c, 0);
-    if (var_v0 == 0) {
-        var_v0 = 0;
-    }
-    return var_v0;
+Scrollbar *func_002DC210(s32 horizontal, s32 total, s32 visible, f32 origin, f32 interval)
+{
+    Scrollbar *bar = func_002DC240(horizontal, total, visible, 0, origin, interval);
+    if ((u32)bar == 0)
+        bar = 0;
+    return bar;
 }

@@ -1,8 +1,9 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "types.h"
+#include "pes6/training_scroll_view.h"
 
-extern void func_002DB580(void *, u8);
+extern void func_002DB580(Scrollbar *bar, u8 visible);
 
-void func_00CEA620(s8 *arg0, u8 arg1) {
-    func_002DB580(*(void * *)((s8 *)(arg0) + 0x6C), arg1);
+void func_00CEA620(TrainingScrollView *view, u8 visible)
+{
+    func_002DB580(view->scrollbar, visible);
 }
