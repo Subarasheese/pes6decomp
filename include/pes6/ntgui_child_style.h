@@ -6,8 +6,11 @@
 typedef struct {
     u8 reserved00[0x980];
     void **children;
-    u8 reserved984[0x9c0 - 0x984];
-    s32 style, count;
+    s32 width;
+    u8 reserved988[4];
+    void *ownedObject;
+    u8 reserved990[0x9c0 - 0x990];
+    s32 style, count, scale;
 } NtguiChildStyle;
 
 #endif
