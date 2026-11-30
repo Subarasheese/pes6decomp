@@ -5,7 +5,9 @@
 #include "pes6/master_player_ratings.h"
 
 typedef struct {
-    u8 reserved00[13];
+    u8 reserved00[6];
+    u8 flags06;
+    u8 reserved07[6];
     u8 field0D;
     u8 reserved0E[18];
 } SavedPlayerRecord;
