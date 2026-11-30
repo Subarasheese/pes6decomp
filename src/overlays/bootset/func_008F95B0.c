@@ -3,7 +3,7 @@
 
 void func_008F95B0(s32 value, s32 index)
 {
-    BootMenuDisplay *state = &D_008FB030;
+    BootMenuDisplay *state = &D_008FB030[0];
     BootMenuContents *menu = &D_008FAF40;
 
     if (index >= 0 && index < 8) {

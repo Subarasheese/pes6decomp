@@ -1,16 +1,13 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/lobby_group_directory.h"
 
+extern void *func_001C48E8(void *dst, s32 value, u32 size);
 
-M2C_UNK func_001C48E8(s32, M2C_UNK, M2C_UNK);       /* extern */
-s32 func_009812C0();                                /* extern */
+s32 func_00981280(void)
+{
+    LobbyGroupDirectory *directory = func_009812C0();
 
-s32 func_00981280(void) {
-    s32 temp_v0;
-
-    temp_v0 = func_009812C0();
-    if (temp_v0 != 0) {
-        func_001C48E8(temp_v0, 0, 0x141EC);
-    }
+    if (directory)
+        func_001C48E8(directory, 0, sizeof(*directory));
     return 1;
 }

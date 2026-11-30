@@ -3,7 +3,7 @@
 
 void func_00655370(s32 value)
 {
-    CardMenuDisplay *state = &D_0065EDC0;
+    CardMenuDisplay *state = &D_0065EDC0[0];
 
     if (state->selection != value) {
         state->selection = value;

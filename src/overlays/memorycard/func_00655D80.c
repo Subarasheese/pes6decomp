@@ -3,7 +3,7 @@
 
 void func_00655D80(s32 value, s32 index)
 {
-    CardMenuDisplay *state = &D_0065EDC0;
+    CardMenuDisplay *state = &D_0065EDC0[0];
     CardMenuContents *menu = &D_0065EC94;
 
     if (index >= 0 && index < 10) {

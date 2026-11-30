@@ -3,9 +3,9 @@
 
 s32 func_00655760(void)
 {
-    CardMenuDisplay *state = &D_0065EDC0;
+    CardMenuDisplay *state = &D_0065EDC0[0];
     s32 ready = 0;
-    s32 status = func_002F3850(D_0065EDC0.widget);
+    s32 status = func_002F3850(D_0065EDC0[0].widget);
 
     if (status == 0 || status == 4) {
         ready = 1;

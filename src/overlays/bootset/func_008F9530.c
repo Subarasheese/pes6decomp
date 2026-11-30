@@ -3,14 +3,14 @@
 
 void func_008F9530(s32 value, s32 index)
 {
-    BootMenuDisplay *state = &D_008FB030;
+    BootMenuDisplay *state = &D_008FB030[0];
     BootMenuContents *menu = &D_008FAF40;
 
     if (index >= 0 && index < 10) {
         menu->items[index].mode = 2;
         menu->items[index].first = 0;
         menu->items[index].second = value;
-        state->itemState[index] = 0;
+        state->items.itemState[index] = 0;
         state->dirty = 1;
     }
 }

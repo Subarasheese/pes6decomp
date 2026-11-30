@@ -3,7 +3,7 @@
 
 void func_006553A0(u8 value)
 {
-    CardMenuDisplay *state = &D_0065EDC0;
+    CardMenuDisplay *state = &D_0065EDC0[0];
 
     if (state->option != (u8)value) {
         state->option = value;

@@ -3,9 +3,9 @@
 
 s32 func_008F9350(void)
 {
-    BootMenuDisplay *state = &D_008FB030;
+    BootMenuDisplay *state = &D_008FB030[0];
     s32 ready = 0;
-    s32 status = func_002F3850(D_008FB030.widget);
+    s32 status = func_002F3850(D_008FB030[0].widget);
 
     if (status == 2) {
         ready = 1;
