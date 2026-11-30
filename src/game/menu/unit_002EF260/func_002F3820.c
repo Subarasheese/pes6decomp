@@ -1,15 +1,14 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "types.h"
+#include "pes6/menu_element_bounds.h"
 
-extern void *func_002EF4D0(void *, void *);
+typedef struct {
+    u8 reserved00[0x0C];
+    MenuElementBounds element;
+} MenuBoundsOwner;
 
-int func_002F3820(int arg0, int arg1) {
-    void *pvVar1;
-
-    if ((arg0 == 0) || (arg1 == 0)) {
-        pvVar1 = 0;
-    } else {
-        pvVar1 = func_002EF4D0((void *)(arg0 + 0xc), (void *)arg1);
-    }
-    return (int)pvVar1;
+MenuWidgetBounds *func_002F3820(const MenuBoundsOwner *owner, MenuWidgetBounds *out)
+{
+    if (!owner || !out)
+        return 0;
+    return func_002EF4D0(&owner->element, out);
 }

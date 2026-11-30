@@ -15,17 +15,21 @@ typedef struct {
 } NtguiImagePacket;
 
 typedef struct {
+    u64 pmode, smode2, dispfb, display, bgcolor;
+} NtguiDisplayAttributes;
+
+typedef struct {
     NtguiDrawingPacket *primary, *secondary, *third;
-    void *attributes;
+    NtguiDisplayAttributes *attributes;
     NtguiImagePacket *image;
-    s16 format;
-    u8 reserved16[0x20 - 0x16];
-    s16 width, height, reserved24, secondaryActive;
+    s16 frameBase, reserved16, primaryBlocks, secondaryBlocks;
+    s16 primaryFormat, secondaryFormat, width, height, setting, secondaryActive;
 } NtguiDrawingEntry;
 
 typedef struct {
     s32 mode;
-    u8 reserved04[0x18 - 4];
+    u8 reserved04[8];
+    s32 primaryFormat, secondaryFormat, setting;
     s32 width, height, centerX, centerY, field, active;
     s32 values[3];
 } NtguiDrawingDisplay;
