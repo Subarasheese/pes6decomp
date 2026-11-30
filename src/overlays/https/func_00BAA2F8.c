@@ -1,0 +1,14 @@
+/* compiler: ee-gcc-2.9-G0 */
+#include "pes6/https/bio_io.h"
+
+int func_00BAA2F8(BIO *bio, const char *buffer, int length)
+{
+    int result = 0;
+
+    *func_00C043E8() = 0;
+    result = func_00C03F20(bio->num, buffer, length, 0);
+    func_00BA2910(bio);
+    if (result <= 0 && func_00BD7200(result))
+        func_00BA28E8(bio);
+    return result;
+}

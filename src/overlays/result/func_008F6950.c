@@ -1,12 +1,11 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/result_pitch_display.h"
 
+extern ResultPitchSide *D_003EA624;
+extern void *func_001C48E8(void *dst, s32 value, u32 bytes);
 
-M2C_UNK func_001C48E8(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-extern s32 D_003EA624;
-extern char D_00921310[];
-
-void func_008F6950(void) {
-    func_001C48E8(((void *)D_00921310), 0, 0x920);
+void func_008F6950(void)
+{
+    func_001C48E8(D_00921310, 0, sizeof(D_00921310));
     D_003EA624 = 0;
 }

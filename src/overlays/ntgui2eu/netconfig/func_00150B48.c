@@ -1,7 +1,7 @@
 /* compiler: ee-gcc-2.9-G0 */
 #include "pes6/ntgui_window_task.h"
 
-extern void func_00152010(s32 opacity, s32 frames);
+#include "pes6/ntgui_fade.h"
 extern s32 D_011E0CA0, D_005BDA24;
 extern void func_00150AA8(NtguiWindowTask *task);
 extern s32 func_00150980(NtguiWindowTask *task);
