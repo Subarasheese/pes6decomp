@@ -88006,22 +88006,6 @@
   },
   {
    "image": "ntgui2eu",
-   "address": "00120FD8",
-   "symbol": "func_00120FD8",
-   "original_sha256": "ea77df29da63d79fecdc94cc19fad599097a2db7100aed41c75c0d950ab4903b",
-   "source": "nonmatching/ntgui2eu/func_00120FD8.c",
-   "compiler": "ee-gcc-2.9",
-   "source_sha256": "b61b96d4c6b043c22e0161d160f533b69ad091e105685968df76411ed0d206e1",
-   "minimum_similarity": 0,
-   "confidence": "low",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Instruction similarity is below 50%; this is a low-confidence research draft."
-   ]
-  },
-  {
-   "image": "ntgui2eu",
    "address": "001210A0",
    "symbol": "func_001210A0",
    "original_sha256": "e0492b96f1849eedda13831c3860a19be43d7849ed94dbee98fe59ecd3707b9a",
