@@ -23547,21 +23547,6 @@
   },
   {
    "image": "game",
-   "address": "00BD3BE0",
-   "symbol": "func_00BD3BE0",
-   "source": "nonmatching/game/func_00BD3BE0.c",
-   "compiler": "mwcc-3.0.1b151",
-   "source_sha256": "a10a1cca7dc8b5a969cf7a71d9401c1d12867ca1f434a91ac1f661b10a0d24f9",
-   "original_sha256": "54def5ad4f69552521241860cfa08d01cb01b6082ebcbbe849961a6112584b79",
-   "minimum_similarity": 0,
-   "review": "Repaired by an agent from m2c output (the draft failed tools/equiv.py), then judged equivalent by the strengthened tools/equiv.py and independently re-judged (docs/equivalent.md has cases and coverage); compiler/structural checks as for every draft. Behavioural evidence on test cases, not a semantic-equivalence proof.",
-   "known_issues": [
-    "Compiled instruction layout differs from the original.",
-    "Types, local layouts, and call contracts remain provisional; equivalence holds only on the generated cases."
-   ]
-  },
-  {
-   "image": "game",
    "address": "00BD40A0",
    "symbol": "func_00BD40A0",
    "original_sha256": "1e38e600022c001bdd281b1d3855a8490de885577351f59747a3d47e9d7b695e",
@@ -124273,21 +124258,6 @@
    "compiler": "ee-gcc-2.9-G0",
    "source_sha256": "449437cf49ae88aae513b7eca06ba0d2d6217dfbefb4eaf9a22e2baf6066328a",
    "original_sha256": "8b89ab231714b7cca14e2eb44fff61da6335ee4f52cde455c63894e0800bf274",
-   "minimum_similarity": 0,
-   "review": "Lifted from the original instructions by tools/lift.py (registers as variables, one statement per instruction) and admitted because tools/equiv.py found it equivalent to the original on generated cases (see docs/equivalent.md); compiler/structural checks as for every draft. Not a readable reconstruction, and behavioural evidence on test cases, not a semantic-equivalence proof.",
-   "known_issues": [
-    "Compiled instruction layout differs from the original.",
-    "Types, local layouts, and call contracts remain provisional; equivalence holds only on the generated cases."
-   ]
-  },
-  {
-   "image": "game",
-   "address": "00B34F70",
-   "symbol": "func_00B34F70",
-   "source": "nonmatching/game/func_00B34F70.c",
-   "compiler": "ee-gcc-2.9-G0",
-   "source_sha256": "88ed21654c027eac3556be5edfc1edb22436740b9b7a497c5271ba68349d9839",
-   "original_sha256": "4ea5bea4d31c725d00fb6566f9b914e0be6364b5fb4039e0ebc524001a5cb999",
    "minimum_similarity": 0,
    "review": "Lifted from the original instructions by tools/lift.py (registers as variables, one statement per instruction) and admitted because tools/equiv.py found it equivalent to the original on generated cases (see docs/equivalent.md); compiler/structural checks as for every draft. Not a readable reconstruction, and behavioural evidence on test cases, not a semantic-equivalence proof.",
    "known_issues": [

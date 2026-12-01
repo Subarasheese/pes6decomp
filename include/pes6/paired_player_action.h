@@ -16,7 +16,9 @@ typedef struct {
     u16 heading, previousHeading;
     u8 pad2a[2];
     u16 targetHeading;
-    u8 pad2e[0x20];
+    u8 pad2e[0xe];
+    s16 movementTicks;
+    u8 pad3e[0x10];
     u8 repeats;
     u8 pad4f, field50;
     u8 pad51[0x11];
@@ -36,9 +38,10 @@ typedef struct {
 } PairedActor;
 typedef struct {
     s32 state;
-    u8 pad04[2];
+    u16 movementClip;
     s16 countdown;
-    u8 pad08[6];
+    u8 pad08[4];
+    u8 movementGroup, nextMovementGroup;
     u8 flag0e;
     u8 pad0f[3];
     u8 mode12;
@@ -65,6 +68,7 @@ extern u32 func_00BF6270(void);
 extern s32 func_00B364C0(void);
 extern PairedContext *func_00B2A420(u32 player);
 extern u32 func_00B2ABD0(PairedContext *, s32 clip, s32 endFrame);
+extern void func_00BD3BE0(PairedContext *, s32 group);
 extern void func_00BD3CF0(PairedContext *, float, float);
 extern s32 func_00B3B1F0(PairedContext *);
 extern void func_0027A600(PairedActor *, s32);
