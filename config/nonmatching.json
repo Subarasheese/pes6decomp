@@ -71089,22 +71089,6 @@
    ]
   },
   {
-   "image": "masterleague",
-   "address": "00B78D60",
-   "symbol": "func_00B78D60",
-   "original_sha256": "f6e23c784b18b3459d5fb147946762ae67e00091230fd46e9b6fed1cdae34fe6",
-   "source": "nonmatching/masterleague/func_00B78D60.c",
-   "compiler": "mwcc-3.0.1b210",
-   "source_sha256": "cdacd84efbd84f1efc69361aa60a489fb6bc403ea89ffe63e0c58c95445aaf15",
-   "minimum_similarity": 0,
-   "confidence": "provisional",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Compiled instruction layout and ABI require independent review, even when instruction similarity reaches 100%."
-   ]
-  },
-  {
    "image": "mc_conv",
    "address": "008F6810",
    "symbol": "func_008F6810",

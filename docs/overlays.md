@@ -14,8 +14,11 @@ A member-header scan of all 23,927 AFS entries found 37 MWo3 headers, all in
 OVER.AFS, and no plain ELF/MWo3 headers in the other four AFS archives.
 
 For MWo3, words at offsets 0x04, 0x08, 0x0C, 0x10 and 0x14 hold ID, load address,
-text end offset, data size and BSS size. Code starts at file offset 0x80, at
-load address + 0x80. Header words 0x18/0x1C equal the aligned end of loaded bytes.
+text size, initialized data size and BSS size. The text size is measured from the
+end of the 0x40-byte header and includes the alignment up to the first instruction
+at file offset 0x80. Initialized data starts at 0x40 plus the stored text size.
+For all 37 PAL members, this address plus the initialized data size lands on the
+BSS address recorded at both 0x18 and 0x1C.
 Some AFS entries have additional zero archive padding, which is not loaded.
 NTGUI uses its own ELF program/section headers and its own register-info GP.
 
@@ -43,6 +46,12 @@ Native tools also support `PES6_TARGET=mc_conv`; the default is `main`.
 Inventory boundaries come from splat/spimdisasm and are estimates, as for the
 resident program. Regenerating inventories is explicit. `prepare` checks the
 supported disc and catalog before writing local game inputs.
+
+For the last function in an MWo3 member, the inventory uses the instruction
+extent emitted by splat and verifies that every later byte in the text section
+is zero. The maximum object size includes room for the function's 16-byte
+alignment. In `select1.ovl`, the routine at `0x008CEB00` runs through
+`0x008CEBF0`, including its return delay slot. Padding begins at `0x008CEBF4`.
 
 In `https.ovl`, embedded words at `0x00B90E54` decode as a branch before the
 start of the overlay. This causes spimdisasm to stop looking for functions and
@@ -72,33 +81,34 @@ rejected against `bootset`, which loads at the same base address.
 
 ## Catalog
 
-Sizes below are bytes; text excludes the MWo3 header. Data/reservation entries
+Sizes below are in bytes. The text column starts at the first instruction and
+includes section alignment. Data/reservation entries
 are mapped but have no executable function targets. Overlapping ranges are
 separate logical images and must not be concatenated or address-deduplicated.
 
 | Image | ID | Load address | Code bytes | Data bytes | BSS bytes | Functions |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `bootset.ovl` | 12 | `0x008F6000` | 14,784 | 1,536 | 4,352 | 57 |
-| `connect.ovl` | 24 | `0x00AE1800` | 55,360 | 71,296 | 9,344 | 204 |
-| `defaultdataset.ovl` | 20 | `0x00930000` | 6,464 | 626,304 | 285,056 | 15 |
+| `bootset.ovl` | 12 | `0x008F6000` | 14,848 | 1,536 | 4,352 | 57 |
+| `connect.ovl` | 24 | `0x00AE1800` | 55,424 | 71,296 | 9,344 | 206 |
+| `defaultdataset.ovl` | 20 | `0x00930000` | 6,528 | 626,304 | 285,056 | 15 |
 | `dlheaparea.ovl` | 37 | `0x00E07000` | 0 | 0 | 16,265,216 | 0 |
-| `edit.ovl` | 25 | `0x00B8F800` | 572,608 | 684,928 | 196,480 | 1,539 |
-| `ending.ovl` | 14 | `0x008F6000` | 47,296 | 27,136 | 2,688 | 134 |
-| `enter.ovl` | 10 | `0x008F6000` | 207,936 | 25,088 | 2,688 | 524 |
+| `edit.ovl` | 25 | `0x00B8F800` | 572,672 | 684,928 | 196,480 | 1,539 |
+| `ending.ovl` | 14 | `0x008F6000` | 47,360 | 27,136 | 2,688 | 134 |
+| `enter.ovl` | 10 | `0x008F6000` | 208,000 | 25,088 | 2,688 | 524 |
 | `filelist.ovl` | 39 | `0x03000000` | 0 | 256 | 128 | 0 |
-| `formation.ovl` | 9 | `0x008B2800` | 234,176 | 9,728 | 30,592 | 743 |
-| `game.ovl` | 17 | `0x00930000` | 3,580,480 | 110,464 | 100,096 | 4,570 |
+| `formation.ovl` | 9 | `0x008B2800` | 234,240 | 9,728 | 30,592 | 743 |
+| `game.ovl` | 17 | `0x00930000` | 3,580,544 | 110,464 | 100,096 | 4,573 |
 | `gameanime2_dummy.ovl` | 2 | `0x0061F800` | 0 | 0 | 1,976,320 | 0 |
-| `https.ovl` | 26 | `0x00B8F800` | 638,016 | 185,216 | 612,864 | 2,353 |
-| `ime.ovl` | 35 | `0x00D07000` | 97,216 | 7,424 | 102,912 | 297 |
+| `https.ovl` | 26 | `0x00B8F800` | 638,080 | 185,216 | 612,864 | 2,386 |
+| `ime.ovl` | 35 | `0x00D07000` | 97,280 | 7,424 | 102,912 | 297 |
 | `leagueWork.ovl` | 3 | `0x00802800` | 0 | 0 | 706,560 | 0 |
-| `league_common.ovl` | 18 | `0x00930000` | 586,432 | 40,320 | 1,146,752 | 1,280 |
-| `leaguecup.ovl` | 22 | `0x00AE1800` | 327,744 | 10,880 | 63,616 | 817 |
-| `lobby.ovl` | 21 | `0x00930000` | 844,224 | 22,400 | 549,504 | 3,148 |
-| `masterleague.ovl` | 23 | `0x00AE1800` | 619,968 | 65,152 | 27,136 | 1,642 |
-| `mc_conv.ovl` | 16 | `0x008F6000` | 15,296 | 19,968 | 128 | 32 |
-| `memorycard.ovl` | 1 | `0x0061F800` | 226,624 | 20,480 | 12,800 | 595 |
-| `netlib.ovl` | 4 | `0x00802800` | 540,480 | 16,640 | 162,944 | 2,249 |
+| `league_common.ovl` | 18 | `0x00930000` | 586,496 | 40,320 | 1,146,752 | 1,280 |
+| `leaguecup.ovl` | 22 | `0x00AE1800` | 327,808 | 10,880 | 63,616 | 817 |
+| `lobby.ovl` | 21 | `0x00930000` | 844,288 | 22,400 | 549,504 | 3,148 |
+| `masterleague.ovl` | 23 | `0x00AE1800` | 620,032 | 65,152 | 27,136 | 1,642 |
+| `mc_conv.ovl` | 16 | `0x008F6000` | 15,360 | 19,968 | 128 | 32 |
+| `memorycard.ovl` | 1 | `0x0061F800` | 226,688 | 20,480 | 12,800 | 595 |
+| `netlib.ovl` | 4 | `0x00802800` | 540,544 | 16,640 | 162,944 | 2,249 |
 | `realcondition.ovl` | 28 | `0x00CCE000` | 0 | 0 | 0 | 0 |
 | `realconditionE.ovl` | 29 | `0x00CCE000` | 0 | 230,656 | 0 | 0 |
 | `realconditionF.ovl` | 30 | `0x00CCE000` | 0 | 229,248 | 0 | 0 |
@@ -106,15 +116,15 @@ separate logical images and must not be concatenated or address-deduplicated.
 | `realconditionI.ovl` | 32 | `0x00CCE000` | 0 | 232,960 | 0 | 0 |
 | `realconditionP.ovl` | 34 | `0x00CCE000` | 0 | 231,296 | 0 | 0 |
 | `realconditionS.ovl` | 33 | `0x00CCE000` | 0 | 230,528 | 0 | 0 |
-| `result.ovl` | 13 | `0x008F6000` | 167,104 | 9,600 | 12,544 | 379 |
-| `select.ovl` | 19 | `0x00930000` | 185,408 | 38,656 | 37,888 | 209 |
-| `select1.ovl` | 8 | `0x008B2800` | 115,520 | 49,024 | 52,608 | 256 |
-| `title.ovl` | 11 | `0x008F6000` | 46,656 | 3,072 | 896 | 138 |
-| `training_challenge.ovl` | 6 | `0x00802800` | 152,640 | 6,912 | 384 | 451 |
-| `training_common.ovl` | 27 | `0x00CCE000` | 177,088 | 22,656 | 5,120 | 719 |
-| `training_explanation.ovl` | 5 | `0x00802800` | 2,880 | 19,456 | 768 | 4 |
-| `training_free.ovl` | 15 | `0x008F6000` | 224,192 | 8,320 | 128 | 340 |
-| `training_situation.ovl` | 7 | `0x00802800` | 66,368 | 14,464 | 1,152 | 330 |
+| `result.ovl` | 13 | `0x008F6000` | 167,168 | 9,600 | 12,544 | 379 |
+| `select.ovl` | 19 | `0x00930000` | 185,472 | 38,656 | 37,888 | 209 |
+| `select1.ovl` | 8 | `0x008B2800` | 115,584 | 49,024 | 52,608 | 256 |
+| `title.ovl` | 11 | `0x008F6000` | 46,720 | 3,072 | 896 | 138 |
+| `training_challenge.ovl` | 6 | `0x00802800` | 152,704 | 6,912 | 384 | 451 |
+| `training_common.ovl` | 27 | `0x00CCE000` | 177,152 | 22,656 | 5,120 | 719 |
+| `training_explanation.ovl` | 5 | `0x00802800` | 2,944 | 19,456 | 768 | 4 |
+| `training_free.ovl` | 15 | `0x008F6000` | 224,256 | 8,320 | 128 | 340 |
+| `training_situation.ovl` | 7 | `0x00802800` | 66,432 | 14,464 | 1,152 | 330 |
 | `NTGUI2EU.ELF` | ELF | `0x00100000` | 759,508 | 4,492,848 | 12,609,364 | 4,182 |
 
 ## Cross-project recoveries
