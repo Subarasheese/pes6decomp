@@ -14,6 +14,7 @@ typedef struct {
 
 extern EndingScreen D_00908DB0[];
 extern s32 D_003EA6B4;
+extern EndingScreen *D_003EA6B8[] __attribute__((section(".sbss")));
 
 static inline EndingScreen *currentEndingScreen(void) { return &D_00908DB0[D_003EA6B4]; }
 
