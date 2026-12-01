@@ -10,7 +10,6 @@ typedef struct {
 } LeagueFixtureSelection;
 
 extern LeagueFixtureSelection *D_003E7B0C;
-extern s32 func_00234870(u8 day, u8 match, u8 side, u8 group);
 extern u8 func_00983E70(u8 group);
 extern u8 func_00983E20(u8 group);
 extern u16 func_00225680(u8 slot);
