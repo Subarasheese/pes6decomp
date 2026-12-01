@@ -1,7 +1,7 @@
 #ifndef PES6_COMPETITION_RECORDS_H
 #define PES6_COMPETITION_RECORDS_H
 
-#include "types.h"
+#include "pes6/cup_saved_fixture.h"
 
 enum {
     CUP_ROUND_COUNT = 7,
@@ -12,16 +12,11 @@ enum {
 };
 
 typedef struct {
-    u8 reserved00[3], currentFixture, firstMatch, fixtureCount, reserved06[3],
+    u8 reserved00, state, reserved02, currentFixture, firstMatch, fixtureCount, reserved06[3],
         sizeCode, reserved0A[2];
 } KnockoutRound;
 
-typedef struct {
-    u8 stage, pairing, reserved02[3], teams[2];
-    u8 reserved07[0x16 - 7];
-    u8 : 1, secondLeg : 1, : 3, completed : 1, : 2;
-    u8 reserved17;
-} KnockoutMatch;
+typedef CupSavedFixture KnockoutMatch;
 
 typedef struct {
     u8 reserved00, selectedRound, reserved02[0xc2], slots[CUP_SLOT_COUNT], reserved124[2];

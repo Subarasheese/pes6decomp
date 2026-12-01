@@ -1,7 +1,7 @@
 #ifndef PES6_CUP_ROUND_ORDER_H
 #define PES6_CUP_ROUND_ORDER_H
 
-#include "types.h"
+#include "pes6/cup_saved_fixture.h"
 
 enum { CUP_BRACKET_ROUNDS = 7, CUP_ORDER_ENTRIES = 194, CUP_BRACKET_TEAMS = 96 };
 
@@ -12,12 +12,6 @@ typedef struct {
 typedef struct {
     u8 rounds, selected, order[CUP_ORDER_ENTRIES], teams[CUP_BRACKET_TEAMS];
 } CupBracketIndex;
-typedef struct {
-    u8 stage, pairing, reserved02[3], teams[2], firstGoals[2][2], goals[2][5], reserved15;
-    u8 : 1, secondLeg : 1, twoLeg : 1, : 1, scheduled : 1, completed : 1, played : 1,
-        returnLeg : 1;
-    u8 reserved17;
-} CupSavedFixture;
 
 extern void *func_0022C1E0(void);
 extern CupSavedRound *func_0022C140(u8 round);
