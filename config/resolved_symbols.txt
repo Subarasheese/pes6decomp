@@ -1,6 +1,7 @@
 # Compiler-generated runtime calls in the resident newlib objects.
 __floatdidf = 0x0011EF28; // type:func
 __fixdfdi = 0x0011F1D0; // type:func
+dptoul = 0x00120108; // type:func
 # GCC emits these libc and libm calls in the resident CRI middleware. The
 # memcmp target matches the R5900 newlib member. The float wrappers lead
 # to fdlibm's cosine kernel and __ieee754_sqrtf.

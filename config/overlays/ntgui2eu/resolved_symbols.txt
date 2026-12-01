@@ -12,6 +12,7 @@ dpdiv = 0x001AB7E8; // type:func
 dpcmp = 0x001AB928; // type:func
 litodp = 0x001AB978; // type:func
 dptofp = 0x001ABA60; // type:func
+dptoul = 0x001ABAB8; // type:func
 __muldi3 = 0x001AD0E8; // type:func
 strtol = 0x001B0D68; // type:func
 __swsetup = 0x001B2898; // type:func
