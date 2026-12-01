@@ -8,8 +8,10 @@ typedef struct {
         flag09, reserved0A, entryCount;
 } LeagueScheduleStage;
 typedef struct {
-    u8 reserved00[0x16f1], selectedStage;
-    u8 reserved16F2[0x4616 - 0x16f2], stageGroups[LEAGUE_STAGE_GROUPS];
+    u8 reserved00[0x1368];
+    u32 playedDays[(0x16f0 - 0x1368) / sizeof(u32)];
+    u8 reserved16F0, selectedStage, reserved16F2[0x4616 - 0x16f2];
+    u8 stageGroups[LEAGUE_STAGE_GROUPS];
     u8 pairings[(0x4ab6 - 0x461e) / 2][2];
     LeagueScheduleStage stages[LEAGUE_SCHEDULE_STAGES];
 } LeagueSchedule;
@@ -18,7 +20,21 @@ extern s32 Pes6SaveData_IsUnavailable(void);
 extern LeagueScheduleStage *Pes6SaveData_GetEntry7980(s32 index);
 extern u8 func_00229010(u8 index);
 extern u8 func_0022CB60(s32 team, s32 kind, u8 day);
+extern void func_002343F0(u8 team, u8 day, u8 played);
+extern u8 func_00234580(u8 day, u8 team);
 extern s32 func_00234870(u8 day, u8 match, u8 side, u8 group);
 extern u8 *func_00234C90(u8 team, u8 day, u8 part);
+extern u8 func_00234E00(u8 team);
 extern u8 func_00236680(u8 stage);
+
+static inline u8 leagueLastStageDay(LeagueSchedule *active) {
+    u8 stage = active->selectedStage;
+    LeagueSchedule *schedule = func_00229460();
+    if (Pes6SaveData_IsUnavailable() == 1)
+        return 0;
+    if (!schedule)
+        return 0;
+    return schedule->stages[stage].daysPerCycle * schedule->stages[stage].series - 1;
+}
+
 #endif
