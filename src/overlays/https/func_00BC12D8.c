@@ -1,8 +1,6 @@
 /* compiler: ee-gcc-2.9-G0 */
-#include "types.h"
+#include "pes6/https/time_callbacks.h"
 
-extern s32 D_00C3F1F8;
-
-void func_00BC12D8(s32 arg0) {
-    D_00C3F1F8 = arg0;
+void func_00BC12D8(HttpsTimeAdd *callback) {
+    D_00C3F1F8 = callback;
 }

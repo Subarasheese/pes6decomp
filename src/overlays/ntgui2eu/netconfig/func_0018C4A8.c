@@ -1,13 +1,8 @@
 /* compiler: ee-gcc-2.9 */
-#include "pes6/m2c.h"
-
-
-extern char D_005C5D48[];
-extern char D_005C6D50[];
-extern char D_005C7D58[];
+#include "pes6/ntgui_callback_list.h"
 
 void func_0018C4A8(void) {
-    (*(s32 *)D_005C5D48) = 0;
-    (*(s32 *)D_005C6D50) = 0;
-    (*(s32 *)D_005C7D58) = 0;
+    D_005C5D48.count = 0;
+    D_005C6D50.count = 0;
+    D_005C7D58.count = 0;
 }

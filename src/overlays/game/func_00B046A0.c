@@ -3,7 +3,7 @@
 
 s32 func_009B3070(u16, s32);
 s32 func_009F4AC0(void *, s32);
-s16 func_00A97C10(s32, s32);
+s32 func_00A97C10(s32, s32);
 extern s32 D_003E74CC;
 
 void func_00B046A0(void *arg0, s32 arg1) {
@@ -21,6 +21,9 @@ void func_00B046A0(void *arg0, s32 arg1) {
     if (value2 < 2) {
         value2 = 2;
     }
-    *((s16 *)(entry + 0x38)) =
-        func_00A97C10(func_009B3070(*((u16 *)(entry + 0x26)), arg1) & 0xFFFF, value2);
+    {
+        s32 quotient =
+            func_00A97C10(func_009B3070(*((u16 *)(entry + 0x26)), arg1) & 0xFFFF, value2);
+        *((s16 *)(entry + 0x38)) = (s16)quotient;
+    }
 }

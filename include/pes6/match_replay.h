@@ -77,6 +77,8 @@ typedef struct {
     ReplayPose ballPose;
     ReplayPlayerState players[REPLAY_SLOTS];
 } ReplayCameraState;
+void func_00270530(Pes6MatchPlayer *player, ReplayActorPosition *out);
+void func_009B3FE0(s32 slot, ReplayActorPosition *out);
 extern ReplayBuffer *D_003E758C;
 extern ReplayNode D_00CBAFD0[];
 extern ReplayCameraState D_00CBAA00;
