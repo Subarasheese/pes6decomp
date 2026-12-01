@@ -1,9 +1,7 @@
 /* compiler: ee-gcc-2.9-G0 */
-#include "types.h"
+#include "pes6/https/locking.h"
 
-extern s32 D_00C3F144;
-
-s32 func_00BC0738(s32 arg0) {
-    D_00C3F144 = arg0;
+s32 func_00BC0738(PalAddLockCallback callback) {
+    D_00C3F144 = callback;
     return 1;
 }

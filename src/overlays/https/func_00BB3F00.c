@@ -56,43 +56,29 @@
  * copied and put under another distribution licence
  * [including the GNU Public Licence.]
  */
-typedef unsigned int size_t;
-extern void *memcpy(void *, const void *, size_t);
-typedef struct evp_cipher_st {
-    unsigned char reserved_00[4];
-    int block_size;
-    unsigned char reserved_08[12];
-    void (*do_cipher)();
-    unsigned char reserved_18[4];
-} EVP_CIPHER;
-typedef struct evp_cipher_ctx_st {
-    EVP_CIPHER *cipher;
-    unsigned char reserved_04[4];
-    int buf_len;
-    unsigned char reserved_0c[64];
-    unsigned char buf[8];
-    unsigned char reserved_54[8364];
-} EVP_CIPHER_CTX;
+#include "pes6/https/evp_cipher_state.h"
 
-void func_00BB3F00(EVP_CIPHER_CTX *ctx, unsigned char *out, int *outl, unsigned char *in, int inl) {
+extern void *memcpy(void *dst, const void *src, u32 length);
+
+void func_00BB3F00(CipherState *ctx, unsigned char *out, int *outl, unsigned char *in, int inl) {
     int i;
     int j;
     int bl;
-    i = ctx->buf_len;
-    bl = ctx->cipher->block_size;
+    i = ctx->used;
+    bl = ctx->cipher->blockSize;
     *outl = 0;
     if ((inl == 0) && (i != bl))
         return;
     if (i != 0) {
         if ((i + inl) < bl) {
-            memcpy(&ctx->buf[i], in, inl);
-            ctx->buf_len += inl;
+            memcpy(&ctx->buffer[i], in, inl);
+            ctx->used += inl;
             return;
         } else {
             j = bl - i;
             if (j != 0)
-                memcpy(&ctx->buf[i], in, j);
-            ctx->cipher->do_cipher(ctx, out, ctx->buf, bl);
+                memcpy(&ctx->buffer[i], in, j);
+            ctx->cipher->process(ctx, out, ctx->buffer, bl);
             inl -= j;
             in += j;
             out += bl;
@@ -102,10 +88,10 @@ void func_00BB3F00(EVP_CIPHER_CTX *ctx, unsigned char *out, int *outl, unsigned 
     i = inl % bl;
     inl -= i;
     if (inl > 0) {
-        ctx->cipher->do_cipher(ctx, out, in, inl);
+        ctx->cipher->process(ctx, out, in, inl);
         *outl += inl;
     }
     if (i != 0)
-        memcpy(ctx->buf, &in[inl], i);
-    ctx->buf_len = i;
+        memcpy(ctx->buffer, &in[inl], i);
+    ctx->used = i;
 }
