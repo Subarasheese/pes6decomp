@@ -1,8 +1,6 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/player_pattern.h"
 
-extern char D_00CCB6FC[];
-
-void func_00C37730(s32 arg0, s8 arg1) {
-    *(u8 *)(((u8 *)D_00CCB6FC) + ((arg0 - 1) * 0x94)) = arg1;
+void func_00C37730(s32 id, s32 phase) {
+    D_00CCB690[patternSlotIndex(id)].phase = phase;
 }
