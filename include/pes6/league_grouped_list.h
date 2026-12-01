@@ -13,11 +13,17 @@ typedef struct {
 } LeagueListGroup;
 
 typedef struct {
-    u8 reserved00[0x60];
+    void *resource;
+    s8 *layers[3];
+    u8 reserved10[4];
+    s32 listHandle;
+    void *decoration;
+    u8 reserved1C[0x60 - 0x1c];
     void *rows[32];
     s8 *labels[32];
     void *markers[32];
-    u8 reserved1E0[0x56c - 0x1e0];
+    u8 reserved1E0[0x568 - 0x1e0];
+    void *panel;
     void *scrollbar;
     LeagueRowPosition positions[32];
     s16 height;
@@ -29,6 +35,8 @@ typedef struct {
     s32 direction;
     s16 scrollOffset;
     s16 scrollStep;
+    void *overlay[2];
+    s32 *cursor;
 } GroupedLeagueList;
 
 u32 func_009A8D80(void);
