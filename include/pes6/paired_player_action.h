@@ -10,7 +10,8 @@ typedef struct {
     u8 pad08[0xb], side, pad14[4];
     s16 action;
     u16 previousAction;
-    u8 pad1c[10];
+    s32 speed;
+    u8 pad20[6];
     u16 heading, previousHeading;
     u8 pad2a[2];
     u16 targetHeading;
