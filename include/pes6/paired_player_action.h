@@ -11,7 +11,8 @@ typedef struct {
     s16 action;
     u16 previousAction;
     s32 speed;
-    u8 pad20[6];
+    s32 motionSpeed;
+    u8 pad24[2];
     u16 heading, previousHeading;
     u8 pad2a[2];
     u16 targetHeading;
@@ -42,7 +43,8 @@ typedef struct {
     u8 pad13[0x21];
     u32 distance;
     u32 value38;
-    u8 pad3c[8];
+    u8 pad3c[6];
+    u16 movementHeading;
     s8 triggers[3];
     u8 pad47[5];
     u8 command;      /* 0x4c: selector for the next paired action */
@@ -60,6 +62,7 @@ typedef struct {
 extern u32 func_00BF6270(void);
 extern s32 func_00B364C0(void);
 extern PairedContext *func_00B2A420(u32 player);
+extern u32 func_00B2ABD0(PairedContext *, s32 clip, s32 endFrame);
 extern void func_00BD3CF0(PairedContext *, float, float);
 extern s32 func_00B3B1F0(PairedContext *);
 extern void func_0027A600(PairedActor *, s32);
