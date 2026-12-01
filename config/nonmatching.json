@@ -126277,36 +126277,6 @@
   },
   {
    "image": "game",
-   "address": "00B8EC60",
-   "symbol": "func_00B8EC60",
-   "source": "nonmatching/game/func_00B8EC60.c",
-   "compiler": "ee-gcc-2.9-G0",
-   "source_sha256": "89b87695978880f586d859aa3028f5f8bec080aeab3d136ee3063b8065d11d52",
-   "original_sha256": "f120ee6b73ef5649c3dbb96a178cc087cbca03def0e558955f070357099f1023",
-   "minimum_similarity": 0,
-   "review": "Lifted from the original instructions by tools/lift.py (registers as variables, one statement per instruction) and admitted because tools/equiv.py found it equivalent to the original on generated cases (see docs/equivalent.md); compiler/structural checks as for every draft. Not a readable reconstruction, and behavioural evidence on test cases, not a semantic-equivalence proof.",
-   "known_issues": [
-    "Compiled instruction layout differs from the original.",
-    "Types, local layouts, and call contracts remain provisional; equivalence holds only on the generated cases."
-   ]
-  },
-  {
-   "image": "game",
-   "address": "00B90E90",
-   "symbol": "func_00B90E90",
-   "source": "nonmatching/game/func_00B90E90.c",
-   "compiler": "ee-gcc-2.9-G0",
-   "source_sha256": "e338ecedaf347cca4493d8685494ec9ef366c037a180e7d172b5ef7a2ae8a8a6",
-   "original_sha256": "d09134c7831ff91dd2bbb782da443400cfb8a6432050769d0f27acae28d182d0",
-   "minimum_similarity": 0,
-   "review": "Lifted from the original instructions by tools/lift.py (registers as variables, one statement per instruction) and admitted because tools/equiv.py found it equivalent to the original on generated cases (see docs/equivalent.md); compiler/structural checks as for every draft. Not a readable reconstruction, and behavioural evidence on test cases, not a semantic-equivalence proof.",
-   "known_issues": [
-    "Compiled instruction layout differs from the original.",
-    "Types, local layouts, and call contracts remain provisional; equivalence holds only on the generated cases."
-   ]
-  },
-  {
-   "image": "game",
    "address": "00B938C0",
    "symbol": "func_00B938C0",
    "source": "nonmatching/game/func_00B938C0.c",
