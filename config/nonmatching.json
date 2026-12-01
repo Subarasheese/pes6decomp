@@ -147788,36 +147788,6 @@
   },
   {
    "image": "memorycard",
-   "address": "006231E0",
-   "symbol": "func_006231E0",
-   "source": "nonmatching/memorycard/func_006231E0.c",
-   "compiler": "ee-gcc-2.9-G0",
-   "source_sha256": "daf4993ba83a198d9a456e42bd5d718a1a31a31a24c3c5d0cf896efd17435383",
-   "original_sha256": "1151666345d640b9cf7821c602912751d5687aa9da6b4f1984ec6effb1a23a69",
-   "minimum_similarity": 0,
-   "review": "Lifted from the original instructions by tools/lift.py (registers as variables, one statement per instruction) and admitted because tools/equiv.py found it equivalent to the original on generated cases (see docs/equivalent.md); compiler/structural checks as for every draft. Not a readable reconstruction, and behavioural evidence on test cases, not a semantic-equivalence proof.",
-   "known_issues": [
-    "Compiled instruction layout differs from the original.",
-    "Types, local layouts, and call contracts remain provisional; equivalence holds only on the generated cases."
-   ]
-  },
-  {
-   "image": "memorycard",
-   "address": "006232C0",
-   "symbol": "func_006232C0",
-   "source": "nonmatching/memorycard/func_006232C0.c",
-   "compiler": "ee-gcc-2.9-G0",
-   "source_sha256": "133188ba78097d6f3818ce6dba9e2f257327bb0c8681e3bb39c1aed772b6c8cd",
-   "original_sha256": "62ceeb973cd204850e1e1dc9f96972d1b7a5673e17ec6eb500edc44d4117ba4f",
-   "minimum_similarity": 0,
-   "review": "Lifted from the original instructions by tools/lift.py (registers as variables, one statement per instruction) and admitted because tools/equiv.py found it equivalent to the original on generated cases (see docs/equivalent.md); compiler/structural checks as for every draft. Not a readable reconstruction, and behavioural evidence on test cases, not a semantic-equivalence proof.",
-   "known_issues": [
-    "Compiled instruction layout differs from the original.",
-    "Types, local layouts, and call contracts remain provisional; equivalence holds only on the generated cases."
-   ]
-  },
-  {
-   "image": "memorycard",
    "address": "006238E0",
    "symbol": "func_006238E0",
    "source": "nonmatching/memorycard/func_006238E0.c",
