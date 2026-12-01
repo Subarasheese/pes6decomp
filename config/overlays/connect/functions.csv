@@ -203,3 +203,5 @@ address,max_size,calls,size
 0x00aeefe0,64,1,56
 0x00aef020,80,1,80
 0x00aef070,80,1,76
+0x00aef0c0,16,1,8
+0x00aef0d0,16,1,8

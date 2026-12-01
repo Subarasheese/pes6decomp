@@ -11,6 +11,17 @@ import project
 
 
 class OverlayTests(unittest.TestCase):
+    def test_terminal_extent_keeps_delay_slot_and_excludes_only_zero_padding(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'func_00800080.s'
+            path.write_text('nonmatching func_00800080, 0x8\n')
+            tail = struct.pack('<3I', 0x03e00008, 0, 0)
+            self.assertEqual(overlays.terminal_extent(path, tail), 8)
+            with self.assertRaises(ValueError):
+                overlays.terminal_extent(path, tail[:4])
+            with self.assertRaises(ValueError):
+                overlays.terminal_extent(path, tail + bytes([1, 0, 0, 0]))
+
     def test_grouped_object_counts_each_function_and_byte_once(self):
         rows = [dict(address=hex(address), size='16') for address in (0x1000, 0x1010, 0x1020, 0x1030)]
         member = 'linked as part of func_00001000'
@@ -256,8 +267,25 @@ class OverlayTests(unittest.TestCase):
         t = overlays.parse_mwo3(data,0,0x800,[(0,)*8,(1,0,0x900000,0,0,0x800,7,0x800)])
         self.assertEqual(t['code_start'],0x900080)
         self.assertEqual(t['load_bytes'],0x100)
-        self.assertEqual(t['text_bytes'],0x40)
+        self.assertEqual(t['text_bytes'],0x80)
         self.assertTrue(t['executable'])
+
+    def test_last_instructions_precede_initialized_data(self):
+        data = self.member()
+        struct.pack_into('<I', data, 0x80, 0)
+        struct.pack_into('<II', data, 0xf0, 0x03e00008, 0x27bd0060)
+        struct.pack_into('<I', data, 0x10, 0x80)
+        struct.pack_into('<II', data, 0x18, 0x900180, 0x900180)
+        data[0x100:0x104] = b'DATA'
+        segments = [(0,) * 8, (1, 0, 0x900000, 0, 0, 0x800, 7, 0x800)]
+        target = overlays.parse_mwo3(data, 0, 0x800, segments)
+        self.assertTrue(target['executable'])
+        self.assertEqual(target['code_end'], 0x900100)
+        self.assertEqual(target['text_sha1'], overlays.sha(data[0x80:0x100]))
+        self.assertEqual(target['data_sha1'], overlays.sha(data[0x100:0x180]))
+        self.assertEqual(target['data_bytes'], 0x80)
+        with self.assertRaises(ValueError):
+            overlays.parse_mwo3(data[:-0x40], 0, 0x800, segments)
 
     def test_rejects_wrong_reservation_and_truncated_archive(self):
         with self.assertRaises(ValueError):
