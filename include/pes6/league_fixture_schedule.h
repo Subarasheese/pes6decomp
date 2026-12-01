@@ -17,5 +17,6 @@ extern void *func_00229460(void);
 extern s32 Pes6SaveData_IsUnavailable(void);
 extern LeagueScheduleStage *Pes6SaveData_GetEntry7980(s32 index);
 extern u8 func_00229010(u8 index);
+extern u8 func_0022CB60(s32 team, s32 kind, u8 day);
 extern u8 func_00236680(u8 stage);
 #endif

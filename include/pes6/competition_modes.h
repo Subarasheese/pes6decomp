@@ -23,6 +23,7 @@ static inline s32 competitionModeAvailable(void) {
 }
 
 #ifdef COMPETITION_CATEGORY_FUNCTION
+#define currentCompetitionCategory COMPETITION_CATEGORY_FUNCTION
 u8 COMPETITION_CATEGORY_FUNCTION(void)
 #else
 static inline u8 currentCompetitionCategory(void)
@@ -45,6 +46,7 @@ static inline u8 currentCompetitionCategory(void)
 }
 
 #ifdef COMPETITION_KNOCKOUT_KIND_FUNCTION
+#define knockoutKind COMPETITION_KNOCKOUT_KIND_FUNCTION
 u8 COMPETITION_KNOCKOUT_KIND_FUNCTION(s32 kind)
 #else
 static inline u8 knockoutKind(s32 kind)
@@ -58,6 +60,50 @@ static inline u8 knockoutKind(s32 kind)
     case 5:
     case 3:
         return 0;
+    case 1:
+        return 1;
+    default:
+        break;
+    }
+    return 0xff;
+}
+
+#ifdef COMPETITION_CURRENT_KNOCKOUT_FUNCTION
+u8 COMPETITION_CURRENT_KNOCKOUT_FUNCTION(void)
+#else
+static inline u8 currentKnockoutKind(void)
+#endif
+{
+    if (competitionDataUnavailable() == 1)
+        return 0xff;
+    switch (D_00591C09[0]) {
+    case 1:
+    case 2:
+    case 4:
+    case 14:
+        break;
+    default:
+        return 0xff;
+    }
+    return knockoutKind((u8)func_00226710());
+}
+
+#ifdef COMPETITION_STAGE_CATEGORY_FUNCTION
+u8 COMPETITION_STAGE_CATEGORY_FUNCTION(void)
+#else
+static inline u8 competitionStageCategory(void)
+#endif
+{
+    if (competitionDataUnavailable() == 1)
+        return 0xff;
+    switch (currentCompetitionCategory()) {
+    case 2:
+        return 2;
+    case 0:
+    case 5:
+        return 0;
+    case 3:
+        return 3;
     case 1:
         return 1;
     default:
