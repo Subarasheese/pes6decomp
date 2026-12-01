@@ -1,7 +1,7 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/lobby_transition_panel.h"
 
-extern s32 func_009DAC50(s8);
-void func_009DDAF0(s8 arg0) {
-    func_009DAC50(arg0);
+void func_009DDAF0(s8 value)
+{
+    func_009DAC50(value);
 }

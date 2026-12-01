@@ -1,4 +1,5 @@
 /* compiler: mwcc-3.0.1b151 */
+#include "pes6/netlib_room_reply.h"
 #include "pes6/netlib_connection.h"
 #include "pes6/netlib_room_peers.h"
 #include "pes6/netlib_room_round.h"
@@ -60,7 +61,6 @@ extern s32 func_0086B970(NetlibPacket *, NetlibRoomState *);
 extern s32 func_0086B040(NetlibPacket *, s8 *, NetlibRoomRound *);
 extern s32 func_00869F80(NetlibPacket *, s32 *, NetlibRoomState *);
 extern s32 func_00869F00(NetlibPacket *, s32 *, NetlibRoomState *);
-extern s32 func_0086B770(NetlibPacket *, s32 *, void *);
 extern s32 func_0086B480(NetlibPacket *, s32 *);
 extern s32 func_0086B390(NetlibPacket *, s32 *);
 extern s32 func_0086B2F0(NetlibPacket *, s32 *, s8 *);
@@ -431,7 +431,7 @@ s32 func_008611C0(NetlibConnection *connection, NetlibPacket *packet) {
         break;
     }
     case 0x4384: {
-        func_0086B770(packet, &connection->error, (void *)((u8 *)connection + 0x16144));
+        func_0086B770(packet, &connection->error, (RoomReply *)((u8 *)connection + 0x16144));
         event = 0x4384;
         break;
     }

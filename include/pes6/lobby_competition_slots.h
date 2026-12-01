@@ -4,7 +4,10 @@
 
 struct CompetitionEntry {
     s32 status;
-    u8 reserved04[0x144];
+    u8 reserved04[0x2C];
+    s32 value30, value34, value38;
+    u8 reserved3C[0x108];
+    s32 value144;
     char description[0x94];
     s32 value1dc;
     s8 field1e0, field1e1;
@@ -16,6 +19,11 @@ typedef struct {
     u8 reserved[0x28];
     CompetitionEntry *entries[3];
 } CompetitionSlots;
+
+typedef struct {
+    s32 state;
+    CompetitionSlots *slots;
+} CompetitionMenu;
 
 typedef struct {
     u8 reserved00[0xfc];

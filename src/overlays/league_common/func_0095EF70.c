@@ -1,0 +1,22 @@
+/* compiler: mwcc-3.0.1b210 */
+#include "pes6/pad_hint_list.h"
+
+extern s32 func_001B9DF0(void);
+
+s32 func_0095EF70(const u32 *resources, s32 count)
+{
+    PadHint hints[11] = { 0 };
+    PadHintRow rows[11] = {
+        { &hints[0] }, { &hints[1] }, { &hints[2] }, { &hints[3] }, { &hints[4] }, { &hints[5] },
+        { &hints[6] }, { &hints[7] }, { &hints[8] }, { &hints[9] }, { &hints[10] }
+    };
+    PadHintList list = { rows, count };
+    s32 i;
+
+    for (i = 0; i < count; i++) {
+        hints[i].type = 2;
+        hints[i].message = resources[i];
+    }
+    func_001B9E30(&list);
+    return func_001B9DF0() == 0;
+}

@@ -1,0 +1,16 @@
+/* compiler: mwcc-3.0.1b210 */
+#include "pes6/player_model_variants.h"
+
+void func_001AB060(PlayerModelView *view)
+{
+    ModelValues *model = view->model;
+
+    select_player_model_parts(model, 3);
+    model->entries20[1].enabled = 0;
+    model->entries20[2].enabled = 1;
+    func_0017BFF0(model, 2, 11);
+    model->entries20[2].variant = 1;
+    func_0017DE90(model, 2, 0x71, 0x44d);
+    func_0017DE90(model, 2, 0x72, D_00521D50[view->index]->texture + 0x5aa);
+    view->variant = 3;
+}

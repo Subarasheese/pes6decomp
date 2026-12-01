@@ -1,10 +1,7 @@
 /* compiler: ee-gcc-2.9-G0 */
-#include "pes6/m2c.h"
+#include "pes6/https/rsa_encoding.h"
+#include "pes6/https/der_buffer.h"
 
-extern s32 func_00BC71E0(void);
-
-s32 func_00BBA0A0(M2C_UNK, s32, s32, s32, s32, s32);
-
-s32 func_00BBF9F0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    return func_00BBA0A0(0, func_00BC71E0(), arg0, arg1, arg2, arg3);
+s32 func_00BBF9F0(void *parameters, const u8 *input, long length, u64 *consumed) {
+    return func_00BBA0A0(0, func_00BC71E0(), parameters, input, length, consumed);
 }

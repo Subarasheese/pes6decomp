@@ -1,8 +1,9 @@
 /* compiler: ee-gcc-2.96-G0 */
-#include "types.h"
+#include "pes6/https/decode_context.h"
 
-extern s32 func_00BF4F60(s32, s32, s32, s32);
+extern s32 func_00BF4F60(MethodAllocations *state, u32 size, void *data, void (*destroy)(void *));
 
-s32 func_00BF4F48(s32 arg0, s32 arg1, s32 arg2) {
-    return func_00BF4F60(arg0, arg1, arg2, 0);
+s32 func_00BF4F48(MethodAllocations *state, u32 size, void *data)
+{
+    return func_00BF4F60(state, size, data, 0);
 }

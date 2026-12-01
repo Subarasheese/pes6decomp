@@ -2,8 +2,8 @@
 #define PES6_SAVED_TEAM_NAME_H
 
 #include "pes6/saved_teams.h"
+#include "pes6/team_name_lookup.h"
 extern u8 D_00591C09[];
-extern const char *func_0021E4B0(u16 team, s32 style, s32 flags, u16 fallback);
 static inline const char *savedTeamName(u8 slot) {
     u16 id = savedTeamId(slot);
     SavedTeam *team = savedTeamAt(slot);

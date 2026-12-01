@@ -1,3 +1,7 @@
 // The complete status-name switch includes a branch delay slot and two case
 // return blocks that splat previously split out as separate functions.
 func_00C0FF80 = 0x00C0FF80; // type:func size:0x1A4C
+
+// Called by the tail jumps at 00C15548 and 00C1555C. Each search ends before the next entry.
+func_00C154BC = 0x00C154BC; // type:func size:0x38
+func_00C154F4 = 0x00C154F4; // type:func size:0x48

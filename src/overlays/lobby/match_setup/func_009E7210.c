@@ -1,15 +1,12 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/lobby_ranking_callbacks.h"
 
+extern s32 func_009E7250(void);
 
-s32 func_009E7250();                                /* extern */
-
-s32 func_009E7210(M2C_UNK arg0, s32 arg1) {
-    s32 var_s0;
-
-    var_s0 = 1;
-    if ((arg1 == -3) && (func_009E7250() == 0)) {
-        var_s0 = 2;
-    }
-    return var_s0;
+s32 func_009E7210(RankingScreen *screen, s32 value)
+{
+    s32 selection = 1;
+    if (value == -3 && func_009E7250() == 0)
+        selection = 2;
+    return selection;
 }

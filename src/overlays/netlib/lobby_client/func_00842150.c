@@ -1,6 +1,6 @@
 /* compiler: mwcc-3.0.1b198 */
-#include "types.h"
-extern const u16 D_008AB0A8[];
+#include "pes6/netlib_lobby_slot_fields.h"
+
 u16 func_00842150(s32 index) {
     if (index < 0 || index >= 32)
         return 0;

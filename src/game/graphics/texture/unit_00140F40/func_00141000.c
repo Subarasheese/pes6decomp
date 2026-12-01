@@ -1,1 +1,6 @@
-int func_00141000(int *a0) { return *( int *)((char *)a0 + 0x1C); }
+#include "pes6/model_texture_values.h"
+
+s32 func_00141000(const TextureValueOwner *owner)
+{
+    return owner->field1c;
+}

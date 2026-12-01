@@ -1,0 +1,10 @@
+/* compiler: mwcc-3.0.1b210 */
+#include "pes6/controller_label_text.h"
+
+extern const s32 D_003D98D0[];
+
+void func_00268D40(const u8 *command) {
+    s32 index = command[0] - 'a';
+    const ControllerLabel *label = func_00268DC0(D_003D98D0[index]);
+    func_001F4570(label->text, label->byteLength);
+}
