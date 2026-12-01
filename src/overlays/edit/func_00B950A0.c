@@ -1,12 +1,12 @@
-/* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+/* compiler: mwcc-3.0.1b210-sdata0-merged-sections */
+#include "pes6/edit_data_records.h"
 
-extern void Pes6Heap_Free(void *);
-extern char D_00CE35B0[];
+extern void Pes6Heap_Free(void *pointer);
 
-void func_00B950A0(void) {
-    if (*(void **)D_00CE35B0 != NULL) {
-        Pes6Heap_Free(*(void **)D_00CE35B0);
-        *(void **)D_00CE35B0 = NULL;
+void func_00B950A0(void)
+{
+    if (D_00CE35B0) {
+        Pes6Heap_Free(D_00CE35B0);
+        D_00CE35B0 = 0;
     }
 }

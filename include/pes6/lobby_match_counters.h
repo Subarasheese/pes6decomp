@@ -3,7 +3,18 @@
 #include "pes6/lobby_event_result.h"
 
 typedef struct {
-    u8 reserved00[0x22c];
+    s32 id;
+    u8 reserved04[0x7c];
+    s8 side;
+    u8 value81, reserved82, value83;
+    s8 value84;
+    u8 reserved85[3];
+} LobbyActivePlayer;
+
+typedef struct {
+    LobbyActivePlayer players[4];
+    s32 count;
+    u8 reserved224[8];
     s32 localSlot;
     s32 activeSlot;
 } LobbyCounterOwner;

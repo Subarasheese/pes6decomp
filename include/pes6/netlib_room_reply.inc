@@ -1,17 +1,6 @@
 /* The two lobby protocols use the same reply layout under different tags. */
-#include "pes6/netlib_packet.h"
-typedef struct {
-    s32 id, value04;
-    s16 values08[4], value10, value12, value14, reserved16;
-} ReplyMember;
-typedef struct {
-    s32 id, value04;
-    s16 value08, reserved0A;
-} ReplySlot;
-typedef struct {
-    ReplyMember members[4];
-    ReplySlot slots[2];
-} RoomReply;
+#include "pes6/netlib_room_reply.h"
+
 extern s32 func_00874040(void *, s16 *);
 extern s32 func_00874090(void *, s16 *);
 s32 NETLIB_REPLY_HANDLER(NetlibPacket *packet, s32 *result, RoomReply *reply) {
