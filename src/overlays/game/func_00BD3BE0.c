@@ -1,7 +1,7 @@
 /* compiler: mwcc-3.0.1b151 */
 #include "pes6/paired_player_action.h"
 
-extern u8 func_00BD45B0(u16 clip);
+extern s32 func_00BD45B0(u16 clip);
 extern u16 func_00BD4780(s32 group);
 
 void func_00BD3BE0(PairedContext *ctx, s32 requested) {
@@ -33,6 +33,6 @@ void func_00BD3BE0(PairedContext *ctx, s32 requested) {
     } else {
         control->nextMovementGroup = 7;
     }
-    if (group == 1 && ctx->control->movementClip != clip && func_00BD45B0(clip) == 1)
+    if (group == 1 && ctx->control->movementClip != clip && (u8)func_00BD45B0(clip) == 1)
         ctx->control->movementClip = clip;
 }
