@@ -3,6 +3,14 @@
 
 #include "pes6/paired_player_action.h"
 
+typedef struct {
+    u8 reserved[0x113];
+    u8 partnerIds[9];
+    u8 queueIndex, partnerCount;
+    u8 pad11e[2];
+} SetPieceQueue;
+extern SetPieceQueue D_00CBCC70;
+
 extern u8 D_00CBCD82[];
 extern u8 D_00CBCAD2[];
 extern u16 D_00CBCAFC[];

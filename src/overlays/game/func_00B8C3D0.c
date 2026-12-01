@@ -1,14 +1,6 @@
 /* compiler: mwcc-3.0.1b151 */
 #include "pes6/set_piece_rotation.h"
 
-typedef struct {
-    u8 reserved[0x113];
-    u8 partnerIds[9];
-    u8 queueIndex, partnerCount;
-    u8 pad11e[2];
-} SetPieceQueue;
-extern SetPieceQueue D_00CBCC70;
-
 void func_00B8C3D0(PairedContext *ctx) {
     func_00B2A420(func_00BF6270());
     {

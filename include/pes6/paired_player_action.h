@@ -12,7 +12,9 @@ typedef struct {
     u16 previousAction;
     u8 pad1c[10];
     u16 heading, previousHeading;
-    u8 pad2a[0x24];
+    u8 pad2a[2];
+    u16 targetHeading;
+    u8 pad2e[0x20];
     u8 repeats;
     u8 pad4f, field50;
     u8 pad51[0x11];
