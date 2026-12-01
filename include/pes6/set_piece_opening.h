@@ -13,15 +13,18 @@ extern void func_00BE2800(PairedContext *), func_00BD3BA0(PairedContext *, s32, 
 extern u16 D_00CBCD50[];
 extern u8 D_00CBCD8E[];
 
+static inline f32 setPieceAimDistance(PairedActor *actor) {
+    return func_001CD9E0((f32)(u32)func_009B33A0((struct Pes6MatchPlayer *)actor,
+                                                  (s32)actor->aimX, (s32)actor->aimZ));
+}
+
 static inline void captureSetPieceAim(PairedContext *ctx) {
     PairedActor *actor = ctx->actor;
     func_00BD3CF0(ctx, actor->aimX, actor->aimZ);
     D_00CBCB00[0] = ctx->actor->x;
     D_00CBCB04[0] = ctx->actor->z;
     D_00CBCAFE[0] = ctx->actor->heading;
-    actor = ctx->actor;
-    func_001CD9E0((f32)(u32)func_009B33A0((struct Pes6MatchPlayer *)actor,
-                                           (s32)actor->aimX, (s32)actor->aimZ));
+    setPieceAimDistance(ctx->actor);
 }
 
 static inline void mirrorSetPieceOpening(PairedContext *ctx) {

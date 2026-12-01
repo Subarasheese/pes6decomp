@@ -113,6 +113,12 @@ command = "{dir}/wibo/wibo {dir}/tc/mwcps2-3.0.1b151-050317/mwccps2.exe -O4,p -c
 dir = "toolchains"
 command = "bash {tools}/cc_merged_sections.sh {dir}/wibo/wibo {dir}/tc/mwcps2-3.0.1b151-050317/mwccps2.exe -O4,p -c -Iinclude"
 
+# Set-piece animation handlers load each eight-byte frame range by absolute address.
+# Link the separately emitted writable initializers together in their original order.
+[compilers."mwcc-3.0.1b151-sdata4-merged-sections"]
+dir = "toolchains"
+command = "bash {tools}/cc_merged_sections.sh {dir}/wibo/wibo {dir}/tc/mwcps2-3.0.1b151-050317/mwccps2.exe -sdatathreshold 4 -O4,p -c -Iinclude"
+
 [compilers."mwcc-3.0.1b151-O3"]
 dir = "toolchains"
 command = "{dir}/wibo/wibo {dir}/tc/mwcps2-3.0.1b151-050317/mwccps2.exe -O3 -c -Iinclude"
