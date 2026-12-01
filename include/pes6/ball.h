@@ -55,7 +55,16 @@ typedef struct Pes6Ball {
         float unkB7C;
         float trajectoryZ[PES6_BALL_TRAJECTORY_SAMPLES]; /* 0xB7C */
     };
-    u8 padEFC[0x574];
+    u8 padEFC[0x544];
+    struct {
+        u8 spin[4], speed[4];
+        f32 vy;
+        u8 curl[2], curlDirection, state;
+        u16 direction;
+        u8 reserved1452[2];
+        f32 x, y, z;
+    } prediction; /* 0x1440 */
+    u8 pad1460[0x10];
     s32 field1470; /* Used to weight a recorded shot. */
 } Pes6Ball;
 
