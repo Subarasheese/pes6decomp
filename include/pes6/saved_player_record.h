@@ -5,10 +5,16 @@
 #include "pes6/master_player_ratings.h"
 
 typedef struct {
-    u8 reserved00[13];
+    u32 value00Low : 10, value00Middle : 11, value00High : 11;
+    u32 value04Low : 10, : 22;
+    u8 reserved08[4];
+    s8 level;
     u8 field0D;
     u8 reserved0E[18];
 } SavedPlayerRecord;
+extern SavedPlayerRecord *func_00223E00(s32 player);
+extern u8 func_002281F0(s32 player);
+extern u16 func_00228230(s32 player), func_00228260(s32 player), func_002282A0(s32 player);
 extern u8 func_00229600(s32 player);
 
 static inline SavedPlayerRecord *savedPlayerRecord(s32 player) {

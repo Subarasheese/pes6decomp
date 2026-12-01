@@ -2,9 +2,9 @@
 #include "pes6/m2c.h"
 
 
-M2C_UNK func_00B18490(s32, s32);                    /* extern */
+extern void func_00B18490(u8 team, u8 player);
 
-void func_00B185A0(s32 arg0) {
+void func_00B185A0(u8 arg0) {
     s32 var_s0;
 
     var_s0 = 0;

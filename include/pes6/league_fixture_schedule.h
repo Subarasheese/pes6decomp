@@ -5,7 +5,7 @@
 enum { LEAGUE_SCHEDULE_STAGES = 20 };
 typedef struct {
     u8 day, reserved01, teams, daysPerCycle, rounds, pairs, scoreParts, cycles, series,
-        reserved09[2], entryCount;
+        flag09, reserved0A, entryCount;
 } LeagueScheduleStage;
 typedef struct {
     u8 reserved00[0x16f1], selectedStage;

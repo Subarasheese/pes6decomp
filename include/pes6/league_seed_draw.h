@@ -1,7 +1,7 @@
 #ifndef PES6_LEAGUE_SEED_DRAW_H
 #define PES6_LEAGUE_SEED_DRAW_H
 
-#include "types.h"
+#include "pes6/competition_match_flags.h"
 typedef struct {
     u8 reserved00[0x124];
     u8 active : 1;
@@ -25,12 +25,6 @@ typedef struct {
     u8 reserved[0xa];
     u8 containsPlayer;
 } LeagueSeedSide;
-typedef struct {
-    u8 reserved[0x20];
-    u32 flags;
-} LeagueSeedState;
-
-extern LeagueSeedState *D_003E77B0;
 extern const u8 D_009C0540[16];
 extern LeagueSeedOrder *func_0022C1E0(void);
 extern LeagueSeedDraw *func_002293F0(void);

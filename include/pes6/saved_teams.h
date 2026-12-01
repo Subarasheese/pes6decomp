@@ -3,11 +3,19 @@
 #include "types.h"
 
 enum { SAVED_TEAM_COUNT = 80, SAVED_SQUAD_SIZE = 32 };
+typedef union {
+    u8 bytes[2];
+    struct {
+        u16 low : 4, total : 12;
+    } fields;
+} SavedTeamPackedTotal;
+
 typedef struct {
     u16 playerId;
     u8 teamSlot, shirtNumber;
-    u8 reserved04[2];
-    u8 packedStat06, reserved07, packedStat08, reserved09, packedStat0A, reserved0B;
+    u16 total04;
+    u8 packedStat06, reserved07;
+    SavedTeamPackedTotal packedStat08, packedStat0A;
     u8 attributes[10];
 } SavedTeamPlayer;
 typedef struct {
