@@ -3,11 +3,6 @@
 
 #include "pes6/league_list_page.h"
 
-static inline void shiftRow(LeagueRowPosition *position, float dx, float dy) {
-    position->x += dx;
-    position->y += dy;
-}
-
 extern s32 func_00949340(s16 *current, s32 target, s32 step);
 extern void func_00973C70(void *widget, const LeagueRowPosition *position);
 extern s32 func_001D7A20(void *widget, LeagueRowPosition *position, u16 anchor);

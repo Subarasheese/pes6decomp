@@ -1,0 +1,39 @@
+#ifndef PES6_LEAGUE_GROUPED_LIST_H
+#define PES6_LEAGUE_GROUPED_LIST_H
+
+#include "pes6/league_row_position.h"
+
+typedef struct {
+    u8 reserved00[2];
+    u8 tabCount;
+    u8 counts[72];
+    u8 tab;
+    u8 selectedRows[72];
+    u8 firstRows[72];
+} LeagueListGroup;
+
+typedef struct {
+    u8 reserved00[0x60];
+    void *rows[32];
+    s8 *labels[32];
+    void *markers[32];
+    u8 reserved1E0[0x56c - 0x1e0];
+    void *scrollbar;
+    LeagueRowPosition positions[32];
+    s16 height;
+    u8 phase;
+    LeagueListGroup groups[6];
+    u8 groupCount;
+    u8 activeGroup;
+    u8 reservedC9D[3];
+    s32 direction;
+    s16 scrollOffset;
+    s16 scrollStep;
+} GroupedLeagueList;
+
+u32 func_009A8D80(void);
+void func_009B11D0(u8 tab, u8 row);
+s32 func_009B1450(s32 scale, s16 current, s32 step);
+void func_009B1E80(s32 tab, s32 row);
+
+#endif

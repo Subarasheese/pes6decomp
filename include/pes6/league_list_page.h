@@ -1,11 +1,7 @@
 #ifndef PES6_LEAGUE_LIST_PAGE_H
 #define PES6_LEAGUE_LIST_PAGE_H
 
-#include "types.h"
-
-typedef struct {
-    f32 x, y, z, w;
-} LeagueRowPosition;
+#include "pes6/league_row_position.h"
 
 /* These three list resources use the same row operations with different storage layouts. */
 #if LEAGUE_LIST_RESOURCE == 0x102AC
