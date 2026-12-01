@@ -59,7 +59,7 @@
 extern char D_00C4E0C8[];
 typedef struct lhash_st LHASH;
 extern char *func_00BB61D0(LHASH *lh, char *data);
-extern void func_00BC0748(int mode, int type, char *file, int line);
+#include "pes6/https/locking.h"
 extern int func_00BC0778(int *pointer, int amount, int type, char *file, int line);
 typedef struct ssl_ctx_st SSL_CTX;
 typedef struct ssl_session_st {

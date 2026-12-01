@@ -31,11 +31,17 @@ typedef struct Pes6Ball {
     u8 pad66;
     u8 unk67;          /* 0x67 */
     u8 pad68[0x2];
-    u8 curl[0x2];      /* 0x6A */
+    union {
+        u8 curl[0x2];
+        s16 curlValue; /* 0x6A */
+    };
     u8 curlDir[0x2];   /* 0x6C */
     u16 unk6E;         /* 0x6E */
     u8 pad70[0x4];
-    u8 spin[0x10];     /* 0x74 s32 */
+    union {
+        u8 spin[0x10];
+        s32 spinValue; /* 0x74 */
+    };
     u16 action;        /* 0x84 */
     u8 pad86[0x2];
     s32 actionFrames;  /* 0x88 */

@@ -51,6 +51,12 @@ assign the rest of the text to `0x00B90AF0`. The addresses in
 instructions. Starting a splat text unit at each address recovers the later
 boundaries. Running `tools/overlays.py inventory https` regenerates the CSV.
 
+The HTTPS random-number generator at `0x00BFBB70` has 102 direct callers.
+Request-pool calls also identify the release at `0x00C01968` and the status
+setter at `0x00C01A60`. The two string searches at `0x00C154BC` and
+`0x00C154F4` are reached by tail jumps at `0x00C15548` and `0x00C1555C`.
+Their explicit extents preserve the end of each loop.
+
 An overlay build uses the same compilers, relocation checker and linker as the
 resident build. It compares code/data hashes and reconstructs the complete
 original member, including its unchanged header and archive padding, to verify

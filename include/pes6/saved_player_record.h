@@ -6,12 +6,14 @@
 
 typedef struct {
     u32 value00Low : 10, value00Middle : 11, value00High : 11;
-    u32 value04Low : 10, : 22;
+    u16 value04Low : 10, : 6;
+    u8 flags06, reserved07;
     u8 reserved08[4];
     s8 level;
     u8 field0D;
     u8 reserved0E[18];
 } SavedPlayerRecord;
+typedef char saved_player_record_size_check[sizeof(SavedPlayerRecord) == 32 ? 1 : -1];
 extern SavedPlayerRecord *func_00223E00(s32 player);
 extern u8 func_002281F0(s32 player);
 extern u16 func_00228230(s32 player), func_00228260(s32 player), func_002282A0(s32 player);

@@ -1,9 +1,8 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "types.h"
+#include "pes6/masterleague_three_choices.h"
 
-extern u32 D_003EAE38;
+extern MasterLeagueChoices *D_003EAE38;
 
-u32 func_00B30940(void)
-{
+MasterLeagueChoices *func_00B30940(void) {
     return D_003EAE38;
 }

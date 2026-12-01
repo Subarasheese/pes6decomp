@@ -1,9 +1,9 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/lobby_group_directory.h"
 
+extern LobbyGroupDirectory D_00A69420;
 
-extern char D_00A69420[];
-
-M2C_UNK *func_009812C0(void) {
-    return ((void *)D_00A69420);
+LobbyGroupDirectory *func_009812C0(void)
+{
+    return &D_00A69420;
 }

@@ -1,7 +1,10 @@
 /* compiler: ee-gcc-2.9-Os-G0 */
-#include "pes6/m2c.h"
+#include "pes6/ntgui_widget_opacity.h"
 
+void func_00165BA0(void *child, s32 value)
+{
+    NtguiDispatchWidget *widget = child;
+    const NtguiOpacityMethods *opacity = (const NtguiOpacityMethods *)widget->methods;
 
-void func_00165BA0(void *arg0) {
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), M2C_UNK (**)(), 0x100)();
+    opacity->set(widget, value);
 }

@@ -1,18 +1,21 @@
 /* compiler: ee-gcc-2.9-G0 */
-#include "pes6/m2c.h"
+#include "pes6/https/der_buffer.h"
 
-s32 func_00BA0E28(s32, s32, s64 *, s32);
-s64 func_00BA1820(s32);
+typedef struct {
+    u8 reserved00[0x10];
+    void *value;
+} DerOutputContext;
 
-s32 func_00BB9180(void *arg0, s32 arg1, s64 *arg2, s32 arg3) {
-    s64 temp_v0;
+extern u64 func_00BA1820(void *value);
+extern s32 func_00BA0E28(void *value, void *output, u64 *written, u64 capacity);
 
-    temp_v0 = func_00BA1820(M2C_FIELD(arg0, s32 *, 0x10));
-    if (arg2 != NULL) {
-        *arg2 = temp_v0;
-    }
-    if (arg1 == 0) {
+s32 func_00BB9180(void *context, void *output, u64 *written, u64 capacity) {
+    DerOutputContext *writer = context;
+    u64 length = func_00BA1820(writer->value);
+
+    if (written)
+        *written = length;
+    if (!output)
         return 0;
-    }
-    return func_00BA0E28(M2C_FIELD(arg0, s32 *, 0x10), arg1, arg2, arg3);
+    return func_00BA0E28(writer->value, output, written, capacity);
 }

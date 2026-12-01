@@ -1,6 +1,6 @@
 /* compiler: mwcc-3.0.1b210 */
 #include "pes6/formation_plan.h"
-extern const char *func_0021E4B0(u16, s32, s32, u16);
+#include "pes6/team_name_lookup.h"
 extern char *strncpy(char *, const char *, u32);
 void func_008BF3F0(const FormationOptions *opts, FormationClub *dest) {
     dest->plan = opts->tactics.plan;

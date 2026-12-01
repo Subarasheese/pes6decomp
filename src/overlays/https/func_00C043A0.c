@@ -1,12 +1,6 @@
 /* compiler: ee-gcc-3.2-Os-G0 */
-#include "types.h"
-typedef struct {
-    u8 reserved[16];
-    s32 operation;
-} NetRequest;
-extern NetRequest *func_00C01910(void);
-extern void func_00C01970(NetRequest *);
-extern void func_00C01A60(s32 error);
+#include "pes6/https/request_pool.h"
+
 s32 func_00C043A0(void) {
     NetRequest *request = func_00C01910();
     if (!request) {

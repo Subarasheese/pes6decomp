@@ -1,7 +1,7 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/player_name_encoding.h"
 
-u8 *func_001F85A0(u16 *src, u8 *dst) {
+u8 *func_001F85A0(const u16 *src, u8 *dst) {
     u8 *d = dst;
     u32 c;
     while (*src != 0) {

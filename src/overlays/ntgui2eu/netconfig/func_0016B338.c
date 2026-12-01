@@ -1,7 +1,7 @@
-/* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+/* compiler: ee-gcc-2.9-G0 */
+#include "pes6/ntgui_sort_record.h"
 
-
-s32 func_0016B338(s32 *arg0, s32 *arg1) {
-    return *arg0 - *arg1;
+int func_0016B338(const void *left, const void *right)
+{
+    return ((const NetSortRecord *)left)->key - ((const NetSortRecord *)right)->key;
 }

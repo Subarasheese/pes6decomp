@@ -1,14 +1,11 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/ending_caption.h"
 
-
-M2C_UNK func_001DC980(s32);                         /* extern */
-extern s32 D_003EA6AC;
-extern char D_00908DA0[];
+extern void func_001DC980(void *text);
 
 void func_00900390(void) {
-    if (D_003EA6AC != 0) {
-        func_001DC980((*(s32 *)D_00908DA0));
+    if (D_003EA6AC) {
+        func_001DC980(D_00908DA0.text);
         D_003EA6AC = 0;
     }
 }

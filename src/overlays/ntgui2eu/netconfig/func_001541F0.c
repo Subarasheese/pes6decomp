@@ -1,11 +1,10 @@
 /* compiler: ee-gcc-2.9-Os-G0 */
-#include "pes6/m2c.h"
+#include "pes6/ntgui_popup_animation.h"
 
+extern void (*D_011E0CFC)(const char *name);
 
-extern M2C_UNK (*D_011E0CFC)();
-
-void func_001541F0(void) {
-    if (D_011E0CFC != NULL) {
-        D_011E0CFC();
-    }
+void func_001541F0(const char *name)
+{
+    if (D_011E0CFC)
+        D_011E0CFC(name);
 }

@@ -1,9 +1,8 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
-M2C_UNK func_001EF900(s32);                         /* extern */
+#include "pes6/menu_display_widget_mask.h"
 
-void func_002EFFB0(void *arg0) {
-    if (arg0 != NULL) {
-        func_001EF900(M2C_FIELD(arg0, s32 *, 0x94));
-    }
+void func_002EFFB0(MenuMaskLayer *layer, u8 mask)
+{
+    if (layer)
+        func_001EF900(layer->child, mask);
 }

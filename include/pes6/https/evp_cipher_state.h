@@ -3,9 +3,11 @@
 #include "types.h"
 typedef struct CipherState CipherState;
 typedef struct {
-    u8 reserved00[0x10];
+    u8 reserved00[4];
+    s32 blockSize;
+    u8 reserved08[8];
     s32 (*init)(CipherState *, const u8 *, const u8 *, s32);
-    void (*process)(void);
+    void (*process)(CipherState *ctx, u8 *out, const u8 *in, u32 length);
     s32 (*cleanup)(CipherState *);
     u32 contextSize;
 } PalCipher;

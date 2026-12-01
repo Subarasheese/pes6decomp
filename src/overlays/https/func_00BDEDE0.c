@@ -56,24 +56,10 @@
  * copied and put under another distribution licence
  * [including the GNU Public Licence.]
  */
-#include "pes6/https/ssleay_091b_types.h"
+#include "pes6/https/x509_extension_method.h"
 
 extern int func_00BD9CF8(STACK *st, char *data);
-typedef struct x509_extension_method_st {
-    int nid;
-    int data_type;
-    int pack_type;
-    void (*ex_clear)();
-    int (*ex_get_bool)();
-    int (*ex_set_bool)();
-    int (*ex_get_str)();
-    int (*ex_set_str)();
-    char *(*ex_get_struct)();
-    int (*ex_set_struct)();
-    int (*a2i)();
-    int (*i2a)();
-} X509_EXTENSION_METHOD;
-extern STACK *D_00C40618;
+
 X509_EXTENSION_METHOD *func_00BDEDE0(int nid) {
     X509_EXTENSION_METHOD x;
     int i;

@@ -3,6 +3,7 @@
 #define PES6_HTTPS_SSL_LIFETIME_H
 
 #include "types.h"
+#include "pes6/https/time_callbacks.h"
 #include "pes6/https/ssleay_091b_types.h"
 
 typedef struct ssl_st SSL;
@@ -14,14 +15,23 @@ typedef struct {
 } ExtraMethods;
 
 typedef struct ssl_session_st {
-    u8 reserved00[0x98];
+    u8 reserved00[0x10];
+    s32 masterKeyLength;
+    u8 masterKey[48];
+    u8 reserved44[0x98 - 0x44];
     int references;
     u8 reserved9c[4];
     s64 timeout;
+    HttpsTime *creationTime;
+    u8 reservedac[0xbc - 0xac];
+    CRYPTO_EX_DATA extra;
+    struct ssl_session_st *prev, *next;
 } SSL_SESSION;
 
 typedef struct {
-    u8 reserved00[0x160];
+    u8 reserved00[0x44];
+    u8 serverRandom[32], clientRandom[32];
+    u8 reserved84[0x160 - 0x84];
     DH *temporaryDH;
     u8 reserved164[0x17c - 0x164];
     STACK *caNames;
@@ -49,7 +59,7 @@ struct ssl_st {
     Cert *cert;
     STACK *peerCertificates;
     u8 reserved8c[0xb0 - 0x8c];
-    void *session;
+    SSL_SESSION *session;
     u8 reservedb4[0xdc - 0xb4];
     SSL_CTX *ctx;
     u8 reservede0[0xf0 - 0xe0];
@@ -74,7 +84,9 @@ struct ssl_ctx_st {
     STACK *clientCA;
     u8 reservede4[0xf8 - 0xe4];
     CRYPTO_EX_DATA extra;
-    u8 reserved100[0x110 - 0x100];
+    u8 reserved100[4];
+    const EVP_MD *md5, *sha1;
+    u8 reserved10c[4];
     STACK *extraCerts;
 };
 
