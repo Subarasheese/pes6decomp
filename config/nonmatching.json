@@ -22637,22 +22637,6 @@
   },
   {
    "image": "game",
-   "address": "00B8AA90",
-   "symbol": "func_00B8AA90",
-   "original_sha256": "2088c05f479f716b6a4d79414ee1a42e049a5c56cfbefcba62243bb32073785d",
-   "source": "nonmatching/game/func_00B8AA90.c",
-   "compiler": "mwcc-3.0.1b151",
-   "source_sha256": "703b1dee48761c27e00c74c1b2b82aef6131c895b04d6e4cdf5c0c29dc5d41c4",
-   "minimum_similarity": 0,
-   "confidence": "provisional",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Compiled instruction layout and ABI require independent review, even when instruction similarity reaches 100%."
-   ]
-  },
-  {
-   "image": "game",
    "address": "00B8AB80",
    "symbol": "func_00B8AB80",
    "original_sha256": "3e20cdea7411a9561cb909a6b8f7f6be7e58086df3e2880e2285b08cf322d874",

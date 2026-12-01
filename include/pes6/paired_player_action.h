@@ -27,7 +27,9 @@ typedef struct {
     float aimX, aimZ;
     u8 pad74[0x6c];
     float x, y, z;
-    u8 padEC[0x158 - 0xec];
+    u8 padEC[0x128 - 0xec];
+    u16 headingTo[23];
+    u8 pad156[2];
     u32 distanceSquaredTo[23];
     u8 playerIds[2][11];
     u8 pad1CA[0x240 - 0x1ca];
