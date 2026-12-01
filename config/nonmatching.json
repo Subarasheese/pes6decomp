@@ -48895,22 +48895,6 @@
   },
   {
    "image": "lobby",
-   "address": "009EB3E0",
-   "symbol": "func_009EB3E0",
-   "original_sha256": "80b19fdaf53f039c86cdabe48fe17035d7b18ea314b20db4ac864b529e3adedd",
-   "source": "nonmatching/lobby/func_009EB3E0.c",
-   "compiler": "ee-gcc-2.9",
-   "source_sha256": "d1de2359ec3d5be75a9383cf14f7434ec0da72a222b5c01b4659ef2ec171a12a",
-   "minimum_similarity": 0,
-   "confidence": "low",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Instruction similarity is below 50%; this is a low-confidence research draft."
-   ]
-  },
-  {
-   "image": "lobby",
    "address": "009EB470",
    "symbol": "func_009EB470",
    "original_sha256": "c86945218feac921a69ed4e0145a82a3b6c0c547302b7a5d700eadebc215ff24",
@@ -62150,54 +62134,6 @@
    "source": "nonmatching/main/func_002DA0A8.c",
    "compiler": "ee-gcc-2.9",
    "source_sha256": "b2840efa6b90f2edc849971790cf904e19507d055f9e1cc0fa708480259920e0",
-   "minimum_similarity": 0,
-   "confidence": "provisional",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Compiled instruction layout and ABI require independent review, even when instruction similarity reaches 100%."
-   ]
-  },
-  {
-   "image": "main",
-   "address": "002DA730",
-   "symbol": "func_002DA730",
-   "original_sha256": "1f011af938ec545d1f2ac9444d10514232f2f36b5774c84b0cb6356679f9fc07",
-   "source": "nonmatching/main/func_002DA730.c",
-   "compiler": "ee-gcc-2.9",
-   "source_sha256": "c34c7820725136207d6fca8461fae28ea0763dbaa06286a62a29771b6390bd04",
-   "minimum_similarity": 0,
-   "confidence": "provisional",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Compiled instruction layout and ABI require independent review, even when instruction similarity reaches 100%."
-   ]
-  },
-  {
-   "image": "main",
-   "address": "002DA788",
-   "symbol": "func_002DA788",
-   "original_sha256": "600a9017f70720385f6aad410669a7686a860d085dd604b931dc1efd7ee28eb8",
-   "source": "nonmatching/main/func_002DA788.c",
-   "compiler": "ee-gcc-2.9",
-   "source_sha256": "ca0a4d0a01762db0071e9e5ecc86399c70f30e89a3b54ae614697a492d24f668",
-   "minimum_similarity": 0,
-   "confidence": "provisional",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Compiled instruction layout and ABI require independent review, even when instruction similarity reaches 100%."
-   ]
-  },
-  {
-   "image": "main",
-   "address": "002DA7E0",
-   "symbol": "func_002DA7E0",
-   "original_sha256": "5cdd81444b3c062a1d3806e56bad31b04dbfd603d956017904e971485d99507c",
-   "source": "nonmatching/main/func_002DA7E0.c",
-   "compiler": "ee-gcc-2.9",
-   "source_sha256": "80e7c805c13677d81205e131656192bb2d3c77715b7387b1eedd3f5cfe9300c5",
    "minimum_similarity": 0,
    "confidence": "provisional",
    "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
