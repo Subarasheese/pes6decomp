@@ -1,5 +1,5 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "types.h"
+#include "pes6/league_fixture_setting.h"
 
 typedef struct {
     u8 pad_0[0x810];
@@ -8,9 +8,7 @@ typedef struct {
     s32 field_898;
 } Fields;
 
-s32 func_002C9CA0(u8);
 s32 func_0095AAC0(s32, s32, s32);
-s32 func_0095AC80(u8);
 extern void func_00AFA090(void);
 extern s32 func_00B00700(void);
 extern void *D_003EAD54;

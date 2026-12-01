@@ -1,8 +1,6 @@
 /* compiler: ee-gcc-2.9-G0 */
-#include "types.h"
+#include "pes6/https/rsa_signature_callbacks.h"
 
-extern s32 D_00C3F264;
-
-void func_00BC7150(s32 arg0) {
-    D_00C3F264 = arg0;
+void func_00BC7150(PalSignMethod callback) {
+    D_00C3F264 = callback;
 }
