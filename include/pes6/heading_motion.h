@@ -58,4 +58,10 @@ extern s32 func_00B340A0(HeadingActor *, s32, s32);
 extern s32 func_00B34000(HeadingActor *, s32, s32, s32);
 extern void func_00B341F0(HeadingActor *, u16, u16);
 
+static inline u16 animationWeightLimit(const HeadingDescriptor *descriptor) {
+    if (descriptor->frameDataOffset && (descriptor->flags & 1))
+        return 0xffff;
+    return 0xff;
+}
+
 #endif

@@ -9,12 +9,6 @@ extern void func_00B2ACF0(PairedContext *), func_00209830(PairedPlayback *);
 extern u16 func_009B34C0(f32 x, f32 z, f32 targetX, f32 targetZ);
 extern void func_009B37F0(struct Pes6MatchPlayer *);
 
-static inline u16 animationWeightLimit(const HeadingDescriptor *descriptor) {
-    if (descriptor->frameDataOffset && (descriptor->flags & 1))
-        return 0xffff;
-    return 0xff;
-}
-
 void func_00C37130(s32 id, s32 memberIndex, u32 offset, u32 cue) {
     PatternSlot *slot = &D_00CCB690[patternSlotIndex(id)];
     PairedContext *lead = func_00B2A420(slot->players[0]);
