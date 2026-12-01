@@ -22653,22 +22653,6 @@
   },
   {
    "image": "game",
-   "address": "00B8A3F0",
-   "symbol": "func_00B8A3F0",
-   "original_sha256": "f308a2fdad0dac3358b71c9dcad2a466a491db07de264782a3f3492e3e718724",
-   "source": "nonmatching/game/func_00B8A3F0.c",
-   "compiler": "ee-gcc-2.9",
-   "source_sha256": "068c4de703ad4d5aecd6c630ddd399890773b398b9073d68b8b25ee67e3017cc",
-   "minimum_similarity": 0,
-   "confidence": "low",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Instruction similarity is below 50%; this is a low-confidence research draft."
-   ]
-  },
-  {
-   "image": "game",
    "address": "00B8AA90",
    "symbol": "func_00B8AA90",
    "original_sha256": "2088c05f479f716b6a4d79414ee1a42e049a5c56cfbefcba62243bb32073785d",
@@ -104386,21 +104370,6 @@
    "compiler": "mwcc-3.0.1b210",
    "source_sha256": "0edf9e2001037023ba5d4fa8b0d6cb3915aa21b9a338d9a814d9f090829b8dc5",
    "original_sha256": "3e34c2e3345972fc6c70b5521e771c656416ce66b8b17cf7729fae8095f9589f",
-   "minimum_similarity": 0,
-   "review": "Repaired by an agent from m2c output (the draft failed tools/equiv.py), then judged equivalent by the strengthened tools/equiv.py and independently re-judged (docs/equivalent.md has cases and coverage); compiler/structural checks as for every draft. Behavioural evidence on test cases, not a semantic-equivalence proof.",
-   "known_issues": [
-    "Compiled instruction layout differs from the original.",
-    "Types, local layouts, and call contracts remain provisional; equivalence holds only on the generated cases."
-   ]
-  },
-  {
-   "image": "game",
-   "address": "00C373B0",
-   "symbol": "func_00C373B0",
-   "source": "nonmatching/game/func_00C373B0.c",
-   "compiler": "mwcc-3.0.1b210",
-   "source_sha256": "12de01dba49b28bafbbb964f51e1b7d7cd6cfe38ac7e0c4633098a7eee001c8b",
-   "original_sha256": "41e3ef29d0dfe0f479209a1c8406bd5466db26e1baf8a0c65ee490a3f6d48c3a",
    "minimum_similarity": 0,
    "review": "Repaired by an agent from m2c output (the draft failed tools/equiv.py), then judged equivalent by the strengthened tools/equiv.py and independently re-judged (docs/equivalent.md has cases and coverage); compiler/structural checks as for every draft. Behavioural evidence on test cases, not a semantic-equivalence proof.",
    "known_issues": [
