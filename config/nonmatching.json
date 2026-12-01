@@ -25438,22 +25438,6 @@
   },
   {
    "image": "game",
-   "address": "00C36F80",
-   "symbol": "func_00C36F80",
-   "original_sha256": "47abd5a82bc17804897e38f034258e4de06facd93a679b97790ce3efe06f0e57",
-   "source": "nonmatching/game/func_00C36F80.c",
-   "compiler": "ee-gcc-2.9",
-   "source_sha256": "5e5048ca7a62f0b0e9f47e6cb17ef079144dc77138f9e3cb1337d2297a69f614",
-   "minimum_similarity": 0,
-   "confidence": "low",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Instruction similarity is below 50%; this is a low-confidence research draft."
-   ]
-  },
-  {
-   "image": "game",
    "address": "00C37AF0",
    "symbol": "func_00C37AF0",
    "source": "nonmatching/game/func_00C37AF0.c",

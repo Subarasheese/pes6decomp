@@ -31,8 +31,14 @@ typedef struct {
     u8 pad6a[2];
     u8 phase, mirrored, count, flag6f;
     u8 players[PATTERN_PLAYERS];
-    u16 frames[PATTERN_PLAYERS];
-    PlayerPattern *pattern;
+    union {
+        struct {
+            u16 frames[PATTERN_PLAYERS];
+            PlayerPattern *pattern;
+        };
+        /* A failed player lookup uses the low half of the PAL pattern pointer. */
+        u16 frameWords[PATTERN_PLAYERS + 1];
+    };
     u8 pad8c[8];
 } PatternSlot;
 

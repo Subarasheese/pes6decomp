@@ -31,16 +31,22 @@ typedef struct {
     u8 backupFlag, pad5B, sideChanged;
 } HeadingMotion;
 typedef struct {
-    u8 pad00[4];
+    u8 id, pad01[3];
     HeadingMotion *motion;
-    u8 pad08[24];
+    u8 pad08[0x1c - 0x08];
+    s32 speed;
     s32 duration;
     u8 pad24[2];
     u16 heading;
-    u8 pad28[4];
+    u16 movementHeading;
+    u8 pad2A[2];
     u16 turnAngle;
     u8 pad2E[32];
     u8 flags4E;
+    u8 pad4F[0xe0 - 0x4f];
+    f32 x, y, z;
+    u8 padEC[4];
+    f32 velocityX, velocityY, velocityZ;
 } HeadingActor;
 typedef struct {
     u16 a, b;
