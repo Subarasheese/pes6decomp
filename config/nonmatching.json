@@ -22796,52 +22796,6 @@
   },
   {
    "image": "game",
-   "address": "00B8D950",
-   "symbol": "func_00B8D950",
-   "original_sha256": "20abe4719e41d58e4caecb6f87964bad1e93b3114330ae2ec029574e8193f048",
-   "source": "nonmatching/game/func_00B8D950.c",
-   "compiler": "mwcc-3.0.1b151",
-   "source_sha256": "c60b71ece9b5f26b49a46d4c089da6df489aee0d97c22abd62c0f8d1f687c2df",
-   "minimum_similarity": 0,
-   "confidence": "provisional",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Compiled instruction layout and ABI require independent review, even when instruction similarity reaches 100%."
-   ]
-  },
-  {
-   "image": "game",
-   "address": "00B8FF30",
-   "symbol": "func_00B8FF30",
-   "source": "nonmatching/game/func_00B8FF30.c",
-   "compiler": "mwcc-3.0.1b151",
-   "source_sha256": "62e59cacb46e18c06f577fc17168edd5a5f4444e2c6e247c2f9862e0b4ecf9b4",
-   "original_sha256": "ecd142b175cd3e81006618ca20ce981435c409e9b0dd0bb0d4c61f893c9a62ba",
-   "minimum_similarity": 0,
-   "review": "Repaired by an agent from m2c output (the draft failed tools/equiv.py), then judged equivalent by the strengthened tools/equiv.py and independently re-judged (docs/equivalent.md has cases and coverage); compiler/structural checks as for every draft. Behavioural evidence on test cases, not a semantic-equivalence proof.",
-   "known_issues": [
-    "Compiled instruction layout differs from the original.",
-    "Types, local layouts, and call contracts remain provisional; equivalence holds only on the generated cases."
-   ]
-  },
-  {
-   "image": "game",
-   "address": "00B92170",
-   "symbol": "func_00B92170",
-   "source": "nonmatching/game/func_00B92170.c",
-   "compiler": "mwcc-3.0.1b151",
-   "source_sha256": "0d091427d96b0e6a4bd4b82980ab677b2fd3c2d97d73e40c796af1f4dc1419f9",
-   "original_sha256": "380ef766ceee280b6a025d3f11c3a7515a6f375591cc4f63e3081247aabea9da",
-   "minimum_similarity": 0,
-   "review": "Repaired by an agent from m2c output (the draft failed tools/equiv.py), then judged equivalent by the strengthened tools/equiv.py and independently re-judged (docs/equivalent.md has cases and coverage); compiler/structural checks as for every draft. Behavioural evidence on test cases, not a semantic-equivalence proof.",
-   "known_issues": [
-    "Compiled instruction layout differs from the original.",
-    "Types, local layouts, and call contracts remain provisional; equivalence holds only on the generated cases."
-   ]
-  },
-  {
-   "image": "game",
    "address": "00B92DF0",
    "symbol": "func_00B92DF0",
    "original_sha256": "c9471a577f715e92f35026899ee190e7c47c16d71cf96c0706793f5739734066",
