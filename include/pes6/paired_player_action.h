@@ -7,7 +7,7 @@ typedef HeadingMotion PairedPlayback;
 typedef struct {
     u8 id, pad01[3];
     PairedPlayback *playback;
-    u8 pad08[0x10];
+    u8 pad08[0xb], side, pad14[4];
     s16 action;
     u16 previousAction;
     u8 pad1c[10];
@@ -25,6 +25,10 @@ typedef struct {
     float aimX, aimZ;
     u8 pad74[0x6c];
     float x, y, z;
+    u8 padEC[0x158 - 0xec];
+    u32 distanceSquaredTo[23];
+    u8 playerIds[2][11];
+    u8 pad1CA[0x240 - 0x1ca];
 } PairedActor;
 typedef struct {
     s32 state;
