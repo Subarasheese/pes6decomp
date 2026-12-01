@@ -49,7 +49,9 @@ static inline s32 moveLeagueChoice(s32 direction) {
         } else if (page->side == 1) {
             u8 slot = func_00225820();
             func_00225680(slot);
-            func_00995330(page->selection, slot);
+            if (direction != 0) {
+                func_00995330(page->selection, slot);
+            }
             if (D_00591C09[0] == 4) {
                 if ((u8)func_00995330(page->selection, slot) != 0xff) {
                     page->side = 0;
