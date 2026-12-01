@@ -6,21 +6,31 @@
 typedef struct TransformDelegate TransformDelegate;
 typedef struct {
     void (*destroy)(TransformDelegate *);
-    u8 reserved04[12];
+    s32 (*method04)(TransformDelegate *, s32, s32);
+    s32 (*method08)(TransformDelegate *, s32, s32, s32);
+    s32 (*method0c)(TransformDelegate *, s32, s32, s32);
     s32 (*updateA)(TransformDelegate *, s32, s32, s32, s32, s32, s32, s32);
     s32 (*updateB)(TransformDelegate *, s32, s32, s32, s32, s32, s32, s32);
     s32 (*finishA)(TransformDelegate *, s32, s32, s32, s32, s32);
     s32 (*finishB)(TransformDelegate *, s32, s32, s32, s32, s32);
 } DelegateMethods;
+typedef struct {
+    s32 parameter, method;
+} DelegateSelection;
+
 struct TransformDelegate {
-    u8 reserved00[12];
+    u8 reserved00[8];
+    DelegateSelection *selection;
     const DelegateMethods *methods;
 };
 typedef struct {
     u8 reserved00[0x28];
     TransformDelegate *delegate;
+    u32 flags;
 } TransformWrapper;
 extern void func_00BE4AE8(TransformDelegate *);
+extern void func_00BE4CC0(TransformDelegate *);
+extern s32 func_00BECC80(TransformWrapper *, void (*)(TransformDelegate *));
 extern s32 func_00BECCA8(TransformWrapper *, void (*)(TransformDelegate *));
 typedef struct {
     u8 reserved00[12];

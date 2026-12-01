@@ -1,10 +1,10 @@
 /* compiler: ee-gcc-2.9-G0 */
-#include "types.h"
+#include "pes6/ntgui_popup_animation.h"
 
-extern s32 D_005B59DC;
-extern s32 D_005B59E0;
+void func_00130930(void *widget, const NtguiAnimation *event)
+{
+    NtguiAnimation *animation = (NtguiAnimation *)event;
 
-void func_00130930(s32 arg0, s8 *arg1) {
-    ((s32 *)(arg1))[0xD] = (D_005B59DC << 4);
-    ((s32 *)(arg1))[0xE] = (D_005B59E0 << 4);
+    animation->bounds[0] = D_005B59DC * 16;
+    animation->bounds[1] = D_005B59E0 * 16;
 }
