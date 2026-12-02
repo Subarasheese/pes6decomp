@@ -21,7 +21,7 @@ extern MatchCardPanel *D_003EA810, D_00CCBBC0[];
 
 extern s32 *func_00C6E6F0(s32 slot);
 extern void func_00C6E700(s32 mode), func_00C6E200(void), func_00C6E140(void),
-    func_00C6E100(void), func_00C6DE10(s32 visible), func_00C6DE70(s16 opacity);
+    func_00C6E100(void), func_00C6DE10(s32 visible), func_00C6DE70(s32 opacity);
 
 static inline void *matchCardLabel(void)
 {

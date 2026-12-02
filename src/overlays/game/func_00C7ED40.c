@@ -1,7 +1,7 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "types.h"
+#include "pes6/match_timed_cue.h"
 
-void func_00C7ED40(u32 v)
+void func_00C7ED40(s32 opacity)
 {
-    *(u32 *)0x00CCC054 = v;
+    D_00CCC040[0].opacity = opacity;
 }

@@ -1,14 +1,10 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/match_timed_panel.h"
 
-extern void func_002D5610(void *);
-extern s32 D_003EA854;
-extern char D_00CCBF3C[];
-extern char D_00CCBF44[];
-
-void func_00C7B880(void) {
-    if (D_003EA854 != 0) {
-        func_002D5610(((void *)D_00CCBF3C));
-        (*(s32 *)D_00CCBF44) = 0;
+void func_00C7B880(void)
+{
+    if (D_003EA854) {
+        func_002D5610(&D_00CCBF20[0].timer);
+        D_00CCBF20[0].duration = 0;
     }
 }

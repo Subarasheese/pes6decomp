@@ -1,7 +1,7 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "types.h"
+#include "pes6/match_timed_panel.h"
 
-void func_00C7B910(u32 v)
+void func_00C7B910(s32 opacity)
 {
-    *(u32 *)0x00CCBF30 = v;
+    D_00CCBF20[0].opacity = opacity;
 }

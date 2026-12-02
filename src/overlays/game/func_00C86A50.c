@@ -1,22 +1,16 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/match_scene_fade.h"
 
-extern int func_002DCA30(void);
-M2C_UNK func_00C70540();                            /* extern */
-M2C_UNK func_00C705D0();                            /* extern */
-M2C_UNK func_00C7B700();                            /* extern */
-M2C_UNK func_00C7B790();                            /* extern */
-M2C_UNK func_00C7CA50();                            /* extern */
-M2C_UNK func_00C7CAE0();                            /* extern */
-M2C_UNK func_00C869B0(s32);                         /* extern */
-M2C_UNK func_00C86FE0();                            /* extern */
-M2C_UNK func_00C870B0();                            /* extern */
-extern char D_00CCD074[];
+extern s32 func_002DCA30(void);
+extern void func_00C70540(void), func_00C705D0(void), func_00C7B700(void), func_00C7B790(void),
+    func_00C7CA50(void), func_00C7CAE0(void), func_00C86FE0(void), func_00C870B0(void);
+extern void func_00C869B0(s32 shift);
 
-void func_00C86A50(s32 arg0) {
-    if ((*(u8 *)D_00CCD074) & 1) {
-        if ((func_002DCA30() != 0) && ((*(u8 *)D_00CCD074) & 1)) {
-            if (arg0 == 1) {
+void func_00C86A50(s32 shift)
+{
+    if (D_00CCD074[0].active) {
+        if (func_002DCA30() && D_00CCD074[0].active) {
+            if (shift == 1) {
                 func_00C705D0();
                 func_00C7CAE0();
                 func_00C7B790();
@@ -28,6 +22,6 @@ void func_00C86A50(s32 arg0) {
                 func_00C86FE0();
             }
         }
-        func_00C869B0(arg0);
+        func_00C869B0(shift);
     }
 }

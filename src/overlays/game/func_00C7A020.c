@@ -5,7 +5,7 @@ void func_00C7A020(s32 visible)
 {
     if (D_003EA848) {
         s16 *fade = D_00CCBEE0[0].fade;
-        s16 opacity;
+        s32 opacity;
         if (visible)
             opacity = 255;
         else

@@ -58,8 +58,8 @@ extern s32 func_00B26E00(void), func_00B26DB0(void),
 extern void func_002F9110(void *layout), func_001D7D80(void *widget, s16 frame);
 extern void func_00C7A2F0(void), func_00C7A1A0(void), func_00C7A140(void);
 extern void func_00C88EC0(u32 process, void (*update)(void), void (*finish)(void));
-extern void func_00C88DD0(u32 process, void (*onDisplay)(s32), void (*onCount)(s16));
-extern void func_002D5980(void *fade, s16 target), func_002D5960(void *fade, s16 step);
+extern void func_00C88DD0(u32 process, void (*onDisplay)(s32), void (*onOpacity)(s32));
+extern void func_002D5980(void *fade, s32 target), func_002D5960(void *fade, s16 step);
 
 static inline void setMatchWidgetVisible(MatchSideWidget *widget, s32 visible)
 {
