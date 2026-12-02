@@ -1,22 +1,21 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/lobby_member_list.h"
 
 extern s32 func_0095C340(void);
-M2C_UNK SD_call(M2C_UNK);                     /* extern */
-M2C_UNK func_0098CAD0();                            /* extern */
 
-s32 func_009A5980(void *arg0) {
-    s32 temp_v0;
-    s32 var_s0;
+s32 func_009A5980(LobbyMemberList *screen)
+{
+    s32 response;
+    s32 result;
 
-    var_s0 = 0;
-    temp_v0 = func_0095C340();
-    switch (temp_v0) {                              /* irregular */
+    result = 0;
+    response = func_0095C340();
+    switch (response) {
     case 0:
         break;
     case 4:
-        M2C_FIELD(arg0, s8 *, 0x378) = (s8) M2C_FIELD(arg0, s32 *, 0x39C);
-        if (M2C_FIELD(arg0, s32 *, 0x39C) != 0xD) {
+        screen->stage = screen->choiceStage;
+        if (screen->choiceStage != 13) {
             func_0098CAD0();
         }
         break;
@@ -24,14 +23,14 @@ s32 func_009A5980(void *arg0) {
     case 3:
         func_0098CAD0();
         SD_call(0x8C008005);
-        M2C_FIELD(arg0, s32 *, 0x394) = 0x01FB003E;
-        M2C_FIELD(arg0, s32 *, 0x398) = 3;
-        M2C_FIELD(arg0, s8 *, 0x378) = 0x20;
+        screen->message = 0x01FB003E;
+        screen->returnStage = 3;
+        screen->stage = MEMBER_MESSAGE;
         break;
     case 2:
         func_0098CAD0();
-        var_s0 = 3;
+        result = 3;
         break;
     }
-    return var_s0;
+    return result;
 }

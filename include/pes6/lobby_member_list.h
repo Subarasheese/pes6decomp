@@ -1,0 +1,83 @@
+#ifndef PES6_LOBBY_MEMBER_LIST_H
+#define PES6_LOBBY_MEMBER_LIST_H
+
+#include "pes6/lobby_competition_display.h"
+
+typedef CompetitionTeamCursorBounds LobbyMemberBounds;
+
+typedef struct {
+    void *widget, *labels[7], *commonWidget, *commonLabels[4];
+    s32 value34;
+    void *statusWidget, *nameWidget, *nameLabel, *markerWidget, *badgesWidget, *badgesLabel;
+    LobbyMemberBounds badgeBounds[2];
+    void *badges[2], *iconA, *iconB;
+} LobbyMemberRow;
+
+typedef struct {
+    void *widget;
+    LobbyMemberBounds bounds;
+} LobbyMemberCursor;
+
+typedef struct {
+    void *resource, *panel, *list;
+    LobbyMemberBounds rowBounds[5];
+    LobbyMemberRow rows[5];
+    LobbyMemberCursor cursor;
+    LobbyMemberRow detail;
+    s32 mode, selectedId;
+    u8 stage, reserved379[3];
+    s32 selectedIndex, firstVisible;
+    s16 rowHeight, reserved386;
+    s32 scrollDirection;
+    s16 scrollRemaining, scrollStep;
+    s32 redraw, message, returnStage, choiceStage, choices[2];
+    s32 field3A8;
+    u8 refreshTick, reserved3AD[3];
+    s32 animationFrames;
+    f32 field3B4, animationDistance;
+    u8 reserved3BC[8];
+} LobbyMemberList;
+
+enum {
+    MEMBER_POLL_SELECTION = 6,
+    MEMBER_DETAILS = 9,
+    MEMBER_CONFIRM = 14,
+    MEMBER_REFRESH_LIST = 24,
+    MEMBER_MESSAGE = 32
+};
+
+extern s32 SD_call(s32 sound), func_0098CAD0(void), func_0098CAE0(void), func_00968AF0(void);
+extern u16 func_00960270(void);
+extern s32 func_00960150(u16 index), func_009602B0(void), func_009605A0(s32 id);
+extern s8 func_0095F540(u16 index);
+extern void func_009A57E0(LobbyMemberList *screen);
+extern s32 func_009A5980(LobbyMemberList *screen), func_009A5A60(LobbyMemberList *screen),
+    func_009A5B20(LobbyMemberList *screen), func_009A5C70(LobbyMemberList *screen),
+    func_009A5D40(LobbyMemberList *screen), func_009A5E80(LobbyMemberList *screen);
+extern void func_009A6030(LobbyMemberList *screen), func_009A6100(LobbyMemberList *screen),
+    func_009A6380(LobbyMemberList *screen), func_009A65A0(LobbyMemberList *screen);
+extern s32 func_009A64F0(LobbyMemberList *screen), func_009A6690(LobbyMemberList *screen),
+    func_009A6EE0(LobbyMemberList *screen, s32 direction, s32 speed, u16 count, s32 moveCursor);
+extern void func_009A73B0(LobbyMemberList *screen, u16 count);
+extern s32 func_009A7510(LobbyMemberList *screen, s32 mode);
+extern void func_009A76F0(LobbyMemberList *screen, s32 id, LobbyMemberBounds *position);
+extern void func_009A79E0(LobbyMemberRow *rows, u8 count, LobbyMemberCursor *cursor, s32 selected,
+                          s32 first, s32 members, s32 direction),
+    func_009A7BF0(LobbyMemberList *screen, u16 count);
+extern void func_009A8550(LobbyMemberRow *rows, s32 selected, s32 first, s32 members, s32 show);
+extern s32 func_009A8F10(s32 role, s8 status),
+    func_009A8FB0(s32 id, s32 current, s32 role, s8 status, s16 index);
+extern void func_009A91A0(LobbyMemberList *screen, s32 enabled),
+    func_009A9320(LobbyMemberRow *rows, s32 count), func_009A94B0(void *list, LobbyMemberList *screen),
+    func_009A9610(void *resource, LobbyMemberCursor *cursor);
+extern LobbyMemberList *func_009A9990(s32 mode, const s32 *selectedId);
+
+static inline void showLobbyMemberError(LobbyMemberList *screen, s32 message, s32 returnStage)
+{
+    SD_call(0x8C008005);
+    screen->message = message;
+    screen->returnStage = returnStage;
+    screen->stage = MEMBER_MESSAGE;
+}
+
+#endif
