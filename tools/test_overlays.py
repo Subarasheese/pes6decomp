@@ -94,7 +94,7 @@ class OverlayTests(unittest.TestCase):
         self.assertIsNone(place(offsets, symbol_offset=8))
         self.assertIsNone(place(offsets, alignment=32))
 
-    def test_gp_byte_initializer_requires_all_bytes_and_only_local_loads(self):
+    def test_gp_byte_objects_require_all_original_loads_and_initializer_bytes(self):
         import build
         import match
 
@@ -102,14 +102,17 @@ class OverlayTests(unittest.TestCase):
         data = bytes((6, 4, 3, 4))
 
         def place(addends=(0, 1, 2, 3), opcodes=(0x93820000,) * 4, name="@15", local=True,
-                  original_data=data, placements=(table,) * 4, pointer_use=False):
+                  original_data=data, placements=(table,) * 4, pointer_use=False,
+                  symbol_value=0, extra_symbol=False):
             compiled = struct.pack("<4I", *(op | n for op, n in zip(opcodes, addends)))
             original = struct.pack("<4I", *(op | ((base + n - gp) & 0xffff)
                                            for op, base, n in zip(opcodes, placements, addends)))
             obj = dict(sections=[dict(name=".text", data=compiled, size=16, alignment=4),
-                                 dict(name=".sdata", data=data, size=4, alignment=4)],
-                       symbols=[(name, 0, 1, local)],
+                                 dict(name=".sdata", data=data, size=4, alignment=4, type=1, flags=3)],
+                       symbols=[(name, symbol_value, 1, local)],
                        relocs={0: [(i * 4, match.R_MIPS_GPREL16, 0) for i in range(4)]})
+            if extra_symbol:
+                obj["symbols"].append(("D_003E8012", 2, 1, True))
             if pointer_use:
                 obj["sections"].append(dict(name=".data", data=bytes(4), size=4, alignment=4))
                 obj["relocs"][2] = [(0, build.R_MIPS_32, 0)]
@@ -124,6 +127,18 @@ class OverlayTests(unittest.TestCase):
         self.assertIsNone(place(name="options"))
         self.assertIsNone(place(local=False))
         self.assertIsNone(place(pointer_use=True))
+
+        name = "D_003E8010"
+        self.assertEqual(place(name=name), table)
+        self.assertEqual(place(name=name, local=False), table)
+        self.assertIsNone(place(name="D_003E8014"))
+        self.assertIsNone(place(name=name, symbol_value=1))
+        self.assertIsNone(place(name=name, extra_symbol=True))
+        self.assertIsNone(place(name=name, placements=(table, table, table + 4, table)))
+        self.assertIsNone(place(name=name, addends=(0, 1, 1, 3)))
+        self.assertIsNone(place(name=name, original_data=bytes((6, 4, 2, 4))))
+        self.assertIsNone(place(name=name, opcodes=(0x93820000,) * 3 + (0xa3820000,)))
+        self.assertIsNone(place(name=name, pointer_use=True))
 
     def test_function_local_counter_requires_named_zero_fill_and_verified_load_and_store(self):
         import build
