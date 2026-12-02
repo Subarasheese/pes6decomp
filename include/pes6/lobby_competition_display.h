@@ -7,6 +7,11 @@ typedef struct {
     u8 r, g, b, a;
 } CompetitionResultColor;
 
+typedef struct {
+    u8 reserved[12];
+    void *handle;
+} LobbyBoundLabel;
+
 extern void *func_0099AF50(void *resource, s32 id, s32 option);
 extern void *func_0099B690(void *parent, s32 id, ...);
 extern void func_0099B470(void *label, s32 id, ...);

@@ -1,18 +1,13 @@
 /* compiler: mwcc-3.0.1b198 */
-#include "types.h"
-typedef struct {
-    u8 reserved00[0x74];
-    u8 stage;
-    u8 reserved75[0x13];
-    u32 message;
-    u8 reserved8C[2];
-    u16 choices[3];
-} LobbyChoiceMenu;
+#include "pes6/lobby_convention_team_select.h"
+
 extern s32 func_0093D650(const u16 choices[3]), func_0093D680(void), func_0093D690(void),
     func_0098CAD0(void), func_0098CAE0(void);
 extern s32 SD_call(s32 sound);
-s32 func_009A9D50(LobbyChoiceMenu *menu) {
-    s32 action = func_0093D650(menu->choices);
+
+s32 func_009A9D50(ConventionTeamSelect *menu)
+{
+    s32 action = func_0093D650(menu->teams);
     if (action)
         func_0098CAD0();
     if (action == 4) {

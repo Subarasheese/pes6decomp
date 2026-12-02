@@ -6,11 +6,6 @@
 typedef CompetitionTeamCursorBounds LobbyMemberBounds;
 
 typedef struct {
-    u8 reserved[12];
-    void *handle;
-} LobbyBoundLabel;
-
-typedef struct {
     void *widget, *labels[7], *commonWidget, *commonLabels[4];
     CompetitionResultColor baseRatingColor;
     void *statusWidget, *nameWidget, *nameLabel, *markerWidget, *badgesWidget, *badgesLabel;

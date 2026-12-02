@@ -3,6 +3,8 @@
 
 #include "pes6/widget_color.h"
 
+enum { CARD_GRID_GROUPS = 20, CARD_GRID_ENTRIES = 20 };
+
 typedef struct {
     s32 entry;
     s32 group;
@@ -13,9 +15,9 @@ typedef struct {
 } CardGridPage;
 
 typedef struct {
-    u32 ids[20];
-    s32 marks[20];
-    u8 reservedA0[0x400];
+    u32 ids[CARD_GRID_ENTRIES];
+    s32 marks[CARD_GRID_ENTRIES];
+    char name[0x400];
     s32 groupId;
 } CardGridGroup;
 
@@ -34,7 +36,7 @@ typedef struct {
     s32 mode;
     CardGridPage pages[2];
     s32 active;
-    CardGridGroup groups[20];
+    CardGridGroup groups[CARD_GRID_GROUPS];
 } CardSelectionGrid;
 
 static inline s32 cardGridSection(s32 group) {
