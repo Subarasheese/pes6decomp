@@ -1,34 +1,27 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
-M2C_UNK Pes6Heap_Free(void *);                      /* extern */
-void *func_001BB370(s32);                           /* extern */
-s32 func_001BB3E0(s32);                             /* extern */
-s32 func_001BB4D0(s32);                             /* extern */
-s32 func_00256DC0(s32);                             /* extern */
-M2C_UNK func_00256DE0(s32, void *);                 /* extern */
-M2C_UNK func_00256E90(s32);                         /* extern */
-M2C_UNK func_00265AC0(s32);                         /* extern */
+#include "pes6/menu_resource_group.h"
+#include "pes6/heap.h"
 
-void func_00265730(void *arg0) {
-    s32 var_s1;
-    void *temp_s0;
+extern s32 func_00265AC0(void *resource);
 
-    if (arg0 != NULL) {
-        if (arg0 != NULL) {
-            var_s1 = func_001BB4D0(func_00256DC0(M2C_FIELD(arg0, s32 *, 0)));
-            if (var_s1 != 0) {
-                do {
-                    temp_s0 = func_001BB370(var_s1);
-                    var_s1 = func_001BB3E0(var_s1);
-                    func_00265AC0(M2C_FIELD(temp_s0, s32 *, 0x18));
-                    if (temp_s0 != NULL) {
-                        func_00256DE0(M2C_FIELD(arg0, s32 *, 0), temp_s0);
-                    }
-                } while (var_s1 != 0);
-            }
+static inline void releaseGroupEntries(MenuTree *group) {
+    if (group) {
+        UiListNode *cursor = func_001BB4D0(func_00256DC0(group->lists));
+        while (cursor) {
+            MenuNode *entry = func_001BB370(cursor);
+            cursor = func_001BB3E0(cursor);
+            func_00265AC0(entry->item);
+            if (entry)
+                func_00256DE0(group->lists, &entry->link);
         }
-        func_00256E90(M2C_FIELD(arg0, s32 *, 0));
-        Pes6Heap_Free(M2C_FIELD(arg0, void **, 4));
-        Pes6Heap_Free(arg0);
+    }
+}
+
+void func_00265730(MenuTree *group) {
+    if (group) {
+        releaseGroupEntries(group);
+        func_00256E90(group->lists);
+        Pes6Heap_Free(group->entries);
+        Pes6Heap_Free(group);
     }
 }

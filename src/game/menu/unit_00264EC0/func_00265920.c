@@ -1,22 +1,15 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/menu_tree_query.h"
 
-void *func_001BB370();                              /* extern */
-s32 func_00265C70(s32, M2C_UNK, M2C_UNK, M2C_UNK);  /* extern */
-extern char D_0058D418[];
-extern void *D_0058D41C[];
+extern s32 func_00265C70(void *resource, s32 first, s32 second, s32 third);
 
-s32 func_00265920(void) {
-    s32 temp_s0;
-    s32 var_s2;
-    void *temp_v0;
-
-    var_s2 = 0;
-    temp_v0 = func_001BB370();
-    temp_s0 = (*(s32 *)D_0058D418);
-    if (temp_s0 == func_00265C70(M2C_FIELD(temp_v0, s32 *, 0x18), 0, 0, 0)) {
-        var_s2 = 1;
-        D_0058D41C[0] = temp_v0;
+s32 func_00265920(UiListNode *node) {
+    s32 found = 0;
+    MenuNode *entry = func_001BB370(node);
+    s32 key = D_0058D418[0];
+    if (key == func_00265C70(entry->item, 0, 0, 0)) {
+        found = 1;
+        D_0058D41C[0] = entry;
     }
-    return var_s2;
+    return found;
 }
