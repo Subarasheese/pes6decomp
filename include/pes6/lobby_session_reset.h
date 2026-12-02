@@ -1,10 +1,11 @@
 #ifndef PES6_LOBBY_SESSION_RESET_H
 #define PES6_LOBBY_SESSION_RESET_H
 
+#include "pes6/lobby_allocation.h"
 #include "pes6/lobby_stage.h"
 
 extern void *func_001C48E8(void *destination, s32 value, u32 size);
-extern s32 D_008A64B8[], D_008A64BC[], D_008AB76C[];
+extern s32 D_008A64B8[], D_008A64BC[];
 extern u16 D_008AA0E2[], D_008AA0E8[];
 extern s32 D_008AB4A8[], D_008AB4AC[], D_008AB4B0[], D_008AB4B4[], D_008AB4B8[], D_008AB4BC[],
     D_008AB4C0[];

@@ -55,7 +55,7 @@ static inline void close_dialog_0088ADB0(void) {
         func_00817B80();
 }
 extern s32 func_008187D0(void);
-extern void func_00817C00(void);
+extern s32 func_00817C00(void);
 
 extern NetworkDialogState D_008A3390;
 static inline void close_dialog_008A3390(void) {

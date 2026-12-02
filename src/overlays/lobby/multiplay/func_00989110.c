@@ -1,9 +1,9 @@
 /* compiler: mwcc-3.0.1b198 */
 #pragma opt_unroll_loops off
+#include "pes6/lobby_allocation.h"
 #include "pes6/lobby_stage.h"
 #include "pes6/match_setup_resources.h"
 
-extern s32 D_008AB76C[];
 extern s32 func_00987670(void), func_00D10910(void), func_0099BDB0(s32 resource);
 extern s32 func_0099AF10(void), func_0099ABF0(void);
 extern void func_0099BE70(void);
@@ -14,8 +14,8 @@ extern s32 func_0099BB30(void), func_0099BB10(void), func_00D168A0(void), func_0
 extern void func_0099AA00(void);
 extern s32 func_00985EC0(void), func_00821320(void), func_00821580(void), func_0099AEF0(void);
 extern s32 func_0099D0A0(void);
-extern s32 func_0099C7F0(s32 selected), func_0021FCC0(s32 index);
-extern void func_00220240(s32 selected, s32 mode), func_0021FE80(s32 value, s32 index),
+extern s32 func_0021FCC0(s32 index);
+extern void func_00220240(s32 value, s32 index), func_0021FE80(s32 value, s32 index),
     func_0021FEB0(s32 value);
 extern s32 func_0021FDC0(void), func_008214E0(void), func_001BE4D0(s32 mode);
 extern s32 func_008210C0(s32 mode);
@@ -23,7 +23,7 @@ extern s32 func_00820F10(u8 mode);
 
 s32 func_00989110(void)
 {
-    s32 selected;
+    void *buffer;
 
     switch (D_008A5F70[1]) {
     case 0:
@@ -86,10 +86,10 @@ s32 func_00989110(void)
         advanceLobbyStage(1);
         break;
     case 10:
-        selected = func_0099C7F0(func_0021FCC0(0x18));
-        D_008AB76C[0] = selected;
-        func_00220240(selected, 0xB);
-        func_0021FE80(D_008AB76C[0], 0x18);
+        buffer = func_0099C7F0(func_0021FCC0(0x18));
+        D_008AB76C[0] = buffer;
+        func_00220240((s32)buffer, 0xB);
+        func_0021FE80((s32)D_008AB76C[0], 0x18);
         func_0021FEB0(3);
         advanceLobbyStage(1);
         break;
