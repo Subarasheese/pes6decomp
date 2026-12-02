@@ -1,14 +1,8 @@
 /* compiler: mwcc-3.0.1b151 */
 #pragma opt_optimizecontrolflow off
-#include "pes6/font_kerning.h"
-
-typedef struct {
-    u8 reserved00[8];
-    const char *name;
-} FontNameEntry;
+#include "pes6/menu_font_lookup.h"
 
 extern s32 D_0052AE10[];
-extern FontNameEntry *D_0052AE14[];
 extern s32 strcmp(const char *left, const char *right);
 
 s32 func_001DD420(const char *name)

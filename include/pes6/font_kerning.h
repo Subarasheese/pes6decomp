@@ -4,6 +4,10 @@
 #include "types.h"
 
 typedef struct {
+    f32 x, y;
+} FontScale;
+
+typedef struct {
     s32 character;
     f32 adjustment;
 } KerningPair;
@@ -11,21 +15,24 @@ typedef struct {
 typedef struct {
     const KerningPair **pairs;
     const KerningPair *active;
-    f32 scaleX, scaleY;
+    FontScale scale;
     u8 mode;
 } FontKerning;
 
 typedef struct {
     s32 slot, id;
-    f32 scaleX, scaleY;
+    FontScale scale;
     char name[4];
     u8 used, reserved15[3];
 } FontOverride;
 
 extern const s32 D_003D2A20[];
+extern s32 D_0052AF10[];
+extern const KerningPair ***D_0052AF14[];
 extern FontOverride D_0052B260[8];
 extern FontOverride *func_001F42F0(const char *name), *func_001F4380(s32 id);
 extern void func_001E44A0(FontKerning *kerning, s32 font), func_001E43B0(FontKerning *kerning, u32 code);
+extern s32 func_001F43F0(s32 slot, s32 id, const char *name, u8 mode, const FontScale *scale);
 extern f32 func_001E4360(FontKerning *kerning, s32 code);
 
 #endif

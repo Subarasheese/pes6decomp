@@ -8,7 +8,7 @@ f32 func_001E4360(FontKerning *kerning, s32 code)
     pair = kerning->active;
     do {
         if (pair->character == code)
-            return pair->adjustment * kerning->scaleX;
+            return pair->adjustment * kerning->scale.x;
         pair++;
     } while (pair->character != -1);
     return 0.0f;

@@ -1,23 +1,14 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "pes6/m2c.h"
+#include "pes6/menu_font_lookup.h"
 
-typedef struct {
-    s32 slot;
-} SlotRef;
-
-extern char D_0052AE18[];
-SlotRef *func_001F4380(s32);
-
-s32 func_001DD3C0(s32 id) {
-    SlotRef *ref = func_001F4380(id);
-    s32 *entry;
-
-    if (ref != NULL) {
-        id = ref->slot;
-    }
-    entry = (s32 *)(M2C_FIELD(D_0052AE18, u8 **, 0) + id * 16);
-    if (entry != NULL && *entry != 0) {
+s32 func_001DD3C0(s32 id)
+{
+    FontOverride *entry = func_001F4380(id);
+    MenuFont *font;
+    if (entry)
+        id = entry->slot;
+    font = &D_0052AE18[0][id];
+    if (font && font->metrics)
         return 1;
-    }
     return 0;
 }

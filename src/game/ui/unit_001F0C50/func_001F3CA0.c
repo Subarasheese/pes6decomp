@@ -1,20 +1,20 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "pes6/m2c.h"
+#include "pes6/menu_window.h"
 
-void func_001F3CA0(void *object) {
-    void *next;
-    void *child;
-
-    if (object != NULL) {
-        child = M2C_FIELD(object, void **, 0x2C);
-        if (child != NULL) {
+void func_001F3CA0(MenuWindow *window)
+{
+    MenuWindow *child, *next;
+    if (window) {
+        MenuWindow **first = &window->firstChild;
+        child = *first;
+        if (child) {
             do {
-                next = M2C_FIELD(child, void **, 0x38);
-                M2C_FIELD(child, void (**)(void *), 0x44)(child);
+                next = child->next;
+                child->destroy(child);
                 child = next;
-            } while (next != NULL);
+            } while (next);
         }
-        M2C_FIELD(object, void **, 0x2C) = NULL;
-        M2C_FIELD(object, s32 *, 0x30) = 0;
+        *first = 0;
+        window->lastChild = 0;
     }
 }

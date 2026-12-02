@@ -3,25 +3,34 @@
 
 #include "pes6/menu_sprite_texture.h"
 
+enum { MENU_FONT_GLYPH_BLOCKS = 54 };
+
+typedef struct GlyphBitmap GlyphBitmap;
+typedef struct {
+    u16 count, reserved02;
+    GlyphBitmap *glyphs;
+} GlyphBlock;
+
 typedef struct {
     u8 reserved00[2], cellWidth, cellHeight;
-    u8 reserved04[4];
+    GlyphBlock *blocks;
     const void *palette;
     u16 paletteEntries;
 } MenuFontMetrics;
 
 typedef struct {
     MenuFontMetrics *metrics;
-    u8 reserved04[12];
+    s32 id;
+    u8 reserved08[4], pinned, reserved0d[3];
 } MenuFont;
 
-typedef struct {
-    u8 reserved00[4];
+struct GlyphBitmap {
+    u32 character;
     u16 compressedSize;
     u8 width, reserved07, rowBytes, height;
     u8 reserved0a[2];
     const u8 *compressed;
-} GlyphBitmap;
+};
 
 typedef struct GlyphRun {
     u32 character;
@@ -43,6 +52,8 @@ typedef struct {
     GlyphRun *first, *last;
 } TextSpriteWork;
 
+typedef char check_font_glyph_block_size[sizeof(GlyphBlock) == 8 ? 1 : -1];
+typedef char check_font_glyph_bitmap_size[sizeof(GlyphBitmap) == 16 ? 1 : -1];
 typedef char check_menu_font_entry_size[sizeof(MenuFont) == 0x10 ? 1 : -1];
 typedef char check_glyph_run_size[sizeof(GlyphRun) == 0x10 ? 1 : -1];
 typedef char check_text_sprite_work_size[sizeof(TextSpriteWork) == 0x30 ? 1 : -1];

@@ -1,7 +1,8 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
-void func_001F3C40(void *arg0, s8 arg1) {
-    if (arg0 != NULL) {
-        M2C_FIELD(arg0, s8 *, 4) = arg1;
-    }
+#include "pes6/menu_window.h"
+
+void func_001F3C40(MenuWindow *window, s8 layer)
+{
+    if (window)
+        window->layer = layer;
 }

@@ -4,6 +4,8 @@
 #include "pes6/controller_label_text.h"
 
 extern TextCommandState D_0052ADF0[];
+extern void func_001DCCF0(const u8 *text);
+extern TextCommandState *func_001DCC70(TextCommandState *out);
 extern void func_001DCD80(const u8 *text), func_001DCE30(const u8 *text);
 extern void func_001F45C0(const u8 *payload, TextCommandState *state);
 
