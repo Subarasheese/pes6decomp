@@ -50,6 +50,10 @@ extern s32 SD_call(s32 sound), func_0098CAD0(void), func_0098CAE0(void), func_00
 extern u16 func_00960270(void);
 extern s32 func_00960150(u16 index), func_009602B0(void), func_009605A0(s32 id);
 extern s8 func_0095F540(u16 index);
+extern s32 func_009A4E10(s32 mode, s32 *selectedId), func_009A5300(s32 close),
+    func_009A6840(LobbyMemberList *screen), func_009A70F0(void);
+extern void func_009A50E0(LobbyMemberList *screen),
+    func_009A96F0(void *resource, LobbyMemberRow *rows, s32 count);
 extern void func_009A57E0(LobbyMemberList *screen);
 extern s32 func_009A5980(LobbyMemberList *screen), func_009A5A60(LobbyMemberList *screen),
     func_009A5B20(LobbyMemberList *screen), func_009A5C70(LobbyMemberList *screen),

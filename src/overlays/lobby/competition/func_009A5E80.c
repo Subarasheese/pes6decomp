@@ -6,7 +6,7 @@
 extern char *func_00121430(char *out, const char *text);
 extern u32 func_001C80F0(const char *text);
 extern s32 func_008186E0(const char *question, const char *yes, const char *no, s32 initial, s32 option);
-extern void func_008187D0(void);
+extern s32 func_008187D0(void);
 
 const char D_00A02858[8] = "\n";
 
