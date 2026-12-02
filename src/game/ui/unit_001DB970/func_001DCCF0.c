@@ -1,16 +1,12 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "pes6/m2c.h"
+#include "pes6/menu_text_command.h"
 
-extern void func_001DCD80();
-extern void func_001DCE30();
-extern char D_0052ADFC[];
-extern char D_0052ADFD[];
-
-void func_001DCCF0(u8 *object) {
-    if ((s32) *object < 0x20) {
-        func_001DCE30();
+void func_001DCCF0(const u8 *text)
+{
+    if (*text < 0x20) {
+        func_001DCE30(text);
     } else {
-        func_001DCD80();
-        (*(u8 *)D_0052ADFD) = (*(u8 *)D_0052ADFC);
+        func_001DCD80(text);
+        D_0052ADF0[0].replacementLength = D_0052ADF0[0].consumed;
     }
 }

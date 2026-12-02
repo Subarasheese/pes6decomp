@@ -1,9 +1,11 @@
 /* compiler: mwcc-3.0.1b151 */
-extern void func_0014AD60(void);
-extern void SyncDCache(int, int);
+#include "pes6/texture_inflate.h"
 
-int func_0014AD10(int unused0, int base, int unused2, const int *length) {
-    func_0014AD60();
-    SyncDCache(base, base + *length);
-    return base;
+extern void SyncDCache(void *start, void *end);
+
+void *func_0014AD10(const Byte *packed, Byte *output, uLong packedSize, uLong *outputSize)
+{
+    func_0014AD60(packed, output, packedSize, outputSize);
+    SyncDCache(output, output + (uInt)*outputSize);
+    return output;
 }
