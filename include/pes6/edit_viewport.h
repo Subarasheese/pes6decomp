@@ -24,7 +24,7 @@ extern EditPixelBounds D_0058D304[];
 extern EditBounds D_0058D2B0[];
 extern EditCursor D_0058D2E8[], D_0058D2F4[];
 extern void func_0025F8F0(EditPixel *min, EditPixel *max), func_0025FFF0(EditPixel *size);
-extern void func_0025CDF0(s32 layer, const EditCursor *position),
+extern void func_00259D10(const EditPixel *screen), func_0025CDF0(s32 layer, const EditCursor *position),
     func_0025FE20(const EditPixel *screen, EditPixel *pixel);
 
 static inline void resetEditArea(void)

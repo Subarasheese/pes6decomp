@@ -4,7 +4,6 @@
 #include "pes6/edit_canvas.h"
 
 extern f32 func_001CD9E0(f32 value);
-extern void func_00259D10(EditPixel *point), func_0025FE20(EditPixel *from, EditPixel *to);
 
 s32 func_00BBAAE0(EditCanvas *screen, const EditCursor *target)
 {
