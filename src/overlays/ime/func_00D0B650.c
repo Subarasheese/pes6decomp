@@ -14,7 +14,7 @@ s32 func_00D0B650(ImeContext *context) {
     }
     for (i = 0; i < IME_CELL_COUNT; ++i)
         func_00D11310(&context->cells[i]);
-    func_00D095C0(context->slotTable);
+    func_00D095C0(&context->slotTable);
     for (i = 0; i < IME_ENTRY_COUNT; ++i) {
         ImeEntry *entry;
         context->entrySlots[i] = IME_SLOT_COUNT;

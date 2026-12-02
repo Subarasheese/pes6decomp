@@ -1,12 +1,9 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/ime_slots.h"
 
-
-s32 func_00D08560(s32);                             /* extern */
-
-s32 func_00D0A7A0(s32 arg0) {
-    if (arg0 == 0) {
-        return 0xA;
-    }
-    return func_00D08560(arg0 + 0x808);
+s32 func_00D0A7A0(ImeContext *context)
+{
+    if (context == 0)
+        return IME_SLOT_COUNT;
+    return func_00D08560(&context->slotTable);
 }

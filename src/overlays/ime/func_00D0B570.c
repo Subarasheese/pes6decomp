@@ -7,7 +7,6 @@ typedef struct {
 
 extern ImeListItem *func_00D137C0(ImeEntry *entry, s32 index);
 extern s32 func_00D10EB0(ImeCell *cell, s32 id), func_00D10E80(ImeCell *cell, s8 visible);
-extern s32 func_00D08E10(void *table, s8 visible);
 
 s32 func_00D0B570(ImeContext *context, ImeEntry *entry) {
     s32 i, first;
@@ -24,6 +23,6 @@ s32 func_00D0B570(ImeContext *context, ImeEntry *entry) {
             func_00D10E80(&context->cells[i], context->visible);
         }
     }
-    func_00D08E10(context->slotTable, context->visible);
+    func_00D08E10(&context->slotTable, context->visible);
     return 0;
 }

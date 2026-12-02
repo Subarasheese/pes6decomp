@@ -1,10 +1,10 @@
 #ifndef PES6_IME_SLOTS_H
 #define PES6_IME_SLOTS_H
 
-#include "types.h"
+#include "pes6/ime_slot_table.h"
 
 typedef struct ImeContext ImeContext;
-enum { IME_SLOT_COUNT = 10, IME_ENTRY_COUNT = 5, IME_CELL_COUNT = 25 };
+enum { IME_CELL_COUNT = 25 };
 typedef struct ImeEntry ImeEntry;
 
 typedef struct {
@@ -20,7 +20,7 @@ struct ImeContext {
     u8 list[0xc4];
     ImeEntry *entries[IME_ENTRY_COUNT];
     s32 entrySlots[IME_ENTRY_COUNT];
-    u8 slotTable[0x538];
+    ImeSlotTable slotTable;
     void *display, *widgets[2], *panel;
     u8 reservedD50[0xd78 - 0xd50];
     s8 visible, previousVisible;
@@ -34,9 +34,6 @@ extern s32 func_00D11550(ImeContext *context, s32 slot);
 extern s32 func_00842950(s64 active);
 
 extern s32 func_00D13920(ImeEntry *entry);
-
-extern s32 func_00D08560(void *table);
-extern s32 func_00D085F0(void *table), func_00D08760(void *table);
 
 static inline void markImeEntriesDirty(ImeContext *context) {
     if (context) {

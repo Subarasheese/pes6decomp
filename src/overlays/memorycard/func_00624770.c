@@ -1,16 +1,13 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/card_resource_index.h"
 
+extern void func_006562F0(void *allocation);
+extern void *func_001C48E8(void *data, s32 value, u32 bytes);
 
-M2C_UNK func_001C48E8(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_006562F0(s32);                         /* extern */
-extern char D_0065C104[];
-extern char D_0065C120[];
-extern char D_0065C124[];
-
-void func_00624770(void) {
-    func_006562F0((*(s32 *)D_0065C104));
-    (*(s32 *)D_0065C104) = 0;
-    func_006562F0((*(s32 *)D_0065C124));
-    func_001C48E8(((void *)D_0065C120), 0, 0x18);
+void func_00624770(void)
+{
+    func_006562F0(D_0065C100.file);
+    D_0065C100.file = 0;
+    func_006562F0(D_0065C120.file);
+    func_001C48E8(&D_0065C120, 0, sizeof(D_0065C120));
 }
