@@ -22,14 +22,25 @@ typedef struct {
 } CardGridGroup;
 
 typedef struct {
-    u8 reserved00[0x48];
+    u8 reserved[12];
+    void *handle;
+} CardGridLabel;
+
+typedef struct {
+    s32 instance;
+    s32 callbacks[14];
+    f32 depth;
+    s32 opacity, enabled;
     s32 dirty;
     WidgetColor colors[2];
-    void *caption;
+    void *emblem;
     u8 *pageWidgets[2];
     u8 *indicator;
     u8 *details;
-    u8 reserved68[0x90];
+    void *resource, *sectionPanels[3], *sectionLabels[3], *background, *panel;
+    CardGridLabel *label, *optionalLabel;
+    void *imageBank, *images[CARD_GRID_ENTRIES];
+    s32 valueE8, style, firstLayer, secondLayer;
     s32 section;
     u8 reservedFC[0x180c];
     s32 allowEmpty;
@@ -37,6 +48,8 @@ typedef struct {
     CardGridPage pages[2];
     s32 active;
     CardGridGroup groups[CARD_GRID_GROUPS];
+    s32 value7614, value7618;
+    void *process;
 } CardSelectionGrid;
 
 static inline s32 cardGridSection(s32 group) {
@@ -51,5 +64,7 @@ static inline s32 cardGridSection(s32 group) {
         section = -1;
     return section;
 }
+
+extern void func_002ED130(CardSelectionGrid *grid);
 
 #endif

@@ -7,26 +7,11 @@
 extern ConventionTeamSelect *D_00A7DBB0[];
 extern u8 D_00A7DBB8[], D_00A7DBC0[];
 extern s32 func_008187D0(void), func_00819370(u32 message, s32 options), func_008214E0(void),
-    func_00821570(void), func_0082B6B0(void), func_00832280(void), func_0093D690(void);
-extern void func_00815100(const char *name), func_00817C00(void), func_0099B7D0(s32 group),
-    func_0099B800(s32 group), func_0099BC80(u32 id), func_0099BDC0(u32 id);
+    func_00821570(void), func_0093D690(void);
+extern void func_00815100(const char *name), func_0099B7D0(s32 group), func_0099B800(s32 group),
+    func_0099BC80(u32 id), func_0099BDC0(u32 id);
 
 const char D_00A02920[] = "ON_View_Convention_Tselect_Main";
-
-static inline s32 teamSelectNetworkState(ConventionTeamSelect *screen)
-{
-    if (!screen)
-        return 0;
-    if (func_00832280() == 1) {
-        func_00817C00();
-        return 3;
-    }
-    if (func_0082B6B0() == 1) {
-        func_00817C00();
-        return 4;
-    }
-    return 0;
-}
 
 static inline s32 teamSelectNotice(ConventionTeamSelect *screen)
 {

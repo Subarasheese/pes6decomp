@@ -1,6 +1,6 @@
 /* compiler: mwcc-3.0.1b210 */
 #pragma inline_depth(16)
-#include "pes6/lobby_convention_team_select.h"
+#include "pes6/lobby_convention_team_hints.h"
 #include "pes6/match_setup_resources.h"
 
 extern ConventionTeamSelect *D_00A7DBB0[];
@@ -10,15 +10,6 @@ extern void func_008CA300(void *indicator, s32 show),
     func_008CA390(void *indicator, s32 index, s32 active), func_008CA400(void *indicator, f32 scale),
     func_008CA490(void *indicator, CompetitionTeamCursorBounds *bounds),
     func_002EC160(CardSelectionGrid *list, s32 show), func_001D7D60(void *panel, s32 show);
-
-static inline void setConventionHints(ConventionTeamSelect *screen)
-{
-    CompetitionButtonHint hints[3] = COMPETITION_TEAM_BUTTON_HINTS;
-    if (screen) {
-        func_00D0C540();
-        func_00D0C7B0(hints, 3);
-    }
-}
 
 static inline void loadConventionTeamWidgets(ConventionTeamSelect *screen)
 {

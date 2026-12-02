@@ -60,4 +60,21 @@ static inline u8 conventionTeamRating(u16 team)
     return func_0093D660(team);
 }
 
+extern s32 func_00832280(void), func_0082B6B0(void), func_00817C00(void);
+
+static inline s32 teamSelectNetworkState(ConventionTeamSelect *screen)
+{
+    if (!screen)
+        return 0;
+    if (func_00832280() == 1) {
+        func_00817C00();
+        return 3;
+    }
+    if (func_0082B6B0() == 1) {
+        func_00817C00();
+        return 4;
+    }
+    return 0;
+}
+
 #endif

@@ -4,7 +4,6 @@
 
 extern void func_001D4E00(void *resource), func_001D7F10(void *panel), func_002DF960(void *cursor),
     func_002E33D0(void *emblem), func_008CA7A0(void *indicator);
-extern s32 func_002ED130(CardSelectionGrid *list);
 
 void func_009AC0F0(ConventionTeamSelect *screen)
 {
