@@ -2,14 +2,6 @@
 #pragma inline_depth(16)
 #include "pes6/menu_label_binding.h"
 
-static inline const char *formatBindingText(MenuWidgetEntry *root, s32 widgetId, const MenuLabelBinding *binding)
-{
-    const char *text = func_001F08B0(func_001D6D30(root, widgetId));
-    if (binding->format == 0)
-        return text;
-    return binding->format(text);
-}
-
 void func_002FA790(void *group, MenuWidgetEntry *root, const MenuLabelBinding *rows, s32 count)
 {
     s32 i;

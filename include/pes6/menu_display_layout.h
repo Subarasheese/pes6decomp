@@ -35,6 +35,7 @@ extern void *func_002F97E0(s32 count);
 extern s32 func_002F9720(MenuWidgetGroup *group, s32 index, MenuWidgetEntry *entry);
 extern MenuWidgetEntry *func_002F9A50(MenuWidgetEntry *root, s32 widgetId, s32 components);
 extern MenuWidgetEntry *func_002F9AF0(MenuWidgetEntry *root, s32 widgetId, s32 components);
+extern void func_002FA660(void *group, MenuWidgetEntry *root, const MenuLabelBinding *rows, s32 count);
 extern void func_002FA790(void *group, MenuWidgetEntry *root, const MenuLabelBinding *rows, s32 count);
 extern void func_002F99A0(const MenuCaptionBinding *rows, s32 count, void *label);
 extern void func_001D7840(void *widget, u8 value);
