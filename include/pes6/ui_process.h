@@ -1,6 +1,7 @@
 #ifndef PES6_UI_PROCESS_H
 #define PES6_UI_PROCESS_H
 
+#include "pes6/heap.h"
 #include "pes6/ui_list.h"
 
 typedef struct UiProcess UiProcess;
@@ -19,8 +20,6 @@ typedef struct {
     UiList *list;
 } UiProcessList;
 extern UiProcessList *D_00529A68[];
-extern void *Pes6Heap_Alloc(s32 heap, u32 size);
-extern void Pes6Heap_Free(void *allocation);
 extern UiProcess *Pes6Process_Create(UiProcessStart start, UiProcessStep update, UiProcessStep finish,
                                      s32 workSize, s32 argument, const char *name);
 extern void Pes6Process_Start(UiProcess *process), Pes6Process_Destroy(UiProcess *process),

@@ -10179,22 +10179,6 @@
   },
   {
    "image": "edit",
-   "address": "00BBBB20",
-   "symbol": "func_00BBBB20",
-   "original_sha256": "453f73f2b39040c0aeb88e641ce1b10dda6ffda7d00afd9e77eb69b3966711ec",
-   "source": "nonmatching/edit/func_00BBBB20.c",
-   "compiler": "ee-gcc-2.9",
-   "source_sha256": "4d7f3d29c19adab1c3cd5a93015dc165a2b0e63acadb391493d968d5c3d494c1",
-   "minimum_similarity": 0,
-   "confidence": "low",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Instruction similarity is below 50%; this is a low-confidence research draft."
-   ]
-  },
-  {
-   "image": "edit",
    "address": "00BC0520",
    "symbol": "func_00BC0520",
    "original_sha256": "1ba7ef47c635ffcec327fe8cdbc9df5ec0f24bc29ce0f2f9b7da85ede24267f6",
@@ -51030,22 +51014,6 @@
    "source": "nonmatching/main/Pes6NowLoading_PhaseFadeIn.c",
    "compiler": "mwcc-3.0.1b210",
    "source_sha256": "4ce6a76448df05ca847b41bf3a5343d2cc81c5f621ba4aae11311f074476dd89",
-   "minimum_similarity": 0,
-   "confidence": "low",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Instruction similarity is below 50%; this is a low-confidence research draft."
-   ]
-  },
-  {
-   "image": "main",
-   "address": "001BEF50",
-   "symbol": "Pes6NowLoading_PhaseClose",
-   "original_sha256": "86b4a17c87c88ce72949e74a16c257c83092dc5b2d30d4cc2f201d3bf345b455",
-   "source": "nonmatching/main/Pes6NowLoading_PhaseClose.c",
-   "compiler": "ee-gcc-2.9",
-   "source_sha256": "5f4af4691a3bbc03e6468ff75f1abf8b37452b6be78c64e5dd91c6425e00942b",
    "minimum_similarity": 0,
    "confidence": "low",
    "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",

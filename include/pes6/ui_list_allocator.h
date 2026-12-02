@@ -1,6 +1,7 @@
 #ifndef PES6_UI_LIST_ALLOCATOR_H
 #define PES6_UI_LIST_ALLOCATOR_H
 
+#include "pes6/heap.h"
 #include "pes6/ui_list.h"
 enum { UI_LISTS_PER_PAGE = 62 };
 typedef struct {
@@ -15,8 +16,6 @@ typedef struct {
 } UiListAllocator;
 extern UiListAllocator D_00529A50;
 extern u32 D_003E991C;
-extern void *Pes6Heap_Alloc(s32 heap, u32 size);
-extern void Pes6Heap_Free(void *allocation);
 extern void func_001BBA60(UiList *list);
 
 #endif
