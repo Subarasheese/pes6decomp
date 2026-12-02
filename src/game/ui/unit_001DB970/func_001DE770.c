@@ -8,10 +8,10 @@ s32 func_001DE770(void)
     s32 copied;
     MenuTextLayout *layout = createMeasurementLayout();
     func_001E2E30(layout);
-    D_0052AE20[0].lastLine = D_0052AE78[0] - 1;
-    D_0052AE20[0].width = D_0052AE70[0];
-    D_0052AE20[0].height = D_0052AE74[0];
-    if (D_0052AE20[0].selectedLine < D_0052AE78[0]) {
+    D_0052AE20[0].lastLine = D_0052AE70[0].lines - 1;
+    D_0052AE20[0].width = D_0052AE70[0].width;
+    D_0052AE20[0].height = D_0052AE70[0].height;
+    if (D_0052AE20[0].selectedLine < D_0052AE70[0].lines) {
         func_001E2D00(D_0052AE20[0].selectedLine, &start, &end);
         if (start) {
             s32 bytes = end - start;

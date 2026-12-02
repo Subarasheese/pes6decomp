@@ -25,16 +25,22 @@ extern s32 func_001DE9D0(void), func_001DE770(void), func_001DE8A0(void);
 
 typedef struct MenuTextLayout MenuTextLayout;
 typedef struct {
+    f32 x, y, z;
+} MenuTextOrigin;
+typedef struct {
     const char *start, *end;
 } TextLineRange;
 
-extern f32 D_0052AE70[], D_0052AE74[];
-extern s32 D_0052AE78[];
-extern MenuTextLayout *func_001DF9C0(s32 font, s32 heap, const char *text);
+typedef struct {
+    f32 width, height;
+    s32 lines;
+} MenuTextExtents;
+extern MenuTextExtents D_0052AE70[];
+extern MenuTextLayout *func_001DF9C0(s32 font, const MenuTextOrigin *origin, const char *text);
 extern void func_001DF070(MenuTextLayout *layout, const FontScale *scale);
 extern void func_001DF510(MenuTextLayout *layout, f32 width, f32 height);
 extern void func_001E2E30(MenuTextLayout *layout), func_001DF7B0(MenuTextLayout *layout), func_001E2DD0(void);
-extern void func_001E2D00(u8 line, const char **start, const char **end);
+extern void func_001E2D00(s32 line, const char **start, const char **end);
 extern void func_001E21D0(MenuTextLayout *layout, u8 line, TextLineRange *range);
 extern char *strncpy(char *out, const char *text, u32 count);
 
