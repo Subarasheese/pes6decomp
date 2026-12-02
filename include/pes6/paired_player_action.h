@@ -47,13 +47,14 @@ typedef struct {
     u8 mode12;
     u8 pad13[0x21];
     u32 distance;
-    u32 value38;
-    u8 pad3c[6];
+    u32 value38;     /* distance to the active player */
+    u16 activePlayerAngle;
+    u8 pad3e[4];
     u16 movementHeading;
     s8 triggers[3];
     u8 pad47[5];
     u8 command;      /* 0x4c: selector for the next paired action */
-    u8 pad4d[3];
+    u8 pad4d, pitchZone, directionState;
     u8 enabled;
     u8 alternate;    /* 0x51 */
     u8 ready;        /* 0x52 */
