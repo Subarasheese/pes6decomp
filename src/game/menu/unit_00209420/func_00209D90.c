@@ -1,27 +1,15 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/match_team_resource_slots.h"
+#include "pes6/menu_tree_query.h"
 
-extern s32 func_0021F710(s32);
-extern s32 func_0021FA50(s32);
-extern s32 func_00264F50(s32);
-extern s32 func_00265130(s32, s32, s32, void *, s32);
-extern s32 func_002656B0(s32);
-extern char D_00537960[];
+extern TextureCoordinate D_00537960[4];
 
-s32 func_00209D90(s32 context, s32 input, s32 value, void **output) {
-    s32 resource;
-    s32 parameter;
-    s32 resolved;
-
-    parameter = func_00264F50(input);
-    if (func_002656B0(context) == 1) {
-        resolved = func_0021FA50(value & 0xFFFF);
-    } else {
-        resolved = func_0021F710(value & 0xFFFF);
-    }
-    resource = func_00265130(context, resolved, parameter, D_00537960, 0);
-    if (output != NULL) {
-        *output = D_00537960;
-    }
-    return resource;
+s32 func_00209D90(MenuTree *tree, s32 kind, s32 team, TextureCoordinate **out)
+{
+    s32 parameter = func_00264F50(kind);
+    s32 key = matchTeamResourceKey(tree, team);
+    s32 result = func_00265130(tree, key, parameter, D_00537960, 0);
+    if (out)
+        *out = D_00537960;
+    return result;
 }

@@ -1,8 +1,8 @@
 /* compiler: mwcc-3.0.1b210 */
+#include "pes6/cue_image_set.h"
 #include "pes6/match_timed_cue.h"
 
-extern void func_0019DF40(u8 count), func_0019DD80(u32 slot, s32 resource),
-    func_0019DDD0(u8 opacity), func_0019DDF0(s32 slot, const f32 *bounds), func_001864E0(s32 flags);
+extern void func_001864E0(s32 flags);
 extern s32 func_0020B690(s32 slot);
 extern f32 D_00CA8AB0[], D_00CA8AC0[];
 extern s32 D_003E7AE4;

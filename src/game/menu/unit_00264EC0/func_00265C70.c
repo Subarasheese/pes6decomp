@@ -1,8 +1,9 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
-M2C_UNK func_002662B0();                            /* extern */
+#include "pes6/menu_texture_region.h"
 
-s32 func_00265C70(void *arg0) {
-    func_002662B0();
-    return M2C_FIELD(arg0, s32 *, 0x1C);
+s32 func_00265C70(MenuTextureResource *resource, TextureCoordinate *coordinates,
+    TexturePoint *points, TextureBounds *bounds)
+{
+    func_002662B0(resource, coordinates, points, bounds);
+    return resource->key;
 }

@@ -1,29 +1,22 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "types.h"
+#include "pes6/match_team_resource_slots.h"
+#include "pes6/entry_widget_screens.h"
+#include "pes6/entry_page.h"
 
-s32 func_001EE790(s32, s32);
-s32 func_001EEAC0(s32, s32);
-s32 func_001EF900(s32, s32);
-s32 func_0020B730(s32, s32 *, s32);
-s32 func_002F96F0(s32, s32);
-s32 func_002FA280(s32, s32, s32, s32, s32);
-extern s32 D_003EA5CC;
-extern s32 *D_003EA5D0[2];
+extern void func_001EE790(WidgetGeometry *widget, const TexturePoint *points);
+extern void func_001EF900(void *widget, u8 mask);
+extern void func_002FA280(WidgetGeometry *widget, MenuWidgetEntry *entry, s32 corner, s32 origin, const f32 *size);
 
-void func_0091FF10(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 localValue1;
-    s32 value;
-    s32 value2;
-
-    value = func_002F96F0(*D_003EA5D0[D_003EA5CC], 0);
-    value2 = arg1 >> 1;
-    if (arg1 < 0) {
-        value2 = (s32)(arg1 + 1) >> 1;
-    }
-    func_001EEAC0(arg0, func_0020B730(value2 + 6, &localValue1, 0));
-    func_001EE790(arg0, localValue1);
-    func_001EF900(arg0, 1);
-    if (value != 0) {
-        func_002FA280(arg0, value, arg2, arg3, 0);
-    }
+void func_0091FF10(WidgetGeometry *widget, s32 side, s32 corner, s32 origin)
+{
+    TexturePoint *points;
+    MenuWidgetEntry *entry = func_002F96F0(D_003EA5D0[D_003EA5CC]->storage.display.widgets, 0);
+    s32 index = side >> 1;
+    if (side < 0)
+        index = (side + 1) >> 1;
+    func_001EEAC0(widget, func_0020B730(index + 6, &points, 0));
+    func_001EE790(widget, points);
+    func_001EF900(widget, 1);
+    if (entry)
+        func_002FA280(widget, entry, corner, origin, 0);
 }

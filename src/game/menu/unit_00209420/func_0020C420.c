@@ -1,5 +1,8 @@
-extern int D_003E99E8;
-int func_0020C420() {
-    int v2 = D_003E99E8;
-    return v2;
+#include "pes6/match_team_resource_slots.h"
+
+extern MenuTree *D_003E99E8;
+
+MenuTree *func_0020C420(void)
+{
+    return D_003E99E8;
 }
