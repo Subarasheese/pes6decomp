@@ -1,17 +1,16 @@
 /* compiler: mwcc-3.0.1b210 */
 #include "pes6/match_card_panel.h"
-#include "pes6/widget_color.h"
+#include "pes6/menu_widget_anchor.h"
 
-extern s32 func_002D5410(void), func_0020D080(s32 side, s32 player);
+extern s32 func_002D5410(void);
 extern u8 D_00591BD1[];
 extern ColoredQuad *func_001EDC80(void *label, s32 index);
-extern void func_002FA170(ColoredQuad *text, s32 player, void *root, s32 x, s32 y, s32 style);
 
 void func_00C6E580(void *widget, s32 index, s32 x, s32 y)
 {
     WidgetColor themeColor, textColor;
     void *label, *root;
-    s32 player;
+    MenuSprite *player;
     ColoredQuad *text;
     s32 mode = func_002D5410();
 

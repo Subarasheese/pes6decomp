@@ -1,18 +1,12 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/menu_widget_anchor.h"
 
-typedef struct {
-    void **items;
-    s32 count;
-} PtrArray;
-
-void *func_0020C4B0(PtrArray *arr, s32 index) {
-    void *item = NULL;
-
-    if (arr != NULL) {
-        if (index < arr->count) {
-            item = arr->items[index];
-        }
+MenuSprite *func_0020C4B0(MenuSpriteList *list, s32 index)
+{
+    MenuSprite *sprite = 0;
+    if (list != 0) {
+        if (index < list->count)
+            sprite = list->items[index];
     }
-    return item;
+    return sprite;
 }

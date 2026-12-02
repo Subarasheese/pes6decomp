@@ -1,11 +1,11 @@
 /* compiler: mwcc-3.0.1b210 */
+#include "pes6/menu_widget_anchor.h"
 #include "pes6/match_team_resource_slots.h"
 #include "pes6/entry_widget_screens.h"
 #include "pes6/entry_page.h"
 
 extern void func_001EE790(WidgetGeometry *widget, const TexturePoint *points);
 extern void func_001EF900(void *widget, u8 mask);
-extern void func_002FA280(WidgetGeometry *widget, MenuWidgetEntry *entry, s32 corner, s32 origin, const f32 *size);
 
 void func_0091FF10(WidgetGeometry *widget, s32 side, s32 corner, s32 origin)
 {

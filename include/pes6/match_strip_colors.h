@@ -14,6 +14,7 @@ enum {
 typedef struct {
     u8 red, green, blue, alpha;
 } MatchColor;
+extern s32 func_002659F0(s32 id, s32 variant, const MatchColor *colors);
 extern u16 Pes6MatchContext[], D_00591BB2[];
 extern u8 D_003E9E88[2];
 extern MatchColor func_00241660(s32 team, s32 part, s32 alternate);

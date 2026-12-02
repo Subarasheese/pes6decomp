@@ -1,18 +1,20 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/menu_widget_anchor.h"
+#include "pes6/menu_widget_groups.h"
 
-extern s32 func_0020C970(void);
-s32 func_002D57E0(s32, s32, s32 *, s32);
-s32 func_002F96F0(s32, s32);
-s32 func_002FA170(s32, s32, s32, s32, s32, s32);
-extern s32 D_003EA5DC;
-extern s32 *D_003EA5E0[2];
-extern char D_0092A6E0[];
+typedef struct {
+    void *widgets;
+    u8 reserved04[0x10];
+    s32 colorKey;
+} EntrySpritePage;
 
-void func_00923280(s32 arg0, s32 unused1, s32 arg2, s32 arg3) {
-    s32 value;
+extern void func_002D57E0(void *widget, s32 key, const s32 *entries, s32 count);
+extern s32 D_003EA5DC, D_0092A6E0[];
+extern EntrySpritePage *D_003EA5E0[2];
 
-    value = func_0020C970();
-    func_002FA170(arg0, value, func_002F96F0(*D_003EA5E0[D_003EA5DC], 0), arg2, arg3, 1);
-    func_002D57E0(arg0, M2C_FIELD(D_003EA5E0[D_003EA5DC], s32 *, 0x14), ((void *)D_0092A6E0), 7);
+void func_00923280(ColoredQuad *quad, s32 unused, s32 corner, s32 origin)
+{
+    MenuSprite *sprite = func_0020C970();
+    func_002FA170(quad, sprite, func_002F96F0(D_003EA5E0[D_003EA5DC]->widgets, 0), corner, origin, 1);
+    func_002D57E0(quad, D_003EA5E0[D_003EA5DC]->colorKey, D_0092A6E0, 7);
 }

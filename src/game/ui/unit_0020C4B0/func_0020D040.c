@@ -1,16 +1,13 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
-s32 func_0020C4B0(s32, s32);                        /* extern */
-extern char D_00537AFC[];
+#include "pes6/menu_widget_anchor.h"
 
-s32 func_0020D040(s32 arg0, s32 arg1) {
-    s32 temp_a1;
-    s32 var_v0;
+extern MenuSpriteList *D_00537AFC[];
 
-    temp_a1 = arg1 + (arg0 << 5);
-    var_v0 = 0;
-    if (temp_a1 < 0x40) {
-        var_v0 = func_0020C4B0((*(s32 *)D_00537AFC), temp_a1);
-    }
-    return var_v0;
+MenuSprite *func_0020D040(s32 side, s32 slot)
+{
+    s32 index = slot + side * 32;
+    MenuSprite *sprite = 0;
+    if (index < 64)
+        sprite = func_0020C4B0(D_00537AFC[0], index);
+    return sprite;
 }

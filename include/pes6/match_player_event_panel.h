@@ -2,7 +2,7 @@
 #define PES6_MATCH_PLAYER_EVENT_PANEL_H
 
 #include "pes6/match_side_widget.h"
-#include "pes6/widget_color.h"
+#include "pes6/menu_widget_anchor.h"
 
 typedef struct {
     void *layout;
@@ -22,8 +22,6 @@ extern MatchPlayerEventPanel D_00CCBFE0[], *D_003EA868[1];
 extern s32 D_003EA864;
 extern s32 func_00C77020(u32 objectId), func_00C76F90(void), func_00C76F80(void);
 extern s32 *func_00C943A0(void);
-extern s32 func_0020D080(s32 team, s32 slot);
-extern void func_002FA170(ColoredQuad *text, s32 glyph, void *root, s32 x, s32 y, s32 style);
 extern void func_00C7D880(void), func_00C7D7E0(void), func_00C7D750(s32 visible);
 
 static inline void releasePlayerEventLayout(void)

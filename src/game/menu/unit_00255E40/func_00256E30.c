@@ -1,19 +1,14 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
-M2C_UNK func_001BB080(s32);                         /* extern */
-s32 func_001BB4D0(s32);                             /* extern */
-M2C_UNK func_001BB5F0(s32, s32);                    /* extern */
+#include "pes6/menu_resource_group.h"
 
-s32 func_00256E30(void *arg0) {
-    s32 var_s0;
-
-    var_s0 = 0;
-    if (arg0 != NULL) {
-        var_s0 = func_001BB4D0(M2C_FIELD(arg0, s32 *, 4));
-        func_001BB080(var_s0);
+UiListNode *func_00256E30(MatchResourcePair *lists)
+{
+    UiListNode *node = 0;
+    if (lists != 0) {
+        node = func_001BB4D0(lists->second);
+        func_001BB080(node);
     }
-    if (var_s0 != 0) {
-        func_001BB5F0(M2C_FIELD(arg0, s32 *, 0), var_s0);
-    }
-    return var_s0;
+    if (node != 0)
+        func_001BB5F0(lists->first, node);
+    return node;
 }
