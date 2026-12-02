@@ -3,7 +3,7 @@
 #include "pes6/menu_widget_anchor.h"
 
 void func_002FA040(ColoredQuad *quad, MenuSprite *sprite, void *root, s32 corner, s32 originIndex,
-    s32 style, const MenuAnchorPoint *size)
+    s32 style, const SpriteSize *size)
 {
     MenuAnchorPoint origin;
     WidgetPosition bounds;

@@ -2,7 +2,7 @@
 #pragma inline_depth(8)
 #include "pes6/menu_widget_anchor.h"
 
-void func_002FA280(WidgetGeometry *widget, void *root, s32 corner, s32 originIndex, const MenuAnchorPoint *size)
+void func_002FA280(WidgetGeometry *widget, void *root, s32 corner, s32 originIndex, const SpriteSize *size)
 {
     MenuAnchorPoint origin;
     WidgetPosition bounds;

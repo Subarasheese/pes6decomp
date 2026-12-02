@@ -2,7 +2,7 @@
 #include "pes6/menu_widget_anchor.h"
 
 void func_002FA3B0(WidgetPosition *out, void *widget, s32 anchor, const MenuAnchorPoint *origin,
-    const MenuAnchorPoint *size)
+    const SpriteSize *size)
 {
     MenuAnchorPoint offset;
     if (origin != 0)

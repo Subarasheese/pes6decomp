@@ -6,7 +6,7 @@
 #include "pes6/menu_widget_anchor.h"
 
 extern s32 func_002D5410(void);
-extern void func_002F9F20(ColoredQuad *badge, s32 side, s32 style, void *root, s32 x, s32 y);
+extern void func_002F9F20(void *widget, s32 side, s32 style, void *root, s32 x, s32 y);
 extern void func_002D5720(s32 side), func_001EF900(void *quad, u8 visible);
 
 static inline s32 scoreboardSide(s32 side)

@@ -1,11 +1,5 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/menu_texture_region.h"
-
-typedef struct {
-    s16 width, height;
-} RegionSize;
-
-extern RegionSize D_003AB028[];
+#include "pes6/team_texture_pixels.h"
 extern TexturePoint D_003AB040[][4];
 extern TextureCoordinate D_003AB070[][4];
 extern void *memcpy(void *dst, const void *src, u32 size);

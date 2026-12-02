@@ -16,6 +16,12 @@ typedef struct {
 } MenuCaptionBinding;
 
 typedef struct {
+    s32 slot;
+    void (*setup)(void *widget);
+    s32 widgetId, animation;
+} MenuAnimationBinding;
+
+typedef struct {
     const MenuLabelBinding *rows;
     s32 count;
 } MenuLabelLayout;
@@ -37,6 +43,9 @@ extern MenuWidgetEntry *func_002F9A50(MenuWidgetEntry *root, s32 widgetId, s32 c
 extern MenuWidgetEntry *func_002F9AF0(MenuWidgetEntry *root, s32 widgetId, s32 components);
 extern void func_002FA660(void *group, MenuWidgetEntry *root, const MenuLabelBinding *rows, s32 count);
 extern void func_002FA790(void *group, MenuWidgetEntry *root, const MenuLabelBinding *rows, s32 count);
+extern void func_002F9840(MenuWidgetGroup *group, void *owner, const MenuAnimationBinding *rows,
+    s32 count, s32 resourceId);
+extern s32 func_002F9950(const MenuLabelBinding *rows, s32 count, s32 slot);
 extern void func_002F99A0(const MenuCaptionBinding *rows, s32 count, void *label);
 extern void func_001D7840(void *widget, u8 value);
 extern s32 func_002D5850(void *transition);
