@@ -3,12 +3,11 @@
 
 #include "pes6/match_strip_colors.h"
 #include "pes6/menu_texture_cache.h"
-#include "pes6/texture_palette.h"
+#include "pes6/ui_texture.h"
 
 enum { TEAM_TEXTURE_SIDE = 64, TEAM_TEXTURE_PALETTE_SIZE = 256 };
-typedef struct {
-    s16 width, height;
-} TexturePixelSize;
+enum { STRIP_CROP_WIDTH = 60, STRIP_CROP_HEIGHT = 48 };
+enum { TEAM_TEXTURE_INDEX4 = 1, TEAM_TEXTURE_INDEX8 = 2, TEAM_TEXTURE_DIRECT = 3 };
 
 typedef struct {
     u8 reserved00[4], width, height;
@@ -27,7 +26,8 @@ typedef struct {
     s32 variant;
     MatchColor colors[2];
     void *scratch;
-    u8 reserved28[8];
+    s8 *workPixels;
+    u32 *workPalette;
 } StripRender;
 
 typedef char check_strip_pattern_entry_size[sizeof(StripPatternEntry) == 0x4c ? 1 : -1];
@@ -40,12 +40,59 @@ extern void func_001F62E0(void), func_001F53C0(void), func_001F6500(void), func_
 extern s32 func_001F5310(u8 *pixels, u32 *palette, s32 format, s32 key);
 extern s32 func_001F51A0(u8 *pixels, u32 *palette, s32 format, s32 group, s32 variant,
     const MatchColor *colors, s32 key);
-extern void *func_001E8350(s32 key, s32 format, WidgetRect *rect, u8 *pixels, u32 *palette);
-extern void *func_001E8200(s32 format, u8 *pixels, s32 clutFormat, u32 *palette, s32 key,
-    TexturePixelSize *full, TexturePixelSize *cropped);
-extern void *func_001E81B0(s32 key, s32 newKey, s32 mode);
-extern s32 func_001E6C50(void *texture);
-extern void func_001E8B90(void *texture, u8 *pixels, WidgetRect *rect), func_001E8740(void *texture, u32 *palette);
 extern s32 func_00264F70(s32 id, s32 group, s32 sizeIndex), func_00264F20(void);
+
+extern void *func_00154070(u32 bytes);
+
+static inline void prepareStripPixels(s32 crop)
+{
+    s32 x, y;
+    s32 bytes = crop ? STRIP_CROP_WIDTH * STRIP_CROP_HEIGHT : TEAM_TEXTURE_SIDE * TEAM_TEXTURE_SIDE;
+    D_003E9974->scratch = func_00154070(bytes + TEAM_TEXTURE_PALETTE_SIZE * sizeof(u32));
+    D_003E9974->workPalette = D_003E9974->scratch;
+    D_003E9974->workPixels = (s8 *)D_003E9974->scratch + TEAM_TEXTURE_PALETTE_SIZE * sizeof(u32);
+
+    switch (D_003E9974->format) {
+    case TEAM_TEXTURE_INDEX4: {
+        const s8 *src = (const s8 *)D_003E9974->pixels;
+        s8 *dst = D_003E9974->workPixels;
+        for (y = 0; y < TEAM_TEXTURE_SIDE; y++) {
+            if (crop && (y < 8 || y >= 56)) {
+                src += TEAM_TEXTURE_SIDE / 2;
+                continue;
+            }
+            for (x = 0; x < TEAM_TEXTURE_SIDE / 2; x++) {
+                if (crop && (x < 1 || x >= 31)) {
+                    src++;
+                    continue;
+                }
+                *dst++ = *src & 15;
+                *dst++ = (*src++ >> 4) & 15;
+            }
+        }
+        func_001C4730(D_003E9974->workPalette, D_003E9974->palette, 16 * sizeof(u32));
+        break;
+    }
+    case TEAM_TEXTURE_INDEX8: {
+        const s8 *src = (const s8 *)D_003E9974->pixels;
+        s8 *dst = D_003E9974->workPixels;
+        for (y = 0; y < TEAM_TEXTURE_SIDE; y++) {
+            if (crop && (y < 8 || y >= 56)) {
+                src += TEAM_TEXTURE_SIDE;
+                continue;
+            }
+            for (x = 0; x < TEAM_TEXTURE_SIDE; x++) {
+                if (crop && (x < 2 || x >= 62)) {
+                    src++;
+                    continue;
+                }
+                *dst++ = *src++;
+            }
+        }
+        func_001C4730(D_003E9974->workPalette, D_003E9974->palette, TEAM_TEXTURE_PALETTE_SIZE * sizeof(u32));
+        break;
+    }
+    }
+}
 
 #endif
