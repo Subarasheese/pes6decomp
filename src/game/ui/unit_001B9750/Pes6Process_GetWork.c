@@ -1,4 +1,4 @@
-int Pes6Process_GetWork(int a0) {
-    int v2;
-    return ((a0) == (0)) ? (0) : (*( int *)((char *)a0 + 0x10));
-}
+#pragma inline_depth(16)
+#include "pes6/ui_process.h"
+
+void *Pes6Process_GetWork(UiProcess *process) { return process ? process->work : 0; }

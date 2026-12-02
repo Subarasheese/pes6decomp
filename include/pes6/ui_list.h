@@ -51,4 +51,66 @@ static inline void detachNode(UiListNode *node)
     }
 }
 
+static inline UiListNode *firstListNode(UiList *list)
+{
+    UiListNode *node = 0;
+    if (list)
+        node = list->head;
+    return node;
+}
+
+static inline s32 uiListCount(UiList *list)
+{
+    s32 count = 0;
+    if (list)
+        count = list->count;
+    return count;
+}
+
+static inline s32 emptyList(UiList *list)
+{
+    s32 empty = 0;
+    if (list) {
+        if (uiListCount(list) == 0)
+            empty = 1;
+    }
+    return empty;
+}
+
+static inline void incrementListCount(UiList *list)
+{
+    if (list)
+        list->count++;
+}
+
+static inline void attachEmptyList(UiList *list, UiListNode *node)
+{
+    if (list && node && emptyList(list)) {
+        if (func_001BB430(node))
+            func_001BB080(node);
+        list->head = node;
+        list->tail = node;
+        func_001BB060(node, 0, 0, list);
+        incrementListCount(list);
+    }
+}
+
+static inline void attachListFront(UiList *list, UiListNode *node)
+{
+    if (list) {
+        if (emptyList(list))
+            attachEmptyList(list, node);
+        else
+            func_001BB130(firstListNode(list), node);
+    }
+}
+
+static inline UiListNode *lastListNode(UiList *list)
+{
+    UiListNode *node = 0;
+    if (list)
+        node = list->tail;
+    return node;
+}
+
 #endif
