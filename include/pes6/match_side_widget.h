@@ -31,7 +31,9 @@ typedef struct {
 typedef struct {
     void *layout;
     s16 fade[4];
-    u8 reserved0c[0x2c];
+    s32 *groups;
+    u8 digitVisible[16];
+    u8 reserved20[0x18];
     u8 side0 : 1, side1 : 1, registered : 1;
     u8 reserved39[3];
 } MatchWidgetProcess;

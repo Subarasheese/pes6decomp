@@ -1,14 +1,11 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/match_player_event_panel.h"
 
+extern void func_00C7DA60(void);
 
-M2C_UNK func_00C7DA60();                            /* extern */
-extern s32 D_003EA864;
-extern s32 D_003EA868;
-
-void func_00C7D880(void) {
+void func_00C7D880(void)
+{
     D_003EA864 = 0;
-    if (D_003EA868 != 0) {
+    if (D_003EA868[D_003EA864])
         func_00C7DA60();
-    }
 }
