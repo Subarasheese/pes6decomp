@@ -16,6 +16,7 @@ extern s32 func_00818740(void);
 extern void func_00818750(void);
 extern s32 func_00817B70(void);
 extern void func_00817B80(void);
+extern s32 func_00819280(s32 message, s32 selection);
 extern s32 func_00819460(s32, s32, float, float, s32, s32, s32, float, float, s32, s32, s32, s32,
                          s32, s32, s32);
 
@@ -53,7 +54,7 @@ static inline void close_dialog_0088ADB0(void) {
     if (func_00817B70() == 1)
         func_00817B80();
 }
-extern void func_008187D0(void);
+extern s32 func_008187D0(void);
 extern void func_00817C00(void);
 
 extern NetworkDialogState D_008A3390;

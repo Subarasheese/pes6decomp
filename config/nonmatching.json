@@ -40866,22 +40866,6 @@
   },
   {
    "image": "lobby",
-   "address": "00999800",
-   "symbol": "func_00999800",
-   "original_sha256": "6a4a791882233a8557cf79677af454ecd0ea2ec5f19c33a37a6d9cdc93a2282e",
-   "source": "nonmatching/lobby/func_00999800.c",
-   "compiler": "ee-gcc-2.9",
-   "source_sha256": "e83fa0254b11289d937bd5e2cb06577dcc5161df842590000e253dd5070b3dd9",
-   "minimum_similarity": 0,
-   "confidence": "low",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Instruction similarity is below 50%; this is a low-confidence research draft."
-   ]
-  },
-  {
-   "image": "lobby",
    "address": "0099ABF0",
    "symbol": "func_0099ABF0",
    "original_sha256": "a46b2bc97fba8be5d03f4e1e84a9b3b6b5c7301ca210f8ec96dcfb35d4f957aa",
