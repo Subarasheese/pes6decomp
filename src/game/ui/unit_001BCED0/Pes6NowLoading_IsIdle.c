@@ -1,16 +1,11 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/ui_loading_screen.h"
 
-extern char Pes6NowLoading[];
-
-s32 Pes6NowLoading_IsIdle(void) {
-    void *p;
-    s32 var_v0;
-
-    var_v0 = 1;
-    p = (void *)Pes6NowLoading;
-    if ((p != NULL) && (M2C_FIELD(p, s32 *, 0x20) >= 2) && (M2C_FIELD(p, s32 *, 0x20) < 7)) {
-        var_v0 = 0;
-    }
-    return var_v0;
+s32 Pes6NowLoading_IsIdle(void)
+{
+    NowLoading *loading = &Pes6NowLoading;
+    s32 result = 1;
+    if (loading && loading->phase >= 2 && loading->phase < 7)
+        result = 0;
+    return result;
 }
