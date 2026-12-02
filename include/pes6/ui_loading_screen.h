@@ -4,6 +4,17 @@
 #include "pes6/ui_process.h"
 #include "pes6/widget_texture.h"
 
+enum {
+    LOADING_SETUP,
+    LOADING_IDLE,
+    LOADING_PREPARE,
+    LOADING_FADE_IN,
+    LOADING_SHOWN,
+    LOADING_TRANSITION,
+    LOADING_FADE_OUT,
+    LOADING_FINISH
+};
+
 typedef struct {
     f32 x, y, width, height;
 } LoadingBounds;
@@ -26,7 +37,12 @@ typedef struct {
 } LoadingWidgets;
 
 typedef struct {
-    void *bank;
+    u8 reserved00[0x10];
+    s32 order;
+} LoadingImageBank;
+
+typedef struct {
+    LoadingImageBank *bank;
     WidgetGeometry *quad;
     s32 fadeStep, opacity;
 } LoadingImage;
@@ -39,7 +55,7 @@ typedef struct {
     LoadingWidgets display;
     LoadingImage image;
     s32 reserved74, transitionStep, age;
-    u8 musicOpacity, reserved81[3];
+    u8 transitionOpacity, reserved81[3];
     s32 initialized;
     u8 start : 1, closing : 1, complete : 1, active : 1;
 } NowLoading;
@@ -70,23 +86,27 @@ extern void Pes6NowLoading_PhaseShown(NowLoading *loading), func_001BFB70(Loadin
 extern s32 func_001C0120(void *work, s32 argument, UiProcess *process), mnNowloadingMainInit(void *work),
     func_001C0060(void *work);
 
-static inline void clearLoadingWidgets(NowLoading *loading)
+static inline void releaseLoadingDisplay(LoadingWidgets *display)
 {
     u32 i;
-    if (loading->display.widgets[0]) {
-        if (loading->display.panel) {
-            func_001D6E40(loading->display.panel);
-            loading->display.panel = 0;
-        }
-        for (i = 0; i < 4; i++)
-            func_001D7F10(loading->display.widgets[i]);
-        loading->display.resource = -1;
-        func_001C48E8(loading->display.widgets, 0, sizeof(loading->display.widgets));
-        if (loading->display.bank) {
-            func_001EDD90(loading->display.bank);
-            loading->display.bank = 0;
-        }
+    if (display->panel) {
+        func_001D6E40(display->panel);
+        display->panel = 0;
     }
+    for (i = 0; i < 4; i++)
+        func_001D7F10(display->widgets[i]);
+    display->resource = -1;
+    func_001C48E8(display->widgets, 0, sizeof(display->widgets));
+    if (display->bank) {
+        func_001EDD90(display->bank);
+        display->bank = 0;
+    }
+}
+
+static inline void clearLoadingWidgets(NowLoading *loading)
+{
+    if (loading->display.widgets[0])
+        releaseLoadingDisplay(&loading->display);
 }
 
 static inline s32 raiseLoadingOpacity(NowLoading *loading)
@@ -139,6 +159,57 @@ static inline void pulseLoadingPanel(LoadingWidgets *display)
             func_001DF420(panel->label, display->intensity);
         }
     }
+}
+
+extern void func_001BBC20(UiProcess *process);
+extern s32 func_001BF560(void), func_001BF1A0(NowLoading *loading, s32 *phase);
+extern void Pes6NowLoading_PhaseFadeIn(NowLoading *loading),
+    Pes6NowLoading_PhaseClose(NowLoading *loading), func_001BF9D0(LoadingImage *image);
+extern u8 D_00591BBA[], D_00591C09[];
+extern void func_00342E30(void), func_00342F70(void);
+extern s32 func_00266730(void);
+
+static inline s32 updateScreenTexture(void)
+{
+    NowLoading *state = &Pes6NowLoading;
+    if (!state)
+        return 0;
+    if (func_001E6E10(state->next)) {
+        state->ready = 1;
+        state->current = state->next;
+        return 1;
+    }
+    state->ready = 0;
+    return 0;
+}
+
+static inline void animateLoadingDisplay(LoadingWidgets *display)
+{
+    pulseLoadingPanel(display);
+    if (display->widgets[3]) {
+        func_001D7D80(display->widgets[3], (s16)(D_003E9930 / 4));
+        if (++D_003E9930 > 80)
+            D_003E9930 = 0;
+    }
+}
+
+static inline void finishLoadingSession(NowLoading *loading)
+{
+    s32 hadTexture = loading->next != -1;
+    func_001BF780(&loading->image);
+    loading->active = 0;
+    loading->nextPhase = LOADING_IDLE;
+    loading->transitionOpacity = 0;
+    loading->track = 0;
+    loading->cycles = 0;
+    if (hadTexture) {
+        func_00342E30();
+        if (!D_00591BBA[0] || D_00591C09[0] == 7) {
+            func_00266730();
+            func_00342F70();
+        }
+    }
+    loading->complete = 1;
 }
 
 #endif
