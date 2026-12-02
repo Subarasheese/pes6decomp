@@ -1,17 +1,9 @@
 #ifndef PES6_EDIT_CANVAS_H
 #define PES6_EDIT_CANVAS_H
+#include "pes6/edit_viewport.h"
 #include "pes6/widget_texture.h"
 #include "pes6/widget_color.h"
 enum { EDIT_TOOL_GRID, EDIT_PALETTE, EDIT_CANVAS, EDIT_OUTSIDE };
-typedef struct {
-    f32 x, y;
-} EditCursor;
-typedef struct {
-    s16 x, y;
-} EditPixel;
-typedef struct {
-    f32 x, y, width, height;
-} EditBounds;
 typedef struct {
     s32 slot, page;
     u8 reserved08[8];

@@ -8,19 +8,7 @@ typedef struct {
     const MatchResourceSpec *specs;
     s32 count;
 } LoaderMode;
-#define MODE_RESOURCES(widget)                                                                          \
-    {{3, 4, 0, 1, 0},                                                                                   \
-     {1, 0, func_0035A7D0, 15, 0},                                                                      \
-     {1, 1, 0, 15, 0},                                                                                  \
-     {4, widget, 0, 15, 0},                                                                             \
-     {0, 24, 0, 15, 0}}
-const MatchResourceSpec D_003E65D0[16][5] = {
-    MODE_RESOURCES(0x100ff), MODE_RESOURCES(0x10102), MODE_RESOURCES(0x1012b), MODE_RESOURCES(0x10103),
-    MODE_RESOURCES(0x10104), MODE_RESOURCES(0x10105), MODE_RESOURCES(0x10106), MODE_RESOURCES(0x10107),
-    MODE_RESOURCES(0x10108), MODE_RESOURCES(0x1012a), MODE_RESOURCES(0x1012c), MODE_RESOURCES(0x1012d),
-    MODE_RESOURCES(0x1012e), MODE_RESOURCES(0x1012f), MODE_RESOURCES(0x10131), MODE_RESOURCES(0x10130)};
-
-#undef MODE_RESOURCES
+extern const MatchResourceSpec D_003E65D0[16][5];
 
 LoaderMode D_003B7B10[16] = {
     {D_003E65D0[0], 5},  {D_003E65D0[1], 5},  {D_003E65D0[2], 5},  {D_003E65D0[3], 5},
