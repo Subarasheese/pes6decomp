@@ -1,12 +1,12 @@
 #ifndef PES6_MENU_WIDGET_PAGES_H
 #define PES6_MENU_WIDGET_PAGES_H
 
-#include "pes6/widget_geometry.h"
+#include "pes6/menu_texture_region.h"
 
 typedef struct {
     u8 type;
     u8 reserved01[0x0f];
-    f32 x, y, width, height;
+    TextureBounds bounds;
     WidgetGeometry *widget;
 } MenuWidgetPage;
 

@@ -4,7 +4,7 @@
 
 #include "types.h"
 #include "pes6/https/time_callbacks.h"
-#include "pes6/https/ssleay_091b_types.h"
+#include "pes6/https/rcom_digest.h"
 
 typedef struct ssl_st SSL;
 typedef struct ssl_ctx_st SSL_CTX;
@@ -32,15 +32,39 @@ typedef struct ssl_session_st {
 } SSL_SESSION;
 
 typedef struct {
+    u8 reserved00[4];
+    s32 clearText;
+    u8 reserved08[0x30 - 8];
+    u8 *readBuffer, *writeBuffer;
+    u8 reserved38[0x48 - 0x38];
+    s32 readLength;
+    u8 reserved4c[8];
+    u8 *readData;
+    u8 reserved58[0x130 - 0x58];
+} PalSSL2State;
+
+typedef struct {
     u8 reserved00[0x44];
     u8 serverRandom[32], clientRandom[32];
-    u8 reserved84[0x160 - 0x84];
+    u8 reserved84[0x94 - 0x84];
+    u8 *readBuffer;
+    u8 reserved98[0xa4 - 0x98];
+    s32 writeLeft, writeOffset;
+    char *writeBuffer;
+    u8 reservedb0[0xc8 - 0xb0];
+    void *recordAllocation;
+    u8 reservedcc[0xe8 - 0xcc];
+    s32 pendingTotal, pendingType, pendingReturn;
+    const char *pendingBuffer;
+    RcomEvpDigest *finishDigest1, *finishDigest2;
+    u8 reserved100[0x160 - 0x100];
     DH *temporaryDH;
     u8 reserved164[0x17c - 0x164];
     STACK *caNames;
     u8 reserved180[4];
     s32 keyBlockLength;
     u8 *keyBlock;
+    u8 reserved18c[0x198 - 0x18c];
 } PalSSL3State;
 
 typedef struct Cert Cert;
@@ -49,12 +73,13 @@ struct ssl_st {
     u8 reserved04[4];
     SSL_METHOD *method;
     BIO *rbio, *wbio, *bbio;
-    u8 reserved18[0x3c - 0x18];
+    s32 rwstate;
+    u8 reserved1c[0x3c - 0x1c];
     void *initBuffer;
     u8 reserved40[8];
     u8 *packet;
     u32 packetLength;
-    SSL2_CTX *s2;
+    PalSSL2State *s2;
     PalSSL3State *s3;
     int readAhead, hit;
     STACK *cipherList, *cipherListById;

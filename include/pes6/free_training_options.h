@@ -1,12 +1,7 @@
 #ifndef PES6_FREE_TRAINING_OPTIONS_H
 #define PES6_FREE_TRAINING_OPTIONS_H
 
-#include "types.h"
-
-typedef struct {
-    u8 reserved00[0x10];
-    s16 phase;
-} TrainingSelectionTransition;
+#include "pes6/training_selection_transition.h"
 
 typedef struct {
     u8 reserved00[0x2c];
@@ -28,9 +23,5 @@ typedef struct {
 } FreeTrainingOptions;
 
 extern FreeTrainingOptions *D_003AE9D0;
-extern void func_00C99AD0(TrainingSelectionTransition *transition, s32 choice);
-
-extern void func_00C99A90(TrainingSelectionTransition *transition);
-extern void func_0026B580(void *owner, s32 menu, s32 choice);
 
 #endif

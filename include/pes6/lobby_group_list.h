@@ -49,6 +49,11 @@ extern s32 func_002DB940(void *list), func_002DB4D0(void *list, s32 current, s32
 extern s32 func_002DB400(void *list, s32 current, u8 up, u8 down);
 extern void func_002DBC20(void *list, s32 row, s32 mode);
 
+static inline s32 clampGroupValue(s32 value, s32 lower, s32 upper)
+{
+    return value > upper ? upper : (value < lower ? lower : value);
+}
+
 static inline LobbyGroupList *makeLobbyGroupList(LobbyGroupListLimits *limits, s32 alternate, s32 filter)
 {
     LobbyGroupList *page = func_0099C7F0(sizeof(*page));

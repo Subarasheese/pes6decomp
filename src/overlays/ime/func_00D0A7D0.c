@@ -13,9 +13,6 @@ s32 func_00D0A7D0(ImeContext *context, s32 slot) {
     if (i < 0 || i >= IME_ENTRY_COUNT)
         return 0;
     func_00D13860(context->entries[i]);
-    if (context) {
-        context->entriesDirty = 1;
-        context->dirty = 1;
-    }
+    markImeEntriesDirty(context);
     return 1;
 }

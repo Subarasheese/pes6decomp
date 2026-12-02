@@ -63,11 +63,11 @@ extern void func_00BCA1B0(SSL *ssl);
 
 s32 func_00BCA0D8(SSL *ssl)
 {
-    SSL2_CTX *state = func_00BC0A38(sizeof(*state));
+    PalSSL2State *state = func_00BC0A38(sizeof(*state));
     if (state) {
         func_001C48E8(state, 0, sizeof(*state));
-        state->rbuf = 0;
-        state->wbuf = 0;
+        state->readBuffer = 0;
+        state->writeBuffer = 0;
         ssl->s2 = state;
         func_00BCA1B0(ssl);
         return 1;

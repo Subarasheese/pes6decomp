@@ -59,14 +59,14 @@
 #include "pes6/https/ssl_lifetime.h"
 extern void *memset(void *, int, u32);
 void func_00BCA1B0(SSL *ssl) {
-    SSL2_CTX *state = ssl->s2;
-    u8 *readBuffer = state->rbuf, *writeBuffer = state->wbuf;
+    PalSSL2State *state = ssl->s2;
+    u8 *readBuffer = state->readBuffer, *writeBuffer = state->writeBuffer;
     memset(state, 0, sizeof(*state));
-    state->wbuf = writeBuffer;
-    state->rbuf = readBuffer;
-    state->clear_text = 1;
+    state->writeBuffer = writeBuffer;
+    state->readBuffer = readBuffer;
+    state->clearText = 1;
     ssl->packet = readBuffer;
     ssl->version = 2;
     ssl->packetLength = 0;
-    ssl->s2->wlength = 0;
+    ssl->s2->readLength = 0;
 }

@@ -9,10 +9,10 @@ s32 func_002F1540(MenuWidgetPage *page, s32 icon)
     if (page->type != 2)
         return 0;
     if (func_001B98D0(page->widget, icon)) {
-        page->x = 0.0f;
-        page->y = 0.0f;
-        page->width = (f32)func_001B97B0();
-        page->height = (f32)func_001B97A0();
+        page->bounds.x = 0.0f;
+        page->bounds.y = 0.0f;
+        page->bounds.width = (f32)func_001B97B0();
+        page->bounds.height = (f32)func_001B97A0();
         return 1;
     }
     return 0;

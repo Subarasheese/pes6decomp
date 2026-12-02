@@ -35,6 +35,16 @@ extern s32 func_00842950(s64 active);
 
 extern s32 func_00D13920(ImeEntry *entry);
 
+extern s32 func_00D08560(void *table);
+extern s32 func_00D085F0(void *table), func_00D08760(void *table);
+
+static inline void markImeEntriesDirty(ImeContext *context) {
+    if (context) {
+        context->entriesDirty = 1;
+        context->dirty = 1;
+    }
+}
+
 static inline s32 findImeEntry(ImeContext *context, s32 slot) {
     s32 i, found = IME_ENTRY_COUNT;
     if (!context)
