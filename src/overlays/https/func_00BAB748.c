@@ -1,5 +1,5 @@
 /* compiler: ee-gcc-2.9-as210-G0 */
-#include "pes6/rcom_certificate.h"
+#include "pes6/https/certificate_entry.h"
 extern void func_00BABAF0(void);
 extern s32 func_00BABB08(s32 slot, s32 enabled);
 extern s32 func_00BABB38(s32 slot, RcomApiFunction function);
@@ -28,7 +28,6 @@ extern s32 func_00B9FA40(X509_NAME *name, u8 **out);
 extern void func_00BAB5C0(void);
 extern s32 func_00BDF7C8(X509_NAME *name);
 extern X509_NAME_ENTRY * func_00BDF8E0(X509_NAME *name, s32 index);
-extern void func_00BAB640(void);
 extern s32 func_00BDD660(X509_STORE_CTX *ctx, s32 type, X509_NAME *name, X509_OBJECT *out);
 extern s32 func_00BAB3E8(SSL *ssl, RcomCertificateChain *chain, RcomChainCallback callback);
 extern s32 func_00BAB418(SSL *ssl, RcomCertificateChain *chain, X509_STORE *store, RcomVerifyCallback verify, void *argument, s64 *error);
@@ -88,7 +87,7 @@ s32 func_00BAB748(void) {
     func_00BABB38(0x17, func_00BAB5C0);
     func_00BABB38(0x18, (RcomApiFunction)func_00BDF7C8);
     func_00BABB38(0x19, (RcomApiFunction)func_00BDF8E0);
-    func_00BABB38(0x1a, func_00BAB640);
+    func_00BABB38(0x1a, (RcomApiFunction)func_00BAB640);
     func_00BABB38(0x1b, (RcomApiFunction)func_00BDD660);
     func_00BABB38(0x1d, (RcomApiFunction)func_00BAB3E8);
     func_00BABB38(0x1e, (RcomApiFunction)func_00BAB418);

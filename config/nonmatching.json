@@ -29109,22 +29109,6 @@
   },
   {
    "image": "league_common",
-   "address": "0095CF80",
-   "symbol": "func_0095CF80",
-   "original_sha256": "ebb6562e71d8ac954a63e8092d133207590d1b15184f6cb1b627e8ae4de19c97",
-   "source": "nonmatching/league_common/func_0095CF80.c",
-   "compiler": "ee-gcc-2.9",
-   "source_sha256": "cf70dbf323cfe5529f1bc2b7f6df6a98929971debb9d383266f35a6c87612eac",
-   "minimum_similarity": 0,
-   "confidence": "low",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Instruction similarity is below 50%; this is a low-confidence research draft."
-   ]
-  },
-  {
-   "image": "league_common",
    "address": "0095DF20",
    "symbol": "func_0095DF20",
    "original_sha256": "76a1a76939213cd75eac87975f82dff29825277d9d2d98ac5373757bb1abbdb4",

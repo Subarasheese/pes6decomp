@@ -1,20 +1,16 @@
 /* compiler: ee-gcc-2.96-G0 */
-#include "types.h"
+#include "pes6/https/cipher_blocks.h"
 
-extern s32 func_00BE4900(s32, s32, s32, s32, s32, s32, s32, s32);
-extern s32 func_00BE6610(void *);
-extern s32 func_00BE6648(s32);
+extern s32 func_00BE6610(void *context), func_00BE6648(void *random);
 
-s32 func_00BF3248(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
-    s32 var_v0;
-
-    var_v0 = func_00BE6610((void *)arg0);
-    if (var_v0 == 0) {
-        var_v0 = func_00BE6648(arg6);
-        if (var_v0 == 0) {
-            return func_00BE4900(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7);
-        }
-        return var_v0;
+s32 func_00BF3248(TransformWrapper *context, u8 *output, u32 *written, u32 capacity,
+                  const u8 *input, u32 size, void *random, void *options) {
+    s32 status = func_00BE6610(context);
+    if (status == 0) {
+        status = func_00BE6648(random);
+        if (status)
+            return status;
+        return func_00BE4900(context, output, written, capacity, input, size, random, options);
     }
-    return var_v0;
+    return status;
 }

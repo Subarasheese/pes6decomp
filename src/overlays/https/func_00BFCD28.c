@@ -1,8 +1,6 @@
 /* compiler: ee-gcc-2.96-G0 */
-#include "types.h"
+#include "pes6/https/cipher_blocks.h"
 
-extern s32 func_00BFCC90(s32, s32, s32, s32);
-
-void func_00BFCD28(s32 arg0, s32 arg1, s32 arg2) {
-    func_00BFCC90(arg0, arg1, arg1, arg2);
+void func_00BFCD28(TransformWrapper *context, u8 *buffer, u32 blocks) {
+    func_00BFCC90(context, buffer, buffer, blocks);
 }

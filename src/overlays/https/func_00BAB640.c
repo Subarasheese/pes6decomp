@@ -1,21 +1,37 @@
 /* compiler: ee-gcc-2.96-nsa-G0 */
-#include "pes6/m2c.h"
+#include "pes6/https/certificate_entry.h"
 
-s32 func_00BAB640(void *arg0, void *arg1, void *arg2) {
-    s32 var_a3;
+typedef struct {
+    u8 reserved00[0x0c];
+    s32 length;
+    const u8 *data;
+} RcomAsn1Object;
 
-    var_a3 = 0;
-    if (arg1 != NULL) {
-        var_a3 = 1;
-        M2C_FIELD(arg1, s32 *, 0) = 6;
-        M2C_FIELD(arg1, s32 *, 0x10) = (s32)M2C_FIELD(M2C_FIELD(arg0, void **, 4), s32 *, 0x10);
-        M2C_FIELD(arg1, s64 *, 8) = (s64)M2C_FIELD(M2C_FIELD(arg0, void **, 4), s32 *, 0xC);
+typedef struct {
+    u32 length;
+    s32 type;
+    const u8 *data;
+} RcomAsn1String;
+
+struct X509_name_entry_st {
+    u8 reserved00[4];
+    RcomAsn1Object *object;
+    RcomAsn1String *value;
+};
+
+s32 func_00BAB640(X509_NAME_ENTRY *entry, RcomEntryField *object, RcomEntryField *value) {
+    s32 found = 0;
+    if (object) {
+        found = 1;
+        object->type = 6;
+        object->data = entry->object->data;
+        object->length = entry->object->length;
     }
-    if (arg2 != NULL) {
-        var_a3 = 1;
-        M2C_FIELD(arg2, s32 *, 0) = (s32)M2C_FIELD(M2C_FIELD(arg0, void **, 8), s32 *, 4);
-        M2C_FIELD(arg2, s32 *, 0x10) = (s32)M2C_FIELD(M2C_FIELD(arg0, void **, 8), s32 *, 8);
-        M2C_FIELD(arg2, s64 *, 8) = (s64)M2C_FIELD(M2C_FIELD(arg0, void **, 8), u32 *, 0);
+    if (value) {
+        found = 1;
+        value->type = entry->value->type;
+        value->data = entry->value->data;
+        value->length = entry->value->length;
     }
-    return var_a3;
+    return found;
 }
