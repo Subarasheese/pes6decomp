@@ -1,13 +1,12 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "types.h"
+#include "pes6/free_training_options.h"
 
-extern s8 *D_003AE9D0[];
-extern void func_00C99A40(s32);
-extern void func_00C99AD0(void *, s32);
+extern void func_00C99A40(s32 item);
 
-s32 func_008F6930(s32 arg0, s32 arg1, s32 arg2) {
-    func_00C99AD0(((void **)(D_003AE9D0[0]))[0x3B], arg2);
-    func_00C99A40(arg0);
-    ((s16 *)(((s8 **)(D_003AE9D0[0]))[0x3B]))[8] = 1;
+s32 func_008F6930(s32 item, s32 unused, s32 choice)
+{
+    func_00C99AD0(D_003AE9D0[0]->transition, choice);
+    func_00C99A40(item);
+    D_003AE9D0[0]->transition->phase = 1;
     return 2;
 }

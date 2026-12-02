@@ -22,7 +22,8 @@ typedef struct {
     void *rows[32];
     s8 *labels[32];
     void *markers[32];
-    u8 reserved1E0[0x568 - 0x1e0];
+    u8 reserved1E0[0x560 - 0x1e0];
+    void *detail, *detailText;
     void *panel;
     void *scrollbar;
     LeagueRowPosition positions[32];
@@ -42,6 +43,11 @@ typedef struct {
 u32 func_009A8D80(void);
 void func_009B11D0(u8 tab, u8 row);
 s32 func_009B1450(s32 scale, s16 current, s32 step);
+void func_009A88F0(u8 tab, u16 *teamId, u8 *slot, u8 *index);
+void func_009B1670(u8 tab, u8 row);
+void func_009B1810(u8 tab, u8 row);
+void func_009B1CC0(u8 tab);
+void func_009B1EC0(void);
 void func_009B1E80(s32 tab, s32 row);
 
 #endif

@@ -2,7 +2,7 @@
 #pragma inline_depth(16)
 #include "pes6/lobby_member_display.h"
 
-extern void func_0099AD10(s32 mode, char *first, char *second, s32 firstCode, s32 secondCode);
+#include "pes6/lobby_calendar.h"
 extern void func_001DF4F0(void *label, s32 enabled), func_001D7D80(void *widget, s16 frame),
     func_0081DF10(void *label, s32 visible);
 extern char *func_0081D630(s32 group, s32 value);

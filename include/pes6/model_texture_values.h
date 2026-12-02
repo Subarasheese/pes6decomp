@@ -10,7 +10,8 @@ typedef struct {
 } TextureValueTable;
 
 typedef struct {
-    u8 reserved00[0x10];
+    u8 reserved00[0xc];
+    u8 *flags;
     s32 *values;
     s32 *alternate;
     u8 reserved18[4];
@@ -60,6 +61,7 @@ typedef struct {
 
 typedef void AssignTextureValue(TextureValueTable *table, TextureValueOwner *owner, s32 id, s32 value);
 
+extern void func_00143300(TextureValueTable *table, TextureValueOwner *owner, s32 id, u8 value);
 extern AssignTextureValue func_00143180, func_001431D0, func_00143220;
 extern void func_0017DF80(AssignTextureValue *assign, ModelValues *model, s32 id, s32 value);
 

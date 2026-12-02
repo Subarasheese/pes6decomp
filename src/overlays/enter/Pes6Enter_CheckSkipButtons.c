@@ -3,7 +3,7 @@
 
 extern s32 func_00154490(s32 pad, s32 button);
 
-s32 func_009087F0(void)
+s32 Pes6Enter_CheckSkipButtons(void)
 {
     s32 assigned = 0;
     s32 i = 0;
