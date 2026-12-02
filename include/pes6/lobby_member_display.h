@@ -3,9 +3,9 @@
 
 #include "pes6/lobby_member_list.h"
 
-extern s32 func_0081D7E0(void *widget, s64 visible);
+extern s32 func_0081D7E0(void *widget, s8 visible);
 
-static inline void showMemberRow(LobbyMemberRow *row, s32 visible)
+static inline void showMemberRow(LobbyMemberRow *row, s8 visible)
 {
     if (row) {
         func_0081D7E0(row->widget, visible);
@@ -70,6 +70,34 @@ static inline void positionMemberCursor(LobbyMemberCursor *cursor, s32 selected,
         u8 row = (s8)(selected - first + 1);
         moveMemberCursor(cursor, row);
     }
+}
+
+extern u16 D_003E7BC8[2];
+
+static inline void getMemberBadgeBounds(LobbyMemberRow *row)
+{
+    s32 i;
+    if (row)
+        for (i = 0; i < 2; i++)
+            func_001D7A20(row->badgesWidget, &row->badgeBounds[i], D_003E7BC8[i]);
+}
+
+extern void func_001B9A50(void *panel, s32 visible), func_002DB580(void *list, s32 visible);
+
+static inline void showMemberWidgets(void *panel, void *list, LobbyMemberRow *rows, s32 count,
+                                     LobbyMemberCursor *cursor, s32 visible)
+{
+    s32 i;
+    if (panel)
+        func_001B9A50(panel, (u8)visible);
+    if (list)
+        func_002DB580(list, (u8)visible);
+    if (rows)
+        for (i = 0; i < count; i++) {
+            showMemberRow(&rows[i], (s8)visible);
+        }
+    if (cursor)
+        showMemberCursor(cursor, (u8)visible);
 }
 
 #endif

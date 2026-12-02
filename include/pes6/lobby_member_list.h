@@ -6,8 +6,13 @@
 typedef CompetitionTeamCursorBounds LobbyMemberBounds;
 
 typedef struct {
+    u8 reserved[12];
+    void *handle;
+} LobbyBoundLabel;
+
+typedef struct {
     void *widget, *labels[7], *commonWidget, *commonLabels[4];
-    s32 value34;
+    CompetitionResultColor baseRatingColor;
     void *statusWidget, *nameWidget, *nameLabel, *markerWidget, *badgesWidget, *badgesLabel;
     LobbyMemberBounds badgeBounds[2];
     void *badges[2], *iconA, *iconB;
@@ -45,6 +50,18 @@ enum {
     MEMBER_REFRESH_LIST = 24,
     MEMBER_MESSAGE = 32
 };
+
+extern s32 D_009FEDF0[7], D_009FEE10[4];
+extern s32 func_0093D6B0(u16 index), func_0093D6E0(void), func_0093D710(void), func_0093D740(void);
+extern void func_009A85D0(void *panel, void *list, LobbyMemberRow *rows, s32 count,
+                          LobbyMemberCursor *cursor, s32 visible),
+    func_009A8740(LobbyMemberCursor *cursor, s32 selected, s32 first),
+    func_009A8D00(LobbyMemberRow *row, LobbyMemberBounds *position),
+    func_009A8E10(LobbyMemberRow *row, s32 visible);
+extern void func_009A8810(LobbyMemberRow *row, s32 current, s32 id, char *name, s32 one, s32 two,
+                          s32 firstGroup, s32 firstValue, s32 secondGroup, s32 secondValue,
+                          s32 role, s8 status, s32 rating, s32 limit, s32 compare, s32 firstBadge,
+                          s32 secondBadge, s8 showIcon, s32 restricted, s32 style, s16 index);
 
 extern s32 SD_call(s32 sound), func_0098CAD0(void), func_0098CAE0(void), func_00968AF0(void);
 extern u16 func_00960270(void);
