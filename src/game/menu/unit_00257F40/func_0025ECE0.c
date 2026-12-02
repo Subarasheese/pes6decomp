@@ -1,3 +1,7 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "types.h"
-extern u8 D_0058D208[]; s32 func_0025ECE0(s32 i) { return *(s32 *)(D_0058D208 + i * 24); }
+#include "pes6/edit_pixels.h"
+
+u8 *func_0025ECE0(s32 layer)
+{
+    return D_0058D204[layer].pixels;
+}

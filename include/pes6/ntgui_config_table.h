@@ -33,6 +33,9 @@ extern char *func_00153CB8(NtguiConfigTable *table, const char *key);
 extern s32 func_00153D20(NtguiConfigTable *table, const char *key);
 extern u32 func_00153ED8(const char *key);
 extern s32 func_00153F48(const char *first, const char *second);
+extern s32 func_00153F78(const char *key, const char *value);
+extern void func_00153FD0(const char *key, s32 number);
+extern s32 func_001540B0(const char *key);
 extern char *func_00154018(const char *key);
 extern char *func_001B02B0(char *destination, const char *source);
 

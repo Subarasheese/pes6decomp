@@ -1,26 +1,18 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/edit_pixels.h"
 
-M2C_UNK Pes6Heap_Free(s32);                         /* extern */
-M2C_UNK func_001C48E8(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_0025E130(M2C_UNK, M2C_UNK);            /* extern */
-extern char D_0058CF80[];
+#include "pes6/heap.h"
 
-void func_0025A0B0(void) {
-    s32 temp_a0;
-    s32 var_s1;
-    u8 *var_s0;
+extern void *func_001C48E8(void *dest, s32 value, u32 bytes);
+extern void func_0025E130(s32 command, u32 value);
 
-    var_s1 = 0;
-    var_s0 = ((void *)D_0058CF80);
-    do {
-        temp_a0 = M2C_FIELD(var_s0, s32 *, 0x28);
-        if (temp_a0 != 0) {
-            Pes6Heap_Free(temp_a0);
-        }
-        var_s1 += 1;
-        var_s0 += 4;
-    } while (var_s1 < 2);
-    func_001C48E8(((void *)D_0058CF80), 0, 0x38);
+void func_0025A0B0(void)
+{
+    s32 i;
+    for (i = 0; i < 2; ++i) {
+        if (D_0058CF80[0].rows[i])
+            Pes6Heap_Free(D_0058CF80[0].rows[i]);
+    }
+    func_001C48E8(D_0058CF80, 0, sizeof(EditMask));
     func_0025E130(5, 0);
 }
