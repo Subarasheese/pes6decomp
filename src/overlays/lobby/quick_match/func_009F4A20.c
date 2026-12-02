@@ -1,11 +1,8 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/lobby_allocation.h"
+#include "pes6/lobby_quick_session.h"
 
-
-M2C_UNK func_0099C7C0();                            /* extern */
-
-void func_009F4A20(s32 arg0) {
-    if (arg0 != 0) {
-        func_0099C7C0();
-    }
+void func_009F4A20(s32 workspace) {
+    if (workspace)
+        func_0099C7C0((void *)workspace);
 }

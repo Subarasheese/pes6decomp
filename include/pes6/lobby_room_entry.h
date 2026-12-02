@@ -17,6 +17,11 @@ typedef struct {
 } LobbyRoomEntry;
 
 extern LobbyRoomEntry *D_00A7DC10[];
+extern s32 func_009B8F00(LobbyRoomEntry *entry), func_009B8E80(LobbyRoomEntry *entry),
+    func_009B8E30(LobbyRoomEntry *entry);
+extern s32 func_009B8A40(LobbyRoomEntry *entry), func_009B8BE0(LobbyRoomEntry *entry, s32 current, s32 count,
+                                                               s32 direction);
+extern s32 func_0081DF10(void *label, s64 visible);
 extern s32 func_009B83E0(const char *password), func_009B8490(const char *name);
 extern const char *func_009B8570(void), *func_009B8590(void);
 extern s32 func_009B98C0(const char *password), func_009B98E0(const char *name);

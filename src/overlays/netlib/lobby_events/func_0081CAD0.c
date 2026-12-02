@@ -1,13 +1,13 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "pes6/m2c.h"
+#include "types.h"
 
 
-extern char D_008A3D18[];
-extern char D_008A3D20[];
+extern s32 D_008A3D18[];
+extern s8 D_008A3D20[];
 
-s8 func_0081CAD0(void) {
-    if ((*(s32 *)D_008A3D18) == 0) {
+s32 func_0081CAD0(void) {
+    if (D_008A3D18[0] == 0) {
         return 0;
     }
-    return (*(s8 *)D_008A3D20);
+    return D_008A3D20[0];
 }

@@ -42114,22 +42114,6 @@
   },
   {
    "image": "lobby",
-   "address": "009B8BE0",
-   "symbol": "func_009B8BE0",
-   "original_sha256": "b0e4d42e828d331c8bc08ab8c44e61739f884e7fc8ddf4f4caecbdc02408beb2",
-   "source": "nonmatching/lobby/func_009B8BE0.c",
-   "compiler": "ee-gcc-2.9",
-   "source_sha256": "122d7141b447b46aa829c32b62f618045955bd8676159b7294ec6738a1ff5fe4",
-   "minimum_similarity": 0,
-   "confidence": "low",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Instruction similarity is below 50%; this is a low-confidence research draft."
-   ]
-  },
-  {
-   "image": "lobby",
    "address": "009B93F0",
    "symbol": "func_009B93F0",
    "original_sha256": "d6f92a6c8c0cfd3c12f1e9c69447b25e9636f5298e8a5bc10ef0fe4cfebc10de",
