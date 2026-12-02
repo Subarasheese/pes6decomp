@@ -66,7 +66,8 @@ typedef struct Pes6MatchPlayer {
     u16 headingTo[23];  /* 0x128, indexed by match object id */
     u8 pad156[2];
     u32 distanceSquaredTo[23]; /* 0x158 */
-    u8 pad1B4[0x20d - 0x1b4], field20D, pad20E[0x240 - 0x20e];
+    u8 pad1B4[0x1d4 - 0x1b4], field1D4, pad1D5[0x20d - 0x1d5];
+    u8 field20D, pad20E[0x240 - 0x20e];
 } Pes6MatchPlayer;
 
 typedef struct {

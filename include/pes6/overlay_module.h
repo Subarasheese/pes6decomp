@@ -9,8 +9,16 @@ typedef struct {
     s32 region;
 } Pes6ModuleEntry;
 
+/* The PAL MWo3 header precedes the initialized text and data. */
 typedef struct {
-    u8 reserved00[8];
+    u8 magic[4];
+    u32 id, base, textSize, dataSize, bssSize, bss, bssAlias;
+    char name[32];
+} Pes6OverlayHeader;
+
+typedef struct {
+    Pes6OverlayHeader *address;
+    u32 size;
     s32 moduleId;
     u8 state, reserved0d[3];
 } Pes6MemRegion;

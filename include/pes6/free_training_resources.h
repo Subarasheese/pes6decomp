@@ -16,13 +16,15 @@ typedef struct {
 
 typedef struct {
     TrainingWidgetResource *resource;
-    u8 reserved04[8];
+    void *firstMarker, *secondMarker;
 } TrainingResourceRow;
 
 typedef struct {
     u8 reserved00[0x30];
     s32 setting;
-    u8 reserved34[0x10];
+    u8 reserved34[9];
+    s8 opacity;
+    u8 reserved3e[6];
     u8 group[0x130 - 0x44];
     void *bank;
     TrainingResourceRow rows[23];

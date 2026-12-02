@@ -1,13 +1,5 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "types.h"
-
-typedef struct {
-    u8 reserved00[0x68];
-    s32 ids[32];
-    s32 values[32];
-} TrainingSelection;
-
-extern TrainingSelection *D_003E7E28;
+#include "pes6/training_selection_list.h"
 
 s32 func_00CE8AE0(s32 id) {
     s32 i;
