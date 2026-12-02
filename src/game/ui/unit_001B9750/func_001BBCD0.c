@@ -1,16 +1,14 @@
 /* compiler: mwcc-3.0.1b210 */
 #pragma inline_depth(16)
 #include "pes6/ui_pad_events.h"
+#include "pes6/widget_pulse.h"
 
 typedef struct {
     f32 x, y;
 } MenuVector2;
 
 extern void func_001DED30(MenuVector2 *vector), func_001BBC70(void),
-    Pes6Task_AddDraw(void (*draw)(void), s32 slot), func_001BA5B0(void),
-    func_001D6C40(s32 mode, s32 resource);
-
-extern s32 func_0020E300(void);
+    Pes6Task_AddDraw(void (*draw)(void), s32 slot), func_001BA5B0(void);
 
 void func_001BBCD0(void)
 {

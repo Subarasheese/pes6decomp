@@ -4,15 +4,36 @@
 #include "pes6/menu_texture_region.h"
 #include "pes6/menu_widget_anchor.h"
 
+struct Pes6TextureFile;
+struct UiTexture;
 struct MenuSprite {
-    u8 reserved00[12];
-    void *texture;
+    u8 reserved00[4];
+    s32 id;
+    struct Pes6TextureFile *file;
+    struct UiTexture *texture;
     u8 reserved10[4];
     u16 width, height;
     u8 reserved18[4];
     TextureCoordinate coordinates[4];
     TexturePoint points[4];
+    MenuSprite *previous, *next;
 };
+
+typedef char check_menu_sprite_size[sizeof(MenuSprite) == 0x64 ? 1 : -1];
+
+enum { MENU_SPRITE_FIRST_ID = 26500, MENU_SPRITE_LIMIT = 27000 };
+
+typedef struct {
+    MenuSprite *head, *tail;
+    s32 nextId;
+    u8 flags[MENU_SPRITE_LIMIT - MENU_SPRITE_FIRST_ID];
+} MenuSpritePool;
+
+typedef char check_menu_sprite_pool_size[sizeof(MenuSpritePool) == 0x200 ? 1 : -1];
+extern MenuSpritePool D_0052ABF0[];
+extern void func_001DBB70(s32 adjustment);
+extern MenuSprite *func_001DBB80(s32 font, u16 width, u16 height, const char *text, s32 heap);
+extern MenuSprite *func_001DBD70(s32 font, u16 width, u16 height, const char *text);
 
 struct List;
 struct Node;

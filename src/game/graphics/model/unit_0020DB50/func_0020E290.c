@@ -1,8 +1,5 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
-
-extern f32 D_003E99EC;
-extern s32 D_003E99F0;
+#include "pes6/widget_pulse.h"
 
 s32 func_0020E290(void) {
     D_003E99EC = D_003E99EC + 1.0f;

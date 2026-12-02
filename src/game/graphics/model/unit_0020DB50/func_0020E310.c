@@ -1,7 +1,6 @@
 /* compiler: mwcc-3.0.1b198-O3 */
-#include "pes6/widget_color.h"
+#include "pes6/widget_pulse.h"
 
-extern const WidgetColor D_003D4290[];
 s32 func_0020E310(s32 index, WidgetColor *color) {
     if (!color)
         return -1;

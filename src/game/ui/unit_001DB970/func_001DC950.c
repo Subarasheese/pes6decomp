@@ -1,7 +1,8 @@
-/* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
-s32 func_001E6D00(s32);                             /* extern */
+/* compiler: mwcc-3.0.1b151 */
+#include "pes6/menu_sprite_texture.h"
+#include "pes6/ui_texture.h"
 
-void func_001DC950(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0xC) = func_001E6D00(M2C_FIELD(arg0, s32 *, 8));
+void func_001DC950(MenuSprite *sprite)
+{
+    sprite->texture = func_001E6D00(sprite->file);
 }

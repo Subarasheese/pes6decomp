@@ -1,0 +1,57 @@
+#ifndef PES6_MENU_FONT_SPRITE_H
+#define PES6_MENU_FONT_SPRITE_H
+
+#include "pes6/menu_sprite_texture.h"
+
+typedef struct {
+    u8 reserved00[2], cellWidth, cellHeight;
+    u8 reserved04[4];
+    const void *palette;
+    u16 paletteEntries;
+} MenuFontMetrics;
+
+typedef struct {
+    MenuFontMetrics *metrics;
+    u8 reserved04[12];
+} MenuFont;
+
+typedef struct {
+    u8 reserved00[4];
+    u16 compressedSize;
+    u8 width, reserved07, rowBytes, height;
+    u8 reserved0a[2];
+    const u8 *compressed;
+} GlyphBitmap;
+
+typedef struct GlyphRun {
+    u32 character;
+    GlyphBitmap *bitmap;
+    u16 x, y;
+    struct GlyphRun *next;
+} GlyphRun;
+
+typedef struct {
+    s32 font;
+    u16 widthLimit, heightLimit;
+    const char *text;
+    s32 heap;
+    u8 reserved10[4];
+    MenuFont *entry;
+    const char *cursor;
+    u16 penX, penY, width, height;
+    u8 lineCount, reserved25[3];
+    GlyphRun *first, *last;
+} TextSpriteWork;
+
+typedef char check_menu_font_entry_size[sizeof(MenuFont) == 0x10 ? 1 : -1];
+typedef char check_glyph_run_size[sizeof(GlyphRun) == 0x10 ? 1 : -1];
+typedef char check_text_sprite_work_size[sizeof(TextSpriteWork) == 0x30 ? 1 : -1];
+
+extern TextSpriteWork D_0052ABC0[];
+extern void *func_001C48E8(void *dest, s32 value, u32 size);
+extern s32 func_001DD3C0(s32 font);
+extern MenuFont *func_001DD520(s32 font);
+extern void func_001DC510(void), func_001DC950(MenuSprite *sprite);
+extern MenuSprite *func_001DBDD0(void);
+
+#endif
