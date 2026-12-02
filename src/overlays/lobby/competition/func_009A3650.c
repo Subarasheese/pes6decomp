@@ -7,7 +7,7 @@ extern s32 func_00832280(void), func_0082B6B0(void), func_002DB830(void *list);
 extern s32 func_00960BD0(s32 team), func_009606D0(s32 team), func_008193E0(s32 resource, s32 option);
 extern s32 func_0099DCD0(s32 resource, s32 a, s32 b, s32 c);
 extern s32 func_008187D0(void), func_0099D7F0(void);
-extern void SD_call(u32 sound), func_002DF640(void *cursor, f32 x, f32 y);
+extern void SD_call(u32 sound);
 
 static inline s32 competitionTeamConnectionAction(CompetitionTeamScreen *screen)
 {
@@ -18,18 +18,6 @@ static inline s32 competitionTeamConnectionAction(CompetitionTeamScreen *screen)
     if (func_0082B6B0() == 1)
         return 5;
     return 0;
-}
-
-static inline void moveCompetitionTeamCursor(CompetitionTeamScreen *screen, s32 index)
-{
-    if (screen && index >= 0 && index < 9) {
-        void *cursor = screen->cursor;
-        CompetitionTeamCursorBounds bounds = screen->cursorBounds;
-        if (cursor) {
-            bounds.y += bounds.height * index;
-            func_002DF640(cursor, bounds.x, bounds.y);
-        }
-    }
 }
 
 s32 func_009A3650(CompetitionTeamScreen *screen)

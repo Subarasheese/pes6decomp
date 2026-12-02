@@ -5,10 +5,6 @@
 extern s32 func_0081D7E0(void *label, s64 enabled), func_0099C760(void), func_0099C730(s32 message);
 extern s32 func_00961110(void), func_00960C70(void), func_00961050(void), func_00960F50(void),
     func_00960FD0(void), func_00960D80(void), func_009610D0(void);
-extern void func_009A3EB0(CompetitionTeamScreen *screen, s32 count),
-    func_009A48C0(CompetitionTeamScreen *screen);
-extern void func_009A4580(void **labels, s32 ranking, s32 points, s32 wins, s32 draws, s32 losses,
-                          s32 goalDifference, s32 value04);
 
 static inline CompetitionTeamScreen *allocateCompetitionTeamScreen(u32 player, s32 member, s32 *team,
                                                                    s32 *selected)

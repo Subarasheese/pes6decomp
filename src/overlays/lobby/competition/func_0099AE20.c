@@ -1,17 +1,16 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "types.h"
 
+extern s32 sprintf(char *text, const char *format, ...);
+const char D_00A02508[8] = "%d";
+const char D_00A02510[8] = "%+-d";
 
-M2C_UNK sprintf(s32, M2C_UNK *, s32);         /* extern */
-extern char D_00A02508[];
-extern char D_00A02510[];
-
-void func_0099AE20(s32 arg0, s32 arg1) {
-    if (arg1 != 0) {
-        if (arg0 == 0) {
-            sprintf(arg1, ((void *)D_00A02508), arg0);
-        } else {
-            sprintf(arg1, ((void *)D_00A02510), arg0);
-        }
+void func_0099AE20(s32 difference, char *text)
+{
+    if (text) {
+        if (difference == 0)
+            sprintf(text, D_00A02508, difference);
+        else
+            sprintf(text, D_00A02510, difference);
     }
 }

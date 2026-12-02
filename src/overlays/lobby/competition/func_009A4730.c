@@ -9,26 +9,26 @@ void func_009A4730(CompetitionTeamRow *rows, s32 count)
         return;
     for (i = 0; i < count; ++i) {
         CompetitionTeamRow *row = &rows[i];
-        row->enabled = 0;
-        row->value08 = 0;
-        row->value0c = 0;
-        row->value10 = 0;
-        if (row->firstLabel) {
-            func_0099A2F0(row->firstLabel);
-            row->firstLabel = 0;
+        row->widget = 0;
+        row->roundText = 0;
+        row->resultText = 0;
+        row->first.teamText = 0;
+        if (row->first.badge) {
+            func_0099A2F0(row->first.badge);
+            row->first.badge = 0;
         }
-        row->value18 = 0;
-        row->value1c = 0;
-        if (row->secondLabel) {
-            func_0099A2F0(row->secondLabel);
-            row->secondLabel = 0;
+        row->first.scoreText = 0;
+        row->second.teamText = 0;
+        if (row->second.badge) {
+            func_0099A2F0(row->second.badge);
+            row->second.badge = 0;
         }
-        row->value24 = 0;
-        row->value28 = 0;
+        row->second.scoreText = 0;
+        row->opponentText = 0;
         if (row->icon) {
             func_0099D280(row->icon);
             row->icon = 0;
         }
-        row->value30 = 0;
+        row->emptyWidget = 0;
     }
 }

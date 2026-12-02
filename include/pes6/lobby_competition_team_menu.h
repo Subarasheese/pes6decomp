@@ -11,6 +11,19 @@ typedef struct {
 
 extern void func_00D0C540(void), func_00D0C7B0(CompetitionButtonHint *hints, s32 count);
 extern s32 func_00961150(void), func_00831A70(void);
+extern void func_002DF640(void *cursor, f32 x, f32 y);
+
+static inline void moveCompetitionTeamCursor(CompetitionTeamScreen *screen, s32 index)
+{
+    if (screen && index >= 0 && index < 9) {
+        void *cursor = screen->cursor;
+        CompetitionTeamCursorBounds bounds = screen->cursorBounds;
+        if (cursor) {
+            bounds.y += bounds.height * index;
+            func_002DF640(cursor, bounds.x, bounds.y);
+        }
+    }
+}
 
 static inline void showCompetitionTeamHints(CompetitionTeamScreen *screen, CompetitionButtonHint *hints)
 {
