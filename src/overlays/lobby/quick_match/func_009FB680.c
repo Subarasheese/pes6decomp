@@ -1,15 +1,13 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/lobby_quick_match_buffers.h"
 
+extern void *D_00A89C00[], *D_00A89C08[];
+extern u32 D_00A89C04[], D_00A89C0C[];
 
-extern char D_00A89C00[];
-extern char D_00A89C04[];
-extern char D_00A89C08[];
-extern char D_00A89C0C[];
-
-void func_009FB680(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    (*(s32 *)D_00A89C00) = arg0;
-    (*(s32 *)D_00A89C04) = arg1;
-    (*(s32 *)D_00A89C08) = arg2;
-    (*(s32 *)D_00A89C0C) = arg3;
+void func_009FB680(void *first, u32 firstSize, void *second, u32 secondSize)
+{
+    D_00A89C00[0] = first;
+    D_00A89C04[0] = firstSize;
+    D_00A89C08[0] = second;
+    D_00A89C0C[0] = secondSize;
 }
