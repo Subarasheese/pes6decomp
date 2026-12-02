@@ -57,21 +57,11 @@
  * copied and put under another distribution licence
  * [including the GNU Public Licence.]
  */
-#include "pes6/https/ssleay_091b_types.h"
+#include "pes6/https/montgomery_state.h"
 
-extern void *func_00BC0A38(size_t __size);
-typedef struct bn_mont_ctx_st {
-    int use_word;
-    int ri;
-    BIGNUM RR;
-    BIGNUM N;
-    BIGNUM Ni;
-    unsigned long n0;
-    int flags;
-} BN_MONT_CTX;
-extern void func_00BA5648(BN_MONT_CTX *ctx);
+extern void *func_00BC0A38(size_t size);
 
-BN_MONT_CTX *func_00BA5600() {
+BN_MONT_CTX *func_00BA5600(void) {
     BN_MONT_CTX *ret;
     if ((ret = (BN_MONT_CTX *)func_00BC0A38(sizeof(BN_MONT_CTX))) == 0)
         return (void *)0;

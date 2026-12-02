@@ -1,14 +1,14 @@
 /* compiler: ee-gcc-2.9-Os-G0 */
-#include "pes6/m2c.h"
+#include "pes6/https/montgomery_state.h"
 
-M2C_UNK func_00BA4338(s32);
-M2C_UNK func_00BC0A88(void *);
+extern void func_00BA4338(BIGNUM *number);
+extern void func_00BC0A88(void *allocation);
 
-void func_00BA5690(void *arg0) {
-    func_00BA4338(arg0 + 0xC);
-    func_00BA4338(arg0 + 0x20);
-    func_00BA4338(arg0 + 0x34);
-    if (M2C_FIELD(arg0, s32 *, 0x50) & 1) {
-        func_00BC0A88(arg0);
-    }
+void func_00BA5690(BN_MONT_CTX *ctx)
+{
+    func_00BA4338(&ctx->RR);
+    func_00BA4338(&ctx->N);
+    func_00BA4338(&ctx->Ni);
+    if (ctx->flags & 1)
+        func_00BC0A88(ctx);
 }

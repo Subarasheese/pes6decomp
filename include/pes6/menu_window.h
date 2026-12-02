@@ -21,7 +21,7 @@ struct MenuWindow {
     WindowBounds bounds;
     f32 z;
     UiRenderSlot *callbackSlot;
-    u8 reserved20[8];
+    s32 drawCount, subtreeDrawCount;
     MenuWindow *parent, *firstChild, *lastChild, *previous, *next;
     s32 (*update)(MenuWindow *child, const WindowUpdate *update);
     WindowCallback draw, destroy;

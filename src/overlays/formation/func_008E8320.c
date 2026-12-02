@@ -1,11 +1,9 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "types.h"
+#include "pes6/formation_page_controller.h"
 
-extern void func_008E9150(void *);
-extern void func_008E91B0(void *);
-
-void func_008E8320(s8 *arg0) {
-    func_008E91B0(arg0 + 4);
-    *arg0 = 0;
-    func_008E9150(arg0 + 4);
+void func_008E8320(FormationPageController *controller)
+{
+    func_008E91B0(&controller->page);
+    controller->active = 0;
+    func_008E9150(&controller->page);
 }

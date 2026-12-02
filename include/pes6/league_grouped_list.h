@@ -4,7 +4,7 @@
 #include "pes6/league_row_position.h"
 
 typedef struct {
-    u8 reserved00[2];
+    u8 kind, division;
     u8 tabCount;
     u8 counts[72];
     u8 tab;
@@ -15,10 +15,15 @@ typedef struct {
 typedef struct {
     void *resource;
     s8 *layers[3];
-    u8 reserved10[4];
-    s32 listHandle;
+    void *window;
+    union { s32 listHandle; void *teamBadge; };
     void *decoration;
-    u8 reserved1C[0x60 - 0x1c];
+    void *rankText;
+    u8 reserved20[0xc];
+    void *roundTitle, *teamName;
+    void *captions[5];
+    u8 reserved48[0x5c - 0x48];
+    void *rowLayer;
     void *rows[32];
     s8 *labels[32];
     void *markers[32];

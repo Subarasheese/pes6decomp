@@ -31,6 +31,10 @@ union GsWidget {
         s32 page;
     } selection;
     struct {
+        u8 reserved[0x5dc];
+        u32 registerValue;
+    } drawState;
+    struct {
         u8 reserved[0x910];
         GsCommand *packet[2];
     } buffers;

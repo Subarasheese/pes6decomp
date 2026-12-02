@@ -1,8 +1,8 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/formation_menu.h"
+#include "pes6/formation_page_controller.h"
 extern const char *func_001F08B0(s32);
 extern const s32 D_008EC670[12];
-void func_008E9250(FormationPage *page, const void *layout, u8 side) {
+void func_008E9250(FormationPage *page, const FormationWindowLayout *layout, u8 side) {
     s32 i;
     resetFormationPage(page);
     func_008C5DF0(page->display, 8, side, layout);

@@ -1,12 +1,7 @@
 /* compiler: ee-gcc-2.9-as210-G0 */
 /* OpenSSL_0_9_1c, crypto/bn/bn_exp2.c (BN_mod_exp2_mont). See THIRD_PARTY.md. */
 
-#include "pes6/https/ssleay_091b_types.h"
-typedef struct bn_mont_ctx_st {
-    unsigned char reserved_00[12];
-    BIGNUM RR;
-    unsigned char reserved_20[56];
-} BN_MONT_CTX;
+#include "pes6/https/montgomery_state.h"
 extern BIGNUM *func_00BA4178(void);
 extern int func_00BA4268(BIGNUM *a);
 extern void func_00BA4480(BIGNUM *);
@@ -18,7 +13,6 @@ extern int func_00BA4A70(BIGNUM *a, BIGNUM *b);
 extern BN_MONT_CTX *func_00BA5600(void);
 extern int func_00BA51C8(BIGNUM *r, BIGNUM *a, BIGNUM *b, BN_MONT_CTX *mont, BN_CTX *ctx);
 extern int func_00BA53D0(BIGNUM *r, BIGNUM *a, BN_MONT_CTX *mont, BN_CTX *ctx);
-extern void func_00BA5690(BN_MONT_CTX *mont);
 extern int func_00BA8C68(BN_MONT_CTX *mont, BIGNUM *modulus, BN_CTX *ctx);
 
 int func_00BA7608(BIGNUM *rr, BIGNUM *a1, BIGNUM *p1, BIGNUM *a2, BIGNUM *p2, BIGNUM *m,
