@@ -1,14 +1,13 @@
 /* compiler: mwcc-3.0.1b198 */
 #pragma opt_unroll_loops off
 #include "pes6/lobby_allocation.h"
-#include "pes6/lobby_stage.h"
+#include "pes6/lobby_competition_group.h"
 #include "pes6/netlib_named_event.h"
 
 extern const char D_00A02030[]; /* compeLobbyTerminate */
-extern void *D_00A7D760[];
 extern u32 func_00309440(s32 depth);
 extern void func_00309460(s32 depth, u32 stage);
-extern void func_00832A30(void), func_0098BDF0(void);
+extern void func_0098BDF0(void);
 extern s32 func_00935E80(void), func_00983580(void), func_009846D0(void);
 extern s32 func_0098A270(void), func_0098AD30(void), func_0098B220(void), func_0098C060(void),
     func_0098C5E0(void);
@@ -77,7 +76,7 @@ void func_0098CAF0(s32 depth)
         break;
     case 9:
         if (func_00983580() != 0)
-            D_00A7D760[0] = func_0099C7F0(24);
+            D_00A7D760[0] = func_0099C7F0(sizeof(LobbyGroupTimer));
         break;
     case 10:
         if (endLobbyGroup())

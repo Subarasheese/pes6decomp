@@ -4,12 +4,16 @@
 #include "types.h"
 
 typedef struct {
-    u8 reserved00[0x50];
+    s32 state;
+    void *panel, *nameLabel, *passwordLabel, *cursor;
+    f32 positions[3][4], scales[3];
     s32 stage;
-    u8 reserved54[0x62 - 0x54];
-    u8 dirty;
-    u8 reserved63[0x88 - 0x63];
-    char name[32], nameCopy[32], password[32];
+    void *labels[3];
+    s8 visible, inputVisible, dirty, reserved63;
+    s32 mode;
+    char input[32], name[32], nameCopy[32], password[32], passwordCopy[32];
+    f32 inputPosition[2];
+    u8 reserved110[8];
 } LobbyRoomEntry;
 
 extern LobbyRoomEntry *D_00A7DC10[];
@@ -23,6 +27,15 @@ extern s32 func_0099C5C0(s32 mode);
 extern void *func_001C48E8(void *destination, s32 value, u32 size);
 extern char *strncpy(char *destination, const char *text, u32 size);
 extern u32 func_001C80F0(const char *text);
+
+static inline void setLobbyRoomState(LobbyRoomEntry *entry, s32 state)
+{
+    if (entry) {
+        if (entry->state != state)
+            entry->dirty = 1;
+        entry->state = state;
+    }
+}
 
 static inline void updateLobbyRoomEntry(LobbyRoomEntry *entry)
 {
