@@ -46,7 +46,9 @@ typedef struct {
 typedef struct {
     void *widgets, *labels;
     u8 transition[8];
-    u8 reserved10[0x18];
+    u8 reserved10[0x1C - 0x10];
+    s32 layout;
+    u8 reserved20[8];
     unsigned char active : 1, labelsOpen : 1;
     u8 reserved29[3];
     s16 animation;

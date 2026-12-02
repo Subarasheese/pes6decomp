@@ -25,7 +25,7 @@ typedef struct {
     s32 count;
 } MenuCaptionLayout;
 
-enum { MENU_LAYOUT_COUNT = 16 };
+enum { MENU_LAYOUT_COUNT = 16, MENU_LAYOUT_VARIANTS = 2 };
 #define MENU_LAYOUT_ROWS(table) { table, sizeof(table) / sizeof((table)[0]) }
 
 extern u32 func_0035A3D0(s32 index);
@@ -50,6 +50,19 @@ static inline const MenuLabelBinding *menuLayoutRows(const MenuLabelLayout (*lay
 static inline s32 menuLayoutCount(const MenuLabelLayout (*layouts)[MENU_LAYOUT_COUNT], u32 offset) {
     const u8 *counts = (const u8 *)layouts + sizeof((*layouts)[0].rows);
     return *(const s32 *)(counts + offset);
+}
+
+typedef MenuLabelLayout MenuVariantLayouts[MENU_LAYOUT_VARIANTS][MENU_LAYOUT_COUNT];
+
+static inline const MenuLabelBinding *menuVariantLayoutRows(const MenuVariantLayouts *layouts,
+                                                            u32 variantOffset, u32 layoutOffset) {
+    u32 base = (u32)&(*layouts)[0][0].rows;
+    return *(const MenuLabelBinding *const *)(base + variantOffset + layoutOffset);
+}
+
+static inline s32 menuVariantLayoutCount(const MenuVariantLayouts *layouts, u32 variantOffset, u32 layoutOffset) {
+    u32 base = (u32)&(*layouts)[0][0].count;
+    return *(const s32 *)(base + variantOffset + layoutOffset);
 }
 
 #endif
