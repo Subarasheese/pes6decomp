@@ -92,6 +92,8 @@ extern MenuTextLayout *func_001DFAD0(s32 font, const MenuTextOrigin *origin, con
 extern void func_001DEA50(void *owner), func_001E1BE0(void *owner), func_001E1FB0(MenuTextLayout *layout);
 extern void func_001E50C0(MenuTextLayout *layout), func_001E5120(MenuTextLayout *layout);
 extern void func_001E4E60(MenuTextGlyph *glyph, const WidgetColor *color);
+extern void func_001DFF50(MenuTextLayout *layout, const u8 *text);
+extern MenuTextGlyph *func_001E51E0(MenuTextLayout *layout, MenuFont *font, s32 slot);
 extern void func_001E5010(MenuTextGlyph *glyph, const TextureBounds *bounds);
 
 static inline void registerTextDraw(MenuTextLayout *layout)

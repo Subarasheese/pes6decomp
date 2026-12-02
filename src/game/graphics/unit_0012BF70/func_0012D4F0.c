@@ -9,13 +9,13 @@ typedef struct {
 
 extern Counter *D_003FB420[];
 
-void func_0012D4F0(s32 index, s32 enable) {
+void func_0012D4F0(s32 index, void *allocation) {
     Counter *counter = D_003FB420[index];
 
     if (counter == NULL) {
         return;
     }
-    if (enable == 0) {
+    if (allocation == NULL) {
         return;
     }
     counter->a++;

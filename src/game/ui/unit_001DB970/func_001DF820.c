@@ -1,35 +1,23 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "pes6/m2c.h"
+#include "pes6/menu_text_layout.h"
+#include "pes6/heap.h"
 
-typedef struct Obj {
-    u8 pad[0x18];
-    void *f18;
-    u8 pad1C[0x20];
-    void *f3C;
-    u8 pad40[0x2C];
-    u8 f6C;
-    u8 pad6D[7];
-    u8 f74;
-} Obj;
-
-extern s32 func_001C7E10(void *);
-extern void Pes6Heap_Free(void *);
-extern void func_001E50C0(Obj *);
-extern void func_001DFF50(Obj *, s32);
-extern void func_001E5120(Obj *);
-
-void func_001DF820(Obj *o, s32 a) {
-    if (o == NULL || a == 0) return;
-    if (o->f6C != 0) return;
-    if (func_001C7E10(o->f18) == 0) return;
-    Pes6Heap_Free(o->f18);
-    o->f18 = NULL;
-    func_001E50C0(o);
-    func_001DFF50(o, a);
-    func_001E5120(o);
-    if (o->f3C != NULL) {
-        Pes6Heap_Free(o->f3C);
-        o->f3C = NULL;
+void func_001DF820(MenuTextLayout *layout, const char *text)
+{
+    if (!layout || !text)
+        return;
+    if (layout->revealMode)
+        return;
+    if (strcmp(layout->text, text) == 0)
+        return;
+    Pes6Heap_Free(layout->text);
+    layout->text = 0;
+    func_001E50C0(layout);
+    func_001DFF50(layout, (const u8 *)text);
+    func_001E5120(layout);
+    if (layout->textures) {
+        Pes6Heap_Free(layout->textures);
+        layout->textures = 0;
     }
-    o->f74 = 0xFF;
+    layout->dirty = 0xFF;
 }
