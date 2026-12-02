@@ -1,10 +1,9 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/lobby_room_transfer.h"
 
-
-M2C_UNK func_0082C2A0();                            /* extern */
-
-s32 func_009342A0(void) {
+s32 func_009342A0(s32 mode)
+{
+    (void)mode;
     func_0082C2A0();
     return 4;
 }

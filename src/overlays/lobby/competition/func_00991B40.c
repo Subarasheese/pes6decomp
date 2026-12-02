@@ -1,31 +1,26 @@
 /* compiler: mwcc-3.0.1b198 */
 #pragma opt_unroll_loops off
 #include "pes6/lobby_stage.h"
+#include "pes6/lobby_server_setup.h"
 
 extern s32 D_008A6110[];
 extern s32 Pes6File_AllChannelsIdle(void), func_001BE4D0(s32 mode);
-extern s32 func_0081CA90(void), func_0081CAD0(void), func_00820F10(u8 mode), func_008210C0(s32 mode);
+extern s32 func_00820F10(u8 mode), func_008210C0(s32 mode);
 extern s32 func_008240B0(void), func_008241E0(void), func_00824220(s8 enabled), func_0082B810(void);
 extern void func_0082B990(s32 channel);
 extern s32 func_00835730(void), func_00835A40(void), func_008375D0(void);
 extern s8 func_0083C560(void);
 extern s32 func_00841D90(void), func_00841DB0(void), func_00841DD0(void);
 extern u32 func_00842330(void);
-extern s32 func_00842970(s8 mode), func_00843690(s32 timer), func_009310E0(void),
-    func_009317C0(s32 channel, s32 mode);
+extern s32 func_00842970(s8 mode), func_009310E0(void), func_009317C0(s32 channel, s32 mode);
 extern s32 func_0094C4A0(void), func_0094C4E0(s32 mode), func_00981280(void), func_0099C590(void);
 extern s32 func_00987B90(s32 depth), func_00987E10(void), func_00987E60(s32 depth);
-extern s32 func_00D0F680(s32 mode), func_00D0FBE0(s32 mode), func_00D0FD20(void),
-    func_00D0FD80(s32 mode);
+extern s32 func_00D0FD80(s32 mode);
 
 static inline void closeLobbyServerTimers(void)
 {
     func_00841D90();
-    func_00843690(3);
-    func_00843690(4);
-    func_00843690(5);
-    if (func_0081CAD0() == 1)
-        func_0081CA90();
+    stopLobbySetupTimers();
 }
 
 s32 func_00991B40(void)
@@ -52,9 +47,7 @@ s32 func_00991B40(void)
         case 2:
             if (func_00987E10() == 1) {
                 advanceLobbyStage(1);
-                func_00D0F680(0);
-                func_00D0FBE0(0);
-                func_00D0FD20();
+                resetLobbySetupView();
             }
             break;
         default:
