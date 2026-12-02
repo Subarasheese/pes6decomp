@@ -165,6 +165,39 @@ def record_source_coverage(status, objects, function_sizes):
     return status
 
 
+def terminal_group_members(status, objects, parsed, spans, text_addr, original):
+    """Find final group members whose inventory span includes linker alignment.
+
+    The linked source object must end at its own function symbol. Independently,
+    the retail instructions must end in a return or direct tail jump and its
+    delay slot, followed only by alignment zeros up to the next inventory entry.
+    """
+    confirmed = {}
+    for parent, object_size in objects.items():
+        if status.get(parent) != "linked":
+            continue
+        members = parsed[parent].get("text_members", ())
+        for offset, size in members:
+            address = parent + offset
+            span = spans.get(address, 0)
+            if offset <= 0 or size < 8 or (offset | size) & 3 or offset + size != object_size:
+                continue
+            if span - size not in (4, 8, 12) or any(o == offset and n != size for o, n in members):
+                continue
+            pos = address - text_addr
+            if pos < 0 or pos + span > len(original) or any(original[pos + size:pos + span]):
+                continue
+            jump = struct.unpack_from("<I", original, pos + size - 8)[0]
+            if jump != 0x03E00008:  # jr $ra
+                if jump >> 26 != 2:  # j target
+                    continue
+                target = ((address + size - 4) & 0xF0000000) | ((jump & 0x03FFFFFF) << 2)
+                if address <= target < address + span:
+                    continue
+            confirmed[address] = size
+    return confirmed
+
+
 def select_source_objects(parsed, sources, text_end, section_places, resolve=symbols.address_of):
     """Choose nonoverlapping source objects after their data has been verified.
 
@@ -1142,12 +1175,17 @@ cp {IMAGE} built_text.bin built_data.bin {to_wsl(OUT)}/
     sha = lambda b: hashlib.sha1(b).hexdigest()
 
     function_sizes = {}
+    function_spans = {}
     with open(match.FUNCTIONS) as inventory_file:
         for row in csv.DictReader(inventory_file):
             address, span = int(row["address"], 16), int(row["max_size"])
             if text_addr <= address and address + span <= text_addr + len(orig_text):
+                function_spans[address] = span
                 function_sizes[address] = 4 * len(match.trim_padding(
                     match.words_at(text_addr, orig_text, address, span)))
+    member_sizes = (terminal_group_members(status, objects, parsed, function_spans, text_addr, orig_text)
+                    if text_ok and data_ok else {})
+    function_sizes.update(member_sizes)
     status = record_source_coverage(status, objects, function_sizes)
     linked_bytes = sum(objects[a] for a in objects if status[a] == "linked")
     data_sizes = {}
@@ -1168,6 +1206,7 @@ cp {IMAGE} built_text.bin built_data.bin {to_wsl(OUT)}/
               "linked_functions": sum(s == "linked" for s in status.values()),
               "linked_code_bytes": linked_bytes, "code_bytes": text_size,
               "sizes": {f"{a:08x}": s for a, s in sorted(objects.items())},
+              "group_member_sizes": {f"{a:08x}": size for a, size in sorted(member_sizes.items())},
               "data_bytes": data_size, "data_from_source": sum(data_sizes.values()),
               "data_sizes": {k: v for k, v in sorted(data_sizes.items())},
               "data_sections": [{"function": f"{addr:08x}", "section": section,

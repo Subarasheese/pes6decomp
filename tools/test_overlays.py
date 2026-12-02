@@ -36,6 +36,32 @@ class OverlayTests(unittest.TestCase):
         proof['functions']['00001000'] = 'does not compile'
         self.assertFalse(any(f['matched'] for f in overlay_report.inventory_functions(rows, proof)))
 
+    def test_group_member_ending_in_a_tail_call_keeps_its_delay_slot(self):
+        import build
+
+        parent, child = 0x1000, 0x1020
+        offset = child - parent
+        tail_jump = 0x08000400  # j 0x1000
+        delay = 0x27bd0010      # addiu sp, sp, 0x10
+
+        def measured(jump=tail_jump, delay_word=delay, pad=bytes(4), members=((offset, 8),),
+                     state="linked", object_bytes=offset + 8):
+            original = bytes(offset) + struct.pack("<2I", jump, delay_word) + pad
+            return build.terminal_group_members(
+                {parent: state}, {parent: object_bytes}, {parent: {"text_members": members}},
+                {child: 8 + len(pad)}, parent, original)
+
+        self.assertEqual(measured(), {child: 8})
+        self.assertEqual(measured(jump=0x03e00008, delay_word=0, pad=bytes(12)), {child: 8})
+        self.assertFalse(measured(jump=0x0800040a))  # jump into the alleged padding
+        self.assertFalse(measured(jump=delay))       # fall-through needs the next word
+        self.assertFalse(measured(pad=struct.pack("<I", delay)))
+        self.assertFalse(measured(pad=bytes(16)))
+        self.assertFalse(measured(members=()))
+        self.assertFalse(measured(members=((offset, 8), (offset, 4))))
+        self.assertFalse(measured(object_bytes=offset + 4))
+        self.assertFalse(measured(state="differs after linking"))
+
     def test_gp_literal_requires_consistent_loads_and_complete_pool(self):
         import build
         import match
