@@ -23,4 +23,10 @@ extern s32 *func_00C6E6F0(s32 slot);
 extern void func_00C6E700(s32 mode), func_00C6E200(void), func_00C6E140(void),
     func_00C6E100(void), func_00C6DE10(s32 visible), func_00C6DE70(s16 opacity);
 
+static inline void *matchCardLabel(void)
+{
+    void *group = (void *)func_002F9320((s32)D_00CCBBC0[0].layout, 0);
+    return func_002F96F0(group, 0)->label;
+}
+
 #endif

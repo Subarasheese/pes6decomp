@@ -68,7 +68,7 @@ extern void func_001D6E40(LoadingPanel *panel), func_001D7F10(void *widget),
     func_001D76B0(void *widget, u8 opacity), func_001D7D60(void *widget, s8 visible),
     func_001D7D80(void *widget, s16 frame), func_001DF420(void *label, u8 intensity);
 extern s32 func_001E6C50(void *texture);
-extern void func_001EDD90(void *bank), func_001EDAE0(void *bank, s8 enabled),
+extern void func_001EDD90(void *bank), func_001EDAE0(void *bank, s32 enabled),
     func_001EDA30(void *bank, s32 order), func_001ED840(void *bank, s8 visible),
     func_001ED880(void *bank, f32 depth), func_001EEDA0(WidgetGeometry *quad, u8 opacity);
 extern void *func_001EE0D0(void), *func_001C48E8(void *dest, s32 fill, u32 bytes);
