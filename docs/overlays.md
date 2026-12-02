@@ -60,6 +60,12 @@ assign the rest of the text to `0x00B90AF0`. The addresses in
 instructions. Starting a splat text unit at each address recovers the later
 boundaries. Running `tools/overlays.py inventory https` regenerates the CSV.
 
+The previous extent at `0x00BFA788` covered 4,728 bytes. Eight further PAL
+call destinations in that interval start new stack frames after return sequences.
+For example, the clock-seeding code at `0x00BFBBE4` calls `0x00BFAE28`.
+Its 520-byte extent contains embedded words as well as instructions. These
+inventory entries earn C coverage when their source passes the linker checks.
+
 The HTTPS random-number generator at `0x00BFBB70` has 102 direct callers.
 Request-pool calls also identify the release at `0x00C01968` and the status
 setter at `0x00C01A60`. The two string searches at `0x00C154BC` and
