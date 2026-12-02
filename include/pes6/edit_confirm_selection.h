@@ -4,7 +4,18 @@
 #include "types.h"
 
 typedef struct {
-    u8 reserved00[0xfa];
+    u8 fields[0x20];
+    char name[0x10];
+    u16 value;
+    u8 reserved32[2], appearance[0x48];
+} EditPlayerSnapshot;
+
+typedef struct {
+    u8 reserved00[0x70];
+    EditPlayerSnapshot *original;
+    u8 reserved74[4];
+    EditPlayerSnapshot current;
+    u8 reservedF4[6];
     u16 first;
 } EditCurrentSelection;
 
