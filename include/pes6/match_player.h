@@ -2,6 +2,7 @@
 #define PES6_MATCH_PLAYER_H
 
 #include "types.h"
+#include "pes6/match_player_index.h"
 #include "pes6/match_squad_setup.h"
 #include "pes6/player_appearance.h"
 
@@ -116,19 +117,6 @@ extern void func_0027A5B0(Pes6MatchPlayer *, u8), func_0027A550(Pes6MatchPlayer 
 extern u8 func_0027A5F0(Pes6MatchPlayer *), func_0027A5A0(Pes6MatchPlayer *),
     func_0027A510(Pes6MatchPlayer *);
 extern u16 func_0027A540(Pes6MatchPlayer *), func_0027A530(Pes6MatchPlayer *);
-
-/* Index of match player id in Pes6MatchPlayers (0xFF stands for player 1). */
-static inline int Pes6MatchPlayer_Index(int id)
-{
-    int index;
-
-    if (id != 0xFF) {
-        index = id % 23;
-    } else {
-        index = 1;
-    }
-    return index;
-}
 
 static inline Pes6MatchPlayer *Pes6MatchPlayer_Get(int id)
 {

@@ -1,12 +1,6 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
-
-
-extern char D_003AE97A[];
+#include "pes6/match_option_mode.h"
 
 s32 func_00C99810(void) {
-    if (((*(s8 *)D_003AE97A) != 0xB) && ((*(s8 *)D_003AE97A) != 0xA) && ((*(s8 *)D_003AE97A) != 9)) {
-        return 0;
-    }
-    return 1;
+    return matchOptionUsesBit7();
 }

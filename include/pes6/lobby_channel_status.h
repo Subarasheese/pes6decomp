@@ -35,4 +35,12 @@ static inline s32 netlib_channel_five_status(s32 channel) {
     return func_00832280();
 }
 
+static inline s32 lobbyChannelStatus(void)
+{
+    LobbyChannel *connection = func_0082C2A0();
+    if (connection == 0)
+        return 0;
+    return *(s32 *)((u8 *)connection + 0x153bc);
+}
+
 #endif
