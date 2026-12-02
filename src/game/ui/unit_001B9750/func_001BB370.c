@@ -1,6 +1,3 @@
-#include "types.h"
-typedef struct {
-    u8 reserved[8];
-    const s16 *id;
-} WidgetNode;
-const s16 *func_001BB370(s32 node) { return node ? ((const WidgetNode *)node)->id : 0; }
+#include "pes6/ui_list.h"
+
+void *func_001BB370(UiListNode *node) { return node ? node->payload : 0; }

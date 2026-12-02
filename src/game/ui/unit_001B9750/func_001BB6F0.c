@@ -1,4 +1,3 @@
-int func_001BB6F0(int a0) {
-    int v2;
-    return ((a0) == (0)) ? (0) : (*( int *)((char *)a0 + 0x0));
-}
+#include "pes6/ui_list.h"
+
+s32 func_001BB6F0(UiList *list) { return list ? list->count : 0; }
