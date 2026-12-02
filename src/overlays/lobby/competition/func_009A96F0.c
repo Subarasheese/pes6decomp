@@ -1,4 +1,4 @@
-/* compiler: mwcc-3.0.1b210-sdata4 */
+/* compiler: mwcc-3.0.1b210-sdata4-merged-sections */
 #pragma inline_depth(16)
 #pragma opt_unroll_loops off
 #include "pes6/lobby_member_list.h"
@@ -15,6 +15,7 @@ extern u16 D_003E7BC8[2];
 static s32 memberLabelIds[7] = {4, 8, 6, 5, 7, 9, 10};
 static s32 commonLabelIds[4] = {1, 0, 2, 3};
 const char D_00A027D0[8] = " ";
+
 static inline void getMemberBadgeBounds(LobbyMemberRow *row)
 {
     s32 i;
