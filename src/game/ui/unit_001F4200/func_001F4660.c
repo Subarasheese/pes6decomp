@@ -7,5 +7,5 @@ void func_001F4660(s32 slot, const u8 *payload, TextCommandState *state)
     state->kind = 5;
     state->consumed += 2;
     state->replacementLength = state->consumed;
-    state->wait = textHexByte(payload);
+    state->spacingX = (s8)textHexByte(payload);
 }

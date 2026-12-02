@@ -1,13 +1,12 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "pes6/m2c.h"
+#include "pes6/overlay_module.h"
 
+extern s32 Pes6MemRegion_Count[];
+extern Pes6MemRegion *Pes6MemRegion_Table[];
 
-extern char Pes6MemRegion_Count[];
-extern char Pes6MemRegion_Table[];
-
-s32 Pes6MemRegion_Get(s32 arg0) {
-    if (arg0 >= (*(s32 *)Pes6MemRegion_Count)) {
+Pes6MemRegion *Pes6MemRegion_Get(s32 region)
+{
+    if (region >= Pes6MemRegion_Count[0])
         return 0;
-    }
-    return (*(s32 *)Pes6MemRegion_Table) + (arg0 * 0x10);
+    return &Pes6MemRegion_Table[0][region];
 }

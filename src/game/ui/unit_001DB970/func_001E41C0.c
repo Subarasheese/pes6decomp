@@ -1,21 +1,14 @@
 /* compiler: mwcc-3.0.1b151 */
 #pragma opt_common_subs off
-#include "pes6/menu_text_command.h"
+#include "pes6/menu_text_wrap.h"
 
-typedef struct {
-    u8 reserved00[0x18];
-    const s8 *text;
-} TextLayoutInput;
-
-extern s32 D_0052AED0[];
-
-void func_001E41C0(const TextLayoutInput *layout)
+void func_001E41C0(const MenuTextLayout *layout)
 {
     TextCommandState snapshot;
     s32 space = 0, first = 1, afterCommand = 0;
-    const s8 *text = layout->text;
+    const s8 *text = (const s8 *)layout->text;
     s32 lastKind = 9;
-    D_0052AED0[0] = 0;
+    D_0052AED0[0].runCount = 0;
     for (;;) {
         TextCommandState *token;
         if (first && *text == ' ')
@@ -25,10 +18,10 @@ void func_001E41C0(const TextLayoutInput *layout)
         if (!token->hasGlyph) {
             text += token->consumed;
             if (!first)
-                ++D_0052AED0[0];
+                ++D_0052AED0[0].runCount;
             if (token->kind == 0) {
                 if (lastKind == 1)
-                    ++D_0052AED0[0];
+                    ++D_0052AED0[0].runCount;
                 break;
             }
             lastKind = token->kind;
@@ -38,11 +31,11 @@ void func_001E41C0(const TextLayoutInput *layout)
         } else {
             if (*text == ' ') {
                 if (!space || afterCommand)
-                    ++D_0052AED0[0];
+                    ++D_0052AED0[0].runCount;
                 space = 1;
             } else {
                 if (space || afterCommand)
-                    ++D_0052AED0[0];
+                    ++D_0052AED0[0].runCount;
                 space = 0;
             }
             afterCommand = 0;

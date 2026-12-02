@@ -16,7 +16,7 @@ typedef struct {
     u8 consumed, replacementLength, hasColor, reserved0f;
     const char *replacement;
     s8 advance;
-    u8 wait, reserved16;
+    s8 spacingX, spacingY;
     WidgetColor color;
     u8 font;
 } TextCommandState;
