@@ -13,7 +13,7 @@ static inline char *entry_result_value(s32 visible, s32 labelOffset, const RowBl
     char *label = D_0092EE90;
     s32 available = (row < 32 && ((RowBlock *)((u8 *)D_0092F7A8 + offset))->rows[row].value >= 0);
     if (available) {
-        label = ((EntryBlock *)((u8 *)D_0092F720 + offset))->spare + labelOffset;
+        label = (char *)((u8 *)D_0092F720 + offset) + labelOffset;
         func_001C78F8(label, D_0092EE98,
                       ((const RowBlock *)((const u8 *)values + offset))->rows[start].value);
     }

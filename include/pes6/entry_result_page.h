@@ -1,14 +1,31 @@
 #ifndef PES6_ENTRY_RESULT_PAGE_H
 #define PES6_ENTRY_RESULT_PAGE_H
 
-#include "types.h"
+#include "pes6/entry_wait.h"
 
 typedef struct {
     s32 value;
     u8 remaining[8];
 } EntryRow;
 typedef struct {
-    char spare[0x200];
+    s32 values[2];
+    s32 resourceId;
+} EntryResultRow;
+typedef struct {
+    void *widgets, *labels;
+    u8 transition[8];
+    u8 pageTransition[8];
+    u8 reserved18[8];
+    char valueText[2][8][4];
+    s32 phase;
+    s32 layout;
+    struct Counter wait;
+    s32 waitFrames;
+    unsigned char active : 1, labelsOpen : 1;
+    u8 reserved75[3];
+    s32 cursor;
+    s32 rowCount;
+    EntryResultRow rows[32];
 } EntryBlock;
 typedef struct {
     EntryRow rows[32];
