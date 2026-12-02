@@ -1,13 +1,14 @@
 /* compiler: mwcc-3.0.1b198 */
 #pragma opt_unroll_loops off
 #include "pes6/lobby_competition_group.h"
+#include "pes6/lobby_competition_teams.h"
 #include "pes6/netlib_dialog.h"
 #include "pes6/lobby_quick_session.h"
 
 extern s32 D_00A7D7B0[], D_00A7D7E8[];
 extern s32 func_008210C0(s32 mode), func_00820F10(u8 mode), func_0099C760(void), func_0099C590(void);
 extern s32 func_0099D030(s64 mode), func_00961680(void), func_009E2DA0(void);
-extern u32 func_008178E0(void), func_009A3440(u32 player, s32 member, s32 *team, s32 *selected);
+extern u32 func_008178E0(void);
 extern void SD_call(u32 sound), func_00D0C540(void);
 extern void func_009E3510(s32 group, s8 mode), func_009E2CD0(void), func_009E2CF0(void);
 

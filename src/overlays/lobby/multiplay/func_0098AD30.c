@@ -3,25 +3,11 @@
 #include "pes6/lobby_competition_group.h"
 extern s32 D_00A7D7B0[];
 extern u8 D_00A7D798[];
-extern s32 func_008210C0(s32 mode), func_00820F10(u8 mode), func_00825610(void),
-    func_0098BD50(s32 group);
+extern s32 func_008210C0(s32 mode), func_00820F10(u8 mode), func_0098BD50(s32 group);
 extern s32 func_0099C760(void), func_0099C730(s32 message), func_0099C590(void);
 extern u32 func_008178E0(void);
 extern s32 func_009E6E90(s32 member), func_009E6E50(void), func_009E6E00(void), func_009E6D70(void);
 
-static inline u8 competitionChannel(void)
-{
-    s32 kind = func_00825610();
-    if (kind == 4)
-        return 0;
-    if (kind == 5)
-        return 1;
-    if (kind == 6)
-        return 2;
-    if (kind == 2)
-        return 3;
-    return 2;
-}
 s32 func_0098AD30(void)
 {
     u8 channel;

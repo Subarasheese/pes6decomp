@@ -17,6 +17,21 @@ extern u32 D_00A7D7A8[];
 extern u32 func_00828160(void);
 extern s32 func_009602B0(void);
 extern s32 func_00832A30(void);
+extern s32 func_00825610(void);
+
+static inline u8 competitionChannel(void)
+{
+    s32 kind = func_00825610();
+    if (kind == 4)
+        return 0;
+    if (kind == 5)
+        return 1;
+    if (kind == 6)
+        return 2;
+    if (kind == 2)
+        return 3;
+    return 2;
+}
 
 static inline void updateCompetitionMember(void)
 {

@@ -1,11 +1,8 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/lobby_competition_slots.h"
 
-
-M2C_UNK func_009BD940(s32, s32, s32);               /* extern */
-extern char D_00A7DB78[];
-
-s32 func_0099F7B0(s32 arg0, s32 arg1) {
-    func_009BD940((*(s32 *)D_00A7DB78), arg0, arg1);
+s32 func_0099F7B0(s32 index, const char *text)
+{
+    func_009BD940(D_00A7DB78[0], index, text);
     return 0;
 }
