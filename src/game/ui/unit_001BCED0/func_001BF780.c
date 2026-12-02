@@ -2,9 +2,9 @@
 #pragma opt_propagation off
 #include "pes6/ui_loading_screen.h"
 
-extern void *func_0021E000(s32 resource);
-extern s32 func_001E7100(void *resource);
-extern void func_001E7140(void *resource);
+extern s32 func_0021E000(u32 resource);
+extern void *func_001E7100(s32 resource);
+extern void func_001E7140(s32 resource);
 
 void func_001BF780(LoadingImage *image)
 {

@@ -86,6 +86,17 @@ extern void Pes6NowLoading_PhaseShown(NowLoading *loading), func_001BFB70(Loadin
 extern s32 func_001C0120(void *work, s32 argument, UiProcess *process), mnNowloadingMainInit(void *work),
     func_001C0060(void *work);
 
+static inline void setLoadingMessage(s32 message)
+{
+    NowLoading *loading = &Pes6NowLoading;
+    if (loading && !loading->ready) {
+        if (!message)
+            loading->message = 1;
+        else
+            loading->message = message;
+    }
+}
+
 static inline void releaseLoadingDisplay(LoadingWidgets *display)
 {
     u32 i;

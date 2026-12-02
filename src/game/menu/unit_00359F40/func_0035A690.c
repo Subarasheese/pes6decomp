@@ -1,16 +1,16 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
-M2C_UNK Pes6Heap_Free(s32);                         /* extern */
-M2C_UNK func_001B9630(s32, s32);                    /* extern */
-extern void *D_003E9FBC;
+#include "pes6/match_display_loader.h"
 
-void func_0035A690(void) {
-    if (D_003E9FBC != NULL) {
-        func_001B9630(M2C_FIELD(D_003E9FBC, s32 *, 8), M2C_FIELD(D_003E9FBC, s32 *, 0xC));
-        Pes6Heap_Free(M2C_FIELD(D_003E9FBC, s32 *, 8));
-        Pes6Heap_Free(M2C_FIELD(D_003E9FBC, s32 *, 0x14));
-        M2C_FIELD(D_003E9FBC, s32 *, 8) = 0;
-        M2C_FIELD(D_003E9FBC, s32 *, 0x14) = 0;
-        D_003E9FBC = NULL;
+#include "pes6/heap.h"
+
+void func_0035A690(void)
+{
+    if (D_003E9FBC) {
+        func_001B9630(D_003E9FBC->records, D_003E9FBC->count);
+        Pes6Heap_Free(D_003E9FBC->records);
+        Pes6Heap_Free(D_003E9FBC->resourceIds);
+        D_003E9FBC->records = 0;
+        D_003E9FBC->resourceIds = 0;
+        D_003E9FBC = 0;
     }
 }
