@@ -14,7 +14,9 @@ typedef struct {
 typedef struct {
     void *widgets, *labels;
     u8 transition[8];
-    u8 reserved10[0x10];
+    u8 reserved10[4];
+    s32 layout;
+    u8 reserved18[8];
     unsigned char active : 1, labelsOpen : 1;
 } MenuDisplayScreen;
 

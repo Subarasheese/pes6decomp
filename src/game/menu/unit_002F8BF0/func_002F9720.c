@@ -1,11 +1,6 @@
 /* compiler: mwcc-3.0.1b198-O3 */
 #include "pes6/menu_widget_groups.h"
 
-typedef struct {
-    MenuWidgetEntry **entries;
-    s32 count;
-} MenuWidgetGroup;
-
 s32 func_002F9720(MenuWidgetGroup *group, s32 index, MenuWidgetEntry *entry) {
     if (group) {
         if (index == -1) {

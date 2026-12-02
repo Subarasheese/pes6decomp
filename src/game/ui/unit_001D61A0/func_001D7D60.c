@@ -1,7 +1,13 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
-void func_001D7D60(void *arg0, s8 arg1) {
-    if (arg0 != NULL) {
-        M2C_FIELD(arg0, s8 *, 0xA4) = arg1;
-    }
+#include "pes6/menu_widget_groups.h"
+
+typedef struct {
+    u8 reserved00[0xa4];
+    u8 enabled;
+} WidgetVisibility;
+
+void func_001D7D60(void *widget, u8 enabled) {
+    WidgetVisibility *visibility = widget;
+    if (visibility)
+        visibility->enabled = enabled;
 }

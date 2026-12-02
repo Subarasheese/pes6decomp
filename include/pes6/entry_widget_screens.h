@@ -8,7 +8,8 @@ typedef struct {
     void *widgets, *labels;
     u8 transition[8];
     u32 phase;
-    u8 reserved14[8];
+    s32 layout;
+    u8 reserved18[4];
     unsigned char active : 1, labelsOpen : 1;
 } EntryScreen1C;
 
@@ -16,7 +17,8 @@ typedef struct {
     void *widgets, *labels;
     u8 transition[8];
     u32 phase;
-    u8 reserved14[12];
+    s32 layout;
+    u8 reserved18[8];
     unsigned char active : 1, labelsOpen : 1;
 } EntryScreen20;
 
@@ -26,9 +28,20 @@ typedef struct {
     s8 available[6];
     u8 reserved16[2];
     u32 phase;
-    u8 reserved1C[12];
+    s32 layout;
+    u8 reserved20[8];
     unsigned char active : 1, labelsOpen : 1;
 } EntryOptionScreen;
+
+typedef struct {
+    void *widgets, *labels;
+    u8 transition[8];
+    u8 reserved10[8], available[2], reserved1A[2];
+    u32 phase;
+    s32 layout;
+    u8 reserved24[8];
+    unsigned char active : 1, labelsOpen : 1;
+} EntryPairScreen;
 
 typedef struct {
     void *widgets, *labels;
