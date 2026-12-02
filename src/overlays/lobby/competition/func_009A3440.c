@@ -3,8 +3,6 @@
 #include "pes6/lobby_allocation.h"
 extern u8 D_003EAD08, D_003EAD0C;
 extern s32 func_008214E0(void), func_00821570(void);
-extern s32 func_009A3C90(u32 player, s32 member, s32 *team, s32 *selected);
-extern u8 func_009A3650(CompetitionTeamScreen *screen);
 extern void func_00D0C540(void);
 extern void func_002DF960(void *cursor), func_002DC1D0(void *list);
 extern s32 func_0099AE80(void *panel);

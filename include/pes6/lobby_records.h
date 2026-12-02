@@ -227,8 +227,9 @@ typedef struct {
     u16 field42;
 } LobbySlotRecord;
 typedef struct {
-    s32 count;
-    u8 gap[8];
+    u16 field00, field02;
+    s32 field04;
+    u8 reserved08[4];
     LobbySlotRecord records[];
 } LobbySlotList;
 static inline LobbySlotList *lobby_slot_list(void) {
