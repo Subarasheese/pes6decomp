@@ -1,6 +1,6 @@
 #ifndef PES6_LOBBY_COMPETITION_SLOTS_H
 #define PES6_LOBBY_COMPETITION_SLOTS_H
-#include "types.h"
+#include "pes6/lobby_competition_teams.h"
 
 struct CompetitionEntry {
     s32 status;
@@ -17,10 +17,23 @@ struct CompetitionEntry {
 typedef struct CompetitionEntry CompetitionEntry;
 typedef struct {
     s32 active;
-    u8 reserved04[0x24];
+    union {
+        u8 reserved04[0x24];
+        struct {
+            void *window, *cursor;
+            u8 reserved0c[0x18];
+            void *frame;
+        };
+    };
     CompetitionEntry *entries[3];
     s32 selection;
+    CompetitionTeamCursorBounds boxes[3];
+    f32 depth[3];
+    CompetitionTeamCursorBounds normal, selected;
+    s8 visible, enabled, opacity, dirty;
 } CompetitionSlots;
+
+typedef char check_competition_slots_size[sizeof(CompetitionSlots) == 0x98 ? 1 : -1];
 
 typedef struct {
     s32 state;
