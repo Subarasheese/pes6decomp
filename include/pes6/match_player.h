@@ -60,7 +60,16 @@ typedef struct Pes6MatchPlayer {
     u8 actionGroup;   /* 0x66 */
     u8 pad67[5];
     float aimX, aimZ; /* 0x6C, 0x70 */
-    u8 pad74[0x6C];
+    union {
+        u8 pad74[0x6C];
+        struct {
+            u8 reserved74[0x94 - 0x74];
+            u32 positioningFlags;
+            u8 reserved98[4];
+            s32 positionGroup;
+            u8 reservedA0[0xE0 - 0xA0];
+        };
+    };
     float x, y, z;    /* 0xE0: match-space position */
     u8 padEC[4];
     float velocityX, velocityY, velocityZ;

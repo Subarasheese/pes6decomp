@@ -46,6 +46,19 @@ static inline void playHeadingFollowup(ClipTransitionActor **actor, s32 nearClip
         func_002075B0((*actor)->playback, farClip, 0, 8);
 }
 
+static inline void mirrorClipToTarget(ClipTransitionActor *actor) {
+    s32 delta = actor->heading - actor->targetHeading;
+    if (delta)
+        actor->playback->mirrored = ((delta + 0x10000) & 0xffff) <= 0x8000;
+}
+
+static inline void playActionClipPair(ClipTransitionActor **actor, s32 nearClip, s32 farClip) {
+    if (func_00B67DA0(actor))
+        func_002075B0((*actor)->playback, nearClip, 0, 8);
+    else
+        func_002075B0((*actor)->playback, farClip, 0, 8);
+}
+
 static inline void select_followup_clip(ClipTransitionActor **actor) {
     switch ((*actor)->playback->clip) {
     case 0x417:

@@ -19,9 +19,15 @@ typedef struct {
     u16 heading, previousHeading;
     u8 pad2a[2];
     u16 targetHeading;
-    u8 pad2e[0xe];
+    union {
+        u8 pad2e[0xe];
+        struct { u8 reserved2e[0x38 - 0x2e]; u16 turnStep; u8 reserved3a[2]; };
+    };
     s16 movementTicks;
-    u8 pad3e[0x10];
+    union {
+        u8 pad3e[0x10];
+        struct { u8 reserved3e[4]; u16 savedTargetHeading; u8 reserved44[0xa]; };
+    };
     u8 repeats;
     u8 pad4f, field50;
     u8 pad51[0x11];
@@ -89,6 +95,7 @@ extern void func_00207390(PairedPlayback *, s32);
 extern void func_00B84330(PairedContext *, s32, u16, s32, u16, s32);
 extern void func_00B89C70(PairedContext *);
 extern void func_00B93E50(PairedContext *, s32);
+extern void func_00BA90E0(PairedContext *, u16 heading, f32 frames);
 extern u8 D_00CBCAD1[], D_00CBCD81[], D_00CBCD8C[];
 extern u16 D_00CBCD74[], D_00CBCD72[], D_00CBCD70[], D_00CBCAFE[];
 static inline void adjust_paired_speed(PairedContext *ctx) {

@@ -6,10 +6,7 @@
 extern u8 D_00591F24[];
 
 void func_00B65660(PairedContext *ctx) {
-    PairedActor *actor = ctx->actor;
-    s32 delta = actor->heading - actor->targetHeading;
-    if (delta)
-        actor->playback->mirrored = ((delta + 0x10000) & 0xffff) <= 0x8000;
+    mirrorClipToTarget(ctx->clipActor);
     switch (ctx->control->command) {
     case 4:
         func_002075B0(ctx->actor->playback, 0x417, 0, 8);
