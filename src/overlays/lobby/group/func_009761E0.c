@@ -1,9 +1,6 @@
-/* compiler: mwcc-3.0.1b210 */
-#include "types.h"
+/* compiler: mwcc-3.0.1b198-sdata0 */
+#include "pes6/lobby_group_dialog.h"
 
-extern char D_00A68D10[];
-extern s32 D_00A68D28[];
-
-int func_009761E0(void) {
-    return *(int *)(D_00A68D28[0] * 4 + (u32)D_00A68D10);
+s32 func_009761E0(void) {
+    return D_00A68D10[D_00A68D28];
 }

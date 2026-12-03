@@ -10,6 +10,7 @@ typedef struct {
     u8 field10, field11;
 } LobbyDirectoryResult;
 
+extern char *func_0093BC80(s32 index);
 extern void *func_0093C020(s32 index);
 extern s32 func_0093C030(void);
 extern void *func_0093C0B0(s32 index);

@@ -8,11 +8,7 @@
 
 extern s32 D_003AEE60[];
 extern void func_002D0430(const Pes6KitDefinition *kit, s32 alternate, s32 texture);
-static inline s32 teamKitTexture(const Pes6KitDefinition *kit, u16 team, s32 variant) {
-    if (!kit || team >= 204)
-        return 0;
-    if (!kit->type)
-        return 0;
+static inline s32 builtinKitTextureId(u16 team, s32 variant) {
     if (variant == 0 || variant == 2) {
         if (team == 185)
             return 0x50ab;
@@ -20,6 +16,13 @@ static inline s32 teamKitTexture(const Pes6KitDefinition *kit, u16 team, s32 var
             return 0x50ac;
     }
     return D_003AEE60[(u16)team];
+}
+static inline s32 teamKitTexture(const Pes6KitDefinition *kit, u16 team, s32 variant) {
+    if (!kit || team >= 204)
+        return 0;
+    if (!kit->type)
+        return 0;
+    return builtinKitTextureId(team, variant);
 }
 static inline void drawKitTexture(struct List *bank, s32 texture, const WidgetRect *region) {
     struct Node *node = func_001EDC80(bank, 0);
