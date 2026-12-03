@@ -284,6 +284,61 @@ class OverlayTests(unittest.TestCase):
         obj["symbols"][-1] = ("unknown_callback", 0, 0, False)
         self.assertIsNone(place(original, data))
 
+    def test_split_writable_tables_and_strings_require_both_complete_blocks(self):
+        import build
+        import match
+
+        entry, base = 0x100000, 0x128000
+        def words(*values):
+            return struct.pack("<" + "I" * len(values), *values)
+
+        def section(name, data, flags, align):
+            return dict(name=name, data=data, size=len(data), type=1, flags=flags, alignment=align)
+
+        def code(addresses):
+            return b"".join(words(0x3c020000 | ((a + 0x8000) >> 16), 0x24420000 | (a & 0xffff))
+                            for a in addresses) + words(0x03e00008, 0)
+
+        offsets = (0, 8, 24, 32)
+        raw = code([base + offset for offset in offsets])
+        parts = (words(11), words(12), b" \0", b"***\0")
+        sections = [section("", b"", 0, 1), section(".text", code([0] * 4), 6, 4)]
+        sections.extend(section(".data" if i < 2 else ".rodata", part, 3 if i < 2 else 2, 8)
+                        for i, part in enumerate(parts))
+        obj = dict(sections=sections, symbols=[(f"D_{base + offset:08X}", 0, i + 2, True)
+                                              for i, offset in enumerate(offsets)],
+                   relocs={1: [(8 * i + off, kind, i) for i in range(4) for off, kind in
+                               ((0, match.R_MIPS_HI16), (4, match.R_MIPS_LO16))]})
+        original = bytearray(36)
+        for offset, data in zip(offsets, parts):
+            original[offset:offset + len(data)] = data
+
+        groups = build.split_initializer_sections(obj)
+        def place(text, data):
+            return build.split_initializer_places(obj, groups, entry, entry, text, base, data, [])
+
+        self.assertEqual(place(raw, original), {".data": (base, 12), ".rodata": (base + 24, 12)})
+        for offset in (0, 5, 8, 24, 30, 34):
+            with self.subTest(data_offset=offset):
+                changed = bytearray(original)
+                changed[offset] ^= 1
+                self.assertIsNone(place(raw, changed))
+        self.assertIsNone(place(raw[:-8] + words(0, 0), original))
+        self.assertIsNone(place(code([base, base + 8, base + 32, base + 24]), original))
+        # Anonymous MW object labels are resolved by their input section, even
+        # when none of the instruction relocations names ".data" directly.
+        obj["symbols"][0] = ("@322", 0, 2, True)
+        refs = {offset: (kind, obj["symbols"][symbol][0], 0, False)
+                for offset, kind, symbol in obj["relocs"][1]}
+        image = raw.ljust(base - entry, b"\0") + original
+        with patch.object(build, "read_elf", return_value=obj), patch.dict(match.project.CONFIG["game"],
+                                                                           text_end=base):
+            self.assertTrue(match.resolve_literal_references("probe.o", refs, entry, entry, image))
+            self.assertEqual(refs[0][1], "D_00128000")
+            self.assertFalse(match.resolve_literal_references("probe.o", refs, entry, entry, image[:-1]))
+        obj["symbols"][0] = ("D_00128008", 0, 2, True)
+        self.assertIsNone(place(raw, original))
+
     def test_text_splits_use_only_assembly_in_each_address_range(self):
         with tempfile.TemporaryDirectory() as directory, patch.object(overlays, 'ROOT', Path(directory)):
             root = Path(directory)

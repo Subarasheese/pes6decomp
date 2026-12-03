@@ -440,6 +440,15 @@ def place_rodata(addrs, data_addr, orig_data, orig_text, text_addr, section=".ro
                 if places:
                     out[addr] = places[parts[0]]
                 continue
+            groups = split_initializer_sections(elf)
+            if groups:
+                places = split_initializer_places(elf, groups, addr, text_addr, orig_text, data_addr, orig_data,
+                                                  [(data_addr, orig_data), *resident_data_for_overlay()])
+                if places:
+                    if grouped is not None:
+                        grouped.setdefault(addr, {})[section] = places[section]
+                    out[addr] = places[section][0]
+                continue
         # Some MW objects address their callback table through an exported symbol.
         # Its name and every reference in the retail instructions must agree on the address.
         if section == ".data" and len(parts) == 1 and named_initializer_symbols(elf, parts[0]):
@@ -667,6 +676,30 @@ def named_initializer_symbols(obj, section):
     # The full build localizes exports after compiling. Their original names survive.
     return [(name, value) for name, value, index, local in obj["symbols"]
             if index == section and (not local or symbols.address_of(name) is not None)]
+
+
+def split_initializer_sections(obj):
+    """MW can emit each writable table and each read-only string in its own section."""
+    groups = {name: [i for i, s in enumerate(obj["sections"]) if s["name"] == name and s["data"]]
+              for name in (".data", ".rodata")}
+    return groups if all(len(parts) > 1 for parts in groups.values()) else {}
+
+
+def split_initializer_places(obj, groups, addr, text_addr, orig_text, data_addr, orig_data, gp_ranges):
+    """Prove both blocks, including their internal alignment gaps, from the original references."""
+    spans = {}
+    for name, other in ((".data", ".rodata"), (".rodata", ".data")):
+        parts = groups[name]
+        flags = 3 if name == ".data" else 2
+        if any(obj["sections"][i]["type"] != 1 or obj["sections"][i]["flags"] & 7 != flags for i in parts):
+            return None
+        group = initialized_data_group(obj, parts, addr, text_addr, orig_text, data_addr, orig_data,
+                                       project.CONFIG["game"]["gp"], gp_ranges, companions=groups[other])
+        if group is None:
+            return None
+        spans[name] = group
+    (first, size), (second, _) = sorted(spans.values())
+    return spans if first + size <= second else None
 
 
 def named_initializer_group(obj, section, addr, text_addr, orig_text, data_addr, orig_data, gp_ranges):

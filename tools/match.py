@@ -401,7 +401,12 @@ def resolve_literal_references(path, relocs, address, text_addr, text):
     ranges = None
     gp = project.CONFIG["game"]["gp"]
     bases = {}
-    if any(name == ".data" for _, name, _, _ in relocs.values()):
+    groups = build.split_initializer_sections(elf)
+    if not groups and not any(kind == R_MIPS_LITERAL or name == ".data" or
+                              (kind == R_MIPS_GPREL16 and not is_text and symbols.address_of(name) is None)
+                              for kind, name, value, is_text in relocs.values()):
+        return True
+    if groups or any(name == ".data" for _, name, _, _ in relocs.values()):
         pair = build.literal_table_sections(elf)
         data_addr = project.CONFIG["game"]["text_end"]
         split = data_addr - text_addr
@@ -410,6 +415,20 @@ def resolve_literal_references(path, relocs, address, text_addr, text):
             if not places:
                 return False
             bases.update(places)
+        elif groups:
+            from object_info import aligned_offset
+            data = text[split:]
+            ranges = [(data_addr, data), *build.resident_data_for_overlay()]
+            spans = build.split_initializer_places(elf, groups, address, text_addr, text[:split],
+                                                   data_addr, data, ranges)
+            if not spans:
+                return False
+            for name, parts in groups.items():
+                end = spans[name][0]
+                for i in parts:
+                    section = elf["sections"][i]
+                    bases[i] = aligned_offset(end, section["alignment"])
+                    end = bases[i] + section["size"]
         else:
             parts = [i for i, s in enumerate(elf["sections"]) if s["name"] == ".data" and s["size"]]
             if len(parts) == 1 and build.named_initializer_symbols(elf, parts[0]):
@@ -477,9 +496,7 @@ def judge(addr, src, obj=None, sources=None):
     obj = obj or compile_c(src)
     try:
         blob, srelocs, funcs = read_object(obj, want_symbols=True)
-        if funcs and any(kind == R_MIPS_LITERAL or name == ".data" or
-                         (kind == R_MIPS_GPREL16 and not is_text and symbols.address_of(name) is None)
-                         for kind, name, value, is_text in srelocs.values()):
+        if funcs and srelocs:
             if not resolve_literal_references(obj, srelocs, addr - funcs[0][1], text_addr, text):
                 return False, "REJECTED: local data address, storage or contents differ from the original"
     finally:
