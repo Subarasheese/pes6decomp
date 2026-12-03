@@ -1,10 +1,5 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
-
-
-M2C_UNK func_009BF5A0(s32);                         /* extern */
-s32 func_009BF8E0();                                /* extern */
-extern s32 D_003EAD28;
+#include "pes6/lobby_text_form.h"
 
 s32 func_009BF550(void) {
     if (D_003EAD28 != 0) {

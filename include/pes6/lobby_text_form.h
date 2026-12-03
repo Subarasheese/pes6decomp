@@ -12,7 +12,9 @@ typedef struct {
 typedef struct {
     s32 state;
     void *panel, *labels[4];
-    u8 reserved18[0x84 - 0x18];
+    void *cursor;
+    s32 cursorEnabled;
+    u8 reserved20[0x84 - 0x20];
     s32 selection;
     u8 reserved88[0x9c - 0x88];
     s8 visible, inputVisible, dirty, reserved9f;
@@ -21,9 +23,16 @@ typedef struct {
     LobbyTextField fields[3];
     char longText[51], longTextCopy[51];
     f32 inputPosition[2];
+    u8 reserved208[8];
 } LobbyTextForm;
 
+typedef char check_lobby_text_form_size[sizeof(LobbyTextForm) == 0x210 ? 1 : -1];
 extern LobbyTextForm *D_00A7DD40[];
+extern s32 D_003EAD28;
+extern u32 func_009BF5A0(s32 mode);
+extern s32 func_009BF8E0(void), func_009BFC80(void), func_009C0EC0(void), func_009C0F40(s32 mode);
+extern void func_009BF820(s32 enabled), func_009BF900(void), func_009C08B0(void);
+
 extern void func_009BFD40(LobbyTextForm *form);
 extern s32 func_009C00B0(LobbyTextForm *form);
 extern s32 func_009C0220(LobbyTextForm *form, s32 selected, s32 remaining),
@@ -33,8 +42,7 @@ extern s32 func_009C0600(LobbyTextForm *form), func_009C0650(LobbyTextForm *form
     func_009C07D0(LobbyTextForm *form);
 extern u32 func_001C80F0(const char *text);
 
-static inline void setLobbyFormState(LobbyTextForm *form, s32 state)
-{
+static inline void setLobbyFormState(LobbyTextForm *form, s32 state) {
     if (form) {
         if (form->state != state)
             form->dirty = 1;

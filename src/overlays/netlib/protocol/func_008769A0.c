@@ -1,11 +1,7 @@
 /* compiler: mwcc-3.0.1b151 */
 #include "pes6/netlib_packet_buffer.h"
+#include "pes6/netlib_roster_request.h"
 
-typedef struct {
-    u32 reserved00;
-    u16 code, reserved06;
-    s32 first, second;
-} NetlibRequest8140;
 extern s32 func_00874320(void *packet, const u16 *field);
 
 s32 func_008769A0(void *connection, const NetlibRequest8140 *request) {

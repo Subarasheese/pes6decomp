@@ -21,7 +21,8 @@ typedef struct {
     u8 reserved12[0x53 - 0x12];
     s8 selection;
     u16 selectionIds[3];
-    u8 reserved5a[0x8e - 0x5a];
+    u8 reserved5a[0x8c - 0x5a];
+    u16 code;
     NetlibRosterEntry entries[40];
 } NetlibRoster;
 
@@ -31,8 +32,7 @@ typedef struct {
 
 extern NetlibRosterState D_008A8C28, D_008A8394;
 
-static inline NetlibRosterEntry *netlibRosterEntry(NetlibRoster *roster, s32 index)
-{
+static inline NetlibRosterEntry *netlibRosterEntry(NetlibRoster *roster, s32 index) {
     if (!roster)
         return 0;
     if (index < 0 || index >= 40 || roster->count <= index)
@@ -40,8 +40,7 @@ static inline NetlibRosterEntry *netlibRosterEntry(NetlibRoster *roster, s32 ind
     return &roster->entries[index];
 }
 
-static inline NetlibRoster *netlibActiveRoster(NetlibRosterState *state)
-{
+static inline NetlibRoster *netlibActiveRoster(NetlibRosterState *state) {
     NetlibRosterState *active = func_00D0BAF0() == 0 ? 0 : state;
     return active == 0 ? 0 : &active->roster;
 }

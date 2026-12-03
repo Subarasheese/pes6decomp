@@ -1,20 +1,11 @@
 /* compiler: mwcc-3.0.1b210 */
 #include "pes6/lobby_member_scroll.h"
-
-typedef struct {
-    void *resource, *panel, *list;
-    LobbyMemberBounds rowBounds[5];
-    LobbyMemberRow rows[5];
-    LobbyMemberCursor cursor;
-    s32 mode, selectedId;
-    u8 stage;
-} LobbyMemberSelection;
+#include "pes6/lobby_member_selection.h"
 
 extern u16 func_0095EBD0(void);
 extern void func_009A2E00(LobbyMemberSelection *screen, u16 count);
 
-void func_009A3220(void *list, LobbyMemberSelection *screen)
-{
+void func_009A3220(void *list, LobbyMemberSelection *screen) {
     LobbyMemberListLayout layout;
     LobbyMemberBounds position, badge;
     s32 i;
