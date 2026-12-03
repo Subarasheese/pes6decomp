@@ -154,9 +154,11 @@ The HTTPS overlay sources carrying an SSLeay or OpenSSL provenance comment
 identify the public file and function used for reconstruction. The shared
 structures in `include/pes6/https/` come from the same SSLeay headers.
 Function and data references use the PAL addresses. The tags identify the
-source used for each function. [SSLeay 0.9.1b](https://github.com/openssl/openssl/tree/SSLeay_0_9_1b),
+source used for each function. [SSLeay 0.9.0b](https://github.com/openssl/openssl/tree/SSLeay_0_9_0b),
+[SSLeay 0.9.1b](https://github.com/openssl/openssl/tree/SSLeay_0_9_1b),
 [OpenSSL 0.9.2b](https://github.com/openssl/openssl/tree/OpenSSL_0_9_2b),
 [OpenSSL 0.9.3a](https://github.com/openssl/openssl/tree/OpenSSL_0_9_3a),
+[OpenSSL 0.9.4](https://github.com/openssl/openssl/tree/OpenSSL_0_9_4),
 [OpenSSL 0.9.5a](https://github.com/openssl/openssl/tree/OpenSSL_0_9_5a).
 
 This product includes cryptographic software written by Eric Young
