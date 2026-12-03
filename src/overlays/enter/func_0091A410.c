@@ -1,4 +1,4 @@
-/* compiler: mwcc-3.0.1b210 */
+/* compiler: mwcc-3.0.1b210-sdata4-merged-sections */
 #include "pes6/entry_sprite_page.h"
 #include "pes6/menu_display_layout.h"
 
