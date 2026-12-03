@@ -1,10 +1,7 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "pes6/m2c.h"
-
-
-s32 func_00C132D0(s32 arg0, s32 arg1) {
-    if (arg0 != -1 && arg1 != -1) {
-        return (arg0 - arg1) / 4;
-    }
+#include "pes6/match_event_record.h"
+s32 func_00C132D0(MatchEvent *last, MatchEvent *first) {
+    if (last != NO_EVENT && first != NO_EVENT)
+        return ((const u8 *)last - (const u8 *)first) / (s32)sizeof(MatchEvent);
     return 0;
 }

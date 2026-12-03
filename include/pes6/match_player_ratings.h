@@ -5,7 +5,8 @@
 
 typedef struct {
     f32 rating[2][18];
-    u8 reserved90[8];
+    u16 lastEvent;
+    u8 reserved92[6];
     u8 rank[2][18];
 } PlayerRatings;
 extern PlayerRatings D_00CCAF80, *D_003EA7EC;

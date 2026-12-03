@@ -5,7 +5,7 @@ extern s32 func_00C12BC0(u8);
 extern s32 func_00C12C80(u8);
 extern u8 func_00C132B0(u8 *);
 extern u8 func_00C132C0(u8 *);
-extern u32 func_00C137C0(u32);
+extern MatchEvent *func_00C137C0(MatchEvent *event);
 extern MatchEvent *func_00C137F0(void);
 MatchEvent *func_002C6130(MatchEvent *event) {
     MatchEvent *end, *cursor;
@@ -17,7 +17,7 @@ MatchEvent *func_002C6130(MatchEvent *event) {
     }
     end = func_00C137F0();
     player = func_00C132B0((u8 *)event);
-    cursor = (MatchEvent *)func_00C137C0((u32)event);
+    cursor = func_00C137C0(event);
     if (cursor >= end)
         goto failed;
     do {
@@ -28,7 +28,7 @@ MatchEvent *func_002C6130(MatchEvent *event) {
             goto failed;
         if (func_00C12C80(kind) && player == func_00C132B0((u8 *)cursor))
             goto failed;
-        cursor = (MatchEvent *)func_00C137C0((u32)cursor);
+        cursor = func_00C137C0(cursor);
     } while (cursor < end);
     goto failed;
 found:

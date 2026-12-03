@@ -1,7 +1,5 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "types.h"
-
-u32 func_00C137C0(u32 a0)
-{
-    return a0 + 4;
+#include "pes6/match_event_record.h"
+MatchEvent *func_00C137C0(MatchEvent *event) {
+    return event + 1;
 }
