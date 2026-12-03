@@ -1274,7 +1274,9 @@ cat ../todo.txt | xargs -r -P{a.jobs} -L1 bash -c 'set -o pipefail
 f="$0"; o="../obj/$1"; rm -f "$o.o" "$o.src"
 cp -f "{to_wsl(project.SRC)}/$f" "$f" &&
 {project.compiler_command(name)} "$f" -o "$o.raw" 2>"$o.err" &&
-mips-linux-gnu-nm -P -g --defined-only "$o.raw" | sed -nE "s/^([^ ]+) B .*/\\1/p" > "$o.globals" &&
+# GNU objcopy requires a nonempty symbol list even when the function owns no BSS.
+echo "$1" > "$o.globals" &&
+mips-linux-gnu-nm -P -g --defined-only "$o.raw" | sed -nE "s/^([^ ]+) B .*/\\1/p" >> "$o.globals" &&
 mips-linux-gnu-objcopy {STRIP} --wildcard -G "$2*" -G "$1*" --keep-global-symbols="$o.globals" "$o.raw" "$o.o" &&
 echo "$f {name or 'default'} $3" > "$o.src" || rm -f "$o.o" "$o.src"
 rm -f "$o.raw" "$o.globals"; true'
