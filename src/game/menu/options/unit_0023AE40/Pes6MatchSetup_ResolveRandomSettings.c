@@ -1,15 +1,12 @@
 /* compiler: mwcc-3.0.1b198 */
 #include "pes6/match_random_settings.h"
+#include "pes6/stadium_catalog.h"
 
 extern u8 D_00591C09[], Pes6MatchContext_Stadium[], D_00591BB6[], D_00591BB8[], D_00591BB7[],
     D_00591BC6[], D_00591BC7[], D_00591BC8[], D_00591BC9[], D_00591BC4[], D_00591BC5[],
     D_00591BCA[], D_00591BD1[];
 extern u16 Pes6MatchContext[], D_00591BB2[];
 extern s32 D_008DA060[];
-typedef struct {
-    u8 unavailable, id, reserved[18];
-} StadiumEntry;
-extern StadiumEntry Pes6StadiumTable[];
 extern s32 Pes6Random_Below(s32), func_00295590(void), func_00246550(s32);
 extern u8 *Pes6OptionData_GetBlock2CC(void);
 extern void func_00351FC0(s32, s32, s32, s32),

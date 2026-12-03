@@ -78,17 +78,17 @@ typedef struct {
 
 void func_008E1C30(FormationList *list, u8 index, u8 mask);
 void func_008C5D40(void *), func_008C5D70(void *);
-void func_008C5DF0(void *, s32, u8, const void *);
+void func_008C5DF0(void *, s32, s32, const void *);
 void func_008C59E0(void *, const char *);
 void func_008C57D0(void *, const void *, const char *, s32);
 void *func_008C1490(s32, const void *), *func_008C13D0(void *, s32, const char *);
 void func_001D7D80(void *, s16);
 void func_008D80C0(FormationDiagram *);
-void func_008D8210(FormationDiagram *, s32, const void *, u8, u8);
+void func_008D8210(FormationDiagram *, s32, const void *, s32, u8);
 void func_008E16C0(FormationLegend *), func_008E1660(FormationLegend *);
 void func_008E1EF0(FormationList *), func_008E1E50(FormationList *);
 void func_008B2E50(FormationMenuTeam *, const FormationTactics *);
-void func_008C5230(FormationWindowLayout *, s32, u8);
+void func_008C5230(FormationWindowLayout *, s32, s32);
 
 static inline void resetFormationList(FormationList *list) {
     s32 i;

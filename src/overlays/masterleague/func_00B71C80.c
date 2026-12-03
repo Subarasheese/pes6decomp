@@ -1,9 +1,9 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "types.h"
+#include "pes6/fixture_menu_actions.h"
 
-extern u32 D_003EAEFC;
+extern FixtureSelector *D_003EAEFC;
 
-u32 func_00B71C80(void)
+FixtureSelector *func_00B71C80(void)
 {
     return D_003EAEFC;
 }

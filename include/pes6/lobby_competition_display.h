@@ -24,4 +24,22 @@ extern s32 func_001D7A20(void *widget, CompetitionTeamCursorBounds *position, u1
 extern void func_0099D460(void *icon, CompetitionTeamCursorBounds *position);
 extern void func_002DF8E0(void *cursor, s32 visible);
 
+typedef struct {
+    s8 visible, detailVisible, redraw;
+} CompetitionDisplayFlags;
+
+typedef struct {
+    u8 reserved[0x60];
+    CompetitionDisplayFlags flags;
+} CompetitionListDisplay;
+
+typedef struct {
+    u8 reserved[0x9c];
+    CompetitionDisplayFlags flags;
+} CompetitionDetailDisplay;
+
+extern CompetitionListDisplay *D_00A7DC10;
+extern CompetitionDetailDisplay *D_00A7DD40;
+extern void func_009B8F80(void), func_009C08B0(void);
+
 #endif

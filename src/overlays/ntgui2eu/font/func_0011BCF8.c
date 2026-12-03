@@ -1,14 +1,9 @@
-/* compiler: ee-gcc-2.9 */
-#include "types.h"
+/* compiler: ee-gcc-2.9-G0 */
+#include "pes6/ntgui_font_encoding.h"
 
-extern s32 D_005B369C[];
+u32 func_0011BCF8(u16 code, u32 fallback)
+{
+    u32 value = D_005B369C[code];
 
-int func_0011BCF8(int arg0, int arg1) {
-    u32 value;
-
-    value = (u32) * (u16 *)((arg0 & 0xffffU) * 2 + D_005B369C[0]);
-    if (value == 0) {
-        value = arg1;
-    }
-    return value;
+    return value ? value : fallback;
 }

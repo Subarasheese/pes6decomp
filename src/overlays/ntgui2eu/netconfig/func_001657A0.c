@@ -1,11 +1,9 @@
 /* compiler: ee-gcc-2.9 */
-#include "pes6/m2c.h"
+#include "pes6/ntgui_widget_size.h"
 
-
-void func_001657E8();                            /* extern */
-
-s32 func_001657A0(M2C_UNK arg0, s32 *arg1, s32 *arg2) {
-    func_001657E8();
-    *arg1 = (s32) *arg1 >> 4;
-    return *arg2 >>= 4;
+s32 func_001657A0(void *widget, s32 *width, s32 *height)
+{
+    func_001657E8(widget, width, height);
+    *width >>= 4;
+    return *height >>= 4;
 }

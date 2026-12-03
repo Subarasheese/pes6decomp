@@ -9,6 +9,6 @@ typedef struct {
 } FormationPageController;
 
 extern void func_008E9150(FormationPage *page), func_008E91B0(FormationPage *page);
-extern void func_008E9250(FormationPage *page, const FormationWindowLayout *layout, u8 side);
+extern void func_008E9250(FormationPage *page, const FormationWindowLayout *layout, s32 side);
 
 #endif

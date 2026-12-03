@@ -1,14 +1,13 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/lobby_participant_list.h"
 
-s32 func_0081BB00(void *arg0, s32 arg1) {
-    if (arg0 == NULL) {
+s32 func_0081BB00(LobbyParticipants *list, s32 active)
+{
+    if (list == 0)
         return 0;
-    }
-    if (arg1 == 1) {
-        M2C_FIELD(arg0, s32 *, 0x2E0) = 1;
-    } else {
-        M2C_FIELD(arg0, s32 *, 0x2E0) = 0;
-    }
+    if (active == 1)
+        list->active = 1;
+    else
+        list->active = 0;
     return 1;
 }

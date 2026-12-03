@@ -1,9 +1,6 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "types.h"
-typedef struct {
-    u8 reserved00[0x10], action, reserved11[9], groupCount, page;
-} FixtureSelector;
-extern FixtureSelector *func_00B71C80(void);
+#include "pes6/fixture_menu_actions.h"
+
 void func_00B71650(s32 direction) {
     FixtureSelector *page = func_00B71C80();
     u8 last;

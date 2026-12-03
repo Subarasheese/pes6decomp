@@ -1,8 +1,9 @@
 /* compiler: ee-gcc-2.9-G0 */
-#include "types.h"
+#include "pes6/https/key_object.h"
 
-extern char D_00C3F0B8[];
+extern const KeyMethods D_00C3F0B8;
 
-s32 func_00BBE0A0(void) {
-    return (s32)((void *)D_00C3F0B8);
+const KeyMethods *func_00BBE0A0(void)
+{
+    return &D_00C3F0B8;
 }

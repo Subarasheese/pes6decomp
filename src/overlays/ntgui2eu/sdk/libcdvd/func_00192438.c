@@ -1,9 +1,9 @@
-/* compiler: mwcc-3.0.1b151 */
-#include "types.h"
+/* compiler: ee-gcc-2.9-G0 */
+#include "pes6/ntgui_gs_parameters.h"
 
-extern u8 D_005CA990[];
+extern sceGsGParam D_005CA990;
 
-u32 func_00192438(void)
+sceGsGParam *func_00192438(void)
 {
-    return (u32)D_005CA990;
+    return &D_005CA990;
 }

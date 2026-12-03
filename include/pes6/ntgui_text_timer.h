@@ -35,7 +35,9 @@ typedef struct {
     s32 cursorVisible;
     u8 reservedbcc[0xbf0 - 0xbcc];
     s32 rowCount, scrollOffset;
-    u8 reservedbf8[0xc8c - 0xbf8];
+    u8 reservedbf8[0xc5c - 0xbf8];
+    s32 clipX1, clipY1, clipX2, clipY2;
+    u8 reservedc6c[0xc8c - 0xc6c];
     s32 cursorTimer, repeatTimer;
     u8 reservedc94[0xcc8 - 0xc94];
     u32 cursorPeriod;

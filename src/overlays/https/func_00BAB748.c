@@ -55,7 +55,7 @@ extern EVP_PKEY * func_00BAE730(s32 type, EVP_PKEY **key, u8 **input, long lengt
 extern void func_00BD9820(void);
 extern void func_00BD9888(void);
 extern EVP_PKEY * func_00BAB6B8(s32 type, EVP_PKEY **out, u8 **input, long length);
-extern void func_00BD9840(void);
+extern void func_00BD9840(EVP_PKEY *key);
 extern void func_00BDD018(void);
 
 s32 func_00BAB748(void) {
@@ -115,7 +115,7 @@ s32 func_00BAB748(void) {
     func_00BABB38(0x34, func_00BD9820);
     func_00BABB38(0x35, func_00BD9888);
     func_00BABB38(0x36, (RcomApiFunction)func_00BAB6B8);
-    func_00BABB38(0x37, func_00BD9840);
+    func_00BABB38(0x37, (RcomApiFunction)func_00BD9840);
     func_00BABB38(0x38, func_00BDD018);
     return 1;
 }

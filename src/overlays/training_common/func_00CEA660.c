@@ -1,9 +1,8 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/training_scroll_view.h"
 
-
-void func_00CEA660(void *arg0, f32 fparg0) {
-    if (arg0 != NULL) {
-        M2C_FIELD(arg0, f32 *, 0x5C) = fparg0;
-    }
+void func_00CEA660(TrainingScrollView *view, f32 value)
+{
+    if (view)
+        view->visibleHeight = value;
 }

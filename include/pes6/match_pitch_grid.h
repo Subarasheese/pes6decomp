@@ -55,4 +55,7 @@ static inline s32 pitchRow(f32 z) {
     return cell;
 }
 
+f32 func_002C3B00(const PitchView *view, s32 column, s32 row);
+f32 func_00C12020(const PitchView *view, s32 column, s32 row);
+
 #endif

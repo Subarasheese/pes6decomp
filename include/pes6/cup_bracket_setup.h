@@ -3,6 +3,7 @@
 #define PES6_CUP_BRACKET_SETUP_H
 
 #include "types.h"
+#include "pes6/ui_display_value.h"
 typedef struct {
     float x, y, z, w;
 } BracketPoint;
@@ -54,7 +55,7 @@ extern void *func_00973CD0(void *, s32), *func_00973AA0(void *, s32, ...);
 extern void *func_00957220(void *, s32, s32, u16, s32);
 extern void *func_00973940(void *, s32, u16, BracketPoint *);
 extern void func_00973C70(void *, const BracketPoint *);
-extern void func_001D7D60(void *, u8), func_001D7880(void *, float), func_001D7D80(void *, s16),
+extern void func_001D7880(void *, float), func_001D7D80(void *, s16),
     func_001D7C20(void *, s32);
 extern float func_001D79A0(void *, u16);
 extern s32 func_001D7A20(void *, BracketPoint *, u16);

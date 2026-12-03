@@ -1,15 +1,10 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/match_event_statistics.h"
 
-
-s32 func_00C132C0();                                /* extern */
-
-s32 func_008FA690(void) {
-    s32 temp_v1;
-
-    temp_v1 = func_00C132C0() & 0xFF;
-    if ((temp_v1 != 5) && (temp_v1 != 3) && (temp_v1 != 1)) {
+s32 func_008FA690(MatchEvent *event)
+{
+    s32 kind = match_event_kind(event);
+    if (kind != 5 && kind != 3 && kind != 1)
         return 0;
-    }
     return 1;
 }

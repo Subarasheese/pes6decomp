@@ -1,9 +1,9 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/lobby_participant_list.h"
 
-s8 func_0081B9C0(void *arg0) {
-    if (arg0 == NULL) {
+s8 func_0081B9C0(LobbyParticipants *list)
+{
+    if (list == 0)
         return 0;
-    }
-    return M2C_FIELD(arg0, s8 *, 0x208);
+    return list->enabled;
 }

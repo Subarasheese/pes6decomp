@@ -1,7 +1,7 @@
 #ifndef PES6_MENU_WIDGET_GROUPS_H
 #define PES6_MENU_WIDGET_GROUPS_H
 
-#include "types.h"
+#include "pes6/ui_display_value.h"
 
 typedef struct {
     u8 reserved00[12];
@@ -15,7 +15,6 @@ typedef struct {
 
 extern s32 func_002F9630(void *group);
 extern MenuWidgetEntry *func_002F96F0(void *group, u32 index);
-extern void func_001D7D60(void *widget, u8 enabled);
 extern void func_001DF4F0(void *label, u8 enabled);
 extern void func_001EDAE0(void *label, u8 enabled);
 extern void func_001D76B0(void *widget, u32 opacity);

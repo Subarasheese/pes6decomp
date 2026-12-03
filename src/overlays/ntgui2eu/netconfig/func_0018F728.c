@@ -1,9 +1,7 @@
-/* compiler: ee-gcc-2.9 */
-#include "pes6/m2c.h"
+/* compiler: ee-gcc-2.9-G0 */
+#include "pes6/ntgui_drawing_packets.h"
 
-
-extern char D_011FD0B0[];
-
-void func_0018F728(void) {
-    (*(s32 *)D_011FD0B0) = 0;
+void func_0018F728(void)
+{
+    D_011FD0B0.count = 0;
 }

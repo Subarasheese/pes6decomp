@@ -1,11 +1,12 @@
 /* compiler: mwcc-3.0.1b210 */
 #include "pes6/m2c.h"
+#include "pes6/training_phase_handlers.h"
 
 extern u32 func_00CECE10(void);
 M2C_UNK func_00CE9B90();                            /* extern */
 M2C_UNK func_00CECDB0();                            /* extern */
 
-s32 func_00CDEB50(void) {
+s32 func_00CDEB50(TrainingStep *step) {
     func_00CE9B90();
     func_00CECE10();
     func_00CECDB0();

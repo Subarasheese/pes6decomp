@@ -1,7 +1,7 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "types.h"
+#include "pes6/lobby_session_query.h"
 
-u8 func_009F4EA0(u8 *p)
+u32 func_009F4EA0(const LobbySessionQuery *query)
 {
-    return *(u8 *)(p + 0);
+    return query->fields.category;
 }

@@ -1,7 +1,7 @@
 /* compiler: mwcc-3.0.1b210 */
 #include "pes6/formation_page_controller.h"
 
-void func_008E8360(FormationPageController *controller, u8 side)
+void func_008E8360(FormationPageController *controller, s32 side)
 {
     FormationWindowLayout layout;
     controller->active = 0;

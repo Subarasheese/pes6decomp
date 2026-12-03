@@ -57,6 +57,12 @@ name = "Sony ee-gcc 2.96 (2.96-ee-001003-1)"
 dir = "toolchains/ee-gcc2.96"
 command = "{dir}/bin/ee-gcc -c -B {dir}/bin/ee- -O2 -fno-exceptions -Iinclude"
 
+# The NTGUI keyboard value query and DMA end-tag initializer retain the
+# original pointer reload and store order at -O1.
+[compilers."ee-gcc-2.96-O1"]
+dir = "toolchains/ee-gcc2.96"
+command = "{dir}/bin/ee-gcc -c -B {dir}/bin/ee- -O1 -fno-exceptions -Iinclude"
+
 # Same compiler but with sibling-call optimization off: the original keeps a frame + `jal` + restore
 # for `void f(){ g(); }` wrappers (a sibling call would be a bare `j` and no frame).
 [compilers."ee-gcc-2.96-nosib"]
@@ -134,20 +140,26 @@ command = "{dir}/wibo/wibo {dir}/tc/mwcps2-3.0.1b151-050317/mwccps2.exe -O3 -c -
 dir = "toolchains"
 command = "{dir}/wibo/wibo {dir}/tc/mwcps2-3.0.1b198-051011/mwccps2.exe -O4,p -c -Iinclude"
 
+# The lobby control synchronizer addresses the current page with HI16/LO16.
+[compilers."mwcc-3.0.1b198-sdata0"]
+dir = "toolchains"
+command = "{dir}/wibo/wibo {dir}/tc/mwcps2-3.0.1b198-051011/mwccps2.exe -sdatathreshold 0 -O4,p -c -Iinclude"
+
 [compilers."mwcc-3.0.1b198-O3"]
 dir = "toolchains"
 command = "{dir}/wibo/wibo {dir}/tc/mwcps2-3.0.1b198-051011/mwccps2.exe -O3 -c -Iinclude"
+
+# NTGUI's font setters use size optimization with the default small-data threshold.
+# Their loads of the shared font state are GP-relative.
+[compilers."ee-gcc-2.96-Os"]
+dir = "toolchains/ee-gcc2.96"
+command = "{dir}/bin/ee-gcc -c -B {dir}/bin/ee- -Os -fno-exceptions -Iinclude"
 
 # NTGUI2EU's network code was built for size without small data: `-Os` gives the plain
 # `lui $v0; lw $v0,lo($v0)` loads and call-delay-slot `mflo` that `-O2` never produces.
 [compilers."ee-gcc-2.9-Os-G0"]
 dir = "toolchains/ee-gcc2.9-991111"
 command = "{dir}/bin/ee-gcc -c -B {dir}/bin/ee- -Os -G0 -fno-exceptions -Iinclude"
-
-# Software keyboard objects use size optimization with GP-relative service pointers.
-[compilers."ee-gcc-2.96-Os"]
-dir = "toolchains/ee-gcc2.96"
-command = "{dir}/bin/ee-gcc -c -B {dir}/bin/ee- -Os -fno-exceptions -Iinclude"
 
 # The keyboard font code reloads its renderer between writes to aliased state.
 [compilers."ee-gcc-2.96-Os-nsa"]

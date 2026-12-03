@@ -1,11 +1,13 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "types.h"
+#include "pes6/lobby_response_reader.h"
 
-extern s32 func_009FD320(s32, s32, s32, s32 *, s32, s32);
+extern const LobbyHeaderField D_00A037D8[];
 
-extern char D_00A037D8[];
+const char *func_009FBEF0(const char *input, void *destination, s32 *status, u32 *count)
+{
+    LobbyFixturePage *page = destination;
+    const char *next = func_009FD320(input, page, 0x806c, status, D_00A037D8, 1);
 
-void func_009FBEF0(s32 arg0, s32 *arg1, s32 arg2, s32 *arg3) {
-    func_009FD320(arg0, (s32) arg1, 0x806C, (s32 *) arg2, (s32) ((void *)D_00A037D8), 1);
-    *arg3 = *arg1;
+    *count = page->field00;
+    return next;
 }

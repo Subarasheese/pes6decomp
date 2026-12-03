@@ -3,7 +3,7 @@
 #include "pes6/formation_menu.h"
 
 extern void func_008D81C0(FormationDiagram *diagram);
-extern void func_008E1FE0(FormationList *list, const void *layout, u8 side);
+extern void func_008E1FE0(FormationList *list, const void *layout, s32 side);
 extern void func_008E1760(FormationLegend *legend, s32 view, const FormationWindowLayout *layout, u8 side);
 extern void func_008E03A0(FormationSelection *page, u8 index, s32 enabled);
 

@@ -1,7 +1,7 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "types.h"
+#include "pes6/lobby_session_query.h"
 
-u32 func_009F4240(u8 *p)
+u32 func_009F4240(const LobbySessionQuery *query)
 {
-    return *(u32 *)(p + 4);
+    return (u32)query->fields.value;
 }

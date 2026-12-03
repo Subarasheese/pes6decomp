@@ -1,14 +1,11 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/formation_sprite_owner.h"
 
+extern s32 func_008B9A90(s32 sprite, s32 visible);
 
-M2C_UNK func_008B9A90(s32, s32);                    /* extern */
-
-void func_008E7710(void *arg0, s32 arg1) {
-    s32 temp_a0;
-
-    temp_a0 = M2C_FIELD(arg0, s32 *, 8);
-    if (temp_a0 != 0) {
-        func_008B9A90(temp_a0, arg1 & 0xFF);
-    }
+void func_008E7710(FormationSprite *display, s32 visible)
+{
+    s32 sprite = display->sprite;
+    if (sprite)
+        func_008B9A90(sprite, (u8)visible);
 }

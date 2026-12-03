@@ -1,8 +1,7 @@
 /* compiler: mwcc-3.0.1b198-O3 */
+#include "pes6/netlib_timers.h"
 #include "types.h"
 
-s32 func_008438F0(s32);
-s32 func_008439C0(s32, s32);
 s32 func_00862110(s32, s32);
 s32 func_008622B0(s32);
 s32 func_00862410(s32);

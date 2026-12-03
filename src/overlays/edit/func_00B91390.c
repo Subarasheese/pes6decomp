@@ -1,13 +1,12 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/edit_selection.h"
+#include "pes6/edit_component.h"
 
-extern s32 func_00B93260(s32 model);
-
-s32 func_00B91390(EditSelection *record) {
-    if (record->state == 1) {
-        record->active = 0;
-        record->state = 0;
-        func_00B93260(record->subject.model);
+s32 func_00B91390(EditComponent *entry)
+{
+    if (entry->closeRequested == 1) {
+        entry->active = 0;
+        entry->closeRequested = 0;
+        func_00B93260(entry->resources);
         return 1;
     }
     return 0;

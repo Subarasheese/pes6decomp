@@ -1,8 +1,8 @@
 /* compiler: mwcc-3.0.1b210 */
+#include "pes6/netlib_timers.h"
 #include "pes6/m2c.h"
 extern s32 func_00884040(void);
 M2C_UNK func_00841FE0();
-M2C_UNK func_00843690(M2C_UNK);
 M2C_UNK func_00846B60();
 M2C_UNK func_00857FA0();
 s32 func_00811E40(void *arg0) {

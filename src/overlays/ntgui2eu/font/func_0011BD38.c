@@ -1,13 +1,10 @@
-/* compiler: ee-gcc-2.9 */
-#include "pes6/m2c.h"
+/* compiler: ee-gcc-2.9-G0 */
+#include "pes6/ntgui_font_encoding.h"
 
+u32 func_0011BD38(u32 replacement)
+{
+    u32 previous = D_005B3698;
 
-extern char D_005B3698[];
-
-s32 func_0011BD38(s32 arg0) {
-    s32 temp_v0;
-
-    temp_v0 = (*(s32 *)D_005B3698);
-    (*(s32 *)D_005B3698) = arg0;
-    return temp_v0;
+    D_005B3698 = replacement;
+    return previous;
 }

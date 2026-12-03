@@ -1,11 +1,10 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "pes6/m2c.h"
+#include "pes6/training_scroll_view.h"
 
-
-s32 func_00CEA7A0(void *arg0, f32 fparg0) {
-    if (arg0 == NULL) {
+s32 func_00CEA7A0(TrainingScrollView *view, f32 value)
+{
+    if (!view)
         return 0;
-    }
-    M2C_FIELD(arg0, f32 *, 0x50) = fparg0;
+    view->speed = value;
     return 1;
 }
