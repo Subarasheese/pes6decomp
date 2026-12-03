@@ -57,4 +57,6 @@
  * [including the GNU Public Licence.]
  */
 extern char *(*D_00C3F1D0)(char *block, int size);
-char *func_00BC0A60(char *block, int size) { return D_00C3F1D0(block, size); }
+void *func_00BC0A60(void *block, unsigned int size, unsigned int previousSize) {
+    return D_00C3F1D0(block, size);
+}
