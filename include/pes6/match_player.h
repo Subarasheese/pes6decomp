@@ -47,10 +47,16 @@ typedef struct Pes6MatchPlayer {
     s16 action;       /* 0x18 */
     u8 pad1A[2];
     s32 speed;        /* 0x1C */
-    u8 pad20[8];
+    union {
+        u8 pad20[8];
+        struct { u8 reserved20[4], useFixedKickPower, reserved25[3]; };
+    };
     u16 movementAngle; /* 0x28 */
     u16 angle;        /* 0x2A */
-    u8 pad2C[0x3A];
+    union {
+        u8 pad2C[0x3A];
+        struct { u8 reserved2c[0x4d - 0x2c], kickPower, reserved4e[0x66 - 0x4e]; };
+    };
     u8 actionGroup;   /* 0x66 */
     u8 pad67[5];
     float aimX, aimZ; /* 0x6C, 0x70 */
@@ -66,7 +72,11 @@ typedef struct Pes6MatchPlayer {
     u16 headingTo[23];  /* 0x128, indexed by match object id */
     u8 pad156[2];
     u32 distanceSquaredTo[23]; /* 0x158 */
-    u8 pad1B4[0x1d4 - 0x1b4], field1D4, pad1D5[0x20d - 0x1d5];
+    union {
+        u8 pad1B4[0x1d4 - 0x1b4];
+        struct { u8 reserved1b4[0x1ca - 0x1b4], scaledRating, reserved1cb[0x1d4 - 0x1cb]; };
+    };
+    u8 field1D4, pad1D5[0x20d - 0x1d5];
     u8 field20D, pad20E[0x240 - 0x20e];
 } Pes6MatchPlayer;
 
@@ -78,11 +88,21 @@ typedef struct {
 /* A squad player's record (0x348 bytes); the bytes from 0x96 hold 7-bit ability values. */
 typedef struct Pes6SquadPlayer {
     s32 value00;      /* 0x00: checked against -1 by func_00311390 */
-    u8 pad04[0x81];
+    union {
+        u8 pad04[0x81];
+        struct { u8 reserved04[0x7f - 4], rating7f, reserved80[5]; };
+    };
     u8 : 3;
     u8 ratingScale : 3; /* 0x85 bits 3-5 */
     u8 : 2;
-    u8 pad86[3];
+    union {
+        u8 pad86[3];
+        struct {
+            u8 reserved86[2];
+            u8 : 7;
+            u8 extendedKickRange : 1;
+        };
+    };
     u8 : 3;
     u8 responseStyle : 2; /* 0x89 bits 3 and 4, used by func_00B68390 */
     u8 : 3;

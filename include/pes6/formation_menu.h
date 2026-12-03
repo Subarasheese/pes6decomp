@@ -48,7 +48,11 @@ typedef struct {
 /* The legend starts 0xbc bytes after the list. Its first two words share storage
  * with the last two label slots cleared by the list reset. */
 typedef struct {
-    u8 side, first, second, active, reserved04[4], mode, reserved09[15];
+    u8 side, first, second, active, reserved04[4], mode;
+    union {
+        u8 reserved09[15];
+        struct { u8 labelMasks[14], reserved17; };
+    };
     union {
         FormationList list;
         struct {
@@ -59,6 +63,20 @@ typedef struct {
     } pages;
 } FormationSelection;
 
+typedef struct {
+    u8 reserved00[8];
+    void *layout;
+    u8 reserved0c[4];
+    void *marker;
+} FormationSelectionDisplay;
+
+typedef struct {
+    u8 reserved00[0x19], selection, firstCount, secondCount, enabled[8];
+    u8 reserved24[0x6b4 - 0x24];
+    FormationSelectionDisplay display;
+} FormationSelectionPanel;
+
+void func_008E1C30(FormationList *list, u8 index, u8 mask);
 void func_008C5D40(void *), func_008C5D70(void *);
 void func_008C5DF0(void *, s32, u8, const void *);
 void func_008C59E0(void *, const char *);
