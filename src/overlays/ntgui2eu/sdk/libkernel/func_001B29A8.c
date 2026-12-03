@@ -1,8 +1,7 @@
-/* compiler: ee-gcc-2.96 */
-#include "pes6/m2c.h"
+/* compiler: ee-gcc-2.96-G0 */
+#include "pes6/ntgui_newlib_parse.h"
 
-M2C_UNK func_001B4E48(s32, s32);
-
-void func_001B29A8(s32 arg0) {
-    func_001B4E48(arg0, 0);
+double func_001B29A8(const char *text)
+{
+    return func_001B4E48(text, 0);
 }

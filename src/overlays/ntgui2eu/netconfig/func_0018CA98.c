@@ -1,18 +1,14 @@
-/* compiler: ee-gcc-2.9 */
-#include "pes6/m2c.h"
+/* compiler: ee-gcc-2.9-G0 */
+#include "pes6/ntgui_drawing_packets.h"
 
+void func_0018CA98(s32 *x, s32 *y, s32 *fieldOffset)
+{
+    s32 field = 0;
 
-extern char D_005C8D68[];
-
-void func_0018CA98(s32 *arg0, s32 *arg1, s32 *arg2) {
-    s32 var_a4;
-
-    var_a4 = 0;
-    if (M2C_FIELD(((void *)D_005C8D68), s32 *, 0) == 1) {
-        var_a4 = M2C_FIELD(((void *)D_005C8D68), s32 *, 0x28);
-    }
-    *arg0 = (M2C_FIELD(((void *)D_005C8D68), s32 *, 0x20) - ((s32) M2C_FIELD(((void *)D_005C8D68), s32 *, 0x18) >> 1)) * 0x10;
-    *arg1 = ((M2C_FIELD(((void *)D_005C8D68), s32 *, 0x24) - ((s32) M2C_FIELD(((void *)D_005C8D68), s32 *, 0x1C) >> 1)) * 0x10) + (var_a4 * 8);
-    *arg2 = var_a4;
-    M2C_FIELD(((void *)D_005C8D68), s32 *, 0x2C) = 0;
+    if (D_005C8D68.mode == 1)
+        field = D_005C8D68.field;
+    *x = (D_005C8D68.centerX - (D_005C8D68.width >> 1)) * 16;
+    *y = (D_005C8D68.centerY - (D_005C8D68.height >> 1)) * 16 + field * 8;
+    *fieldOffset = field;
+    D_005C8D68.active = 0;
 }

@@ -1,10 +1,7 @@
 /* compiler: ee-gcc-2.9 */
-#include "pes6/m2c.h"
+#include "pes6/ntgui_font_encoding.h"
 
-s32 func_0011B9C0(u32 arg0) {
-    u32 lim = 0x7FF;
-    if (arg0 > 0x10FFFFU) {
-        return 0;
-    }
-    return lim < (u32) (arg0 + 0xFFFF2800);
+s32 func_0011B9C0(u32 code)
+{
+    return ntguiFontAcceptsScalar(code);
 }

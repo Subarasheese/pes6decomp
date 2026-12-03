@@ -1,14 +1,6 @@
 /* compiler: ee-gcc-2.9-G0 */
 /* Source: nathanialf/ico, sce/libgraph/graph011.c (sceGsSyncV). See LICENSES/ico-MIT.txt. */
-typedef struct {
-    short inter;
-    short omode;
-    short ffmd;
-    short version;
-    int intcUsed;
-    int handler;
-} sceGsGParam;
-extern sceGsGParam *func_00192438(void);
+#include "pes6/ntgui_gs_parameters.h"
 extern void func_0019B5B0(void);
 extern long long func_0019B640(void);
 

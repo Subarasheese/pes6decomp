@@ -1,14 +1,13 @@
 /* compiler: ee-gcc-2.9 */
-#include "pes6/m2c.h"
+#include "pes6/ntgui_font_text.h"
 
+extern u8 D_005B36B8[];
 
-extern char D_005B36B8[];
-
-s32 func_0011DEF8(void *arg0, s32 arg1, s32 arg2) {
-    if (M2C_FIELD(arg0, s32 *, 0x390) == 0) {
+s32 func_0011DEF8(NtguiFontText *text, s32 offset, s32 limit)
+{
+    if (!text->start)
         return 0;
-    }
-    M2C_FIELD(arg0, s32 *, 0x38C) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x388) = arg2;
-    return M2C_FIELD(arg0, s32 (**)(void *, M2C_UNK *), 0x398)(arg0, ((void *)D_005B36B8));
+    text->offset = offset;
+    text->limit = limit;
+    return text->parse(text, D_005B36B8);
 }
