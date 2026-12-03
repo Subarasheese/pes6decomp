@@ -29,6 +29,7 @@ struct MenuWindow {
 
 typedef char check_menu_window_size[sizeof(MenuWindow) == 0x48 ? 1 : -1];
 
+extern s32 func_001F3D80(MenuWindow *window, const WindowBounds *bounds, const WindowSize *minimum);
 extern void func_001F3C00(MenuWindow *window, WindowCallback callback), func_001F3F20(MenuWindow *window);
 
 #endif

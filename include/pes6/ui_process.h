@@ -25,6 +25,7 @@ extern UiProcess *Pes6Process_Create(UiProcessStart start, UiProcessStep update,
 extern void Pes6Process_Start(UiProcess *process), Pes6Process_Destroy(UiProcess *process),
     Pes6Process_Unlink(UiProcess *process);
 extern void *Pes6Process_GetWork(UiProcess *process);
+extern void func_001BBC50(UiProcess *process);
 extern UiProcess *func_001BBD70(UiProcess *process);
 extern UiProcessList *func_001BC110(void);
 extern void func_001BC0E0(UiProcessList *group, UiProcess *process);

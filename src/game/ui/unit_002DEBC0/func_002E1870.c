@@ -1,28 +1,15 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/menu_frame.h"
 
-typedef struct {
-    u8 pad0[0x48];
-    s32 handle;
-} Child;
+extern void func_001ED990(void *imageBank, const WidgetColor *color);
 
-typedef struct {
-    s32 flags;
-    u8 pad4[0x18];
-    Child *child;
-} Obj20;
-
-void func_001ED990(s32, s32);
-
-void func_002E1870(Obj20 *obj, s32 arg1) {
-    s32 flags = obj->flags;
-
-    if ((flags & 0xFF) == 0) {
+void func_002E1870(MenuFrame *frame, const WidgetColor *color)
+{
+    u32 flags = frame->flags;
+    if (!(u8)flags)
         return;
-    }
-    if (flags & 0x100) {
-        func_001ED990(obj->child->handle, arg1);
-    } else {
-        func_001ED990((s32)obj->child, arg1);
-    }
+    if (flags & MENU_FRAME_OWNED_BY_WINDOW)
+        func_001ED990(frame->owner.window->imageBank, color);
+    else
+        func_001ED990(frame->owner.imageBank, color);
 }

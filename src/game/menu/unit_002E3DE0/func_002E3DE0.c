@@ -1,8 +1,6 @@
 /* compiler: mwcc-3.0.1b210 */
 #include "pes6/menu_selector.h"
 
-extern s32 func_001F3D80(MenuWindow *window, const WindowBounds *bounds, const WindowSize *minimum);
-
 static inline void layoutSelectorLabels(MenuSelector *menu, WindowBounds *pos, s32 inset)
 {
     s32 i;
