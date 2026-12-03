@@ -58,14 +58,7 @@ void CUP_INITIALIZE_QUALIFYING_GROUP(void) {
             order->positions[seed++] = 0xff;
         func_00239210(16, 1, 0, 0, 1);
         func_00239210(2, 0, 1, 1, 1);
-        func_0097CFC0(0, 0);
-        func_0097CFC0(1, 1);
-        func_0097CFC0(2, 0);
-        func_0097CFC0(3, 0);
-        func_0097CFC0(4, 0);
-        func_0097CFC0(5, 0);
-        func_0097CFC0(6, 0);
-        func_0097CFC0(7, 0);
+        setCupGroupOptions(0);
     }
 }
 

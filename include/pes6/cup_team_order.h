@@ -8,7 +8,8 @@ typedef struct {
 } CupOrder;
 typedef struct {
     u8 teams[0x71];
-    u8 reserved71[0x1364 - 0x71];
+    u8 stageSlots[0x71];
+    u8 reservedE2[0x1364 - 0xe2];
     u8 count;
 } CupTeams;
 typedef struct {
@@ -25,6 +26,17 @@ extern void func_002387A0(s32 stage, s8 groups), func_00238740(s32 group, u8 cou
     func_002386F0(s32 group, s8 format);
 extern void func_00239210(u8 teams, u8 format, u8 flags, u8 group, u8 seed);
 extern void func_0097CFC0(s32 kind, s32 value);
+
+static inline void setCupGroupOptions(s32 lastOption) {
+    func_0097CFC0(0, 0);
+    func_0097CFC0(1, 1);
+    func_0097CFC0(2, 0);
+    func_0097CFC0(3, 0);
+    func_0097CFC0(4, 0);
+    func_0097CFC0(5, 0);
+    func_0097CFC0(6, 0);
+    func_0097CFC0(7, lastOption);
+}
 
 static inline void initializeCupTeamOrder(int groupMode, int rankingMode, int resetFlag,
                                           int setSecond) {

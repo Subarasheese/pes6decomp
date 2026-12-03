@@ -10,7 +10,7 @@ s32 func_00230380(void) {
         return 0;
     if (D_00591C09[0] != 1)
         return 0;
-    if (Pes6Settings_Get_B04_b2_w1() == 1 && league->stages[0].flag09 == 1)
+    if (Pes6Settings_Get_B04_b2_w1() == 1 && league->stages[0].controlledTeams == 1)
         return 1;
     return 0;
 }

@@ -5,12 +5,12 @@
 enum { LEAGUE_SCHEDULE_STAGES = 20, LEAGUE_STAGE_GROUPS = 8 };
 typedef struct {
     u8 day, reserved01, teams, daysPerCycle, rounds, pairs, scoreParts, cycles, series,
-        flag09, reserved0A, entryCount;
+        controlledTeams, controlledAppearances, entryCount;
 } LeagueScheduleStage;
 typedef struct {
     u8 reserved00[0x1368];
     u32 playedDays[(0x16f0 - 0x1368) / sizeof(u32)];
-    u8 reserved16F0, selectedStage, reserved16F2[0x4616 - 0x16f2];
+    u8 reserved16F0, selectedStage, currentTeams[2], reserved16F4[0x4616 - 0x16f4];
     u8 stageGroups[LEAGUE_STAGE_GROUPS];
     u8 pairings[(0x4ab6 - 0x461e) / 2][2];
     LeagueScheduleStage stages[LEAGUE_SCHEDULE_STAGES];
