@@ -39,7 +39,8 @@ typedef struct {
     unsigned int gkAbil : 7;
     unsigned int team : 7;
     unsigned int field22 : 8;
-    unsigned int : 10;
+    unsigned int registeredClub : 8;
+    unsigned int : 2;
 } MasterPlayerRatings;
 typedef struct {
     u8 reserved00[0x11624];

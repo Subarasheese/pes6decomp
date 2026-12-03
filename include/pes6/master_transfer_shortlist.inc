@@ -1,5 +1,6 @@
 #include "pes6/master_transfer_list.h"
 #include "pes6/master_transfer_ratings.h"
+#include "pes6/master_transfer_values.h"
 #include "pes6/saved_roster.h"
 #include "pes6/player_record_lookup.h"
 
@@ -18,7 +19,6 @@ extern s32 func_00AF1BE0(u16 player);
 
 extern s32 func_00B2B3E0(u16 player);
 extern u8 func_00B028D0(u16 player);
-extern u16 func_00B05280(u16 player);
 
 #ifndef MASTER_TRANSFER_CHECK_BUDGET
 #define MASTER_TRANSFER_CHECK_BUDGET 0

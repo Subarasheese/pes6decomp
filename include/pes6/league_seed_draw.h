@@ -3,7 +3,8 @@
 
 #include "pes6/competition_match_flags.h"
 typedef struct {
-    u8 rounds, selectedRound, reserved02[0x124 - 2];
+    u8 rounds, selectedRound, reserved02[0xc4 - 2];
+    u8 teams[0x60];
     u8 active : 1;
     u8 : 7;
 } LeagueSeedOrder;
@@ -22,7 +23,7 @@ typedef struct {
     u8 : 1;
 } LeagueSeedRound;
 typedef struct {
-    u8 reserved[0xa];
+    u8 reserved00[8], firstSlot, reserved09;
     u8 containsPlayer;
 } LeagueSeedSide;
 extern const u8 D_009C0540[16];
@@ -32,8 +33,8 @@ extern LeagueSeedRound *func_00229380(void);
 extern LeagueSeedSide *func_0022C140(s32);
 extern void func_002332F0(void);
 extern u8 func_00236680(u8 group);
-extern void func_00239F50(s32 side, s32 slot, s32 team);
-extern s32 func_00225B20(s32 team);
+extern void func_00239F50(s32 side, s32 slot, u8 team);
+extern s32 func_00225B20(u8 team);
 
 static inline void markControlledSide(void) {
     LeagueSeedSide *side = func_0022C140(0);
@@ -61,7 +62,7 @@ static inline void assignLeagueSeeds(s32 firstGroup) {
     s32 member;
     LeagueSeedDraw *draw;
     LeagueSeedRound *round;
-    s32 team;
+    u8 team;
     s32 position;
 
     order = func_0022C1E0();

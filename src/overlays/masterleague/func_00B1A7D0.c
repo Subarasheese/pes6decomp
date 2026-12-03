@@ -13,7 +13,7 @@ void func_00B1A7D0(u8 team, u16 player) {
             if (entry) {
                 entry->flags.status.inactive = 0;
                 entry->flags.status.state = 3;
-                entry->value06 = 0;
+                entry->fee = 0;
             }
         }
     }

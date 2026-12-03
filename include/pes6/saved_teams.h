@@ -51,7 +51,7 @@ typedef struct {
     u8 field38, reserved39[0x1b8 - 0x39];
     SavedTeamSettings settings;
     SavedTeamPlayer players[SAVED_SQUAD_SIZE];
-    u8 reserved4A4[2];
+    u8 field4A4, reserved4A5;
     u8 starters[11];
     u8 lineup[SAVED_SQUAD_SIZE];
     u8 reserved4D1[3];

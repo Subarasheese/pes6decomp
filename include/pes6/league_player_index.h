@@ -11,7 +11,7 @@ typedef struct {
 
 extern LeaguePlayerIndex D_00A6CC60[5037];
 extern LeagueTransferSlot *D_00A67DA0[5037];
-extern void func_00939470(void);
+extern void func_00939020(void), func_00939470(void);
 extern s32 func_0096F7D0(u16 player);
 
 static inline u16 leaguePlayerIndex(u16 player) {

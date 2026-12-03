@@ -1,10 +1,8 @@
 /* compiler: mwcc-3.0.1b198 */
 #include "pes6/edit_player_params.h"
+#include "pes6/master_transfer_values.h"
 
 extern const Pes6EditPlayerParams *func_00970870(u16 player);
-extern u8 func_00B02A20(u16 player);
-extern s32 Pes6Settings_Get_B04_b5_w1(void);
-extern u16 func_00B05280(u16 player);
 
 u8 func_00B18C30(u16 player) {
     u8 age;
@@ -16,7 +14,7 @@ u8 func_00B18C30(u16 player) {
     if (!params)
         return 1;
     age = func_00B02A20(player);
-    value = func_00B05280(player) / 120;
+    value = (u16)func_00B05280(player) / 120;
     if (Pes6Settings_Get_B04_b5_w1() == 1) {
         if (age > 34)
             value -= 3;

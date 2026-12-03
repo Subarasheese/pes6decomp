@@ -19,9 +19,9 @@ typedef struct {
     LeagueTransferFlags flags;
     u16 reserved02;
     u16 player;
-    u16 value06, reserved08;
+    u16 fee, offer;
     u16 otherPlayer;
-    u8 reserved0c[4];
+    u8 reserved0c[2], years, reserved0f;
 } LeagueTransferSlot;
 typedef char league_transfer_slot_size_check[sizeof(LeagueTransferSlot) == 16 ? 1 : -1];
 
