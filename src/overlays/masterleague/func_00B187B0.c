@@ -1,5 +1,6 @@
 /* compiler: mwcc-3.0.1b210 */
 #include "pes6/master_team_entries.h"
+#include "pes6/league_player_index.h"
 
 typedef struct {
     u8 reserved00[0xa];
@@ -7,7 +8,7 @@ typedef struct {
 } MasterTeamSelection;
 
 extern MasterTeamSelection *func_00994750(void);
-extern s32 func_0096F7D0(u16 id), func_00AFE370(u16 id);
+extern s32 func_00AFE370(u16 id);
 extern void func_00B1A210(u16 id);
 
 void func_00B187B0(void)

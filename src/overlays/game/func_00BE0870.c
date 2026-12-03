@@ -3,7 +3,6 @@
 
 extern s32 func_00B2A9C0(PairedContext *ctx), func_00207D10(HeadingMotion *motion);
 extern void func_00B2ACF0(PairedContext *ctx), func_00209820(HeadingMotion *motion), func_00208610(HeadingMotion *motion);
-extern s32 func_00B9E580(u16 clip);
 extern void func_00B9E3E0(PairedContext *ctx), func_00B9E5D0(PairedContext *ctx);
 
 void func_00BE0870(PairedContext *ctx)

@@ -1,8 +1,8 @@
 /* compiler: mwcc-3.0.1b210 */
 #include "pes6/m2c.h"
+#include "pes6/league_transfer_save.h"
 
 
-s32 func_00994D80(u8);                              /* extern */
 s32 func_0099B6E0(u8, s32);                         /* extern */
 extern s32 D_003EAE64;
 extern char D_00B800B0[];

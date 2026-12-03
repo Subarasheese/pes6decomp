@@ -8,6 +8,7 @@ struct Pes6MatchPlayer;
 extern u16 func_009B3480(struct Pes6MatchPlayer *, f32, f32), func_009B3070(u16, u16);
 extern void func_00B35E10(PairedContext *, f32 *, f32 *);
 extern s32 func_00BBB8C0(s32);
+extern s32 func_00B9E580(u16 clip);
 extern void func_00B89080(PairedContext *, f32 x, f32 z, u16 heading, s32 mirrored);
 extern f32 D_00CBCB00[], D_00CBCB04[];
 

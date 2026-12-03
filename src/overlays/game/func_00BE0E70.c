@@ -5,7 +5,7 @@ extern s32 func_00B2A9C0(PairedContext *ctx), func_00207D10(HeadingMotion *motio
 extern void func_00B2ACF0(PairedContext *ctx), func_00209820(HeadingMotion *motion);
 extern void func_00208610(HeadingMotion *motion);
 extern void func_00BD4040(PairedContext *ctx, u8 group), func_00BD3BA0(PairedContext *ctx, s32 group, s32 mode);
-extern s32 func_00B9E580(u16 clip), func_00B9E2B0(PairedContext *ctx);
+extern s32 func_00B9E2B0(PairedContext *ctx);
 extern void func_00B9E3E0(PairedContext *ctx), func_00B9E5D0(PairedContext *ctx);
 
 void func_00BE0E70(PairedContext *ctx)

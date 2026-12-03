@@ -1,9 +1,9 @@
 /* compiler: mwcc-3.0.1b210 */
 #include "pes6/m2c.h"
+#include "pes6/league_transfer_roster.h"
 
 
 s32 func_00210DF0();                                /* extern */
-M2C_UNK func_00994C60(s32, s32);                    /* extern */
 M2C_UNK func_00B1D980();                            /* extern */
 
 void func_00998810(void) {
