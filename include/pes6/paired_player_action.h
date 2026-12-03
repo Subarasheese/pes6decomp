@@ -4,6 +4,7 @@
 #include "pes6/heading_motion.h"
 
 struct Pes6MatchPlayer;
+struct ClipTransitionActor;
 
 typedef HeadingMotion PairedPlayback;
 typedef struct {
@@ -72,6 +73,7 @@ typedef struct {
     union {
         PairedActor *actor;
         struct Pes6MatchPlayer *matchPlayer;
+        struct ClipTransitionActor *clipActor;
     };
     PairedControl *control;
 } PairedContext;

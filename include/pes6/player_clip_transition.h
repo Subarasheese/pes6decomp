@@ -2,7 +2,7 @@
 #define PES6_PLAYER_CLIP_TRANSITION_H
 #include "pes6/heading_motion.h"
 
-typedef struct {
+typedef struct ClipTransitionActor {
     u8 pad00[4];
     HeadingMotion *playback;
     u8 pad08[0x10];
