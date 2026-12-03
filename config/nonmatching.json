@@ -30456,54 +30456,6 @@
   },
   {
    "image": "leaguecup",
-   "address": "00AE2BA0",
-   "symbol": "func_00AE2BA0",
-   "original_sha256": "ccdef3ee792650a90fb1e4c72225daa90a2c8612655a5e780c8656e7d03c36a1",
-   "source": "nonmatching/leaguecup/func_00AE2BA0.c",
-   "compiler": "ee-gcc-2.9",
-   "source_sha256": "beef8d7060ad1402ff5f775032e302498603dd210b453a78b6da987c8d245d64",
-   "minimum_similarity": 0,
-   "confidence": "low",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Instruction similarity is below 50%; this is a low-confidence research draft."
-   ]
-  },
-  {
-   "image": "leaguecup",
-   "address": "00AE3440",
-   "symbol": "func_00AE3440",
-   "original_sha256": "7c27925e71afb298ac5ce8bdae28ef32a4cc59b5d6e6d3fd1e2ae011087b1587",
-   "source": "nonmatching/leaguecup/func_00AE3440.c",
-   "compiler": "ee-gcc-2.9",
-   "source_sha256": "ab51dad79c39c31b3cf356bf7af49ab97ae68f0df898d9bee5c4246e941486e9",
-   "minimum_similarity": 0,
-   "confidence": "low",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Instruction similarity is below 50%; this is a low-confidence research draft."
-   ]
-  },
-  {
-   "image": "leaguecup",
-   "address": "00AE3790",
-   "symbol": "func_00AE3790",
-   "original_sha256": "e63e65502bbba86898273690b1aef8570bf11141a307d3439aa8de931ad78d71",
-   "source": "nonmatching/leaguecup/func_00AE3790.c",
-   "compiler": "ee-gcc-2.9",
-   "source_sha256": "0cd834b50d5bdf04749765367ff41a24b0c05c492582a86dffd0d461b5dc7b2e",
-   "minimum_similarity": 0,
-   "confidence": "low",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Instruction similarity is below 50%; this is a low-confidence research draft."
-   ]
-  },
-  {
-   "image": "leaguecup",
    "address": "00AE3EF0",
    "symbol": "func_00AE3EF0",
    "original_sha256": "02615d7630358b84e1c335022bbbc18ce5e309065eba587457dea813f05ecb22",
