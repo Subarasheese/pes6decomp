@@ -11,7 +11,7 @@ typedef struct {
 
 typedef struct {
     void *label, *value;
-    u8 reserved08[0x2c - 8];
+    union { u8 reserved08[0x2c - 8]; void *labels[9]; };
 } LobbyGroupListRow;
 
 struct LobbyGroupList {
@@ -24,14 +24,22 @@ struct LobbyGroupList {
     s32 (*current)(LobbyGroupList *);
     LobbyGroupListLimits *limits;
     void *resource;
-    u8 reserved34[0x4c - 0x34];
+    union {
+        u8 reserved34[0x4c - 0x34];
+        struct { void *header, *headerIcon, *headerLabels[2], *tabFrame, *tabIcon; };
+    };
     void *tabMarkers[2], *reserved54[2], *tabCaption;
-    u8 reserved60[0x84 - 0x60];
+    union { u8 reserved60[0x84 - 0x60]; void *tabLabels[9]; };
     LobbyGroupListRow rows[12];
-    u8 reserved294[0x2ac - 0x294];
+    union {
+        u8 reserved294[0x2ac - 0x294];
+        struct { void *footer, *footerLabels[5]; };
+    };
     void *firstArrow;
     u8 reserved2b0[0x2c0 - 0x2b0];
-    void *tabLayer, *reserved2c4, *list, *cursor;
+    void *tabLayer;
+    union { void *reserved2c4, *scrollbar; };
+    void *list, *cursor;
     f32 originX, originY, rowWidth, rowHeight;
     s32 entries, lastIndex, field2e8, reserved2ec, tab, alternate, filter;
 };

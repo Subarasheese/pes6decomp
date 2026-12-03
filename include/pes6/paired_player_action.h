@@ -51,7 +51,10 @@ typedef struct {
     u32 distance;
     u32 value38;     /* distance to the active player */
     u16 activePlayerAngle;
-    u8 pad3e[4];
+    union {
+        u8 pad3e[4];
+        struct { u16 nextClip, reserved40; };
+    };
     u16 movementHeading;
     s8 triggers[3];
     u8 pad47[5];

@@ -54,12 +54,15 @@ typedef struct {
     void *resource;
     s8 *layers[3];
 #if LEAGUE_LIST_RESOURCE == 0x102AC
-    u8 reserved10[4];
+    union { u8 reserved10[4]; void *window; };
 #endif
-    s32 listHandle;
+    union { s32 listHandle; void *teamBadge; };
     void *decoration;
 #if LEAGUE_LIST_RESOURCE == 0x102AC
-    u8 reserved1C[0x58 - 0x1C];
+    union {
+        u8 reserved1C[0x58 - 0x1C];
+        struct { u8 reserved1c[0x54 - 0x1c]; void *rowLayer; };
+    };
 #else
     u8 reserved18[0x50 - 0x18];
 #endif
