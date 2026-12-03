@@ -1,18 +1,14 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "types.h"
+#include "pes6/master_league_team_selection.h"
 
-extern s32 *func_00994760(void);
-
-u8 func_00B56850(void) {
+u8 func_00B56850(void)
+{
+    MasterLeagueTeamChoices *choices = masterLeagueTeamChoices();
     u8 value;
-    int *entry;
 
-    entry = func_00994760();
-    entry = (entry == (int *)0x0) ? (int *)0x0 : entry + 0x186b1;
-    if (entry == (int *)0x0) {
+    if (choices == 0)
         value = 0;
-    } else {
-        value = (u8)entry[8];
-    }
+    else
+        value = choices->field20;
     return value;
 }

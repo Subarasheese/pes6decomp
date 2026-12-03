@@ -1,7 +1,13 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "types.h"
-f32 func_002DB850(void *arg0) {
-    if (arg0 == 0)
-        return 0.0f;
-    return *(f32 *)((char *)arg0 + 0x1C);
+#include "pes6/scrollbar.h"
+
+f32 func_002DB850(const Scrollbar *bar)
+{
+    f32 value;
+
+    if (bar == 0)
+        value = 0.0f;
+    else
+        value = bar->position1C;
+    return value;
 }

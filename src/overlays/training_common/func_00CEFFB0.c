@@ -1,4 +1,5 @@
 /* compiler: mwcc-3.0.1b198 */
+#include "pes6/training_handler_bank.h"
 #include "types.h"
 
 extern void func_001B7A90(void);
@@ -18,7 +19,6 @@ extern void func_00CE62D0(void);
 extern void func_00CE6370(void);
 extern void func_00CE70E0(void);
 extern void func_00CE9B20(void);
-extern s32 func_00CE9F00(s32, s32, s32);
 extern void func_00CEA170(void);
 extern void func_00CEABD0(void);
 extern void func_00CEAC70(void);
