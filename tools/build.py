@@ -268,6 +268,94 @@ def zero_fill_ranges():
             if kind == 1 and flags & 2 and 0 < filesz < memsz]
 
 
+@functools.lru_cache(maxsize=1)
+def overlay_bss_ranges():
+    """Read the overlay's zero-fill extent from its original MWo3 header and resident reservation."""
+    if project.TARGET == "main" or project.target["kind"] != "mwo3":
+        return []
+    target = project.target
+    resident = Path(project.path(project.RESIDENT_GAME["executable"])).read_bytes()
+    if overlays.sha(resident) != overlays.MAIN_SHA1:
+        raise ValueError("Unexpected PAL resident image for overlay BSS")
+    segments = overlays.elf_segments(resident)
+    member = (Path(ROOT) / "orig" / "overlays" / target["disc_name"]).read_bytes()
+    actual = overlays.parse_mwo3(member, target["afs_index"], target["afs_offset"], segments)
+    if actual != target:
+        raise ValueError("Overlay image or BSS reservation disagrees with the PAL catalog")
+    start, size = actual["bss_address"], actual["bss_bytes"]
+    if not segments[actual["overlay_id"]][6] & 2 or any(
+            kind == 1 and filesz and addr < start + size and start < addr + filesz
+            for kind, _, addr, _, filesz, _, _, _ in segments):
+        raise ValueError("Overlay BSS overlaps file-backed storage or is not writable")
+    return [(start, start + size)]
+
+
+def reset_array_address(obj, index, address, text_addr, orig_text, gp, bss_ranges):
+    """Verify a named BSS word array cleared in full by a straight-line retail reset routine."""
+    section = obj["sections"][index]
+    size, align = section["size"], section["alignment"]
+    if (section["name"] != ".bss" or section["type"] != 8 or section["flags"] != 3
+            or size < 4 or size % 4 or align < 4 or align & (align - 1) or obj["relocs"].get(index)):
+        return None
+    labels = [i for i, (_, _, sec, _) in enumerate(obj["symbols"]) if sec == index]
+    if len(labels) != 1:
+        return None
+    label, = labels
+    name, offset, _, local = obj["symbols"][label]
+    if offset or local or obj["symbol_info"][label] != (size, 0x11):  # STB_GLOBAL, STT_OBJECT
+        return None
+    base = symbols.address_of(name)
+    if (base is None or not (re.fullmatch(r"D_[0-9A-Fa-f]{8}", name)
+                            or (symbols.name_of(base) == name and symbols.kind_of(name) == "data"))
+            or base % align or sum(lo <= base and base + size <= hi for lo, hi in bss_ranges) != 1):
+        return None
+    code = [i for i, sec in enumerate(obj["sections"]) if sec["name"] == ".text" and sec["size"]]
+    if len(code) != 1:
+        return None
+    text, = code
+    raw = obj["sections"][text]["data"]
+    start = address - text_addr
+    if len(raw) % 4 or start < 0 or start + len(raw) > len(orig_text):
+        return None
+    if any(sym == label for sec, refs in obj["relocs"].items() if sec != text for _, _, sym in refs):
+        return None
+    refs = obj["relocs"].get(text, [])
+    by_offset = {off: (kind, sym) for off, kind, sym in refs}
+    if len(by_offset) != len(refs) or any(off % 4 or not 0 <= off <= len(raw) - 4 for off in by_offset):
+        return None
+    linked = relocate(obj, text, {index: base, text: address}, symbols.address_of, gp)
+    retail = orig_text[start:start + len(raw)]
+    if linked != retail or len(raw) < 8:
+        return None
+
+    # MW pairs each sw relocation with a live lui. Read the effective address from the retail
+    # registers and displacement as well as the relocation, including the return's delay slot.
+    high, written = {}, set()
+    for off in range(0, len(raw), 4):
+        word, = struct.unpack_from("<I", retail, off)
+        op, rs, rt = word >> 26, (word >> 21) & 31, (word >> 16) & 31
+        ref = by_offset.get(off)
+        if off == len(raw) - 8:
+            if word != 0x03e00008 or ref:  # jr ra
+                return None
+        elif op == 0x0f and rs == 0 and rt not in (0, 28, 31) and ref == (match.R_MIPS_HI16, label):
+            high[rt] = (word & 0xffff) << 16
+        elif op == 0x2b and rt == 0 and rs in high and ref == (match.R_MIPS_LO16, label):
+            displacement, = struct.unpack_from("<h", retail, off)
+            slot = high[rs] + displacement - base
+            if slot < 0 or slot + 4 > size or slot % 4:
+                return None
+            written.add(slot)
+        elif op == 0x2b and rt == 0 and rs == 28 and ref and ref[0] == match.R_MIPS_GPREL16:
+            # A reset can also clear a separate, named GP-relative depth counter.
+            displacement, = struct.unpack_from("<h", retail, off)
+            if obj["symbols"][ref[1]][2] != 0 or not (gp + displacement + 4 <= base or base + size <= gp + displacement):
+                return None
+        elif word or ref:  # Only nop is harmless in this straight-line form.
+            return None
+    return base if len(written) == size // 4 else None
+
+
 def local_counter_address(obj, index, address, text_addr, orig_text, gp, bss_ranges):
     """Verify a MW function-local static against its width, zero-fill address and retail accesses."""
     section = obj["sections"][index]
@@ -320,17 +408,24 @@ def local_counter_address(obj, index, address, text_addr, orig_text, gp, bss_ran
     return base if accesses == opcodes else None
 
 
-def exclusive_counter_placements(placements, parsed):
-    """Keep only counters whose full extent has one owner, including byte/word overlaps."""
+def exclusive_bss_placements(section_places, parsed):
+    """Remove every claimant of overlapping zero-fill storage across both BSS sections."""
     owners = {}
     conflicts = set()
-    for addr, base in placements.items():
-        for byte in range(base, base + parsed[addr]["sections"][".sbss"]):
-            if byte in owners:
-                conflicts.update((addr, owners[byte]))
-            else:
-                owners[byte] = addr
-    return {addr: base for addr, base in placements.items() if addr not in conflicts}
+    for section in (".bss", ".sbss"):
+        for addr, base in section_places.get(section, {}).items():
+            for byte in range(base, base + parsed[addr]["sections"][section]):
+                owner = owners.setdefault(byte, (section, addr))
+                if owner != (section, addr):
+                    conflicts.update((owner, (section, addr)))
+    for section, addr in conflicts:
+        del section_places[section][addr]
+
+
+def exclusive_counter_placements(placements, parsed):
+    sections = {".sbss": placements.copy()}
+    exclusive_bss_placements(sections, parsed)
+    return sections[".sbss"]
 
 
 def literal_pool_address(obj, index, address, text_addr, orig_text, gp, data_ranges):
@@ -420,12 +515,14 @@ def place_rodata(addrs, data_addr, orig_data, orig_text, text_addr, section=".ro
     for addr in addrs:
         path = os.path.join(local, f"func_{addr:08X}.o")
         elf = read_elf(path)
-        if pools or section == ".sbss":
+        if pools or section in (".sbss", ".bss"):
             indices = [i for i, s in enumerate(elf["sections"]) if s["name"] == section and s["size"]]
             if len(indices) == 1:
                 gp = project.CONFIG["game"]["gp"]
                 if pools:
                     base = literal_pool_address(elf, indices[0], addr, text_addr, orig_text, gp, data_ranges)
+                elif section == ".bss":
+                    base = reset_array_address(elf, indices[0], addr, text_addr, orig_text, gp, overlay_bss_ranges())
                 else:
                     base = local_counter_address(elf, indices[0], addr, text_addr, orig_text, gp, zero_fill_ranges())
                 if base is not None:
@@ -520,20 +617,43 @@ def read_elf(path):
     secs = [struct.unpack_from("<10I", d, shoff + i * shentsize) for i in range(shnum)]
     text = lambda base, off: d[base + off:d.index(b"\0", base + off)].decode()
     names = [text(secs[shstrndx][4], s[0]) for s in secs]
-    sections = [{"name": n, "type": s[1], "flags": s[2], "size": s[5], "alignment": s[8],
+    sections = [{"name": n, "type": s[1], "flags": s[2], "address": s[3], "size": s[5], "alignment": s[8],
                  "data": d[s[4]:s[4] + s[5]] if s[1] != 8 else bytes(s[5])} for n, s in zip(names, secs)]
-    symbols, relocs = [], {}
+    symbols, symbol_info, relocs = [], [], {}
     for s in secs:
         if s[1] == 2:
             for off in range(s[4], s[4] + s[5], 16):
-                st_name, value, _, info, _, shndx = struct.unpack_from("<IIIBBH", d, off)
+                st_name, value, size, info, _, shndx = struct.unpack_from("<IIIBBH", d, off)
                 name = text(secs[s[6]][4], st_name) or (names[shndx] if shndx < len(names) else "")
                 symbols.append((name, value, shndx, info >> 4 == 0))
+                symbol_info.append((size, info))
     for s in secs:
         if s[1] == 9:
             relocs[s[7]] = [(o, i & 0xFF, i >> 8) for o, i in
                             (struct.unpack_from("<II", d, s[4] + 8 * r) for r in range(s[5] // 8))]
-    return {"sections": sections, "symbols": symbols, "relocs": relocs}
+    return {"sections": sections, "symbols": symbols, "symbol_info": symbol_info, "relocs": relocs}
+
+
+def verify_linked_bss(path, shared, parsed):
+    """Check each recovered object survived the full link as correctly sized, named NOBITS storage."""
+    arrays = [(n, addr, base) for n, (addr, section, base) in enumerate(shared) if section == ".bss"]
+    if not arrays:
+        return
+    elf = read_elf(path)
+    indices = {s["name"]: i for i, s in enumerate(elf["sections"])}
+    for n, addr, base in arrays:
+        name = f".shared_{n}_{addr:08x}"
+        index = indices.get(name)
+        size = parsed[addr]["sections"][".bss"]
+        if index is None:
+            raise ValueError(f"Missing linked BSS section {name}")
+        section = elf["sections"][index]
+        if (section["type"], section["flags"], section["address"], section["size"]) != (8, 3, base, size):
+            raise ValueError(f"Wrong linked BSS extent or flags for {name}")
+        if not any(sec == index and value == base and symbols.address_of(label) == base and
+                   elf["symbol_info"][i] == (size, 0x11)
+                   for i, (label, value, sec, _) in enumerate(elf["symbols"])):
+            raise ValueError(f"Missing storage symbol at {base:08x} in {name}")
 
 
 def relocate(obj, index, place, resolve, gp=None):
@@ -1170,7 +1290,7 @@ cd "$d/src"
 
     # Validate each current source's data before selecting covering groups. A
     # rejected parent must not suppress usable standalone sources that follow it.
-    data_candidates = {name: [] for name in (".rodata", ".data", ".gcc_except_table", ".sbss", *GP_DATA_SECTIONS)}
+    data_candidates = {name: [] for name in (".rodata", ".data", ".gcc_except_table", ".sbss", ".bss", *GP_DATA_SECTIONS)}
     for addr in sources:
         for section in data_candidates:
             if parsed.get(addr, {}).get("sections", {}).get(section):
@@ -1186,7 +1306,7 @@ cd "$d/src"
     for addr, groups in grouped_tables.items():
         for section, (_, size) in groups.items():
             parsed[addr]["sections"][section] = size
-    section_places[".sbss"] = exclusive_counter_placements(section_places[".sbss"], parsed)
+    exclusive_bss_placements(section_places, parsed)
     # C++ objects that bring a vtable bring its companions too (type-info function, implicit
     # destructor, type name): all are placed where the original holds them, or the source is
     # refused. The function's own size leaves the companion code out; that code is linked NOLOAD
@@ -1222,8 +1342,7 @@ cd "$d/src"
     data_plan, shared, end = [], [], data_addr
     for addr, section, base in sorted(placements, key=lambda item: item[2]):
         if base < end or base >= data_addr + data_size:
-            # File-backed sharing follows an original-byte check. A verified
-            # .sbss counter uses NOLOAD at its original zero-fill address.
+            # File-backed sharing follows an original-byte check. Verified BSS uses NOLOAD.
             shared.append((addr, section, base))
             continue
         data_plan.append((addr, section, base))
@@ -1372,6 +1491,7 @@ cp {IMAGE} built_text.bin built_data.bin {to_wsl(OUT)}/
 """)
     built_text = open(os.path.join(OUT, "built_text.bin"), "rb").read()
     built_data = open(os.path.join(OUT, "built_data.bin"), "rb").read()
+    verify_linked_bss(os.path.join(OUT, IMAGE), shared, parsed)
     orig_text = elf[text_off:text_off + text_size]
     orig_data = elf[data_off:data_off + data_size]
 
@@ -1400,7 +1520,7 @@ cp {IMAGE} built_text.bin built_data.bin {to_wsl(OUT)}/
     status = record_source_coverage(status, objects, function_sizes)
     linked_bytes = sum(objects[a] for a in objects if status[a] == "linked")
     data_sizes = {}
-    for addr, section, _ in data_plan:
+    for addr, section, _ in data_plan + [item for item in shared if item[1] == ".bss"]:
         if status[addr] == "linked":
             key = f"{addr:08x}"
             data_sizes[key] = data_sizes.get(key, 0) + parsed[addr]["sections"][section]

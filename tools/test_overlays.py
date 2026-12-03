@@ -191,6 +191,54 @@ class OverlayTests(unittest.TestCase):
         placements = {0x1000: 0x8040, 0x2000: 0x8043, 0x3000: 0x8043, 0x4000: 0x8044}
         self.assertEqual(build.exclusive_counter_placements(placements, sizes), {0x4000: 0x8044})
 
+    def test_overlay_reset_array_requires_complete_retail_stores(self):
+        import build
+        import match
+
+        entry, base, gp = 0x930080, 0xa68ce0, 0x3ef370
+        words = (0x3c030000, 0xac600000, 0x03e00008, 0xac600004)
+        refs = [(0, match.R_MIPS_HI16, 0), (4, match.R_MIPS_LO16, 0), (12, match.R_MIPS_LO16, 0)]
+
+        def place(code=words, refs=refs, size=8, name="D_00A68CE0", info=(8, 0x11),
+                  kind=8, flags=3, align=16, limits=None, damaged=False, extra_label=False):
+            obj = dict(sections=[dict(name=".text", size=16, data=struct.pack("<4I", *code)),
+                                 dict(name=".bss", size=size, type=kind, flags=flags, alignment=align)],
+                       symbols=[(name, 0, 1, False)], symbol_info=[info], relocs={0: refs})
+            if extra_label:
+                obj["symbols"].append(("D_00A68CE4", 4, 1, False))
+                obj["symbol_info"].append((4, 0x11))
+            retail = build.relocate(obj, 0, {0: entry, 1: base}, lambda name: None, gp)
+            if damaged:
+                retail = retail[:-1] + bytes([retail[-1] ^ 1])
+            return build.reset_array_address(obj, 1, entry, entry, retail, gp,
+                                             [(base, base + size)] if limits is None else limits)
+
+        self.assertEqual(place(), base)
+        self.assertIsNone(place(size=12, info=(12, 0x11)))  # untouched last word
+        self.assertIsNone(place(code=(*words[:3], words[1])))  # same word cleared twice
+        self.assertIsNone(place(code=(*words[:3], 0xac800004)))  # uninitialized base register
+        self.assertIsNone(place(code=(*words[:3], 0xac620004)))  # stores v0 instead of zero
+        self.assertIsNone(place(code=(*words[:3], 0xac600008)))  # outside declared extent
+        self.assertIsNone(place(code=(*words[:2], 0x10000002, words[3])))  # control flow
+        self.assertIsNone(place(damaged=True))
+        self.assertIsNone(place(name="D_00A68CD0"))
+        self.assertIsNone(place(kind=1))
+        self.assertIsNone(place(flags=7))
+        self.assertIsNone(place(align=64))
+        self.assertIsNone(place(info=(4, 0x11)))
+        self.assertIsNone(place(info=(8, 0x01)))
+        self.assertIsNone(place(extra_label=True))
+        self.assertIsNone(place(limits=[(base, base + 4)]))
+        self.assertIsNone(place(limits=[(base, base + 8)] * 2))
+
+    def test_overlay_reset_array_conflict_with_small_bss_excludes_both(self):
+        import build
+        sections = {".bss": {0x1000: 0x8040}, ".sbss": {0x2000: 0x8044, 0x3000: 0x8048}}
+        sizes = {0x1000: {"sections": {".bss": 8}}, 0x2000: {"sections": {".sbss": 4}},
+                 0x3000: {"sections": {".sbss": 4}}}
+        build.exclusive_bss_placements(sections, sizes)
+        self.assertEqual(sections, {".bss": {}, ".sbss": {0x3000: 0x8048}})
+
     def test_referenced_local_label_inside_compiled_function(self):
         import build
         assembly = ["    /* 40 00001040 00000000 */ b .L00001008",

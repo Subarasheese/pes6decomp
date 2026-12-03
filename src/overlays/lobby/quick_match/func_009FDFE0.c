@@ -1,9 +1,8 @@
 /* compiler: mwcc-3.0.1b198 */
-#include "types.h"
+#include "pes6/lobby_quick_match_buffers.h"
 extern s32 D_00A89AD0[], D_00A89AD4[];
-extern u32 D_00A89AE0[], D_00A89C0C[];
+extern u32 D_00A89AE0[];
 extern u8 D_00A89BEC[];
-extern const char *D_00A89C08[];
 extern u32 func_001C80F0(const char *);
 extern s32 func_002DE610(s32, const void *, s32), func_002DE530(s32, const char *, u32, s32),
     func_00862160(s32);
@@ -18,15 +17,15 @@ static inline void finishRequest(void) {
 s32 func_009FDFE0(void) {
     u32 length, attempt;
     u32 sent;
-    if (!D_00A89C08[0])
+    if (!D_00A89C00[1].data)
         return -3;
     if (func_002DE610(D_00A89AD4[0], D_00A89BEC, 16) == 0) {
-        length = func_001C80F0(D_00A89C08[0]);
-        if (length >= D_00A89C0C[0]) {
+        length = func_001C80F0(D_00A89C00[1].data);
+        if (length >= D_00A89C00[1].size) {
             finishRequest();
             return -2;
         }
-        sent = func_002DE530(D_00A89AD4[0], D_00A89C08[0], length, 0);
+        sent = func_002DE530(D_00A89AD4[0], D_00A89C00[1].data, length, 0);
         if (sent != length) {
             finishRequest();
             return -3;

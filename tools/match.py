@@ -401,8 +401,17 @@ def resolve_literal_references(path, relocs, address, text_addr, text):
     ranges = None
     gp = project.CONFIG["game"]["gp"]
     bases = {}
+    arrays = [i for i, s in enumerate(elf["sections"]) if s["name"] == ".bss" and s["size"]]
+    if arrays:
+        if len(arrays) != 1:
+            return False
+        index, = arrays
+        base = build.reset_array_address(elf, index, address, text_addr, text, gp, build.overlay_bss_ranges())
+        if base is None:
+            return False
+        bases[index] = base
     groups = build.split_initializer_sections(elf)
-    if not groups and not any(kind == R_MIPS_LITERAL or name == ".data" or
+    if not bases and not groups and not any(kind == R_MIPS_LITERAL or name == ".data" or
                               (kind == R_MIPS_GPREL16 and not is_text and symbols.address_of(name) is None)
                               for kind, name, value, is_text in relocs.values()):
         return True
