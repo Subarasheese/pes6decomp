@@ -33,4 +33,7 @@ typedef struct {
     PlayerRating extra20;
 } Pes6PackedAbilities;
 
+extern u8 func_002283E0(const u8 *record, s32 field);
+extern u8 func_00228570(const u8 *record, s32 field);
+
 #endif

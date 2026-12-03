@@ -98,6 +98,11 @@ extern void func_00B93E50(PairedContext *, s32);
 extern void func_00BA90E0(PairedContext *, u16 heading, f32 frames);
 extern u8 D_00CBCAD1[], D_00CBCD81[], D_00CBCD8C[];
 extern u16 D_00CBCD74[], D_00CBCD72[], D_00CBCD70[], D_00CBCAFE[];
+static inline void scaleHeadingStep(PairedContext *ctx) {
+    PairedActor *actor = ctx->actor;
+    actor->turnStep *= actor->playback->rate;
+}
+
 static inline void adjust_paired_speed(PairedContext *ctx) {
     s32 speed;
     switch (D_00CBCAD1[0]) {

@@ -1,9 +1,7 @@
 /* compiler: mwcc-3.0.1b198 */
 #include "pes6/master_transfer_values.h"
-#include "pes6/edit_player_params.h"
-extern const Pes6EditPlayerParams *func_00970870(u16 player);
-extern s8 func_00AF2250(u16 player);
-extern s16 func_00AF4A60(u16 player, u8 age, s32 mode);
+#include "pes6/master_player_growth.h"
+
 u8 func_00AF1E70(u16 player) {
     u8 age;
     s16 difference;
@@ -18,7 +16,7 @@ u8 func_00AF1E70(u16 player) {
         seasons = age - 17;
     else
         seasons = 0;
-    curve = func_00AF2250(player);
+    curve = (s8)func_00AF2250(player);
     if (seasons >= curve - 1 && seasons <= curve + 1)
         return 1;
     sign = difference;

@@ -3,11 +3,6 @@
 #include "pes6/paired_player_action.h"
 #include "pes6/player_clip_transition.h"
 
-static inline void scaleHeadingStep(PairedContext *ctx) {
-    PairedActor *actor = ctx->actor;
-    actor->turnStep *= actor->playback->rate;
-}
-
 static inline void playTurningClip(PairedContext *ctx, s32 clip, f32 frames) {
     func_002075B0(ctx->actor->playback, clip, 0, 8);
     func_00BA90E0(ctx, ctx->actor->targetHeading, frames);

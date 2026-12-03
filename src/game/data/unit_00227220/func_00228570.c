@@ -1,12 +1,12 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "types.h"
+#include "pes6/player_ability_fields.h"
 typedef struct {
     u8 low : 3;
     u8 high : 3;
     u8 unused : 2;
 } AttributePair;
 
-s32 func_00228570(const u8 *record, int field) {
+u8 func_00228570(const u8 *record, int field) {
     s32 value = 0;
     switch (field & 255) {
     case 0:

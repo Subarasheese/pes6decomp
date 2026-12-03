@@ -6,11 +6,15 @@
 #include "pes6/master_player_ratings.h"
 
 typedef struct {
+    u8 state : 6, useStandardGrowthAge : 1, : 1;
+} SavedPlayerStatus;
+
+typedef struct {
     u32 value00Low : 10, value00Middle : 11, value00High : 11;
     u16 value04Low : 10, value04High : 6;
     union {
         u8 flags06;
-        struct { u8 state : 6, : 2; } status;
+        SavedPlayerStatus status;
     };
     u8 reserved07;
     u8 reserved08[4];
