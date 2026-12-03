@@ -19,7 +19,7 @@ static inline s32 eligibleRosterPlayer(const SavedTeamPlayer *player) {
         return 0;
     if (!func_00230410())
         return 1;
-    switch (player->attributes[4] & 15) {
+    switch (player->attributes.roster.state) {
     case 2:
     case 3:
     case 4:

@@ -19,12 +19,22 @@ typedef struct {
     LeagueTransferFlags flags;
     u16 reserved02;
     u16 player;
-    u8 reserved06[4];
+    u16 value06, reserved08;
     u16 otherPlayer;
     u8 reserved0c[4];
 } LeagueTransferSlot;
 typedef char league_transfer_slot_size_check[sizeof(LeagueTransferSlot) == 16 ? 1 : -1];
 
+typedef struct {
+    u8 team, slot;
+} LeagueTransferLocation;
+
+extern u8 func_00225820(void);
+extern u8 func_00B1A030(u8 team, u16 player);
+extern s32 func_00B19310(u8 team, u16 slot, u16 player);
+extern s32 func_00B19C50(u8 team, s32 slot, u16 player);
+extern void func_00B19180(u16 player);
+extern s32 func_00AFDC20(u16 player, u8 team);
 extern LeagueTransferSlot *func_00994C60(s32 team, s32 slot);
 extern LeagueTransferSlot *func_0093B3C0(u16 player);
 extern u8 func_00938F10(u16 player);

@@ -8,6 +8,6 @@ u8 *func_00223C10(u8 slot, u8 index) {
     if (player == 0) {
         return 0;
     } else {
-        return &player->attributes[4];
+        return &player->attributes.bytes[4];
     }
 }

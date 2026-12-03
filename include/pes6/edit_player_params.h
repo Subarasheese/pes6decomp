@@ -83,7 +83,8 @@ typedef struct {
     unsigned int : 1;
     unsigned int field_20_0 : 7;
     unsigned int longThrow : 1;
-    unsigned int : 8;
+    unsigned int field_21_0 : 3;
+    unsigned int : 5;
     unsigned int field_22 : 8;
     unsigned int : 8;
     unsigned int height : 6;

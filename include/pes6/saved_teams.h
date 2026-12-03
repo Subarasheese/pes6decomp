@@ -28,7 +28,13 @@ typedef struct {
     SavedTeamPackedCount packedStat06;
     u8 reserved07;
     SavedTeamPackedTotal packedStat08, packedStat0A;
-    u8 attributes[10];
+    union {
+        u8 bytes[10];
+        struct {
+            u8 reserved0C[4];
+            u8 state : 4, : 4;
+        } roster;
+    } attributes;
 } SavedTeamPlayer;
 typedef struct {
     s16 values[19];

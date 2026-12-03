@@ -45,6 +45,6 @@ typedef struct {
     u8 reserved00[0x11624];
     MasterPlayerRatings ratings[4597];
 } MasterLeagueData;
-extern MasterLeagueData *Pes6SaveData_GetBlockE970(void);
+extern void *Pes6SaveData_GetBlockE970(void);
 
 #endif

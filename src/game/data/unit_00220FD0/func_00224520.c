@@ -6,5 +6,5 @@ u8 *func_00224520(u8 slot, u8 index) {
         return 0;
     if (entry == 0)
         return 0;
-    return entry->attributes;
+    return entry->attributes.bytes;
 }

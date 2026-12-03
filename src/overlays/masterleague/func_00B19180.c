@@ -2,15 +2,11 @@
 #include "pes6/m2c.h"
 #include "pes6/league_transfer_roster.h"
 
-extern u8 func_00225820(void);
-extern s32 func_00B19310(s32 team, s32 slot, u16 player);
-extern u8 func_00B1A030(s32 team, u16 player);
-
 void func_00B19180(u16 player) {
     u16 playerId;
     s32 ownTeam;
     s32 slot;
-    s32 team;
+    u8 team;
     s32 position;
     LeagueTransferSlot *entry;
     LeagueTransferSlot *candidate;
