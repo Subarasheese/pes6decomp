@@ -1,13 +1,10 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "pes6/m2c.h"
+#include "pes6/paired_action_owner.h"
 
+extern u8 D_00CBCB29[];
+extern s8 D_00CBCB2B[], D_00CBCB2C[];
 
-extern char D_00CBCB29[];
-extern char D_00CBCB2B[];
-extern char D_00CBCB2C[];
-
-void func_00B37330(s8 arg0) {
-    if ((*(s8 *)D_00CBCB2B) < (*(s8 *)D_00CBCB2C)) {
-        (*(s8 *)D_00CBCB29) = arg0;
-    }
+void func_00B37330(u8 player) {
+    if (D_00CBCB2B[0] < D_00CBCB2C[0])
+        D_00CBCB29[0] = player;
 }

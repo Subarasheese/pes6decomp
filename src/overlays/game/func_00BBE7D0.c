@@ -1,10 +1,10 @@
 /* compiler: mwcc-3.0.1b151 */
+#include "pes6/paired_action_owner.h"
 #include "pes6/m2c.h"
 
 extern s32 func_009B3070(u16, u16);
 extern u32 func_009B33A0(void *, s32, s32);
 extern s16 func_009B3480(void *, f32, f32);
-extern void func_00B37330(u8);
 extern void func_00BBA080(void *);
 extern void func_00BD3CF0(f32, f32);
 extern void *Pes6Ball_Current;

@@ -36,7 +36,14 @@ typedef struct {
     u8 actionGroup;
     u8 pad67[5];
     float aimX, aimZ;
-    u8 pad74[0x6c];
+    union {
+        u8 pad74[0x6c];
+        struct {
+            u8 reserved74[0x90 - 0x74];
+            u32 partnerId;
+            u8 reserved94[0xe0 - 0x94];
+        };
+    };
     float x, y, z;
     u8 padEC[0x10c - 0xec];
     u16 ballTrajectoryHeading;

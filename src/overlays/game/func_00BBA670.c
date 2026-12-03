@@ -1,4 +1,5 @@
 /* compiler: mwcc-3.0.1b151 */
+#include "pes6/paired_action_owner.h"
 #include "pes6/set_piece_heading.h"
 
 extern void func_00B2ACF0(PairedContext *ctx);
@@ -7,7 +8,6 @@ extern s32 func_00BBB990(s32 heading, s32 distance), func_00BBB9C0(s32 heading, 
 extern void func_00BD4040(PairedContext *ctx, s32 mode), func_00BD3BA0(PairedContext *ctx, s32 type, s32 enabled);
 
 extern s32 func_00207920(HeadingMotion *motion);
-extern void func_00B37330(s8 enabled);
 
 void func_00BBA670(PairedContext *ctx)
 {
