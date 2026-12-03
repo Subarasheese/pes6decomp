@@ -446,6 +446,32 @@ class OverlayTests(unittest.TestCase):
             obj["symbols"][1] = ("unknown_alias", 4, 2, False)
             self.assertEqual(place(text, data), {})
 
+            # GCC addresses this initializer through the section even though it has
+            # names. One slot can point back into the same verified initialized data.
+            obj["symbols"][0] = ("D_00128010", 0, 2, True)
+            obj["symbols"][1] = ("D_00128014", 4, 2, True)
+            obj["symbols"].append((".data", 0, 2, True))
+            obj["relocs"][1] = [(0, match.R_MIPS_HI16, 3), (4, match.R_MIPS_LO16, 3)]
+            obj["relocs"][2].append((0, build.R_MIPS_32, 1))
+            self.assertEqual(place(text, words(base + 4, callback)), {entry: base})
+
+            def resolve(initializer):
+                refs = {0: (match.R_MIPS_HI16, ".data", 0, False),
+                        4: (match.R_MIPS_LO16, ".data", 0, False)}
+                image = text + bytes(base - entry - len(text)) + initializer
+                with patch.dict(project.CONFIG["game"], text_end=base):
+                    if not match.resolve_literal_references("test.o", refs, entry, entry, image):
+                        return None
+                return match.link_words([0x3c020000, 0x24420000], refs, 0, entry)
+
+            self.assertEqual(resolve(words(base + 4, callback)), (list(struct.unpack("<2I", text)), set()))
+            self.assertIsNone(resolve(words(base, callback)))
+            self.assertIsNone(resolve(words(base + 4, callback + 4)))
+            obj["sections"][2]["data"] = words(4, 0)
+            self.assertIsNone(resolve(words(base + 8, callback)))
+            obj["symbols"][:2] = [(".Larray", 0, 2, True), (".Lpart", 4, 2, True)]
+            self.assertEqual(resolve(words(base + 8, callback))[1], {0, 4})
+
     def test_pointer_table_and_local_constants_must_place_together(self):
         import build
         import match

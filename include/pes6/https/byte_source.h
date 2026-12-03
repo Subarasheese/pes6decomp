@@ -14,6 +14,7 @@ struct HttpsByteSource {
 
 extern HttpsByteSource *func_00BC1088(void);
 extern void func_00BC0F80(HttpsByteSource *source);
+extern s32 func_00BC0E68(HttpsByteSource *source, void *buffer, u32 size);
 extern s32 func_00BC0E30(HttpsByteSource *source, const void *buffer, u32 size);
 
 #endif

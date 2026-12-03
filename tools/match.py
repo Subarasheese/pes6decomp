@@ -403,13 +403,23 @@ def resolve_literal_references(path, relocs, address, text_addr, text):
     bases = {}
     if any(name == ".data" for _, name, _, _ in relocs.values()):
         pair = build.literal_table_sections(elf)
+        data_addr = project.CONFIG["game"]["text_end"]
+        split = data_addr - text_addr
         if pair is not None:
-            data_addr = project.CONFIG["game"]["text_end"]
-            split = data_addr - text_addr
             places = build.literal_table_places(elf, pair, address, text_addr, text[:split], data_addr, text[split:])
             if not places:
                 return False
             bases.update(places)
+        else:
+            parts = [i for i, s in enumerate(elf["sections"]) if s["name"] == ".data" and s["size"]]
+            if len(parts) == 1 and build.named_initializer_symbols(elf, parts[0]):
+                data = text[split:]
+                ranges = [(data_addr, data), *build.resident_data_for_overlay()]
+                group = build.named_initializer_group(elf, parts[0], address, text_addr, text[:split],
+                                                       data_addr, data, ranges)
+                if not group:
+                    return False
+                bases[parts[0]] = group[0]
     for index, section in enumerate(elf["sections"]):
         if section["name"] == ".sbss" and section["size"]:
             base = build.local_counter_address(elf, index, address, text_addr, text, gp, build.zero_fill_ranges())

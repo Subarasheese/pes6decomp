@@ -419,17 +419,19 @@ def place_rodata(addrs, data_addr, orig_data, orig_text, text_addr, section=".ro
                 continue
         # Some MW objects address their callback table through an exported symbol.
         # Its name and every reference in the retail instructions must agree on the address.
-        exports = [(name, offset) for name, offset, index, local in elf["symbols"]
-                   if not local and section == ".data" and parts == [index]]
-        if len(parts) > 1 or exports:
+        if section == ".data" and len(parts) == 1 and named_initializer_symbols(elf, parts[0]):
+            group = named_initializer_group(elf, parts[0], addr, text_addr, orig_text, data_addr, orig_data,
+                                            [(data_addr, orig_data), *resident_data_for_overlay()])
+            if group is not None:
+                out[addr] = group[0]
+            continue
+        if len(parts) > 1:
             group = initialized_data_group(elf, parts, addr, text_addr, orig_text, data_addr,
                                            orig_data, project.CONFIG["game"]["gp"],
                                            [(data_addr, orig_data), *resident_data_for_overlay()])
-            if group is not None and all(0 <= offset <= group[1] and
-                                         symbols.address_of(name) == group[0] + offset
-                                         for name, offset in exports):
+            if group is not None:
                 out[addr] = group[0]
-                if len(parts) > 1 and grouped is not None:
+                if grouped is not None:
                     grouped.setdefault(addr, {})[section] = group
             continue
         blob, srelocs, _ = match.read_object(path, want_symbols=True)
@@ -550,7 +552,7 @@ def jump_table_group(obj, parts, addr, text_addr, orig_text, data_addr, orig_dat
 
 
 def initialized_data_group(obj, parts, addr, text_addr, orig_text, data_addr, orig_data,
-                           gp=None, gp_ranges=(), readonly=None):
+                           gp=None, gp_ranges=(), readonly=None, named_self_refs=False):
     """Verify the alignment, references, contents and padding of same-name input sections."""
     from object_info import aligned_offset
 
@@ -599,9 +601,16 @@ def initialized_data_group(obj, parts, addr, text_addr, orig_text, data_addr, or
         # Jump tables point into this function. A data initializer may also
         # contain a callback with a known address in the game.
         targets = (text, 0, *(readonly or {})) if sections[i]["name"] == ".data" else (text,)
-        if any(kind != R_MIPS_32 or obj["symbols"][symbol][2] not in targets
-               for _, kind, symbol in obj["relocs"].get(i, [])):
-            return None
+        for offset, kind, symbol in obj["relocs"].get(i, []):
+            _, value, target, _ = obj["symbols"][symbol]
+            if kind != R_MIPS_32 or offset % 4 or not 0 <= offset <= sections[i]["size"] - 4:
+                return None
+            if named_self_refs and target == i:
+                addend = value + struct.unpack_from("<I", sections[i]["data"], offset)[0]
+                if not 0 <= addend < sections[i]["size"]:
+                    return None
+            elif target not in targets:
+                return None
         part = relocate(obj, i, places, symbols.address_of)
         if part is None:
             return None
@@ -617,6 +626,25 @@ def initialized_data_group(obj, parts, addr, text_addr, orig_text, data_addr, or
                     return None
                 places[i] = pool
     return (base, size) if relocate(obj, text, places, symbols.address_of, gp) == original_code else None
+
+
+def named_initializer_symbols(obj, section):
+    # The full build localizes exports after compiling. Their original names survive.
+    return [(name, value) for name, value, index, local in obj["symbols"]
+            if index == section and (not local or symbols.address_of(name) is not None)]
+
+
+def named_initializer_group(obj, section, addr, text_addr, orig_text, data_addr, orig_data, gp_ranges):
+    """Verify every code reference, initializer, and named address within one writable section."""
+    names = named_initializer_symbols(obj, section)
+    if not names:
+        return None
+    group = initialized_data_group(obj, [section], addr, text_addr, orig_text, data_addr, orig_data,
+                                   project.CONFIG["game"]["gp"], gp_ranges, named_self_refs=True)
+    if group and all(0 <= offset <= group[1] and symbols.address_of(name) == group[0] + offset
+                     for name, offset in names):
+        return group
+    return None
 
 
 def literal_table_sections(obj):
@@ -646,15 +674,11 @@ def literal_table_places(obj, pair, addr, text_addr, orig_text, data_addr, orig_
     # The name gives us the original table to inspect. The code must independently
     # produce that same base in initialized_data_group below.
     bases = set()
-    for name, value, index, local in obj["symbols"]:
-        if index == table:
-            address = symbols.address_of(name)
-            # The full build localizes exports after compiling. Their original names survive.
-            if local and address is None:
-                continue
-            if address is None or not 0 <= value < data["size"]:
-                return None
-            bases.add(address - value)
+    for name, value in named_initializer_symbols(obj, table):
+        address = symbols.address_of(name)
+        if address is None or not 0 <= value < data["size"]:
+            return None
+        bases.add(address - value)
     if len(bases) != 1:
         return None
     table_addr = bases.pop()

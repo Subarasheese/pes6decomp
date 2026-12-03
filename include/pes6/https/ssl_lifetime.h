@@ -15,18 +15,23 @@ typedef struct {
 } ExtraMethods;
 
 typedef struct ssl_session_st {
-    u8 reserved00[0x10];
+    int version;
+    u8 reserved04[0x10 - 4];
     s32 masterKeyLength;
     u8 masterKey[48];
     unsigned int sessionIdLength;
-    u8 reserved48[0x8c - 0x48];
+    u8 sessionId[32];
+    u32 sessionContextLength;
+    u8 sessionContext[32];
     int notResumable;
     u8 reserved90[0x98 - 0x90];
     int references;
     u8 reserved9c[4];
     s64 timeout;
     HttpsTime *creationTime;
-    u8 reservedac[0xbc - 0xac];
+    SSL_CIPHER *cipher;
+    unsigned long cipherId;
+    u8 reservedb8[4];
     CRYPTO_EX_DATA extra;
     struct ssl_session_st *prev, *next;
 } SSL_SESSION;
@@ -86,7 +91,8 @@ struct ssl_st {
     u8 reserved68[0x84 - 0x68];
     Cert *cert;
     STACK *peerCertificates;
-    u8 reserved8c[0xb0 - 0x8c];
+    u32 sessionContextLength;
+    u8 sessionContext[32];
     SSL_SESSION *session;
     u8 reservedb4[0xdc - 0xb4];
     SSL_CTX *ctx;
@@ -108,11 +114,12 @@ struct ssl_ctx_st {
     s64 sessionTimeout;
     int (*newSession)(SSL *, SSL_SESSION *);
     void (*removeSession)(SSL_CTX *, SSL_SESSION *);
-    u8 reserved48[0x54 - 0x48];
+    SSL_SESSION *(*getSession)(SSL *, unsigned char *, int, int *);
+    u8 reserved4c[0x54 - 0x4c];
     int connectGood;
     u8 reserved58[0x60 - 0x58];
     int acceptGood;
-    u8 reserved64[0x78 - 0x64];
+    int sessionMisses, sessionTimeouts, cacheFull, sessionHits, callbackHits;
     int references;
     u8 reserved7c[0xa0 - 0x7c];
     Cert *defaultCert;
@@ -126,6 +133,7 @@ struct ssl_ctx_st {
     STACK *extraCerts;
 };
 
+extern long func_00BCDCD8(SSL *ssl);
 extern void func_00BCB8C8(SSL *ssl);
 extern void func_00BCC458(SSL *ssl);
 
