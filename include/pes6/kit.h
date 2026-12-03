@@ -26,6 +26,7 @@ typedef struct {
 } Pes6MatchKit;
 typedef char check_match_kit_size[sizeof(Pes6MatchKit) == 100 ? 1 : -1];
 
+s32 func_002F8210(s32 team);
 Pes6KitDefinition *func_002F82B0(s32 team, s32 variant);
 const Pes6KitDefinition *func_002F8120(s32 team, s32 variant);
 
