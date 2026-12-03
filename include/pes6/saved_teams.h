@@ -6,15 +6,27 @@ enum { SAVED_TEAM_COUNT = 80, SAVED_SQUAD_SIZE = 32 };
 typedef union {
     u8 bytes[2];
     struct {
+        u8 count : 4, : 4;
+        u8 upper;
+    } lowByte;
+    struct {
         u16 low : 4, total : 12;
     } fields;
 } SavedTeamPackedTotal;
+
+typedef union {
+    u8 raw;
+    struct {
+        u8 count : 5, : 3;
+    } bits;
+} SavedTeamPackedCount;
 
 typedef struct {
     u16 playerId;
     u8 teamSlot, shirtNumber;
     u16 total04;
-    u8 packedStat06, reserved07;
+    SavedTeamPackedCount packedStat06;
+    u8 reserved07;
     SavedTeamPackedTotal packedStat08, packedStat0A;
     u8 attributes[10];
 } SavedTeamPlayer;

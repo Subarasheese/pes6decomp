@@ -1,19 +1,30 @@
 #ifndef PES6_LEAGUE_FIXTURE_SCHEDULE_H
 #define PES6_LEAGUE_FIXTURE_SCHEDULE_H
-#include "types.h"
+#include "pes6/league_standing.h"
 
-enum { LEAGUE_SCHEDULE_STAGES = 20, LEAGUE_STAGE_GROUPS = 8 };
+enum {
+    LEAGUE_SCHEDULE_STAGES = 20,
+    LEAGUE_STAGE_GROUPS = 8,
+    LEAGUE_FIXTURE_ENTRIES = 0x940,
+    LEAGUE_PAIRINGS = 588
+};
 typedef struct {
     u8 day, reserved01, teams, daysPerCycle, rounds, pairs, scoreParts, cycles, series,
         controlledTeams, controlledAppearances, entryCount;
 } LeagueScheduleStage;
 typedef struct {
-    u8 reserved00[0x1368];
+    u8 teamSlots[LEAGUE_TEAM_COUNT], stageSlots[LEAGUE_TEAM_COUNT];
+    u8 fixtureDataE2[0x1280], reserved1362[6];
     u32 playedDays[(0x16f0 - 0x1368) / sizeof(u32)];
-    u8 reserved16F0, selectedStage, currentTeams[2], reserved16F4[0x4616 - 0x16f4];
+    u8 reserved16F0, selectedStage, currentTeams[2];
+    u8 scores[LEAGUE_FIXTURE_ENTRIES], reserved2034[0x2974 - 0x2034];
+    u8 fixtureData2974[LEAGUE_FIXTURE_ENTRIES], reserved32B4[0x3cd6 - 0x32b4];
+    u8 results[LEAGUE_FIXTURE_ENTRIES];
     u8 stageGroups[LEAGUE_STAGE_GROUPS];
-    u8 pairings[(0x4ab6 - 0x461e) / 2][2];
+    u8 pairings[LEAGUE_PAIRINGS][2];
     LeagueScheduleStage stages[LEAGUE_SCHEDULE_STAGES];
+    LeagueStanding standings[LEAGUE_TEAM_COUNT];
+    u8 summary50F2[100];
 } LeagueSchedule;
 extern void *func_00229460(void);
 extern s32 Pes6SaveData_IsUnavailable(void);
