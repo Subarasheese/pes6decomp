@@ -19,11 +19,18 @@ typedef struct {
     u8 attributes[10];
 } SavedTeamPlayer;
 typedef struct {
+    s16 values[19];
+    u8 status[5], reserved2B;
+} SavedTeamSettings;
+
+typedef char check_saved_team_settings_size[sizeof(SavedTeamSettings) == 0x2c ? 1 : -1];
+
+typedef struct {
     u16 teamId;
     u8 category;
     char name[49];
     u8 reserved34[0x1b8 - 0x34];
-    u8 settings[0x2c];
+    SavedTeamSettings settings;
     SavedTeamPlayer players[SAVED_SQUAD_SIZE];
     u8 reserved4A4[2];
     u8 starters[11];
@@ -38,6 +45,7 @@ typedef struct {
     u8 records24[32][24];
     u8 reservedBB2[2], listSettings[1];
 } SavedTeamList;
+extern SavedTeamSettings *func_00225F60(u8 slot);
 extern u8 *Pes6SaveData_Current;
 extern s32 Pes6SaveData_IsUnavailable(void);
 static inline SavedTeamList *savedTeamList(void) {
