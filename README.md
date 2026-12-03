@@ -9,15 +9,15 @@ PlayStation 2, PAL executable **SLES-542.03**.
 
 Coverage includes the resident executable, all **26 executable overlays** in
 `OVER.AFS`, its 11 data/reservation members, and the auxiliary `NTGUI2EU.ELF`.
-The combined inventory has **37,239 function targets**.
-**19,160 match (51.45%)**, covering
-**2,384,240 of 12,931,564 inventoried code bytes (18.44%)**.
+The combined inventory has **37,275 function targets**.
+**21,360 match (57.30%)**, covering
+**2,732,592 of 12,926,808 inventoried code bytes (21.14%)**.
 Function boundaries are estimated from disassembly.
 
-Including **11,726 non-matching reconstructions**, C is available for
-**30,886 targets (82.94%)**, covering
-**9,080,888 code bytes (70.22%)**.
-Whole-project instruction similarity is **28.46%**.
+Including **10,301 non-matching reconstructions**, C is available for
+**31,661 targets (84.94%)**, covering
+**9,180,344 code bytes (71.02%)**.
+Whole-project instruction similarity is **30.44%**.
 The reconstructions' types, layouts and call contracts remain provisional.
 
 The full-inventory sweep attempted all **27,657** remaining targets,
