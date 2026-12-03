@@ -1,13 +1,9 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/league_special_squads.h"
 
-
-s32 func_0096E890(s32 arg0) {
-    s32 temp_v1;
-
-    temp_v1 = arg0 & 0xFFFF;
-    if ((temp_v1 >= 0x1155) && (temp_v1 < 0x11F5)) {
+s32 func_0096E890(u16 player) {
+    s32 id = (u16)player;
+    if (id >= 0x1155 && id < 0x11f5)
         return 1;
-    }
     return 0;
 }
