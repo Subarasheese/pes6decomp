@@ -7,18 +7,26 @@
 typedef struct MenuRatings MenuRatings;
 typedef struct {
     s32 value;
-    u8 reserved04[12];
+    MenuWindow *label;
+    void *sprites[2];
 } MenuRatingValue;
 
 typedef struct {
     MenuRatings *panel;
-    s32 field04, kind, field0c, highlighted;
+    s32 style, kind, attribute, highlighted;
     u8 visible, reserved15[3];
     MenuWindow *window;
-    void *field1c, *label, *field24;
+    MenuWindow *spriteOwner;
+    MenuWindow *label;
+    void *indicator;
     MenuWindow *markers[2];
     MenuRatingValue values[2];
 } MenuRatingRow;
+
+enum {
+    RATING_ABILITY, RATING_SPECIAL_ABILITY, RATING_PLAYABLE_POSITION, RATING_REGISTERED_POSITION,
+    RATING_INJURY_TOLERANCE, RATING_FAVORED_SIDE, RATING_TEXT, RATING_HIDDEN
+};
 
 struct MenuRatings {
     s32 mode, side;
@@ -58,6 +66,17 @@ static inline MenuRatingRow *menuRatingRow(MenuRatings *panel, s32 index)
         return 0;
     index = clampRatingIndex(index, 0, panel->count - 1);
     return &panel->rows[index];
+}
+
+static inline const u8 *ratingPlayerForSide(const MenuRatings *panel, s32 side)
+{
+    const u8 *const *slot = panel->params + side;
+    return *slot;
+}
+
+static inline s32 readRatingValue(const MenuRatingRow *row, s32 side)
+{
+    return row->values[side].value;
 }
 
 static inline void setMenuRatingValue(MenuRatingRow *row, s32 side, s32 value)
