@@ -5,17 +5,17 @@
 #include "pes6/match_player.h"
 #include "pes6/training_card_selection.h"
 
-extern s32 func_00222EB0(u16 selected, u8 slot, s32 mode), func_00CCFDF0(s32 challenge, u8 option, s32 slot);
+extern s32 Pes6Team_GetPlayerId(u16 selected, u8 slot, s32 mode), func_00CCFDF0(s32 challenge, u8 option, s32 slot);
 extern void func_00256D50(s32 side, s32 slot, s32 player);
 extern s32 func_00CDCC30(void);
-extern void func_00256440(void);
+extern void Pes6MatchSetup_FillSquads(void);
 extern void *func_001C48E8(void *destination, s32 value, u32 size);
 
 static inline u16 trainingLineupPlayer(TrainingChallengeState *challenge, s32 selected, s32 slot)
 {
     if (challenge->hasLineup)
         return challenge->playerIds[slot];
-    return (u16)func_00222EB0((u16)selected, (u8)slot, 0);
+    return (u16)Pes6Team_GetPlayerId((u16)selected, (u8)slot, 0);
 }
 
 void func_00CEA430(void)
@@ -38,7 +38,7 @@ void func_00CEA430(void)
         }
     }
     if (!func_00CDCC30())
-        func_00256440();
+        Pes6MatchSetup_FillSquads();
 
     {
         s32 player;
