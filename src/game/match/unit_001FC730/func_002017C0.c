@@ -1,23 +1,9 @@
 /* compiler: mwcc-3.0.1b210 */
 #include "pes6/ball.h"
-#include "pes6/match_camera_playback.h"
+#include "pes6/match_camera_view.h"
 
-typedef struct {
-    MatchPosition eye;
-    f32 reserved0c;
-    MatchPosition target;
-    f32 reserved1c;
-} MatchCameraView;
-extern void func_001FCF60(void), func_001FDF00(MatchCameraView *view);
 extern u8 func_009B4080(void);
-extern u8 D_00591E4C[], D_00592742[], D_00592743[];
-extern u16 D_0059274A[];
-
-static inline void copyPosition(MatchPosition *to, const MatchPosition *from) {
-    to->x = from->x;
-    to->y = from->y;
-    to->z = from->z;
-}
+extern u8 D_00591E4C[], D_00592742[];
 
 void func_002017C0(s32 force) {
     static u8 D_003E99CC;

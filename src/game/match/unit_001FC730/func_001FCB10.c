@@ -4,7 +4,6 @@
 extern Pes6ModuleEntry *D_00533038[];
 extern s32 D_0053303C[];
 extern void *func_001C4730(void *dest, const void *source, u32 size);
-extern void func_001FCEE0(void *address, s32 size);
 
 s32 func_001FCB10(s32 moduleId, const void *source)
 {

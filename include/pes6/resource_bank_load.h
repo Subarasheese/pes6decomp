@@ -9,6 +9,7 @@ typedef struct ResourceBankLink {
 typedef struct {
     union {
         s32 heap;
+        s32 argument; /* first word supplied to the resource callback */
         void **destination;
     };
     u8 reserved04[0x3c];

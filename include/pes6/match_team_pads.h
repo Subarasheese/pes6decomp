@@ -5,7 +5,7 @@
 
 typedef struct {
     u8 pad, side, peer, assignment, option, nameMode, setting, pad07, alternate;
-    u8 reserved09[31];
+    u8 reserved09[7], player, reserved11[23];
 } TeamPad;
 typedef struct {
     TeamPad slots[MATCH_PAD_COUNT];

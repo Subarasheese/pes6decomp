@@ -9,6 +9,8 @@ typedef struct {
     s32 region;
 } Pes6ModuleEntry;
 
+typedef void (*Pes6ModuleCallback)(void);
+
 /* The PAL MWo3 header precedes the initialized text and data. */
 typedef struct {
     u8 magic[4];
@@ -22,6 +24,11 @@ typedef struct {
     s32 moduleId;
     u8 state, reserved0d[3];
 } Pes6MemRegion;
+
+/* The loader calls callbacks in [begin, end) after clearing the overlay BSS. */
+s32 func_001FCE50(Pes6ModuleCallback *begin, Pes6ModuleCallback *end, void *arg0, void *arg1);
+s32 func_001FCED0(void *arg0, void *arg1);
+void func_001FCEE0(Pes6OverlayHeader *header, s32 loadedSize);
 
 Pes6MemRegion *Pes6MemRegion_Get(s32 region);
 s32 Pes6MemRegion_IsResident(s32 region);

@@ -1,7 +1,7 @@
+#include "pes6/match_camera_view.h"
 
-extern int Pes6OptionData_GetBase();
-int Pes6OptionData_GetBlock304(int a0, int a1, int a2, int a3)
-{
-  return Pes6OptionData_GetBase(a0, a1, a2, a3) + 772;
-  Pes6OptionData_GetBase(a0, a1, a2, a3);
+extern void *Pes6OptionData_GetBase(void);
+
+MatchOptionBlock304 *Pes6OptionData_GetBlock304(void) {
+    return (MatchOptionBlock304 *)((u8 *)Pes6OptionData_GetBase() + 0x304);
 }
