@@ -1,9 +1,6 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
-
-
-extern s32 D_003EACA8;
+#include "pes6/lobby_member_entry.h"
 
 void func_00971770(void) {
-    D_003EACA8 -= 1;
+    --D_003EACA8;
 }

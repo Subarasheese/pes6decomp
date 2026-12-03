@@ -41,6 +41,7 @@ extern void func_00966890(void), func_00966D20(void), func_00967BF0(void), func_
 extern void func_00972500(s32 member, const char *name), func_00972860(void), func_00972D20(void),
     func_009731E0(void), func_00973690(void), func_00973E60(void), func_00974310(s32 member),
     func_00974AF0(s32 member);
+extern s32 func_00967210(void), func_00968B30(void);
 extern s32 func_00975030(s32 member, const char *name);
 extern void func_00976040(void), func_00976060(void), func_00976080(s32 stage);
 extern s32 func_009761E0(void);

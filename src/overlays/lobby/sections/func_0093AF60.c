@@ -1,7 +1,7 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/lobby_member_entry.h"
 
 extern s32 func_009474D0(void);
-void func_0093AF60(void) {
-    func_009474D0();
+s32 func_0093AF60(void) {
+    return func_009474D0();
 }
