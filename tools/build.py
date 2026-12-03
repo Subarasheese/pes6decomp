@@ -552,7 +552,7 @@ def jump_table_group(obj, parts, addr, text_addr, orig_text, data_addr, orig_dat
 
 
 def initialized_data_group(obj, parts, addr, text_addr, orig_text, data_addr, orig_data,
-                           gp=None, gp_ranges=(), readonly=None, named_self_refs=False):
+                           gp=None, gp_ranges=(), readonly=None, named_self_refs=False, companions=()):
     """Verify the alignment, references, contents and padding of same-name input sections."""
     from object_info import aligned_offset
 
@@ -571,7 +571,7 @@ def initialized_data_group(obj, parts, addr, text_addr, orig_text, data_addr, or
     places[text] = addr
     for j, (hi, kind, symbol) in enumerate(references):
         _, value, section, _ = obj["symbols"][symbol]
-        if section not in parts or kind != match.R_MIPS_HI16:
+        if (section not in parts and section not in companions) or kind != match.R_MIPS_HI16:
             continue
         lo = next((off for off, ty, target in references[j + 1:]
                    if ty == match.R_MIPS_LO16 and target == symbol), None)
@@ -586,8 +586,12 @@ def initialized_data_group(obj, parts, addr, text_addr, orig_text, data_addr, or
         target = pointer(original_code) - pointer(code) - value
         if places.setdefault(section, target) != target:
             return None
-    if not parts or any(i not in places for i in parts):
+    if not parts or any(i not in places for i in (*parts, *companions)):
         return None
+    if companions:
+        ranges = sorted((places[i], places[i] + sections[i]["size"]) for i in (*parts, *companions))
+        if any(end > after for (_, end), (after, _) in zip(ranges, ranges[1:])):
+            return None
     base = end = places[parts[0]]
     for i in parts:
         if places[i] != aligned_offset(end, sections[i]["alignment"]):
@@ -597,10 +601,10 @@ def initialized_data_group(obj, parts, addr, text_addr, orig_text, data_addr, or
         return None
     size = end - base
     data = bytearray(size)
-    for i in parts:
+    for i in (*parts, *companions):
         # Jump tables point into this function. A data initializer may also
         # contain a callback with a known address in the game.
-        targets = (text, 0, *(readonly or {})) if sections[i]["name"] == ".data" else (text,)
+        targets = (text, 0, *(readonly or {})) if sections[i]["name"] == ".data" or i in companions else (text,)
         for offset, kind, symbol in obj["relocs"].get(i, []):
             _, value, target, _ = obj["symbols"][symbol]
             if kind != R_MIPS_32 or offset % 4 or not 0 <= offset <= sections[i]["size"] - 4:
@@ -614,6 +618,14 @@ def initialized_data_group(obj, parts, addr, text_addr, orig_text, data_addr, or
         part = relocate(obj, i, places, symbols.address_of)
         if part is None:
             return None
+        if i in companions:
+            start = places[i] - data_addr
+            if (places[i] != aligned_offset(places[i], sections[i]["alignment"]) or start < 0 or
+                    orig_data[start:start + len(part)] != part or
+                    any(not 0 <= value < len(part) or symbols.address_of(name) != places[i] + value
+                        for name, value in named_initializer_symbols(obj, i))):
+                return None
+            continue
         offset = places[i] - base
         data[offset:offset + len(part)] = part
     if orig_data[base - data_addr:base - data_addr + size] != data:
@@ -639,8 +651,12 @@ def named_initializer_group(obj, section, addr, text_addr, orig_text, data_addr,
     names = named_initializer_symbols(obj, section)
     if not names:
         return None
+    # Some menu functions also address a separate read-only layout or switch table.
+    # Resolve it from the code and check its own relocated contents at that address.
+    companions = [i for i, s in enumerate(obj["sections"]) if s["name"] == ".rodata" and s["size"]]
     group = initialized_data_group(obj, [section], addr, text_addr, orig_text, data_addr, orig_data,
-                                   project.CONFIG["game"]["gp"], gp_ranges, named_self_refs=True)
+                                   project.CONFIG["game"]["gp"], gp_ranges,
+                                   named_self_refs=True, companions=companions)
     if group and all(0 <= offset <= group[1] and symbols.address_of(name) == group[0] + offset
                      for name, offset in names):
         return group
@@ -665,7 +681,7 @@ def literal_table_places(obj, pair, addr, text_addr, orig_text, data_addr, orig_
     data, ro = sections[table], sections[literals]
     if data["type"] != 1 or ro["type"] != 1 or data["flags"] & 7 != 3 or ro["flags"] & 7 != 2:
         return None
-    if data["size"] % 4 or obj["relocs"].get(literals):
+    if data["size"] % 4:
         return None
     if any(s["size"] and s["flags"] & 2 and s["name"] not in HARMLESS and i not in pair
            for i, s in enumerate(sections)):
@@ -709,7 +725,24 @@ def literal_table_places(obj, pair, addr, text_addr, orig_text, data_addr, orig_
         return None
     if max(table_addr, literal_addr) < min(table_addr + data["size"], literal_addr + ro["size"]):
         return None
-    if orig_data[literal_offset:literal_offset + ro["size"]] != ro["data"]:
+    # A formatter's read-only block can end with a switch table. Each slot must
+    # branch to an instruction in this same function and match the retail word.
+    code_sections = [i for i, s in enumerate(sections) if s["name"] == ".text" and s["size"]]
+    if len(code_sections) != 1:
+        return None
+    text = code_sections[0]
+    slots = set()
+    for offset, kind, symbol in obj["relocs"].get(literals, []):
+        _, value, index, _ = obj["symbols"][symbol]
+        if (kind != R_MIPS_32 or index != text or offset % 4 or offset in slots or
+                not 0 <= offset <= ro["size"] - 4):
+            return None
+        target = value + struct.unpack_from("<I", ro["data"], offset)[0]
+        if target % 4 or not 0 <= target <= sections[text]["size"] - 4:
+            return None
+        slots.add(offset)
+    contents = relocate(obj, literals, {text: addr}, symbols.address_of)
+    if orig_data[literal_offset:literal_offset + ro["size"]] != contents:
         return None
     for name, value, index, local in obj["symbols"]:
         if index == literals:

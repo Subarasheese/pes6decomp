@@ -472,6 +472,20 @@ class OverlayTests(unittest.TestCase):
             obj["symbols"][:2] = [(".Larray", 0, 2, True), (".Lpart", 4, 2, True)]
             self.assertEqual(resolve(words(base + 8, callback))[1], {0, 4})
 
+            # A localized MW layout can have code references to two independent tables.
+            obj["sections"][1] = section(".text", words(0x3c020000, 0x24420000, 0x3c030000, 0x24630000))
+            obj["sections"].append(section(".rodata", words(0)))
+            obj["symbols"][0] = ("D_00128010", 0, 2, True)
+            obj["symbols"].append(("D_00128020", 0, 3, True))
+            obj["relocs"][1] += [(8, match.R_MIPS_HI16, 4), (12, match.R_MIPS_LO16, 4)]
+            obj["relocs"][2] = [(4, build.R_MIPS_32, 2)]
+            obj["relocs"][3] = [(0, build.R_MIPS_32, 2)]
+            code = text + words(0x3c030013, 0x24638020)
+            image = words(4, callback, 0, 0, callback)
+            self.assertEqual(place(code, image), {entry: base})
+            self.assertEqual(place(code, words(4, callback, 0, 0, callback + 4)), {})
+            self.assertEqual(place(text + words(0x3c030013, 0x24638018), image), {})
+
     def test_pointer_table_and_local_constants_must_place_together(self):
         import build
         import match
@@ -531,6 +545,24 @@ class OverlayTests(unittest.TestCase):
             obj["symbols"][0] = ("D_00200010", 0, 2, False)
             obj["relocs"][2][0] = (0, match.R_MIPS_26, 1)
             self.assertEqual(placed(), [{}, {}])
+
+            obj["relocs"][2][0] = (0, build.R_MIPS_32, 1)
+            constants = literals + b"\0"
+            obj["sections"][3] = section(".rodata", constants + words(8), 2)
+            obj["symbols"].append((".text", 0, 1, True))
+            case = (len(constants), build.R_MIPS_32, 4)
+            obj["relocs"][3] = [case]
+            image = data + b"\0" + words(entry + 8)
+            self.assertEqual(placed(image=image), [{entry: base + 16}, {entry: base + 64}])
+            self.assertEqual(placed(image=data + b"\0" + words(entry + 12)), [{}, {}])
+            obj["relocs"][3] = [case, case]
+            self.assertEqual(placed(image=image), [{}, {}])
+            obj["relocs"][3] = [(len(constants), build.R_MIPS_32, 3)]
+            self.assertEqual(placed(image=image), [{}, {}])
+            obj["relocs"][3] = [case]
+            for target in (2, len(instructions)):
+                obj["sections"][3]["data"] = constants + words(target)
+                self.assertEqual(placed(image=data + b"\0" + words(entry + target)), [{}, {}])
 
     def test_report_counts_overlapping_images_without_borrowing_matches(self):
         import json
