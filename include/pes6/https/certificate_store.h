@@ -132,7 +132,7 @@ extern void func_00BDD210(X509_LOOKUP *lookup);
 extern int func_00BDD268(X509_LOOKUP *lookup);
 extern unsigned long func_00BDD328(X509_OBJECT *object);
 extern int func_00BDD368(X509_OBJECT *a, X509_OBJECT *b);
-extern void func_00BDD458(X509_OBJECT *object);
+extern void func_00BDD498(X509_STORE *store);
 extern X509_OBJECT *func_00BDD748(LHASH *table, int type, X509_NAME *name);
 
 #endif
