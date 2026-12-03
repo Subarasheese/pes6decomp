@@ -8,7 +8,11 @@
 typedef struct {
     u32 value00Low : 10, value00Middle : 11, value00High : 11;
     u16 value04Low : 10, value04High : 6;
-    u8 flags06, reserved07;
+    union {
+        u8 flags06;
+        struct { u8 state : 6, : 2; } status;
+    };
+    u8 reserved07;
     u8 reserved08[4];
     s8 level;
     u8 field0D;
