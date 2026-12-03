@@ -1,20 +1,16 @@
-/* compiler: mwcc-3.0.1b151 */
-#include "pes6/m2c.h"
+/* compiler: mwcc-3.0.1b151-sdata0 */
+#include "pes6/lobby_caption.h"
 
+extern void *func_0099C7E0(s32 size);
+extern void func_009E3610(void);
 
-s32 func_0099C7E0(M2C_UNK);                         /* extern */
-M2C_UNK func_009E3610();                            /* extern */
-extern char D_00A7DF08[];
-
-s32 func_009E4D10(void) {
-    s32 temp_v0;
-
-    if ((*(s32 *)D_00A7DF08) == 0) {
-        temp_v0 = func_0099C7E0(0x13C);
-        (*(s32 *)D_00A7DF08) = temp_v0;
-        if (temp_v0 == 0) {
+s32 func_009E4D10(void)
+{
+    if (!D_00A7DF08) {
+        LobbyCaptionPage *page = func_0099C7E0(sizeof(LobbyCaptionPage));
+        D_00A7DF08 = page;
+        if ((s32)page == 0)
             return 0;
-        }
         func_009E3610();
         return 1;
     }

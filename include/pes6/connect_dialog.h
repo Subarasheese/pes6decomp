@@ -22,12 +22,16 @@ typedef struct {
 } ConnectDialog;
 
 typedef struct {
+    u32 first, second;
+} ConnectTableEntry;
+
+typedef struct {
     s32 phase;
     u8 exitRequested : 1;
     u8 reserved05[7];
     s32 option;
     u8 reserved10[0x30];
-    void *firstTable, *secondTable;
+    const ConnectTableEntry *firstTable, *secondTable;
     s32 tableMode, tableValue;
     u8 reserved50[0x13d4 - 0x50];
     ConnectDialog *dialog;
@@ -38,9 +42,25 @@ typedef struct {
 
 typedef char check_connect_menu_size[sizeof(ConnectMenu) == 0x2780 ? 1 : -1];
 extern ConnectMenu *D_00B02688;
+void func_00AE4690(const ConnectTableEntry *first, const ConnectTableEntry *second,
+                   s32 mode, s32 value);
 extern s32 D_00B02680[];
 extern f32 D_00B02B84[];
 extern void func_00AECE40(ConnectDialog *dialog), func_00AECD10(ConnectDialog *dialog);
 extern ConnectDialogStatus *func_00AEECB0(ConnectDialogEvent *event);
+
+extern s32 func_002F39A0(void *control);
+
+static inline void requestConnectDialogClose(ConnectDialog *dialog)
+{
+    if (dialog->event) {
+        ConnectDialogStatus *status = func_00AEECB0(dialog->event);
+        if (status)
+            status->closeRequested = 1;
+    }
+    func_002F39A0(dialog->control);
+    if (!(D_00B02B84[0] <= 0.0f))
+        D_00B02B84[0] -= 1.0f;
+}
 
 #endif

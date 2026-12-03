@@ -54,8 +54,18 @@ static inline void selectClip(HeadingMotion *playback, s32 clip, u32 frame) {
         playback->frame = 0.f;
 }
 
+static inline void activateClipBlend(HeadingMotion *playback)
+{
+    PlaybackFlags *flags = playback->owner->flags;
+    playback->advance = 1;
+    playback->active = 1;
+    if (!playback->sideChanged) {
+        playback->sideChanged = 1;
+        flags->bits ^= 1;
+    }
+}
+
 static inline void startBlend(HeadingMotion *playback, u16 clip, s32 frame, s32 ticks) {
-    playback->rate = clipLibrary()->rate;
     playback->previousClip = playback->backupClip;
     playback->previousFrame = playback->backupFrame;
     playback->previousKey = playback->backupKey;

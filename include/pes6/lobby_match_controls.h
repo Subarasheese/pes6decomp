@@ -10,6 +10,4 @@ typedef struct {
     void *controls[2];
 } LobbyMatchControls;
 
-extern LobbyMatchControls *D_00A7DF08[];
-
 #endif
