@@ -144,6 +144,15 @@ command = "{dir}/wibo/wibo {dir}/tc/mwcps2-3.0.1b198-051011/mwccps2.exe -O3 -c -
 dir = "toolchains/ee-gcc2.9-991111"
 command = "{dir}/bin/ee-gcc -c -B {dir}/bin/ee- -Os -G0 -fno-exceptions -Iinclude"
 
+# Software keyboard objects use size optimization with GP-relative service pointers.
+[compilers."ee-gcc-2.96-Os"]
+dir = "toolchains/ee-gcc2.96"
+command = "{dir}/bin/ee-gcc -c -B {dir}/bin/ee- -Os -fno-exceptions -Iinclude"
+
+[compilers."ee-gcc-2.96-Os-nosib"]
+dir = "toolchains/ee-gcc2.96"
+command = "{dir}/bin/ee-gcc -c -B {dir}/bin/ee- -Os -fno-optimize-sibling-calls -fno-exceptions -Iinclude"
+
 [compilers."ee-gcc-2.96-Os-G0"]
 dir = "toolchains/ee-gcc2.96"
 command = "{dir}/bin/ee-gcc -c -B {dir}/bin/ee- -Os -G0 -fno-exceptions -Iinclude"
