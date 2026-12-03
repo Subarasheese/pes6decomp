@@ -3,7 +3,6 @@
 #include "pes6/lobby_member_selection.h"
 
 extern u16 func_0095EBD0(void);
-extern void func_009A2E00(LobbyMemberSelection *screen, u16 count);
 
 void func_009A3220(void *list, LobbyMemberSelection *screen) {
     LobbyMemberListLayout layout;

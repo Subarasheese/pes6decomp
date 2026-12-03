@@ -1,7 +1,7 @@
 #ifndef PES6_LOBBY_TEXT_FORM_H
 #define PES6_LOBBY_TEXT_FORM_H
 
-#include "types.h"
+#include "pes6/menu_window.h"
 
 enum { LOBBY_FORM_CHOICES = 5 };
 
@@ -14,9 +14,10 @@ typedef struct {
     void *panel, *labels[4];
     void *cursor;
     s32 cursorEnabled;
-    u8 reserved20[0x84 - 0x20];
+    WindowBounds anchors[5];
+    f32 depths[5];
     s32 selection;
-    u8 reserved88[0x9c - 0x88];
+    void *choiceWidgets[5];
     s8 visible, inputVisible, dirty, reserved9f;
     s32 mode;
     char input[51];
@@ -27,6 +28,7 @@ typedef struct {
 } LobbyTextForm;
 
 typedef char check_lobby_text_form_size[sizeof(LobbyTextForm) == 0x210 ? 1 : -1];
+extern s32 func_009C11E0(LobbyTextForm *form, void *resource);
 extern LobbyTextForm *D_00A7DD40[];
 extern s32 D_003EAD28;
 extern u32 func_009BF5A0(s32 mode);

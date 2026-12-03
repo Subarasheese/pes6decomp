@@ -1,9 +1,8 @@
 /* compiler: mwcc-3.0.1b151 */
 #include "types.h"
 
-extern s32 func_0081D940(u32, u32);
+extern s32 func_0081D940(void *widget, u32 enabled);
 
-s32 func_0081D930(u32 a0)
-{
-    return func_0081D940(a0, 1);
+s32 func_0081D930(void *widget) {
+    return func_0081D940(widget, 1);
 }

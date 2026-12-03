@@ -6,7 +6,6 @@
 extern void *func_001C48E8(void *, s32, u32);
 extern void *func_001D5A10(s32 resource);
 extern void func_001D7F10(void *panel), func_002DF960(void *cursor);
-extern s32 func_009C11E0(LobbyTextForm *entry, void *resource);
 
 s32 func_009C0F40(s32 mode) {
     void *resource = func_001D5A10(0x103d9);

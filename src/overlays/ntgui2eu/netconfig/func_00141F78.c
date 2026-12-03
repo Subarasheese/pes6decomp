@@ -1,13 +1,8 @@
 /* compiler: ee-gcc-2.9 */
-#include "pes6/m2c.h"
+#include "pes6/ntgui_controller_events.h"
 
-
-extern char D_005B3730[];
-extern char D_005BD300[];
-extern char D_005BD304[];
-
-void func_00141F78(void) {
-    (*(s32 *)D_005BD300) = -1;
-    (*(s32 *)D_005BD304) = -1;
-    (*(s32 *)D_005B3730) = 0;
+void func_00141F78(s32 selection) {
+    D_005BD300[0] = -1;
+    D_005BD304[0] = -1;
+    D_005B3730[0] = 0;
 }

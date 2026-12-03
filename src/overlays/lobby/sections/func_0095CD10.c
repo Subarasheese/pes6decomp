@@ -1,20 +1,18 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "types.h"
+#include "pes6/network_match_roster.h"
 
-extern void *memset(void *, int, unsigned int);
-extern void *memcpy(void *, const void *, unsigned int);
-extern s8 *strncpy(s8 *, s8 *, u32);
-
-int func_0095CD10(int arg0, int arg1) {
-    int value;
-
-    if ((arg0 == 0) || (arg1 == 0)) {
-        value = 0;
-    } else {
-        memset((int *)arg0, 0, 0x894);
-        memcpy((void *)arg0, (void *)arg1, 0x810);
-        strncpy((s8 *)(arg0 + 0x810), (s8 *)(arg0 + 0x12), 0x40);
-        value = 1;
+extern void *memset(void *destination, int value, unsigned int bytes);
+extern void *memcpy(void *destination, const void *source, unsigned int bytes);
+extern char *strncpy(char *destination, const char *source, u32 capacity);
+s32 func_0095CD10(NetlibRosterState *state, const NetlibRoster *roster) {
+    s32 result;
+    if (!state || !roster)
+        result = 0;
+    else {
+        memset(state, 0, sizeof(*state));
+        memcpy(&state->roster, roster, sizeof(*roster));
+        strncpy(state->name, state->roster.name, sizeof(state->name));
+        result = 1;
     }
-    return value;
+    return result;
 }

@@ -4,10 +4,8 @@
 
 extern void *func_001D5A10(s32 resource);
 extern void func_001D7F10(void *panel), func_002DF960(void *cursor), func_009B8F80(void);
-extern s32 func_009B9610(LobbyRoomEntry *entry, void *resource);
 
-s32 func_009B9470(s32 mode)
-{
+s32 func_009B9470(s32 mode) {
     void *resource = func_001D5A10(0x103c1);
     LobbyRoomEntry *entry, *old;
     if (!resource)
