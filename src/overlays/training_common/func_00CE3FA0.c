@@ -1,23 +1,21 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "types.h"
-typedef struct {
-    void *work;
-    void *initial;
-    s32 count;
-} TrainingBuffers;
-extern void *Pes6Heap_Alloc(s32 a, s32 size);
-extern void *func_001C4730(void *dst, const void *src, u32 n);
-void *func_00CE3FA0(TrainingBuffers *record, s32 count, void *values) {
-    void *work;
-    void *initial;
-    if (count <= 0) {
+#include "pes6/training_menu_layers.h"
+
+#include "pes6/heap.h"
+
+extern void *func_001C4730(void *destination, const void *source, u32 size);
+
+void **func_00CE3FA0(TrainingMenuLayers *layers, s32 count, const s32 *ids)
+{
+    void **widgets;
+    s32 *layerIds;
+    if (count <= 0)
         return 0;
-    }
-    work = Pes6Heap_Alloc(4, count);
-    initial = Pes6Heap_Alloc(4, count);
-    record->initial = initial;
-    func_001C4730(initial, values, count * 4);
-    record->work = work;
-    record->count = count;
-    return work;
+    widgets = Pes6Heap_Alloc(sizeof(*widgets), count);
+    layerIds = Pes6Heap_Alloc(sizeof(*layerIds), count);
+    layers->layers = layerIds;
+    func_001C4730(layerIds, ids, count * sizeof(*layerIds));
+    layers->widgets = widgets;
+    layers->count = count;
+    return widgets;
 }

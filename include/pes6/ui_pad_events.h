@@ -16,6 +16,7 @@ extern s32 func_001BC420(s32 key, void *argument, s32 id), func_001BC7D0(s32 por
 extern s32 func_001BC7A0(PadEventState *state, s32 enabled),
     func_001BC760(PadEventState *state, s32 enabled), func_001BC780(PadEventState *state, s32 enabled);
 extern s32 func_001BC8D0(PadEventState *state), mnPadEvInit(void *work);
+extern s32 func_001BC370(s32 port, s32 button, s32 kind, UiCallbackHandler handler, void *argument);
 extern void func_001BC490(void);
 
 static inline s32 padEventKey(s32 port, s32 button, s32 kind)

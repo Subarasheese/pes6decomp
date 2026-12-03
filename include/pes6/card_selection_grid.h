@@ -65,6 +65,10 @@ static inline s32 cardGridSection(s32 group) {
     return section;
 }
 
+extern u16 func_002EBF80(CardSelectionGrid *grid);
+extern s32 func_002EBEF0(CardSelectionGrid *grid);
+extern void func_002ED080(CardSelectionGrid *grid, s32 slot, const CardGridGroup *group);
+extern void func_002EC3C0(CardSelectionGrid *grid), func_002EC3D0(CardSelectionGrid *grid, s32 page, s32 option);
 extern void func_002ED130(CardSelectionGrid *grid);
 
 #endif

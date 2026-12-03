@@ -4,7 +4,8 @@
 #include "types.h"
 
 typedef struct {
-    u8 reserved00[0x1c];
+    void *resource;
+    u8 reserved04[0x18];
     union {
         u8 value;
         struct {

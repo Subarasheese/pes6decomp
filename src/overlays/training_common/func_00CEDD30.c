@@ -1,14 +1,14 @@
 /* compiler: mwcc-3.0.1b210 */
 #include "pes6/m2c.h"
 
-extern u16 func_00CEAD10(void);
+#include "pes6/training_card_selection.h"
+#include "pes6/training_challenge_state.h"
 extern s32 func_00263030(void);
 extern void func_002D2FF0(void);
 M2C_UNK func_001FA5A0();                            /* extern */
 M2C_UNK Pes6MatchSide_SetupTeam(M2C_UNK, u16);                /* extern */
 M2C_UNK func_0023EA80();                            /* extern */
 M2C_UNK func_00244E30();                            /* extern */
-M2C_UNK func_00CEA430();                            /* extern */
 extern s8 D_003E9E88;
 extern s8 D_003E9E89;
 extern char Pes6MatchContext[];

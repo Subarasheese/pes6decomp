@@ -1,12 +1,13 @@
 /* compiler: mwcc-3.0.1b210 */
 #include "pes6/m2c.h"
+#include "pes6/training_handler_bank.h"
 
 
 M2C_UNK func_00CD7A00(M2C_UNK);                     /* extern */
 s32 func_00CE4310();                                /* extern */
 M2C_UNK func_00CE7D40();                            /* extern */
 
-void func_00CE8880(void) {
+void func_00CE8880(TrainingHandlerSlot *command) {
     if (func_00CE4310() != 0) {
         func_00CE7D40();
         func_00CD7A00(2);

@@ -1,13 +1,7 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/training_command_callbacks.h"
 
-
-s32 func_00CEA010(M2C_UNK arg0, void *arg1) {
-    M2C_UNK (*temp_v0)(void *);
-
-    temp_v0 = M2C_FIELD(arg1, M2C_UNK (**)(void *), 8);
-    if (temp_v0 != NULL) {
-        temp_v0(arg1);
-    }
-    return 0;
+s32 func_00CEA010(s32 group, void *argument, s32 id)
+{
+    return dispatchTrainingCommand(argument);
 }
