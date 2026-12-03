@@ -1,12 +1,9 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "types.h"
+#include "pes6/training_menu_labels.h"
 
-extern s32 D_00CFF3EC[];
-extern s32 D_00CFF400[];
-extern s8 D_00CFE1F8[];
-extern void func_001DF460(void *, void *);
+extern const WidgetColor D_00CFE1F8[];
 
-void func_00CE4E50(s32 arg0) {
-    func_001DF460(*(void **)((D_00CFF400[0] + (arg0 << 2))), D_00CFE1F8);
-    func_001DF460(*(void **)((D_00CFF3EC[0] + (arg0 << 2))), D_00CFE1F8);
+void func_00CE4E50(s32 row)
+{
+    colorTrainingMenuRow(row, D_00CFE1F8);
 }

@@ -3,7 +3,7 @@
 
 #include "pes6/heap.h"
 
-extern void *D_003EB2DC, *D_003EB2E0, *D_003EB2E4, *D_003EB2F4;
+extern void *D_003EB2DC, *D_003EB2E0, *D_003EB2E4;
 
 void func_00CE4650(void) {
     if (D_003EB2D0 != 0) {
@@ -41,7 +41,7 @@ void func_00CE4650(void) {
     if (D_003EB2F4 != 0) {
         Pes6Heap_Free(D_003EB2F4);
     }
-    D_003EB2F4 = func_00153FD0(0xA, 4, 0xC);
+    D_003EB2F4 = func_00153FD0(0xA, sizeof(*D_003EB2F4), 0xC);
     if (D_003EB2E4 != 0) {
         Pes6Heap_Free(D_003EB2E4);
     }

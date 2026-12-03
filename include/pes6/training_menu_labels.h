@@ -2,6 +2,7 @@
 #define PES6_TRAINING_MENU_LABELS_H
 
 #include "pes6/menu_label_binding.h"
+#include "pes6/widget_color.h"
 
 typedef struct {
     void **labels;
@@ -12,6 +13,12 @@ typedef struct {
 } TrainingMenuLabels;
 
 extern TrainingMenuLabels D_00CFF3EC, D_00CFF400;
+
+static inline void colorTrainingMenuRow(s32 row, const WidgetColor *color)
+{
+    func_001DF460(D_00CFF400.labels[row], color);
+    func_001DF460(D_00CFF3EC.labels[row], color);
+}
 
 static inline void *trainingLabel(MenuWidgetEntry *entry)
 {

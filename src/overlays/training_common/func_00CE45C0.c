@@ -3,7 +3,7 @@
 
 #include "pes6/heap.h"
 
-extern void *D_003EB2DC, *D_003EB2E0, *D_003EB2E4, *D_003EB2F4;
+extern void *D_003EB2DC, *D_003EB2E0, *D_003EB2E4;
 
 void func_00CE45C0(void) {
     Pes6Heap_Free(D_003EB2D0);

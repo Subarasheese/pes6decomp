@@ -12,5 +12,6 @@ typedef struct {
 } TrainingSelection;
 
 extern TrainingSelection *D_003E7E28;
+extern s32 func_00CE8B20(s32 index);
 
 #endif
