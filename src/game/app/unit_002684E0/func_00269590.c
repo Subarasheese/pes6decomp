@@ -1,14 +1,5 @@
 /* compiler: mwcc-3.0.1b210-sdata0-merged-sections */
-#include "pes6/training_selection_transition.h"
-
-typedef struct {
-    u8 reserved00[0xc3];
-    s8 selection;
-    u8 reservedc4[8];
-    TrainingSelectionTransition *transition;
-} TrainingMenuSelection;
-
-extern TrainingMenuSelection *D_003AE9D0;
+#include "pes6/training_menu_page_selection.h"
 
 void func_00269590(s32 choice)
 {

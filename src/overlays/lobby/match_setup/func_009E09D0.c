@@ -1,13 +1,8 @@
-/* compiler: mwcc-3.0.1b198 */
-#include "types.h"
-typedef struct {
-    u8 reserved00[0x28];
-    void *widget;
-} LobbyPanel;
-extern LobbyPanel *D_00A7DEE8[];
+/* compiler: mwcc-3.0.1b210-sdata0-merged-sections */
+#include "pes6/lobby_match_panel.h"
 extern void func_002DF730(void *widget, s32 state);
 s32 func_009E09D0(s32 enabled) {
-    LobbyPanel *panel = D_00A7DEE8[0];
+    LobbyMatchSelectionPanel *panel = D_00A7DEE8;
     if (!panel)
         return 0;
     func_002DF730(panel->widget, enabled ? 0 : 2);

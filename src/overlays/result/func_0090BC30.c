@@ -1,15 +1,5 @@
 /* compiler: mwcc-3.0.1b210-sdata0-merged-sections */
-#include "pes6/free_training_options.h"
-
-typedef struct {
-    s16 current, selected;
-    u8 reserved04[0x94 - 4];
-    s32 port;
-    TrainingSelectionTransition *transition;
-} ResultSelectionPage;
-
-extern ResultSelectionPage *D_00923FC8;
-extern char D_00921D44[];
+#include "pes6/result_selection_page.h"
 extern s8 D_00591DB6[];
 
 void func_0090BC30(void)
