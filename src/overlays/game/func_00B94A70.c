@@ -13,5 +13,5 @@ void func_00B94A70(Pes6MatchPlayer *p) {
     if (D_00592A55[team][slot].value < 2 && D_00592A56[team][slot].value <= 0)
         active = 0;
     if (active)
-        func_00B94B20(team, slot, p->pad0D[3] == 0);
+        func_00B94B20(team, slot, p->controller == 0);
 }

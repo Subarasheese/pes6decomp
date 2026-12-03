@@ -79,6 +79,8 @@ static inline s32 touchRating(TouchActor *actor, s32 index, s32 scale) {
     return func_00288670(player->current.base[index] & 127, scale);
 }
 static inline s32 touchMagnitude(s32 value) { return value > 0 ? value : -value; }
+extern s32 func_009F42B0(TouchActor *actor, s32 distance);
+
 static inline s32 touchHeight(TouchActor *actor, s32 distance) {
     const Pes6SquadSetupPlayer *entry =
         &Pes6MatchSquads[actor->player.team].setupPlayers[actor->player.slot];

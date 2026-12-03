@@ -37,7 +37,8 @@ typedef struct Pes6MatchPlayer {
     u8 id;            /* 0x00: match object id */
     u8 pad01[3];
     Pes6PlayerInfo *info; /* 0x04 */
-    u8 pad08[4], replaySlot, pad0D[4];
+    u8 pad08[4], replaySlot, pad0D[3];
+    u8 controller;    /* 0x10 */
     u8 slot;          /* 0x11: squad slot */
     u8 team;          /* 0x12: squad (0 or 1) */
     u8 side;          /* 0x13 */
