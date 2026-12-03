@@ -1238,6 +1238,7 @@ def main():
     # bytes, or a header change (the stdlib shim on 2026-10-14) leaves objects that a fresh checkout,
     # and the CI, can no longer compile.
     headers = hashlib.sha1()
+    headers.update(b"preserve-global-bss-v1\0")
     inc = os.path.join(ROOT, "include")
     for dirpath, dirs, files in os.walk(inc):
         dirs.sort()
@@ -1264,10 +1265,19 @@ def main():
         # 2026-10-09; mtimes cannot tell). Per source: the old object and record go first, the
         # source is copied afresh, and the new object exists only if the compile and the objcopy
         # both succeeded (a failure removes what either left). Temporary names are per object.
+        # Keep exported BSS objects visible to their other translation units and to the
+        # final ELF ownership check. All other global definitions keep the existing policy.
         loops.append(f"""
 while read -r f o stem h; do [ "$(cat "../obj/$o.src" 2>/dev/null)" = "$f {name or 'default'} $h" ] || echo "$f $o $stem $h"; done < {to_wsl(listing)} > ../todo_all.txt
 head -n {a.limit if a.limit else 1000000} ../todo_all.txt > ../todo.txt; echo "stale: $(wc -l < ../todo_all.txt), compiling: $(wc -l < ../todo.txt)"
-cat ../todo.txt | xargs -r -P{a.jobs} -L1 bash -c 'f="$0"; o="../obj/$1"; rm -f "$o.o" "$o.src"; cp -f "{to_wsl(project.SRC)}/$f" "$f" && {project.compiler_command(name)} "$f" -o "$o.raw" 2>"$o.err" && mips-linux-gnu-objcopy {STRIP} --wildcard -G "$2*" -G "$1*" "$o.raw" "$o.o" && echo "$f {name or 'default'} $3" > "$o.src" || rm -f "$o.o" "$o.src"; rm -f "$o.raw"; true'
+cat ../todo.txt | xargs -r -P{a.jobs} -L1 bash -c 'set -o pipefail
+f="$0"; o="../obj/$1"; rm -f "$o.o" "$o.src"
+cp -f "{to_wsl(project.SRC)}/$f" "$f" &&
+{project.compiler_command(name)} "$f" -o "$o.raw" 2>"$o.err" &&
+mips-linux-gnu-nm -P -g --defined-only "$o.raw" | sed -nE "s/^([^ ]+) B .*/\\1/p" > "$o.globals" &&
+mips-linux-gnu-objcopy {STRIP} --wildcard -G "$2*" -G "$1*" --keep-global-symbols="$o.globals" "$o.raw" "$o.o" &&
+echo "$f {name or 'default'} $3" > "$o.src" || rm -f "$o.o" "$o.src"
+rm -f "$o.raw" "$o.globals"; true'
 """)
     print(wsl(f"""
 d="{WSL_DIR}"; mkdir -p "$d/src" "$d/obj"
