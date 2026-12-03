@@ -269,10 +269,13 @@ def zero_fill_ranges():
 
 
 def local_counter_address(obj, index, address, text_addr, orig_text, gp, bss_ranges):
-    """Verify a MW function-local static word against its named address and every retail access."""
+    """Verify a MW function-local static against its width, zero-fill address and retail accesses."""
     section = obj["sections"][index]
+    size = section["size"]
+    # lbu/sb for a byte state, lw/sw for a word counter.
+    opcodes = {1: {0x24, 0x28}, 4: {0x23, 0x2b}}.get(size)
     if (section["name"] != ".sbss" or section["type"] != 8 or section["flags"] & 7 != 3
-            or section["size"] != 4 or section["alignment"] != 4 or obj["relocs"].get(index)):
+            or opcodes is None or section["alignment"] != size or obj["relocs"].get(index)):
         return None
     if sum(s["name"] == ".sbss" and s["size"] > 0 for s in obj["sections"]) != 1:
         return None
@@ -281,11 +284,18 @@ def local_counter_address(obj, index, address, text_addr, orig_text, gp, bss_ran
     if len(labels) != 1:
         return None
     name, value, local = labels[0]
-    named = re.fullmatch(r"D_([0-9A-Fa-f]{8})\$\d+", name)
+    named = re.fullmatch(r"([A-Za-z_][A-Za-z0-9_]*)\$\d+", name)
     if not named or not local or value != 0:
         return None
-    base = int(named[1], 16)
-    if base % 4 or not any(lo <= base and base + 4 <= hi for lo, hi in bss_ranges):
+    identifier = named[1]
+    generic = re.fullmatch(r"D_([0-9A-Fa-f]{8})", identifier)
+    if generic:
+        base = int(generic[1], 16)
+    else:
+        base = symbols.address_of(identifier)
+        if base is None or symbols.kind_of(identifier) != "data" or symbols.name_of(base) != identifier:
+            return None
+    if base % size or not any(lo <= base and base + size <= hi for lo, hi in bss_ranges):
         return None
     accesses = set()
     for code_index, refs in obj["relocs"].items():
@@ -303,11 +313,24 @@ def local_counter_address(obj, index, address, text_addr, orig_text, gp, bss_ran
             retail, = struct.unpack_from("<I", orig_text, pos)
             op = word >> 26
             displacement, = struct.unpack_from("<h", orig_text, pos)
-            if (op not in (0x23, 0x2b) or (word >> 21) & 31 != 28 or word & 0xffff
+            if (op not in opcodes or (word >> 21) & 31 != 28 or word & 0xffff
                     or word >> 16 != retail >> 16 or gp + displacement != base):
                 return None
             accesses.add(op)
-    return base if accesses == {0x23, 0x2b} else None
+    return base if accesses == opcodes else None
+
+
+def exclusive_counter_placements(placements, parsed):
+    """Keep only counters whose full extent has one owner, including byte/word overlaps."""
+    owners = {}
+    conflicts = set()
+    for addr, base in placements.items():
+        for byte in range(base, base + parsed[addr]["sections"][".sbss"]):
+            if byte in owners:
+                conflicts.update((addr, owners[byte]))
+            else:
+                owners[byte] = addr
+    return {addr: base for addr, base in placements.items() if addr not in conflicts}
 
 
 def literal_pool_address(obj, index, address, text_addr, orig_text, gp, data_ranges):
@@ -1130,14 +1153,7 @@ cd "$d/src"
     for addr, groups in grouped_tables.items():
         for section, (_, size) in groups.items():
             parsed[addr]["sections"][section] = size
-    # Function-local words from different objects must have distinct storage.
-    counter_owners = {}
-    for addr, base in section_places[".sbss"].items():
-        counter_owners.setdefault(base, []).append(addr)
-    for owners in counter_owners.values():
-        if len(owners) > 1:
-            for addr in owners:
-                del section_places[".sbss"][addr]
+    section_places[".sbss"] = exclusive_counter_placements(section_places[".sbss"], parsed)
     # C++ objects that bring a vtable bring its companions too (type-info function, implicit
     # destructor, type name): all are placed where the original holds them, or the source is
     # refused. The function's own size leaves the companion code out; that code is linked NOLOAD
@@ -1174,7 +1190,7 @@ cd "$d/src"
     for addr, section, base in sorted(placements, key=lambda item: item[2]):
         if base < end or base >= data_addr + data_size:
             # File-backed sharing follows an original-byte check. A verified
-            # .sbss word uses NOLOAD at its original zero-fill address.
+            # .sbss counter uses NOLOAD at its original zero-fill address.
             shared.append((addr, section, base))
             continue
         data_plan.append((addr, section, base))

@@ -1,16 +1,13 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/match_camera_playback.h"
 
 extern s32 D_003E9890;
-extern f32 D_00520590[];
-extern f32 D_00520594[];
-extern f32 D_00520598[];
-extern f32 D_0052059C[];
+extern f32 D_00520590[], D_00520594[], D_00520598[], D_0052059C[];
 
-void func_001A5620(f32 *vec) {
-    f32 z = vec[2];
-    f32 y = vec[1];
-    f32 x = vec[0];
+void func_001A5620(const MatchPosition *eye) {
+    f32 z = eye->z;
+    f32 y = eye->y;
+    f32 x = eye->x;
 
     D_003E9890 = 0;
     D_00520590[0] = x;

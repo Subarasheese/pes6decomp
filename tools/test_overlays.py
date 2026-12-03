@@ -147,11 +147,13 @@ class OverlayTests(unittest.TestCase):
         entry, gp, counter = 0x200000, 0x3ef370, 0x3e9b48
         words = (0x8f820000, 0xaf820000)  # lw/sw v0,0(gp)
         def place(name="D_003E9B48$4", local=True, kind=8, original=None,
-                  limits=(counter, counter + 4), code=words, ref_kind=match.R_MIPS_GPREL16):
+                  limits=(counter, counter + 4), code=words, ref_kind=match.R_MIPS_GPREL16,
+                  size=4, alignment=4, retail_address=counter):
             if original is None:
-                original = [w | ((counter - gp) & 0xffff) for w in code]
+                original = [w | ((retail_address - gp) & 0xffff) for w in code]
             obj = {"sections": [{"name": ".text", "data": struct.pack("<2I", *code)},
-                                {"name": ".sbss", "type": kind, "flags": 3, "size": 4, "alignment": 4}],
+                                {"name": ".sbss", "type": kind, "flags": 3, "size": size,
+                                 "alignment": alignment}],
                    "symbols": [(name, 0, 1, local)], "relocs": {0: [(0, ref_kind, 0), (4, ref_kind, 0)]}}
             return build.local_counter_address(obj, 1, entry, entry, struct.pack("<2I", *original), gp, [limits])
 
@@ -166,6 +168,28 @@ class OverlayTests(unittest.TestCase):
         self.assertIsNone(place(code=(0x8c820000, words[1])))  # a0-relative load
         self.assertIsNone(place(code=(words[0] + 1, words[1])))
         self.assertIsNone(place(ref_kind=match.R_MIPS_LO16))
+
+        byte = {"code": (0x93820000, 0xa3820000), "size": 1, "alignment": 1}  # lbu/sb v0,0(gp)
+        self.assertEqual(place(**byte, limits=(counter, counter + 1)), counter)
+        formation_state = 0x3e998c
+        formation = dict(**byte, retail_address=formation_state, limits=(formation_state, formation_state + 1))
+        self.assertEqual(place(**formation, name="Pes6Match_FormationMenuState$7"), formation_state)
+        self.assertIsNone(place(**byte, name="Pes6Match_FormationMenuState$7"))
+        self.assertIsNone(place(**formation, name="UnknownFormationState$7"))
+        self.assertIsNone(place(**formation, name="Pes6Match_FormationMenuState"))
+        self.assertIsNone(place(**byte, limits=(counter + 1, counter + 2)))
+        self.assertIsNone(place(**byte, original=(0x9382a7d8, 0xa382a7d9)))
+        self.assertIsNone(place(**{**byte, "code": (0x93820000, words[1])}))
+        self.assertIsNone(place(**{**byte, "alignment": 4}))
+        self.assertIsNone(place(size=1, alignment=1, code=words))
+        self.assertIsNone(place(size=4, alignment=4, code=byte["code"]))
+
+    def test_local_counter_extents_must_be_disjoint(self):
+        import build
+        sizes = {addr: {"sections": {".sbss": size}} for addr, size in
+                 [(0x1000, 4), (0x2000, 1), (0x3000, 1), (0x4000, 1)]}
+        placements = {0x1000: 0x8040, 0x2000: 0x8043, 0x3000: 0x8043, 0x4000: 0x8044}
+        self.assertEqual(build.exclusive_counter_placements(placements, sizes), {0x4000: 0x8044})
 
     def test_referenced_local_label_inside_compiled_function(self):
         import build

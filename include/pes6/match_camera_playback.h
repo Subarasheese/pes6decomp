@@ -20,6 +20,8 @@ typedef struct {
 typedef struct {
     f32 x, y, z;
 } MatchPosition;
+extern void func_001A55C0(MatchPosition *eye), func_001A54F0(MatchPosition *target);
+extern void func_001A5620(const MatchPosition *eye), func_001A5550(const MatchPosition *target);
 typedef struct {
     u32 reserved[3];
     u32 flags;

@@ -25,6 +25,7 @@ typedef struct {
 
 Pes6MemRegion *Pes6MemRegion_Get(s32 region);
 s32 Pes6MemRegion_IsResident(s32 region);
+void Pes6MemRegion_Release(s32 region);
 s32 func_001FC7D0(s32 region);
 Pes6ModuleEntry *Pes6Module_Get(s32 moduleId);
 s32 Pes6Module_GetRegion(s32 moduleId);

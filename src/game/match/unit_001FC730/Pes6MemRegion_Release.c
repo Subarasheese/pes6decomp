@@ -1,2 +1,5 @@
-extern void Pes6MemRegion_ClearState();
-void Pes6MemRegion_Release(void) { Pes6MemRegion_ClearState(); }
+#include "pes6/overlay_module.h"
+
+extern void Pes6MemRegion_ClearState(s32 region);
+
+void Pes6MemRegion_Release(s32 region) { Pes6MemRegion_ClearState(region); }
