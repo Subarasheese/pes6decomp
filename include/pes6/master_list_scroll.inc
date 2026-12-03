@@ -1,8 +1,4 @@
-extern s32 func_00949340(s16 *current, s32 target, s32 step);
-extern void func_00973C70(void *widget, const LeagueRowPosition *position);
-extern void func_001D7D60(void *widget, s8 enabled);
-extern void func_00973470(s8 *label, s8 enabled);
-extern void func_0097FA10(void *scrollbar, f32 fraction);
+#include "pes6/league_menu_rows.h"
 
 static inline void showListRow(u8 row, s8 enabled) {
     MasterScrollPage *page = (MasterScrollPage *)MASTER_SCROLL_GET_PAGE();

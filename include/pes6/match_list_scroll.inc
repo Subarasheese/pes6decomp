@@ -1,9 +1,5 @@
+#include "pes6/league_menu_rows.h"
 #include "pes6/match_list_page.h"
-
-extern s32 func_00949340(s16 *current, s32 target, s32 step);
-extern void func_00973C70(void *widget, const LeagueRowPosition *position);
-extern void func_001D7D60(void *widget, s8 enabled);
-extern void func_0097FA10(void *scrollbar, f32 fraction);
 
 static inline f32 scrollbarFraction(MatchListPage *page, s16 current, s32 direction) {
     s32 count = page->count;
