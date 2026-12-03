@@ -39,6 +39,13 @@ static inline s32 withinFollowupHeading(ClipTransitionActor **actor) {
     return 1;
 }
 
+static inline void playHeadingFollowup(ClipTransitionActor **actor, s32 nearClip, s32 farClip) {
+    if (withinFollowupHeading(actor))
+        func_002075B0((*actor)->playback, nearClip, 0, 8);
+    else
+        func_002075B0((*actor)->playback, farClip, 0, 8);
+}
+
 static inline void select_followup_clip(ClipTransitionActor **actor) {
     switch ((*actor)->playback->clip) {
     case 0x417:

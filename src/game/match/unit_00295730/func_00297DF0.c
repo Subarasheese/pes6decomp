@@ -1,5 +1,5 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "types.h"
+#include "pes6/match_actor_update.h"
 
 /* Advance a scene actor through its clip, applying the course-specific speed and turns. */
 
@@ -26,7 +26,7 @@ typedef struct {
     u8 pad1DC[0x1F0 - 0x1DC];
     u16 heading;
 } SceneActor;
-typedef struct {
+struct SceneMotion {
     SceneActor *actor;
     u8 active, pad05[3];
     s32 speed, baseSpeed;
@@ -36,7 +36,7 @@ typedef struct {
     float rate;
     ScenePosition pos, velocity;
     float frame;
-} SceneMotion;
+};
 typedef struct {
     float rate;
     u8 pad04[0x178C - 4];

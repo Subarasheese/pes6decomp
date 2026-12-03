@@ -4,13 +4,6 @@
 
 extern u8 D_00591F24[];
 
-static inline void playHeadingFollowup(ClipTransitionActor **actor, s32 nearClip, s32 farClip) {
-    if (withinFollowupHeading(actor))
-        func_002075B0((*actor)->playback, nearClip, 0, 8);
-    else
-        func_002075B0((*actor)->playback, farClip, 0, 8);
-}
-
 static inline void selectExtendedFollowup(ClipTransitionActor **actor) {
     switch ((*actor)->playback->clip) {
     case 0x417:

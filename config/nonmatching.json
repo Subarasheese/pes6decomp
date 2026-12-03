@@ -19933,54 +19933,6 @@
   },
   {
    "image": "game",
-   "address": "00B64DD0",
-   "symbol": "func_00B64DD0",
-   "original_sha256": "3839de37238f1d6e8a195bc0591749ed908817e039c582dc9fe6056fa6fd7e67",
-   "source": "nonmatching/game/func_00B64DD0.c",
-   "compiler": "mwcc-3.0.1b210",
-   "source_sha256": "8f876f5c2e25e9bd72e23c9c748a3a99c1fa762e109702e8b60b9f037d5fdce1",
-   "minimum_similarity": 0,
-   "confidence": "provisional",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Compiled instruction layout and ABI require independent review, even when instruction similarity reaches 100%."
-   ]
-  },
-  {
-   "image": "game",
-   "address": "00B64FD0",
-   "symbol": "func_00B64FD0",
-   "original_sha256": "4417199b4237d9472d1f89c6c45d7ebbd840a02aa738119619fd360684b0cccf",
-   "source": "nonmatching/game/func_00B64FD0.c",
-   "compiler": "mwcc-3.0.1b151",
-   "source_sha256": "e0c5022a2d15aeb6e8d2d5b923cf3651de4ce96372819537e96061944ecf031c",
-   "minimum_similarity": 0,
-   "confidence": "provisional",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Compiled instruction layout and ABI require independent review, even when instruction similarity reaches 100%."
-   ]
-  },
-  {
-   "image": "game",
-   "address": "00B65660",
-   "symbol": "func_00B65660",
-   "original_sha256": "1b000999269cfad7c6811031de6dbd011a3eea576718461a232b84b932ceffb7",
-   "source": "nonmatching/game/func_00B65660.c",
-   "compiler": "mwcc-3.0.1b210",
-   "source_sha256": "4226798d662b8dfa7484b682357558589006a5c03f794cac31287239b92810d7",
-   "minimum_similarity": 0,
-   "confidence": "low",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Instruction similarity is below 50%; this is a low-confidence research draft."
-   ]
-  },
-  {
-   "image": "game",
    "address": "00B66700",
    "symbol": "func_00B66700",
    "original_sha256": "b4a6e4b0a05e7a720b9dafe4711a1888f02b2fb6ae1076e7fda67e94722aad24",
@@ -20257,22 +20209,6 @@
    "known_issues": [
     "Compiled instruction layout differs from the original.",
     "Types, local layouts, and call contracts remain provisional; equivalence holds only on the generated cases."
-   ]
-  },
-  {
-   "image": "game",
-   "address": "00B71870",
-   "symbol": "func_00B71870",
-   "original_sha256": "145229cd25c39a5875b91a54ec167131aca8da47a3c170342ba25489cf3abd9a",
-   "source": "nonmatching/game/func_00B71870.c",
-   "compiler": "mwcc-3.0.1b151",
-   "source_sha256": "5d375f33e6b248e0c701dbf771e0f85dbc7c0bb38564bb7d7856af2f50c074ab",
-   "minimum_similarity": 0,
-   "confidence": "provisional",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Compiled instruction layout and ABI require independent review, even when instruction similarity reaches 100%."
    ]
   },
   {
@@ -21881,22 +21817,6 @@
   },
   {
    "image": "game",
-   "address": "00BED790",
-   "symbol": "func_00BED790",
-   "original_sha256": "a84e9a785deacd9c7a1fea674b8a7cd36b835a4ff3beeb8afdc35fec1c065a33",
-   "source": "nonmatching/game/func_00BED790.c",
-   "compiler": "mwcc-3.0.1b210",
-   "source_sha256": "377a27812cc0f08612222c569179bf1dee1d775b5d91bb35f5ef3aa54c9d3062",
-   "minimum_similarity": 0,
-   "confidence": "low",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Instruction similarity is below 50%; this is a low-confidence research draft."
-   ]
-  },
-  {
-   "image": "game",
    "address": "00BEE8D0",
    "symbol": "func_00BEE8D0",
    "original_sha256": "396806c0903d9bf6885d4379b4334e81bb2a9cc4d45d731198f6010960c73445",
@@ -22487,21 +22407,6 @@
    "compiler": "ee-gcc-2.9",
    "source_sha256": "662a6561be20dcf21130a4b8a53536f70041488d9fc1c3fa95620c1c2c5308fc",
    "original_sha256": "5ea3598bcc90146b9b9d4b846e49a17c2c7cf5d05149dc7b0904df9735b7e725",
-   "minimum_similarity": 0,
-   "review": "Repaired by an agent from m2c output (the draft failed tools/equiv.py), then judged equivalent by the strengthened tools/equiv.py and independently re-judged (docs/equivalent.md has cases and coverage); compiler/structural checks as for every draft. Behavioural evidence on test cases, not a semantic-equivalence proof.",
-   "known_issues": [
-    "Compiled instruction layout differs from the original.",
-    "Types, local layouts, and call contracts remain provisional; equivalence holds only on the generated cases."
-   ]
-  },
-  {
-   "image": "game",
-   "address": "00C044B0",
-   "symbol": "func_00C044B0",
-   "source": "nonmatching/game/func_00C044B0.c",
-   "compiler": "mwcc-3.0.1b151",
-   "source_sha256": "4c90b8632f12baa3a2c827680037640783ea40242e7c33a4814eb80bce0a5d7c",
-   "original_sha256": "eff94989830a143866534387a94d85c9a49ec86873cd583535584abe4b980f9c",
    "minimum_similarity": 0,
    "review": "Repaired by an agent from m2c output (the draft failed tools/equiv.py), then judged equivalent by the strengthened tools/equiv.py and independently re-judged (docs/equivalent.md has cases and coverage); compiler/structural checks as for every draft. Behavioural evidence on test cases, not a semantic-equivalence proof.",
    "known_issues": [
@@ -34078,102 +33983,6 @@
    "known_issues": [
     "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
     "Compiled instruction layout and ABI require independent review, even when instruction similarity reaches 100%."
-   ]
-  },
-  {
-   "image": "lobby",
-   "address": "009373A0",
-   "symbol": "func_009373A0",
-   "original_sha256": "5815eefa8b9acae55ba28c1e660b7a975cb51a51119bee9090582cfcf07f2b57",
-   "source": "nonmatching/lobby/func_009373A0.c",
-   "compiler": "mwcc-3.0.1b210",
-   "source_sha256": "357ce11e9a9f161cb03844b322790382bb0674f05dc9c8711efb98276641af6a",
-   "minimum_similarity": 0,
-   "confidence": "low",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Instruction similarity is below 50%; this is a low-confidence research draft."
-   ]
-  },
-  {
-   "image": "lobby",
-   "address": "009377C0",
-   "symbol": "func_009377C0",
-   "original_sha256": "9a2b24a58539073935a54fbdbce8474ac50624c6228ee230aa17f1c8edbc3388",
-   "source": "nonmatching/lobby/func_009377C0.c",
-   "compiler": "mwcc-3.0.1b151",
-   "source_sha256": "d1d9da98ca85c71022468851448792a45e5ea8f092db0655e13a255f77c191b7",
-   "minimum_similarity": 0,
-   "confidence": "low",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Instruction similarity is below 50%; this is a low-confidence research draft."
-   ]
-  },
-  {
-   "image": "lobby",
-   "address": "00937B10",
-   "symbol": "func_00937B10",
-   "original_sha256": "afae79c801d6dd1b0acfe16c4ee8de3004c941e25f5b01507fe5d9b7c9689420",
-   "source": "nonmatching/lobby/func_00937B10.c",
-   "compiler": "mwcc-3.0.1b151",
-   "source_sha256": "b33e3a5079a96b753d8f185a46b34bd9b8dc509a08fd4a3f9e0fb9b73b289f2c",
-   "minimum_similarity": 0,
-   "confidence": "low",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Instruction similarity is below 50%; this is a low-confidence research draft."
-   ]
-  },
-  {
-   "image": "lobby",
-   "address": "00939430",
-   "symbol": "func_00939430",
-   "original_sha256": "fb165a92534d651054e613cafabdd4c4ea4b77a046735da15afaf1ff064d7469",
-   "source": "nonmatching/lobby/func_00939430.c",
-   "compiler": "mwcc-3.0.1b210",
-   "source_sha256": "80870257bc5513d6c295f45b23e3f50d24f71d068d1f816523c1830e58ad9fa5",
-   "minimum_similarity": 0,
-   "confidence": "low",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Instruction similarity is below 50%; this is a low-confidence research draft."
-   ]
-  },
-  {
-   "image": "lobby",
-   "address": "00939870",
-   "symbol": "func_00939870",
-   "original_sha256": "0c0d79003ab7e0abab2c9cbe5585fb596ef8fe69224bc7986bcbe367f30c9785",
-   "source": "nonmatching/lobby/func_00939870.c",
-   "compiler": "mwcc-3.0.1b210",
-   "source_sha256": "0f259030e5e66074e1ddb7c12ee5702194d0bd67391947b11fbb197f73149841",
-   "minimum_similarity": 0,
-   "confidence": "low",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Instruction similarity is below 50%; this is a low-confidence research draft."
-   ]
-  },
-  {
-   "image": "lobby",
-   "address": "00939C50",
-   "symbol": "func_00939C50",
-   "original_sha256": "59bf202ae8d83b304805915fbc2a0fa4657e814ad6acf3060061458a3e28524f",
-   "source": "nonmatching/lobby/func_00939C50.c",
-   "compiler": "mwcc-3.0.1b210",
-   "source_sha256": "990619920c8025198e7afedb38166f84b7593c537311d603e350d94cf2a9e198",
-   "minimum_similarity": 0,
-   "confidence": "low",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Instruction similarity is below 50%; this is a low-confidence research draft."
    ]
   },
   {
@@ -66540,54 +66349,6 @@
    "known_issues": [
     "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
     "Compiled instruction layout and ABI require independent review, even when instruction similarity reaches 100%."
-   ]
-  },
-  {
-   "image": "netlib",
-   "address": "00812E20",
-   "symbol": "func_00812E20",
-   "original_sha256": "7c481ed60f4a68cdcfca047664912ce49c99737bc5d7f4ec980a7abbc30d6245",
-   "source": "nonmatching/netlib/func_00812E20.c",
-   "compiler": "mwcc-3.0.1b210",
-   "source_sha256": "e7ac2320e11e6eaf1514d6c9526350c15e64128987ba78a5689c033fd1a7eef6",
-   "minimum_similarity": 0,
-   "confidence": "low",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Instruction similarity is below 50%; this is a low-confidence research draft."
-   ]
-  },
-  {
-   "image": "netlib",
-   "address": "00813230",
-   "symbol": "func_00813230",
-   "original_sha256": "de5e69a47d51d7532b868a2ea5bd069b1a018fd43d9ebb21f49abcd7a35d8947",
-   "source": "nonmatching/netlib/func_00813230.c",
-   "compiler": "mwcc-3.0.1b210",
-   "source_sha256": "758541dcb2a5d797e15cb9c1ce5c5b69837d96700145712138761b08edf4a706",
-   "minimum_similarity": 0,
-   "confidence": "low",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Instruction similarity is below 50%; this is a low-confidence research draft."
-   ]
-  },
-  {
-   "image": "netlib",
-   "address": "008135E0",
-   "symbol": "func_008135E0",
-   "original_sha256": "9ced6d7d456817e4918d67100995a26c7e4fff9d331ea53da57db227ce62fe9e",
-   "source": "nonmatching/netlib/func_008135E0.c",
-   "compiler": "mwcc-3.0.1b210",
-   "source_sha256": "50a96c780440bb4f505ad947bc914306473fddab9e7b65ee44973fca35deb0ee",
-   "minimum_similarity": 0,
-   "confidence": "low",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Instruction similarity is below 50%; this is a low-confidence research draft."
    ]
   },
   {
