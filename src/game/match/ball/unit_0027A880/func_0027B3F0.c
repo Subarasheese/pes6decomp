@@ -12,8 +12,8 @@ void func_0027B3F0(s32 index)
     options.flags = 0;
     options.buffers[0] = 0;
     options.buffers[1] = 0;
-    options.id = D_003E756C;
-    options.heap = D_003E7570;
+    options.heaps[0] = D_003E756C;
+    options.heaps[1] = D_003E7570;
     if (index)
         func_0017F9A0(D_003E9CC4[index], func_0017E1D0, 0, 0, &options);
 }

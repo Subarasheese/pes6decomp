@@ -413,6 +413,39 @@ class OverlayTests(unittest.TestCase):
             obj['relocs'][2][0] = (0, match.R_MIPS_26, 0)
             self.assertEqual(placed(), {})
 
+    def test_exported_table_must_match_code_data_and_symbol_addresses(self):
+        import build
+        import match
+
+        entry, base, callback = 0x100000, 0x128010, 0x101000
+        def words(*values):
+            return struct.pack("<" + "I" * len(values), *values)
+
+        def section(name, data):
+            return dict(name=name, data=data, size=len(data), alignment=4)
+
+        obj = dict(sections=[section("", b""), section(".text", words(0x3c020000, 0x24420000)),
+                             section(".data", words(0, 0))],
+                   symbols=[("D_00128010", 0, 2, False), ("D_00128014", 4, 2, False),
+                            ("func_00101000", 0, 0, False)],
+                   relocs={1: [(0, match.R_MIPS_HI16, 0), (4, match.R_MIPS_LO16, 0)],
+                           2: [(4, build.R_MIPS_32, 2)]})
+        text = words(0x3c020013, 0x24428010)
+        data = words(0, callback)
+        with tempfile.TemporaryDirectory() as tmp, patch.object(build, "OUT", tmp), \
+                patch.object(build, "wsl"), patch.object(build, "read_elf", return_value=obj):
+            def place(code, initializer):
+                return build.place_rodata([entry], base, initializer, code, entry, ".data")
+
+            self.assertEqual(place(text, data), {entry: base})
+            self.assertEqual(place(text, words(0, callback + 4)), {})
+            self.assertEqual(place(words(0x3c020013, 0x24428014), data), {})
+            self.assertEqual(place(words(0x3c030013, 0x24428010), data), {})
+            obj["symbols"][1] = ("D_00128018", 4, 2, False)
+            self.assertEqual(place(text, data), {})
+            obj["symbols"][1] = ("unknown_alias", 4, 2, False)
+            self.assertEqual(place(text, data), {})
+
     def test_report_counts_overlapping_images_without_borrowing_matches(self):
         import json
         from report import measures

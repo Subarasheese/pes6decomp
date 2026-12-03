@@ -6,8 +6,8 @@ static inline void loadBank(s32 id, s32 *args) {
     ResourceLoadOptions options = {0};
     if (findResourceBank(D_003E993C, id))
         return;
-    options.id = args[0];
-    options.heap = args[0];
+    options.heaps[0] = args[0];
+    options.heaps[1] = args[0];
     func_0017F9A0(id, func_001D6130, args + 1, 4, &options);
 }
 void func_001D5E20(s32 id) {

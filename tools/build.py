@@ -410,13 +410,19 @@ def place_rodata(addrs, data_addr, orig_data, orig_text, text_addr, section=".ro
             continue
         parts = ([i for i, s in enumerate(elf["sections"]) if s["name"] == section and s["data"]]
                  if section in (".rodata", ".data") else [])
-        if len(parts) > 1:
+        # Some MW objects address their callback table through an exported symbol.
+        # Its name and every reference in the retail instructions must agree on the address.
+        exports = [(name, offset) for name, offset, index, local in elf["symbols"]
+                   if not local and section == ".data" and parts == [index]]
+        if len(parts) > 1 or exports:
             group = initialized_data_group(elf, parts, addr, text_addr, orig_text, data_addr,
                                            orig_data, project.CONFIG["game"]["gp"],
                                            [(data_addr, orig_data), *resident_data_for_overlay()])
-            if group is not None:
+            if group is not None and all(0 <= offset <= group[1] and
+                                         symbols.address_of(name) == group[0] + offset
+                                         for name, offset in exports):
                 out[addr] = group[0]
-                if grouped is not None:
+                if len(parts) > 1 and grouped is not None:
                     grouped.setdefault(addr, {})[section] = group
             continue
         blob, srelocs, _ = match.read_object(path, want_symbols=True)
