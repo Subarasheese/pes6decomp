@@ -3,7 +3,7 @@
 
 #include "pes6/competition_match_flags.h"
 typedef struct {
-    u8 reserved00[0x124];
+    u8 rounds, selectedRound, reserved02[0x124 - 2];
     u8 active : 1;
     u8 : 7;
 } LeagueSeedOrder;

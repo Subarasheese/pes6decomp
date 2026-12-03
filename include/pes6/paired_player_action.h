@@ -3,6 +3,8 @@
 
 #include "pes6/heading_motion.h"
 
+struct Pes6MatchPlayer;
+
 typedef HeadingMotion PairedPlayback;
 typedef struct {
     u8 id, pad01[3];
@@ -67,7 +69,10 @@ typedef struct {
     u8 patternId;    /* 0x54 */
 } PairedControl;
 typedef struct {
-    PairedActor *actor;
+    union {
+        PairedActor *actor;
+        struct Pes6MatchPlayer *matchPlayer;
+    };
     PairedControl *control;
 } PairedContext;
 extern u32 func_00BF6270(void);
@@ -77,7 +82,7 @@ extern u32 func_00B2ABD0(PairedContext *, s32 clip, s32 endFrame);
 extern void func_00BD3BE0(PairedContext *, s32 group);
 extern void func_00BD3CF0(PairedContext *, float, float);
 extern s32 func_00B3B1F0(PairedContext *);
-extern void func_0027A600(PairedActor *, s32);
+extern void func_0027A600(struct Pes6MatchPlayer *, u8);
 extern void func_00207390(PairedPlayback *, s32);
 extern void func_00B84330(PairedContext *, s32, u16, s32, u16, s32);
 extern void func_00B89C70(PairedContext *);

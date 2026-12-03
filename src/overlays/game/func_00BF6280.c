@@ -3,7 +3,7 @@
 
 extern u8 D_00CBD750[];
 
-u8 func_00BF6280(void)
+s32 func_00BF6280(void)
 {
-    return *(u8 *)D_00CBD750;
+    return D_00CBD750[0];
 }

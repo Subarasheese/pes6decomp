@@ -3,6 +3,7 @@
 
 #include "pes6/ball.h"
 #include "pes6/match_player.h"
+#include "pes6/match_side.h"
 #include "pes6/heading_motion.h"
 
 enum { TOUCH_TRAJECTORY_FRAMES = 224, TOUCH_PLAYER_COUNT = 23 };
@@ -40,14 +41,7 @@ typedef struct {
     u8 pad1B4[0x6c], field220, flags221, field222, field223;
     u8 pad224[0x1c];
 } TouchPlayerFields;
-enum { TOUCH_TEAM_SLOTS = 3 };
-typedef struct {
-    u8 pad00[0x154];
-    u16 slot[TOUCH_TEAM_SLOTS];
-    u8 kind[TOUCH_TEAM_SLOTS], value[TOUCH_TEAM_SLOTS], pad160[8];
-} TouchTeamSlots;
-extern TouchTeamSlots Pes6MatchSides[];
-typedef char check_touch_team_size[sizeof(TouchTeamSlots) == 0x168 ? 1 : -1];
+typedef Pes6MatchSide TouchTeamSlots;
 
 typedef union {
     Pes6MatchPlayer player;
