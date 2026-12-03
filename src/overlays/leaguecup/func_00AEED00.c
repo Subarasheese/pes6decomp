@@ -1,11 +1,8 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/cup_team_selection.h"
 
-
-extern void *D_003EAD44;
-
-void func_00AEED00(s16 arg0) {
-    if (D_003EAD44 != NULL) {
-        M2C_FIELD(D_003EAD44, s16 *, 0x210A) = arg0;
-    }
+void func_00AEED00(u16 teamId)
+{
+    if (D_003EAD44)
+        D_003EAD44->selection = teamId;
 }
