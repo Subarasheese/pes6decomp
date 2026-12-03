@@ -4,7 +4,7 @@
 extern void func_00131560(void *, s32, s32, s32, s32);
 extern s32 func_00131580(s32 *);
 extern void func_0014A2B8(void);
-extern void func_00149D10(s32, s32);
+extern void func_00149D10(void *widget, s32 option);
 extern char D_0014A550[];
 extern s32 D_011DFBB8[];
 extern u32 D_005B3700[];
@@ -14,7 +14,7 @@ extern s32 D_005BEDD4[];
 extern u32 D_011DFEC4[];
 extern u32 D_011DFEC8[];
 extern u32 D_005BD424[];
-extern s32 D_011DFB78[];
+extern void *D_011DFB78[];
 
 void func_0014A450(void) {
     int buffer[8];
