@@ -1,11 +1,11 @@
 /* compiler: mwcc-3.0.1b210 */
+#include "pes6/loading_request.h"
 #include "pes6/match_setup_resources.h"
 #include "pes6/netlib_menu_stage.h"
 
-extern void func_001BE5B0(s32 fadeStep), func_00842B70(s32 depth);
+extern void func_00842B70(s32 depth);
 
-static inline void releaseMenuModules(void)
-{
+static inline void releaseMenuModules(void) {
     if (func_001FC7D0(Pes6Module_GetRegion(0x15)) == 0x15)
         func_001FC780(Pes6Module_GetRegion(0x15));
     if (func_001FC7D0(Pes6Module_GetRegion(0x1A)) == 0x1A)
@@ -13,8 +13,7 @@ static inline void releaseMenuModules(void)
     func_001FC780(Pes6Module_GetRegion(0x11));
 }
 
-s32 func_00816700(s32 depth)
-{
+s32 func_00816700(s32 depth) {
     s32 child = depth + 1;
     switch (func_00309440(child & 0xFF)) {
     default:
