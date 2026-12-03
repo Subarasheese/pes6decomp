@@ -395,12 +395,21 @@ def link_problem(addr, src, sources=None):
 
 
 def resolve_literal_references(path, relocs, address, text_addr, text):
-    """Resolve GP-relative constants and function-local words at their verified target addresses."""
+    """Resolve local constants, words and named pointer tables at their verified target addresses."""
     import build
     elf = build.read_elf(path)
     ranges = None
     gp = project.CONFIG["game"]["gp"]
     bases = {}
+    if any(name == ".data" for _, name, _, _ in relocs.values()):
+        pair = build.literal_table_sections(elf)
+        if pair is not None:
+            data_addr = project.CONFIG["game"]["text_end"]
+            split = data_addr - text_addr
+            places = build.literal_table_places(elf, pair, address, text_addr, text[:split], data_addr, text[split:])
+            if not places:
+                return False
+            bases.update(places)
     for index, section in enumerate(elf["sections"]):
         if section["name"] == ".sbss" and section["size"]:
             base = build.local_counter_address(elf, index, address, text_addr, text, gp, build.zero_fill_ranges())
@@ -421,7 +430,8 @@ def resolve_literal_references(path, relocs, address, text_addr, text):
         for off, kind, symbol in refs:
             _, value, section, _ = elf["symbols"][symbol]
             if section in bases:
-                relocs[off] = R_MIPS_GPREL16, f"D_{bases[section] + value:08X}", 0, False
+                kind = R_MIPS_GPREL16 if kind == R_MIPS_LITERAL else kind
+                relocs[off] = kind, f"D_{bases[section] + value:08X}", 0, False
             elif kind == R_MIPS_LITERAL:
                 return False
     return True
@@ -457,11 +467,11 @@ def judge(addr, src, obj=None, sources=None):
     obj = obj or compile_c(src)
     try:
         blob, srelocs, funcs = read_object(obj, want_symbols=True)
-        if funcs and any(kind == R_MIPS_LITERAL or
+        if funcs and any(kind == R_MIPS_LITERAL or name == ".data" or
                          (kind == R_MIPS_GPREL16 and not is_text and symbols.address_of(name) is None)
                          for kind, name, value, is_text in srelocs.values()):
             if not resolve_literal_references(obj, srelocs, addr - funcs[0][1], text_addr, text):
-                return False, "REJECTED: GP-relative data address, storage or contents differ from the original"
+                return False, "REJECTED: local data address, storage or contents differ from the original"
     finally:
         os.remove(obj)
     if not funcs:

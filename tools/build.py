@@ -410,6 +410,13 @@ def place_rodata(addrs, data_addr, orig_data, orig_text, text_addr, section=".ro
             continue
         parts = ([i for i, s in enumerate(elf["sections"]) if s["name"] == section and s["data"]]
                  if section in (".rodata", ".data") else [])
+        if parts:
+            pair = literal_table_sections(elf)
+            if pair is not None:
+                places = literal_table_places(elf, pair, addr, text_addr, orig_text, data_addr, orig_data)
+                if places:
+                    out[addr] = places[parts[0]]
+                continue
         # Some MW objects address their callback table through an exported symbol.
         # Its name and every reference in the retail instructions must agree on the address.
         exports = [(name, offset) for name, offset, index, local in elf["symbols"]
@@ -543,7 +550,7 @@ def jump_table_group(obj, parts, addr, text_addr, orig_text, data_addr, orig_dat
 
 
 def initialized_data_group(obj, parts, addr, text_addr, orig_text, data_addr, orig_data,
-                           gp=None, gp_ranges=()):
+                           gp=None, gp_ranges=(), readonly=None):
     """Verify the alignment, references, contents and padding of same-name input sections."""
     from object_info import aligned_offset
 
@@ -558,7 +565,8 @@ def initialized_data_group(obj, parts, addr, text_addr, orig_text, data_addr, or
         return None
     original_code = orig_text[start:start + len(code)]
     references = obj["relocs"].get(text, [])
-    places = {text: addr}
+    places = dict(readonly or {})
+    places[text] = addr
     for j, (hi, kind, symbol) in enumerate(references):
         _, value, section, _ = obj["symbols"][symbol]
         if section not in parts or kind != match.R_MIPS_HI16:
@@ -590,7 +598,7 @@ def initialized_data_group(obj, parts, addr, text_addr, orig_text, data_addr, or
     for i in parts:
         # Jump tables point into this function. A data initializer may also
         # contain a callback with a known address in the game.
-        targets = (text, 0) if sections[i]["name"] == ".data" else (text,)
+        targets = (text, 0, *(readonly or {})) if sections[i]["name"] == ".data" else (text,)
         if any(kind != R_MIPS_32 or obj["symbols"][symbol][2] not in targets
                for _, kind, symbol in obj["relocs"].get(i, [])):
             return None
@@ -609,6 +617,85 @@ def initialized_data_group(obj, parts, addr, text_addr, orig_text, data_addr, or
                     return None
                 places[i] = pool
     return (base, size) if relocate(obj, text, places, symbols.address_of, gp) == original_code else None
+
+
+def literal_table_sections(obj):
+    """Indices of a .data table and its local .rodata; an ambiguous pair is empty."""
+    tables = [i for i, s in enumerate(obj["sections"]) if s["name"] == ".data" and s["data"]]
+    constants = [i for i, s in enumerate(obj["sections"]) if s["name"] == ".rodata" and s["data"]]
+    if any(obj["symbols"][sym][2] in constants for i in tables for _, _, sym in obj["relocs"].get(i, [])):
+        return (tables[0], constants[0]) if len(tables) == len(constants) == 1 else ()
+    return None
+
+
+def literal_table_places(obj, pair, addr, text_addr, orig_text, data_addr, orig_data):
+    """Place a named pointer table and the local constants its original slots address."""
+    if not pair:
+        return None
+    table, literals = pair
+    sections = obj["sections"]
+    data, ro = sections[table], sections[literals]
+    if data["type"] != 1 or ro["type"] != 1 or data["flags"] & 7 != 3 or ro["flags"] & 7 != 2:
+        return None
+    if data["size"] % 4 or obj["relocs"].get(literals):
+        return None
+    if any(s["size"] and s["flags"] & 2 and s["name"] not in HARMLESS and i not in pair
+           for i, s in enumerate(sections)):
+        return None
+
+    # The name gives us the original table to inspect. The code must independently
+    # produce that same base in initialized_data_group below.
+    bases = set()
+    for name, value, index, local in obj["symbols"]:
+        if index == table:
+            address = symbols.address_of(name)
+            # The full build localizes exports after compiling. Their original names survive.
+            if local and address is None:
+                continue
+            if address is None or not 0 <= value < data["size"]:
+                return None
+            bases.add(address - value)
+    if len(bases) != 1:
+        return None
+    table_addr = bases.pop()
+    table_offset = table_addr - data_addr
+    if not 0 <= table_offset <= len(orig_data) - data["size"]:
+        return None
+    if table_addr % max(4, data["alignment"]):
+        return None
+
+    bases = set()
+    slots = set()
+    for offset, kind, sym in obj["relocs"].get(table, []):
+        if kind != R_MIPS_32 or offset % 4 or not 0 <= offset <= data["size"] - 4 or offset in slots:
+            return None
+        slots.add(offset)
+        _, value, index, _ = obj["symbols"][sym]
+        if index == literals:
+            addend = value + struct.unpack_from("<I", data["data"], offset)[0]
+            if not 0 <= addend < ro["size"]:
+                return None
+            pointer = struct.unpack_from("<I", orig_data, table_offset + offset)[0]
+            bases.add(pointer - addend)
+    if len(bases) != 1:
+        return None
+    literal_addr = bases.pop()
+    literal_offset = literal_addr - data_addr
+    if literal_addr % max(1, ro["alignment"]) or not 0 <= literal_offset <= len(orig_data) - ro["size"]:
+        return None
+    if max(table_addr, literal_addr) < min(table_addr + data["size"], literal_addr + ro["size"]):
+        return None
+    if orig_data[literal_offset:literal_offset + ro["size"]] != ro["data"]:
+        return None
+    for name, value, index, local in obj["symbols"]:
+        if index == literals:
+            address = symbols.address_of(name)
+            if not local or address is not None:
+                if not 0 <= value < ro["size"] or address != literal_addr + value:
+                    return None
+    group = initialized_data_group(obj, [table], addr, text_addr, orig_text, data_addr, orig_data,
+                                   gp=project.CONFIG["game"]["gp"], readonly={literals: literal_addr})
+    return {table: table_addr, literals: literal_addr} if group == (table_addr, data["size"]) else None
 
 
 def grouped_data_script(groups):

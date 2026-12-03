@@ -56,20 +56,16 @@
  * copied and put under another distribution licence
  * [including the GNU Public Licence.]
  */
-#include "pes6/https/ssleay_091b_types.h"
+#include "pes6/https/lock_names.h"
 
-#define BUILTIN_LOCK_COUNT 27
-
-extern char *D_00C3F150[BUILTIN_LOCK_COUNT];
-extern STACK *D_00C3F1BC;
 extern char D_00C4C100[];
 
 char *func_00BC03B0(int type) {
     if (type < 0)
         return D_00C4C100;
-    if (type < BUILTIN_LOCK_COUNT)
+    if (type < PAL_BUILTIN_LOCKS)
         return D_00C3F150[type];
-    if (!D_00C3F1BC || type - BUILTIN_LOCK_COUNT >= D_00C3F1BC->num)
+    if (!D_00C3F1BC || type - PAL_BUILTIN_LOCKS >= D_00C3F1BC->num)
         return D_00C4C100;
-    return D_00C3F1BC->data[type - BUILTIN_LOCK_COUNT];
+    return D_00C3F1BC->data[type - PAL_BUILTIN_LOCKS];
 }

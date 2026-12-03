@@ -446,6 +446,66 @@ class OverlayTests(unittest.TestCase):
             obj["symbols"][1] = ("unknown_alias", 4, 2, False)
             self.assertEqual(place(text, data), {})
 
+    def test_pointer_table_and_local_constants_must_place_together(self):
+        import build
+        import match
+
+        entry, base = 0x100000, 0x200000
+
+        def words(*values):
+            return struct.pack("<" + "I" * len(values), *values)
+
+        def section(name, data, flags):
+            return dict(name=name, data=data, size=len(data), alignment=4, type=1, flags=flags)
+
+        literals = b"first\0\0\0second\0"
+        instructions = words(0x3c020000, 0x24420000, 0x03e00008, 0)
+        text = words(0x3c020020, 0x24420010, 0x03e00008, 0)
+        table = words(base + 64, base + 72, 0, 0x101000)
+        data = bytes(16) + table + bytes(32) + literals
+        obj = dict(sections=[section("", b"", 0), section(".text", instructions, 6),
+                             section(".data", words(0, 4, 0, 0), 3), section(".rodata", literals, 2)],
+                   symbols=[("D_00200010", 0, 2, False), (".rodata", 0, 3, True),
+                            ("part", 4, 3, True), ("func_00101000", 0, 0, False)],
+                   relocs={1: [(0, match.R_MIPS_HI16, 0), (4, match.R_MIPS_LO16, 0)],
+                           2: [(0, build.R_MIPS_32, 1), (4, build.R_MIPS_32, 2), (12, build.R_MIPS_32, 3)]})
+        with tempfile.TemporaryDirectory() as tmp, patch.object(build, "OUT", tmp), \
+                patch.object(build, "read_elf", return_value=obj), patch.object(build, "wsl"):
+            def placed(code=text, image=data):
+                return [build.place_rodata([entry], base, image, code, entry, name)
+                        for name in (".data", ".rodata")]
+
+            self.assertEqual(placed(), [{entry: base + 16}, {entry: base + 64}])
+            # GCC uses a section-relative address for the named array. The individual
+            # judge must resolve it to the same bytes as the full image builder.
+            def resolved(image):
+                refs = {0: (match.R_MIPS_HI16, ".data", 0, False),
+                        4: (match.R_MIPS_LO16, ".data", 0, False)}
+                segment = text + bytes(base - entry - len(text)) + image
+                with patch.dict(project.CONFIG["game"], text_end=base):
+                    if not match.resolve_literal_references("test.o", refs, entry, entry, segment):
+                        return None
+                return match.link_words(list(struct.unpack("<4I", instructions)), refs, 0, entry)
+
+            self.assertEqual(resolved(data), (list(struct.unpack("<4I", text)), set()))
+            for offset in (16, 24, 28, 70, len(data) - 1):
+                bad = bytearray(data)
+                bad[offset] ^= 1
+                self.assertEqual(placed(image=bad), [{}, {}])
+                self.assertIsNone(resolved(bad))
+            obj["symbols"][0] = ("D_00200010", 0, 2, True)
+            self.assertEqual(placed(), [{entry: base + 16}, {entry: base + 64}])
+            self.assertEqual(placed(code=words(0x3c020020, 0x24420014, 0x03e00008, 0)), [{}, {}])
+            self.assertEqual(placed(code=text[:-4] + words(1)), [{}, {}])
+            obj["sections"][2]["data"] = words(0, 16, 0, 0)
+            self.assertEqual(placed(), [{}, {}])
+            obj["sections"][2]["data"] = words(0, 4, 0, 0)
+            obj["symbols"][0] = ("D_00200014", 0, 2, False)
+            self.assertEqual(placed(), [{}, {}])
+            obj["symbols"][0] = ("D_00200010", 0, 2, False)
+            obj["relocs"][2][0] = (0, match.R_MIPS_26, 1)
+            self.assertEqual(placed(), [{}, {}])
+
     def test_report_counts_overlapping_images_without_borrowing_matches(self):
         import json
         from report import measures

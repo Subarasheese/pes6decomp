@@ -1,12 +1,11 @@
 /* compiler: ee-gcc-2.9-G0 */
-#include "pes6/m2c.h"
+#include "pes6/https/certificate_store.h"
 
-M2C_UNK func_00BC0A88(void *);
-M2C_UNK func_00BE3280(s32);
+extern void func_00BE3280(void *certificate);
+extern void func_00BC0A88(void *block);
 
-void func_00BDD458(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0) == 1) {
-        func_00BE3280(M2C_FIELD(arg0, s32 *, 4));
-    }
-    func_00BC0A88(arg0);
+void func_00BDD458(X509_OBJECT *object) {
+    if (object->type == X509_LU_X509)
+        func_00BE3280(object->data.x509);
+    func_00BC0A88(object);
 }
