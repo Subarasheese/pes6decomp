@@ -56362,38 +56362,6 @@
   },
   {
    "image": "masterleague",
-   "address": "00B028D0",
-   "symbol": "func_00B028D0",
-   "original_sha256": "84c231957ef0f0cf7438c1e789ea1c1d706f95234df820d81d50f385bdb2af17",
-   "source": "nonmatching/masterleague/func_00B028D0.c",
-   "compiler": "mwcc-3.0.1b210",
-   "source_sha256": "369f1e081bfc2b8d8317cfaef7d01990e55671a8c9369c597f969b4c44c9b4d7",
-   "minimum_similarity": 0,
-   "confidence": "provisional",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Compiled instruction layout and ABI require independent review, even when instruction similarity reaches 100%."
-   ]
-  },
-  {
-   "image": "masterleague",
-   "address": "00B02A20",
-   "symbol": "func_00B02A20",
-   "original_sha256": "60994af389dcf2b1afea190de454c1638764bbed89b245a5b3f0dbd8677bc926",
-   "source": "nonmatching/masterleague/func_00B02A20.c",
-   "compiler": "mwcc-3.0.1b210",
-   "source_sha256": "553d25bf9fd0130880e83d7ec4e29d3b1942fd2064b680fffb279cea2eb8090e",
-   "minimum_similarity": 0,
-   "confidence": "provisional",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Compiled instruction layout and ABI require independent review, even when instruction similarity reaches 100%."
-   ]
-  },
-  {
-   "image": "masterleague",
    "address": "00B02F40",
    "symbol": "func_00B02F40",
    "original_sha256": "a982be2882ec290a42130f348f1971db54ec64cbeb9d69fcef92ccb546ef0e72",
@@ -58106,22 +58074,6 @@
   },
   {
    "image": "masterleague",
-   "address": "00B26F40",
-   "symbol": "func_00B26F40",
-   "original_sha256": "ce58e488fcfe4019d136bd71f6b34051f368bc96b37af2cb40d555cab5758eac",
-   "source": "nonmatching/masterleague/func_00B26F40.c",
-   "compiler": "ee-gcc-2.9",
-   "source_sha256": "50e8c4a8d163651db6d7d6bc6806cbd93654511e1cd11e733be6de1f9d63f220",
-   "minimum_similarity": 0,
-   "confidence": "low",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Instruction similarity is below 50%; this is a low-confidence research draft."
-   ]
-  },
-  {
-   "image": "masterleague",
    "address": "00B277A0",
    "symbol": "func_00B277A0",
    "original_sha256": "7e5b535c5e503148111c3fba18281e455c67800dc9a102965e943ba17ab04017",
@@ -58432,22 +58384,6 @@
    "source": "nonmatching/masterleague/func_00B2B370.c",
    "compiler": "ee-gcc-2.9",
    "source_sha256": "3ec10e18e712d65350fca5f75c4e208e2e10ca7801bdb8c8ebf27762c9a091ec",
-   "minimum_similarity": 0,
-   "confidence": "low",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Instruction similarity is below 50%; this is a low-confidence research draft."
-   ]
-  },
-  {
-   "image": "masterleague",
-   "address": "00B2B3E0",
-   "symbol": "func_00B2B3E0",
-   "original_sha256": "b70aae8a8e1b4e6af1ef34b1780f4ab09235ec2bbf439bf5c5ea887798b3ee22",
-   "source": "nonmatching/masterleague/func_00B2B3E0.c",
-   "compiler": "ee-gcc-2.9",
-   "source_sha256": "d872412bd2e46eb8e486a6c7f88c1d9da64e174a3d5282ab0c59497bbe3f4f63",
    "minimum_similarity": 0,
    "confidence": "low",
    "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",

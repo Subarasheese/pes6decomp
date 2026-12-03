@@ -13,5 +13,5 @@ u8 func_009847F0(u8 slot)
     team = func_002260F0(slot);
     if (team == 0)
         return 0;
-    return team->reserved34[4];
+    return team->field38;
 }

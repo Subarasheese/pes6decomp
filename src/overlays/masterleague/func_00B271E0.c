@@ -1,11 +1,4 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "types.h"
+#include "pes6/master_transfer_list.h"
 
-extern u16 D_00B8C760[];
-
-void func_00B271E0(int param_1, u16 param_2)
-
-{
-    (&D_00B8C760[0])[param_1] = param_2;
-    return;
-}
+void func_00B271E0(s32 index, u16 player) { D_00B8C760[index] = player; }

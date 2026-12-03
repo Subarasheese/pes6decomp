@@ -1,7 +1,6 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "types.h"
+#include "pes6/player_record_lookup.h"
 
-s32 func_00221500(s32);
 extern s32 func_00B9FBB0(void);
 s32 func_00BC3FB0(s32);
 s32 func_00BF4420(s32);

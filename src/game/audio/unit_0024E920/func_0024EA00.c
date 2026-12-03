@@ -1,6 +1,6 @@
 /* compiler: mwcc-3.0.1b210 */
 #include "pes6/lineup_teamwork.h"
-u8 func_0024EA00(s32 first, s32 second) {
+u8 func_0024EA00(u16 first, u16 second) {
     const Pes6TeamworkParams *a, *b;
     if ((u16)first == (u16)second)
         return 0;

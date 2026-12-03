@@ -1,4 +1,5 @@
 /* compiler: mwcc-3.0.1b210 */
+#include "pes6/player_record_lookup.h"
 #include "pes6/lineup_teamwork.h"
 #include "pes6/match_player.h"
 typedef struct {
@@ -12,19 +13,18 @@ extern u32 func_00222D70(u32 player);
 extern void *memset(void *, s32, u32);
 extern void *memcpy(void *, const void *, u32);
 extern s32 func_0024EC90(s32 team);
-extern const void *func_00222850(s32 player, s32 variant), *func_002223E0(s32 player, s32 variant);
+extern const void *func_00222850(u16 player, s32 variant), *func_002223E0(u16 player, s32 variant);
 extern u8 func_00221D10(u16 team, u8 index, s32 kind);
 extern u8 func_00842210(s32 index), func_00842110(s32 index);
-extern int Pes6Player_GetNationality(int player);
-extern s32 func_00221500(s32 player);
+extern int Pes6Player_GetNationality(u16 player);
 extern void func_00278170(void *state), func_00278150(void *state), func_00278130(void *state),
     func_00277E60(void *state);
 extern void func_002CA620(s32 side, s32 slot);
 extern s32 func_00230410(void);
-extern s32 func_0096F230(s32, u8), func_0096F370(s32, u8), func_0096EA70(s32, u8),
-    func_0096EBB0(s32, u8), func_0096EE50(s32, u8), func_0096EF90(s32, u8);
-extern s32 func_0096F730(s32, u8), func_0096F700(s32), func_0096F6C0(s32), func_0096F680(s32),
-    func_0096F640(s32);
+extern s32 func_0096F230(u16, u8), func_0096EA70(u16, u8), func_0096EE50(u16, u8);
+extern void func_0096F370(u16, u8), func_0096EBB0(u16, u8), func_0096EF90(u16, u8);
+extern s32 func_0096F730(u16, u8), func_0096F700(u16), func_0096F6C0(u16), func_0096F680(u16),
+    func_0096F640(u16);
 
 static inline void fillProfile(Pes6LineupProfile *out, const Pes6ProfileParams *params,
                                u16 player) {
@@ -51,7 +51,7 @@ void Pes6MatchSetup_FillSquads(void) {
     for (side = 0; side < 2; side++) {
         for (slot = 0; slot < 32; slot++) {
             Pes6SquadSetupPlayer *row = &Pes6MatchSquads[side].setupPlayers[slot];
-            s32 player = Pes6MatchLineups[side][slot];
+            u16 player = Pes6MatchLineups[side][slot];
             const Pes6LineupParams *params;
             row->playerId = func_00222D70(player);
             if ((u16)player >= 6000 && (u16)player < 0x7000)

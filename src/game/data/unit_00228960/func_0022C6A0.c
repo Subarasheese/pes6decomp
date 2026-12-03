@@ -4,7 +4,7 @@
 
 extern u8 D_00591C09[];
 
-u16 func_0022C6A0(u8 team, s32 playerId) {
+u16 func_0022C6A0(u8 team, u16 playerId) {
     u8 i;
     switch (D_00591C09[0]) {
     case 1:

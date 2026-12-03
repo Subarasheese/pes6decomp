@@ -5,7 +5,7 @@
 extern u8 D_00591C09[];
 extern s32 Pes6Settings_Get_B04_b5_w1(void);
 
-u8 func_0022C450(s32 player) {
+u8 func_0022C450(u16 player) {
     if (competitionDataUnavailable() == 1)
         return 0;
     switch (D_00591C09[0]) {

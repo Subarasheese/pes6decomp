@@ -1,7 +1,5 @@
 /* compiler: mwcc-3.0.1b198 */
-#include "types.h"
-
-extern char D_00B8C760[];
+#include "pes6/master_transfer_list.h"
 
 int func_00B26EF0(int arg0) {
     int value;
@@ -11,13 +9,13 @@ int func_00B26EF0(int arg0) {
         return -1;
     }
     value = 0;
-    entry = (u16 *)D_00B8C760;
+    entry = D_00B8C760;
     do {
         if ((arg0 & 0xffffU) == (u32)*entry) {
             return value;
         }
         value = value + 1;
         entry = entry + 1;
-    } while (value < 0x138a);
+    } while (value < MASTER_TRANSFER_LIST_CAPACITY);
     return -1;
 }
