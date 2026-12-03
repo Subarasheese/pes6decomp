@@ -74,12 +74,17 @@ typedef struct {
 
 typedef struct Cert Cert;
 struct ssl_st {
-    int version;
-    u8 reserved04[4];
+    int version, type;
     SSL_METHOD *method;
     BIO *rbio, *wbio, *bbio;
     s32 rwstate;
-    u8 reserved1c[0x3c - 0x1c];
+    u8 reserved1c[4];
+    void (*handshake)(SSL *ssl);
+    int server;
+    u8 reserved28[4];
+    int shutdown, state;
+    u8 reserved34[4];
+    int rstate;
     void *initBuffer;
     u8 reserved40[8];
     u8 *packet;
@@ -94,18 +99,23 @@ struct ssl_st {
     u32 sessionContextLength;
     u8 sessionContext[32];
     SSL_SESSION *session;
-    u8 reservedb4[0xdc - 0xb4];
+    u8 reservedb4[0xd4 - 0xb4];
+    int error;
+    u8 reservedd8[4];
     SSL_CTX *ctx;
     u8 reservede0[0xf0 - 0xe0];
     CRYPTO_EX_DATA extra;
     STACK *clientCA;
     int references;
-    u8 reserved100[0x128 - 0x100];
+    u8 reserved100[8];
+    int firstPacket, clientVersion;
+    u8 reserved110[0x128 - 0x110];
     void *additionalData;
 };
 
 struct ssl_ctx_st {
-    u8 reserved00[0x10];
+    SSL_METHOD *method;
+    u8 reserved04[0x10 - 4];
     STACK *cipherList, *cipherListById;
     void *certStore, *sessions;
     u8 reserved20[0x30 - 0x20];
@@ -123,7 +133,8 @@ struct ssl_ctx_st {
     int references;
     u8 reserved7c[0xa0 - 0x7c];
     Cert *defaultCert;
-    u8 reserveda4[0xe0 - 0xa4];
+    int readAhead;
+    u8 reserveda8[0xe0 - 0xa8];
     STACK *clientCA;
     u8 reservede4[0xf8 - 0xe4];
     CRYPTO_EX_DATA extra;
