@@ -1,18 +1,9 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/resident_heap.h"
 
-typedef struct {
-    u8 pad0[0xC];
-    u32 size;
-} Pool;
-
-extern Pool *D_003FB420[];
-
-s32 func_0012D540(s32 index, u32 need) {
-    Pool *pool = D_003FB420[index];
-
-    if (pool != NULL) {
-        return pool->size >= need;
-    }
+s32 func_0012D540(s32 slot, u32 bytes) {
+    ResidentHeap *heap = D_003FB420.slots[slot];
+    if (heap)
+        return heap->available >= bytes;
     return 0;
 }

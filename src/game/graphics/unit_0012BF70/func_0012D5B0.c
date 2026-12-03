@@ -1,4 +1,9 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "types.h"
-extern u32 *D_003FB420[];
-s32 func_0012D5B0(s32 i) { u32 *p = D_003FB420[i]; if (p == 0) return 0; return *(s32 *)((u8 *)p + 0xC); }
+#include "pes6/resident_heap.h"
+
+s32 func_0012D5B0(s32 slot) {
+    ResidentHeap *heap = D_003FB420.slots[slot];
+    if (heap == 0)
+        return 0;
+    return heap->available;
+}

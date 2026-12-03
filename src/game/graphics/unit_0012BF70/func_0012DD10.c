@@ -1,4 +1,6 @@
 /* compiler: mwcc-3.0.1b210 */
-extern int func_0012D640(void);
+#include "pes6/resident_heap.h"
 
-int func_0012DD10(void) { return func_0012D640(); }
+s32 func_0012DD10(void) {
+    return func_0012D640();
+}

@@ -32,6 +32,13 @@ They were compared with the resident PAL binary after compilation and relocation
 [3s-decomp source](https://github.com/crowded-street/3s-decomp/tree/be9b9bc69dc19822a8eca9ce3e72ba560d5a3835),
 [AGPL-3.0 license](LICENSES/3s-AGPL-3.0.txt).
 
+## Resident heap allocator
+
+The PAL heap allocator adapts Doug Lea's public-domain dlmalloc 2.7.2. Each
+game heap carries its own arena, with 16-byte allocation alignment. The
+recovered chunk operations were compiled and linked at their PAL addresses.
+[Doug Lea's dlmalloc 2.7.2 source](https://gee.cs.oswego.edu/pub/misc/malloc-2.7.2.c).
+
 ## Sources ported from gt4-decomp
 
 PES6 and Gran Turismo 4 link the same Sony SDK release (libkernel, the SIF RPC

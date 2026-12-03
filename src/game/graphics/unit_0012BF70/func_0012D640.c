@@ -1,7 +1,6 @@
 /* compiler: mwcc-3.0.1b210 */
-extern char D_003FB490[];
-int func_0012D640() {
-    int v2;
-    v2 = *( int *)(D_003FB490);
-    return v2;
+#include "pes6/resident_heap.h"
+
+s32 func_0012D640(void) {
+    return D_003FB420.active;
 }
