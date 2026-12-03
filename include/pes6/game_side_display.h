@@ -16,11 +16,12 @@ typedef struct {
     u8 reserved1f[2], firstActive;
     u8 secondState, reserved23, secondMode;
     u8 reserved25[2], secondActive, visible;
-    u8 enabled : 1;
+    u8 enabled : 1, shifted : 1;
     u8 reserved2a[0x26];
 } GameSideDisplay;
 
 extern GameSideDisplay D_00CCBD30[2];
 extern s32 D_003EA820;
+extern GameSideDisplay *D_00CCBD28[];
 
 #endif

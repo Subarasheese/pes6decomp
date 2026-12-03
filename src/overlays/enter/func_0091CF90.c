@@ -4,14 +4,7 @@
 extern EntryPage D_0092F3A0[];
 extern s32 func_002D53F0(void), func_002D5410(void);
 extern void *func_001C48E8(void *dst, s32 value, u32 size);
-extern void func_0091DC10(void), func_0091E190(void),
-    func_002D5630(struct Counter *counter, s32 frames);
-
-static inline s32 remainingFrames(s32 frames) {
-    if (frames > 30)
-        return frames - 30;
-    return 1;
-}
+extern void func_0091DC10(void), func_0091E190(void);
 
 void func_0091CF90(s32 frames) {
 
@@ -28,7 +21,7 @@ void func_0091CF90(s32 frames) {
         showEntryPageWidgets();
         setEntryPageOpacity(255);
         if (frames > 0)
-            frames = remainingFrames(frames);
+            frames = entryRemainingFrames(frames);
         func_002D5630(&D_003EA5D0[D_003EA5CC]->storage.timing.counter, frames);
     }
 }

@@ -58,6 +58,8 @@ typedef struct {
 extern HighlightClip *D_00CBD390[];
 extern HighlightInfo D_00CBD3B0[];
 extern HighlightQueue D_00CBD5D0;
+extern s32 func_00C008A0(u64 event), func_00C00640(u64 event);
+extern void func_00BC8D40(HighlightRequest *request, u8 keep);
 extern HighlightRequest *func_00BC8DB0(s32 index);
 extern void func_00BC6A60(s32 index), func_00BC9000(s32 force);
 extern s32 func_00BC71E0(ReplayBuffer *, u8 actor, u8 secondActor, u8 priority, u8 event, s32 mode);

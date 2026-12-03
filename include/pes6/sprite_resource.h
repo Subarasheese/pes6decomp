@@ -3,6 +3,7 @@
 
 #include "pes6/resource_archive.h"
 #include "pes6/resource_bank_load.h"
+#include "pes6/widget_position.h"
 
 typedef struct SpriteInstance SpriteInstance;
 typedef struct SpriteAttachment SpriteAttachment;
@@ -81,7 +82,9 @@ struct SpriteInstance {
     s32 sequenceId;
     SpriteSequence *sequence;
     s16 frameTicks, frameIndex;
-    u8 reserved50[0x56], dirtyFlags, option, mode;
+    u8 reserved50[0x20];
+    WidgetPosition position, transform;
+    u8 reserved90[0x16], dirtyFlags, option, mode;
 };
 
 enum { SPRITE_FRAME_PART, SPRITE_FRAME_TEXT, SPRITE_FRAME_ANCHOR };

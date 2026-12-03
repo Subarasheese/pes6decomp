@@ -1,5 +1,5 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "types.h"
+#include "pes6/league_text_screen.h"
 typedef struct {
     u8 reserved00[4];
     char text[0x400];
@@ -11,10 +11,10 @@ typedef struct {
 extern LeagueTextPage *D_003EA94C;
 extern const char D_009C40D0[];
 extern int sprintf(char *, const char *, ...);
-void func_00970DE0(s32 value) {
+void func_00970DE0(const char *text) {
     LeagueTextPage *page = D_003EA94C;
     if (D_003EA94C) {
-        sprintf(D_003EA94C->text, D_009C40D0, value);
+        sprintf(D_003EA94C->text, D_009C40D0, text);
         page->changed = 1;
     }
 }

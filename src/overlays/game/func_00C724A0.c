@@ -1,23 +1,16 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/game_side_display.h"
 
-
-M2C_UNK func_00C72620();                            /* extern */
-extern s32 D_003EA820;
-extern char D_00CCBD28[];
+extern void func_00C72620(void);
 
 void func_00C724A0(void) {
-    s32 var_s1;
-    s32 *var_s0;
-
-    var_s1 = 0;
-    var_s0 = ((void *)D_00CCBD28);
+    s32 side = 0;
+    GameSideDisplay **active = D_00CCBD28;
     do {
-        D_003EA820 = var_s1;
-        if (*var_s0 != 0) {
+        D_003EA820 = side;
+        if (*active)
             func_00C72620();
-        }
-        var_s1 += 1;
-        var_s0 += 1;
-    } while (var_s1 < 2);
+        ++side;
+        ++active;
+    } while (side < 2);
 }
