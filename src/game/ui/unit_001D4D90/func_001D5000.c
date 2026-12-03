@@ -1,30 +1,12 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "pes6/m2c.h"
+#include "pes6/sprite_resource.h"
 
-typedef struct {
-    u32 count;
-    s32 *items;
-} Table;
-
-typedef struct {
-    u8 pad0[8];
-    Table *table;
-} Inner;
-
-typedef struct {
-    u8 pad0[0xC];
-    Inner *inner;
-} Obj;
-
-s32 func_001D5000(Obj *obj, s32 i) {
-    Table *table;
-
-    if (obj == NULL) {
+SpriteSequence *func_001D5000(SpriteResource *resource, s32 id) {
+    SpriteSequenceTable *table;
+    if (resource == 0)
         return 0;
-    }
-    table = obj->inner->table;
-    if (i >= 0 && (u32)i < table->count) {
-        return table->items[i];
-    }
+    table = resource->file->sequences;
+    if (id >= 0 && (u32)id < table->count)
+        return table->items[id];
     return 0;
 }

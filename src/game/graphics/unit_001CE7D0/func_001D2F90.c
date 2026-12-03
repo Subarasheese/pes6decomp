@@ -1,23 +1,22 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "pes6/m2c.h"
-extern f32 func_00140F40(s32, f32 *, s32);
-extern void func_001D4C20(s32, s32, f32 *);
+#include "pes6/projected_polygon.h"
 
-void func_001D2F90(s32 n, f32 **a1, s32 a2, f32 *a3) {
-    f32 v[4];
+s32 func_001D2F90(s32 count, const f32 *const *vertices, ProjectedPoint *points, f32 *reciprocalW) {
+    f32 world[4];
     s32 i;
-    s32 s = a2;
-    f32 *k = a3;
-    v[3] = 1.0f;
-    for (i = 0; i < n; i++) {
-        f32 *p = *a1;
-        v[0] = p[0];
-        v[1] = p[1];
-        v[2] = p[2];
-        *a3 = func_00140F40(a2, v, 1);
-        a2 += 0x10;
-        a3 += 1;
-        a1 += 1;
+    ProjectedPoint *first = points;
+    f32 *weights = reciprocalW;
+
+    world[3] = 1.0f;
+    for (i = 0; i < count; ++i) {
+        const f32 *vertex = *vertices;
+        world[0] = vertex[0];
+        world[1] = vertex[1];
+        world[2] = vertex[2];
+        *reciprocalW = func_00140F40(points, world, 1);
+        ++points;
+        ++reciprocalW;
+        ++vertices;
     }
-    func_001D4C20(n, s, k);
+    return func_001D4C20(count, first, weights);
 }
