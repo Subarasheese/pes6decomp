@@ -83,9 +83,9 @@ int func_00BD8A50(SSL *ssl, unsigned char *id, int length) {
     }
     if (!session) {
         int copy = 1;
-        ssl->ctx->sessionMisses++;
+        ssl->ctx->stats.sessionMisses++;
         if (ssl->ctx->getSession && (session = ssl->ctx->getSession(ssl, id, length, &copy))) {
-            ssl->ctx->callbackHits++;
+            ssl->ctx->stats.callbackHits++;
             func_00BD8D10(ssl->ctx, session);
             if (!copy)
                 func_00BD8F78(session);
@@ -120,13 +120,13 @@ int func_00BD8A50(SSL *ssl, unsigned char *id, int length) {
         func_00BC1288(expires);
         func_00BC1288(now);
         if (comparison == -1) {
-            ssl->ctx->sessionTimeouts++;
+            ssl->ctx->stats.sessionTimeouts++;
             func_00BD8E58(ssl->ctx, session);
             func_00BD8F78(session);
             return 0;
         }
     }
-    ssl->ctx->sessionHits++;
+    ssl->ctx->stats.sessionHits++;
     if (ssl->session)
         func_00BD8F78(ssl->session);
     ssl->session = session;

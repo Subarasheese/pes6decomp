@@ -77,11 +77,11 @@ void func_00BCEB38(SSL *ssl, int mode)
     cacheMode = ssl->ctx->sessionCacheMode;
     if (!(cacheMode & 0x80) && (cacheMode & mode) == mode) {
         if (mode & 1) {
-            if ((ssl->ctx->connectGood & 0xff) == 0xff)
+            if ((ssl->ctx->stats.connectGood & 0xff) == 0xff)
                 goto flush;
             return;
         }
-        if ((ssl->ctx->acceptGood & 0xff) != 0xff)
+        if ((ssl->ctx->stats.acceptGood & 0xff) != 0xff)
             return;
 flush:
         func_00BD93A0(ssl->ctx, 1);

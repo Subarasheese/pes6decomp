@@ -62,7 +62,8 @@ typedef struct {
     s32 pendingTotal, pendingType, pendingReturn;
     const char *pendingBuffer;
     RcomEvpDigest *finishDigest1, *finishDigest2;
-    u8 reserved100[0x160 - 0x100];
+    s32 changeCipherSpec, warnAlert;
+    u8 reserved108[0x160 - 0x108];
     DH *temporaryDH;
     u8 reserved164[0x17c - 0x164];
     STACK *caNames;
@@ -72,7 +73,40 @@ typedef struct {
     u8 reserved18c[0x198 - 0x18c];
 } PalSSL3State;
 
-typedef struct Cert Cert;
+typedef struct {
+    const void *method;
+    void *methodState;
+    void *cipher;
+} PalSSLCipherState;
+
+typedef struct {
+    SSL_CTX *ctx;
+    HttpsTime *time;
+    LHASH *cache;
+} SessionExpiry;
+
+typedef struct {
+    struct x509_st *certificate;
+    EVP_PKEY *privateKey;
+} PalCertificateKey;
+
+typedef struct cert_st {
+    int type;
+    PalCertificateKey *key;
+    int valid;
+    unsigned long mask, exportMask;
+    RSA *temporaryRSA, *temporaryRSA2, *temporaryRSA3;
+    DH *temporaryDH, *temporaryExportDH;
+    u8 reserved34[4];
+    RSA *(*temporaryRSACallback)();
+    DH *(*temporaryDHCallback)();
+    PalCertificateKey keys[5];
+    STACK *chain;
+    int references;
+} Cert;
+
+struct x509_store_ctx_st;
+typedef int (*PalSSLVerifyCallback)(int ok, struct x509_store_ctx_st *ctx);
 struct ssl_st {
     int version, type;
     SSL_METHOD *method;
@@ -93,56 +127,69 @@ struct ssl_st {
     PalSSL3State *s3;
     int readAhead, hit;
     STACK *cipherList, *cipherListById;
-    u8 reserved68[0x84 - 0x68];
+    PalSSLCipherState readCipher, writeCipher;
+    void (*releaseMethodState)(void *);
     Cert *cert;
     STACK *peerCertificates;
     u32 sessionContextLength;
     u8 sessionContext[32];
     SSL_SESSION *session;
-    u8 reservedb4[0xd4 - 0xb4];
+    int verifyMode, verifyDepth;
+    PalSSLVerifyCallback verifyCallback;
+    u8 reservedc0[0xd4 - 0xc0];
     int error;
     u8 reservedd8[4];
     SSL_CTX *ctx;
-    u8 reservede0[0xf0 - 0xe0];
+    u8 reservede0[8];
+    long verifyResult;
     CRYPTO_EX_DATA extra;
     STACK *clientCA;
     int references;
-    u8 reserved100[8];
+    unsigned long options;
     int firstPacket, clientVersion;
-    u8 reserved110[0x128 - 0x110];
-    void *additionalData;
+    u32 limit110, limit114;
+    u8 reserved118[0x128 - 0x118];
+    RcomEvpDigest *additionalData;
 };
 
 struct ssl_ctx_st {
     SSL_METHOD *method;
-    u8 reserved04[0x10 - 4];
+    unsigned long options;
     STACK *cipherList, *cipherListById;
-    void *certStore, *sessions;
-    u8 reserved20[0x30 - 0x20];
+    struct x509_store_st *certStore;
+    LHASH *sessions;
+    unsigned long sessionCacheSize;
+    SSL_SESSION *sessionCacheHead, *sessionCacheTail;
     int sessionCacheMode;
     u8 reserved34[4];
     s64 sessionTimeout;
     int (*newSession)(SSL *, SSL_SESSION *);
     void (*removeSession)(SSL_CTX *, SSL_SESSION *);
     SSL_SESSION *(*getSession)(SSL *, unsigned char *, int, int *);
-    u8 reserved4c[0x54 - 0x4c];
-    int connectGood;
-    u8 reserved58[0x60 - 0x58];
-    int acceptGood;
-    int sessionMisses, sessionTimeouts, cacheFull, sessionHits, callbackHits;
+    struct {
+        int connect, connectRenegotiate, connectGood, accept, acceptRenegotiate, acceptGood;
+        int sessionMisses, sessionTimeouts, cacheFull, sessionHits, callbackHits;
+    } stats;
     int references;
-    u8 reserved7c[0xa0 - 0x7c];
+    u32 reserved7c[9];
     Cert *defaultCert;
     int readAhead;
-    u8 reserveda8[0xe0 - 0xa8];
+    int verifyDepth, verifyMode;
+    PalSSLVerifyCallback verifyCallback;
+    u32 sessionContextLength;
+    u8 sessionContext[32];
+    void *passwordCallback, *clientCertCallback;
     STACK *clientCA;
     u8 reservede4[0xf8 - 0xe4];
     CRYPTO_EX_DATA extra;
-    u8 reserved100[4];
-    const EVP_MD *md5, *sha1;
-    u8 reserved10c[4];
+    const EVP_MD *rsaMd5, *md5, *sha1, *dsaSha1;
     STACK *extraCerts;
+    u32 limit114, limit118;
 };
+
+typedef char check_pal_ssl_size[sizeof(SSL) == 0x130 ? 1 : -1];
+typedef char check_pal_ssl_ctx_size[sizeof(SSL_CTX) == 0x120 ? 1 : -1];
+typedef char check_pal_cert_size[sizeof(Cert) == 0x70 ? 1 : -1];
 
 extern long func_00BCDCD8(SSL *ssl);
 extern void func_00BCB8C8(SSL *ssl);
