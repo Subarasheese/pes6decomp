@@ -1,8 +1,7 @@
 /* compiler: mwcc-3.0.1b210 */
 #include "pes6/masterleague_scroll_view.h"
 #include "pes6/league_menu_rows.h"
-
-extern void func_0097F970(void *scrollbar, u8 horizontal, f32 fraction);
+#include "pes6/league_scrollbar.h"
 
 void func_00B5D0B0(void) {
     MenuScrollView *view;

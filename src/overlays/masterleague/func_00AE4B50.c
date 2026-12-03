@@ -2,7 +2,7 @@
 #pragma inline_depth(8)
 #include "pes6/master_group_rows.h"
 #include "pes6/league_menu_rows.h"
-extern void func_0097F970(void *scrollbar, s32 mode, f32 fraction);
+#include "pes6/league_scrollbar.h"
 void func_00AE4B50(void) {
     u8 row;
     f32 dy;
