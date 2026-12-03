@@ -1,9 +1,4 @@
-/* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+/* compiler: ee-gcc-2.96-Os-nsa */
+#include "pes6/soft_keyboard_font.h"
 
-
-extern void *D_006024F0;
-
-s32 func_00118D0C(void) {
-    return M2C_FIELD(D_006024F0, s32 *, 4);
-}
+void *func_00118D0C(void) { return D_006024F0->font; }

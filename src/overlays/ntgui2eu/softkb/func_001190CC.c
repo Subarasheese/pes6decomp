@@ -1,9 +1,5 @@
-/* compiler: ee-gcc-2.96 */
-#include "pes6/m2c.h"
+/* compiler: ee-gcc-2.96-Os-nsa */
+#include "pes6/soft_keyboard_font.h"
 
-M2C_UNK func_0011BD48(s32);                         /* extern */
-extern void *D_006024F0;
-
-void func_001190CC(void) {
-    func_0011BD48(M2C_FIELD(D_006024F0, s32 *, 4));
-}
+extern void func_0011BD48(void *font);
+void func_001190CC(void) { func_0011BD48(D_006024F0->font); }

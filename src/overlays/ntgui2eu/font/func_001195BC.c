@@ -1,14 +1,9 @@
-/* compiler: ee-gcc-2.9 */
-#include "pes6/m2c.h"
+/* compiler: ee-gcc-2.96-Os-nsa */
+#include "pes6/soft_keyboard_font.h"
 
-
-extern void *D_006024F0;
-
-void func_001195BC(f32 *arg0, f32 *arg1) {
-    if (arg0 != NULL) {
-        *arg0 = M2C_FIELD(D_006024F0, f32 *, 0x60);
-    }
-    if (arg1 != NULL) {
-        *arg1 = M2C_FIELD(D_006024F0, f32 *, 0x64);
-    }
+void func_001195BC(f32 *x, f32 *y) {
+    if (x)
+        *x = D_006024F0->textPosition[0];
+    if (y)
+        *y = D_006024F0->textPosition[1];
 }

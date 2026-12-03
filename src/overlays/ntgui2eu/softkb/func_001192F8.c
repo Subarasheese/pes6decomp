@@ -1,14 +1,9 @@
-/* compiler: ee-gcc-2.96 */
-#include "types.h"
-
-extern void *D_006024F0;
+/* compiler: ee-gcc-2.96-Os-nsa */
+#include "pes6/soft_keyboard_font.h"
 
 void func_001192F8(s32 red, s32 green, s32 blue, s32 alpha) {
-    u8 *state;
-    state = (u8 *)D_006024F0;
-    *(s32 *)(state + 0xc0) = red;
-    *(s32 *)((u8 *)D_006024F0 + 0xc4) = green;
-    state = (u8 *)D_006024F0;
-    *(s32 *)(state + 0xc8) = blue;
-    *(s32 *)((u8 *)D_006024F0 + 0xcc) = alpha;
+    D_006024F0->outline.red = red;
+    D_006024F0->outline.green = green;
+    D_006024F0->outline.blue = blue;
+    D_006024F0->outline.alpha = alpha;
 }

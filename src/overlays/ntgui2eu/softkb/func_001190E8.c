@@ -1,12 +1,7 @@
-/* compiler: ee-gcc-2.96 */
-#include "types.h"
-
-extern void *D_006024F0;
+/* compiler: ee-gcc-2.96-Os-nsa */
+#include "pes6/soft_keyboard_font.h"
 
 void func_001190E8(s32 x, s32 y) {
-    u8 *state;
-    state = (u8 *)D_006024F0;
-    *(f32 *)(state + 0x60) = (f32)x;
-    state = (u8 *)D_006024F0;
-    *(f32 *)(state + 0x64) = (f32)y;
+    D_006024F0->textPosition[0] = (f32)x;
+    D_006024F0->textPosition[1] = (f32)y;
 }

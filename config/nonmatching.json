@@ -5389,21 +5389,6 @@
   },
   {
    "image": "ntgui2eu",
-   "address": "00118E98",
-   "symbol": "func_00118E98",
-   "source": "nonmatching/ntgui2eu/func_00118E98.c",
-   "compiler": "ee-gcc-2.9",
-   "source_sha256": "ad33f1df32466d999d23b34f53871a08a069f982fb611dadf48ac2a45d0dc24d",
-   "original_sha256": "d612f38674b5e1b168cce379b86c185dd53d5ca0ef79a41a0f7355c740848bbc",
-   "minimum_similarity": 50,
-   "review": "Complete translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Compiled instruction layout differs from the original.",
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review."
-   ]
-  },
-  {
-   "image": "ntgui2eu",
    "address": "0012BD48",
    "symbol": "func_0012BD48",
    "source": "nonmatching/ntgui2eu/func_0012BD48.c",
@@ -72827,22 +72812,6 @@
   },
   {
    "image": "ntgui2eu",
-   "address": "001106A0",
-   "symbol": "func_001106A0",
-   "original_sha256": "2a552909afeefb3847e5f59697c39b4c05372bd29eb2fdb399dc5276d7193656",
-   "source": "nonmatching/ntgui2eu/func_001106A0.c",
-   "compiler": "ee-gcc-2.9",
-   "source_sha256": "eecb42a1e20debbd272fa493a3aa7e1ca5a343eff6937d6d6b378964a08bc244",
-   "minimum_similarity": 0,
-   "confidence": "provisional",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Compiled instruction layout and ABI require independent review, even when instruction similarity reaches 100%."
-   ]
-  },
-  {
-   "image": "ntgui2eu",
    "address": "001107C0",
    "symbol": "func_001107C0",
    "original_sha256": "b44fb38d6e7be455a5f94a1c61fd923dd1eefbbabe06a1fcc31f0e15ea112bc3",
@@ -73419,22 +73388,6 @@
   },
   {
    "image": "ntgui2eu",
-   "address": "00115198",
-   "symbol": "func_00115198",
-   "original_sha256": "8f43d10809ad46e0b1ed492bb717461fd173c97136b2e3e41ee5cc7e198bd67e",
-   "source": "nonmatching/ntgui2eu/func_00115198.c",
-   "compiler": "ee-gcc-2.9",
-   "source_sha256": "8eab2eeb77cdafc601e8fdf255e022ebc600af363843f258f3be3e99b14630e6",
-   "minimum_similarity": 0,
-   "confidence": "low",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Instruction similarity is below 50%; this is a low-confidence research draft."
-   ]
-  },
-  {
-   "image": "ntgui2eu",
    "address": "001152F8",
    "symbol": "func_001152F8",
    "original_sha256": "3bab22135823004901c1606fa027c73cc66d16924577708140ac3c086c7ea8e0",
@@ -73787,22 +73740,6 @@
   },
   {
    "image": "ntgui2eu",
-   "address": "00118D18",
-   "symbol": "func_00118D18",
-   "original_sha256": "e631eb81f13049b74f5c67f2c4ca66c883debd507ba758d36a9a659c4a096c6d",
-   "source": "nonmatching/ntgui2eu/func_00118D18.c",
-   "compiler": "mwcc-3.0.1b210",
-   "source_sha256": "34c73b56ef7f0ebebc640dd59377a6b2c1fd181d2e093a7b8ca234dac1ed1a2d",
-   "minimum_similarity": 0,
-   "confidence": "provisional",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Compiled instruction layout and ABI require independent review, even when instruction similarity reaches 100%."
-   ]
-  },
-  {
-   "image": "ntgui2eu",
    "address": "0011910C",
    "symbol": "func_0011910C",
    "original_sha256": "dcafd3e5b1e31dcba2f9335dcdb76801eabb7fcdeefc3b787cdb1ab960bd265d",
@@ -73883,54 +73820,6 @@
   },
   {
    "image": "ntgui2eu",
-   "address": "0011923C",
-   "symbol": "func_0011923C",
-   "original_sha256": "6918d024123daa19646817db6969b7173386deebb52898821452450491af9e6d",
-   "source": "nonmatching/ntgui2eu/func_0011923C.c",
-   "compiler": "ee-gcc-2.9",
-   "source_sha256": "1f3a451bb5b4eb4271e42e43cfdab7a4826a1da41c8d44c08c0a81bd3db6d6e0",
-   "minimum_similarity": 0,
-   "confidence": "low",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Instruction similarity is below 50%; this is a low-confidence research draft."
-   ]
-  },
-  {
-   "image": "ntgui2eu",
-   "address": "00119370",
-   "symbol": "func_00119370",
-   "original_sha256": "b20312cc3f3964004289714dbf9245a5220fba320dfaaa93fdbb79778c4e2548",
-   "source": "nonmatching/ntgui2eu/func_00119370.c",
-   "compiler": "ee-gcc-2.9",
-   "source_sha256": "9b55ac0c8a68b493182fdbe66dd25389153e234c2e118e03234d471def8b71d3",
-   "minimum_similarity": 0,
-   "confidence": "low",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Instruction similarity is below 50%; this is a low-confidence research draft."
-   ]
-  },
-  {
-   "image": "ntgui2eu",
-   "address": "00119BD4",
-   "symbol": "func_00119BD4",
-   "original_sha256": "6873106174f95964ed9be55e46cabbae00df1f900a425d7a3840c4c27cbcfc8c",
-   "source": "nonmatching/ntgui2eu/func_00119BD4.c",
-   "compiler": "ee-gcc-2.9",
-   "source_sha256": "307653a2ef2efdf24984cfd745d5a357cb880012cc6cebd6bc7c0897b52e4a91",
-   "minimum_similarity": 0,
-   "confidence": "low",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Instruction similarity is below 50%; this is a low-confidence research draft."
-   ]
-  },
-  {
-   "image": "ntgui2eu",
    "address": "00119DF8",
    "symbol": "func_00119DF8",
    "original_sha256": "67fb1673da890d57c7cafd7aba202b7e48d7cdc4f7fa9d9f695e21c802281330",
@@ -73979,22 +73868,6 @@
   },
   {
    "image": "ntgui2eu",
-   "address": "0011A230",
-   "symbol": "func_0011A230",
-   "original_sha256": "956faaab06384e93006df2bd7ef3ace42eca67253b172b8872b7160023de34e1",
-   "source": "nonmatching/ntgui2eu/func_0011A230.c",
-   "compiler": "ee-gcc-2.9",
-   "source_sha256": "47654617a2d4969985d90390c38ae21640419b77b80ebcd90cfad7cf7f02b173",
-   "minimum_similarity": 0,
-   "confidence": "low",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Instruction similarity is below 50%; this is a low-confidence research draft."
-   ]
-  },
-  {
-   "image": "ntgui2eu",
    "address": "0011A2D8",
    "symbol": "func_0011A2D8",
    "original_sha256": "c59ddc541228ba56bae60995c04e1b1f7e0964ac7cb9960beac59d1dfcac2bc1",
@@ -74007,38 +73880,6 @@
    "known_issues": [
     "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
     "Instruction similarity is below 50%; this is a low-confidence research draft."
-   ]
-  },
-  {
-   "image": "ntgui2eu",
-   "address": "0011AAB4",
-   "symbol": "func_0011AAB4",
-   "original_sha256": "a177acbcf493b1c9e7c984f2ded920817c475f036d01b9e14ecfb5b5ff68a67e",
-   "source": "nonmatching/ntgui2eu/func_0011AAB4.c",
-   "compiler": "ee-gcc-2.9",
-   "source_sha256": "74764b928879cb7c632e0385ebe95c22a9cd70ab2b59a8af8b0b6bcb40533767",
-   "minimum_similarity": 0,
-   "confidence": "low",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Instruction similarity is below 50%; this is a low-confidence research draft."
-   ]
-  },
-  {
-   "image": "ntgui2eu",
-   "address": "0011AB90",
-   "symbol": "func_0011AB90",
-   "original_sha256": "26c05689b9ac6b06a1cfe5c66b033480be98594c4cc5dc2413f1708212a2f999",
-   "source": "nonmatching/ntgui2eu/func_0011AB90.c",
-   "compiler": "ee-gcc-2.9",
-   "source_sha256": "690aa3db083c502307628230666a743e4cca2dac93595f39b23c21cd16a3915e",
-   "minimum_similarity": 0,
-   "confidence": "provisional",
-   "review": "Complete automated translation and compiler/structural checks: resolved relocations, original address evidence, direct call targets and indirect transfer counts. This is not a semantic-equivalence proof.",
-   "known_issues": [
-    "Types, local layouts, and call contracts remain provisional; runtime behavior needs independent review.",
-    "Compiled instruction layout and ABI require independent review, even when instruction similarity reaches 100%."
    ]
   },
   {

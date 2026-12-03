@@ -149,6 +149,11 @@ command = "{dir}/bin/ee-gcc -c -B {dir}/bin/ee- -Os -G0 -fno-exceptions -Iinclud
 dir = "toolchains/ee-gcc2.96"
 command = "{dir}/bin/ee-gcc -c -B {dir}/bin/ee- -Os -fno-exceptions -Iinclude"
 
+# The keyboard font code reloads its renderer between writes to aliased state.
+[compilers."ee-gcc-2.96-Os-nsa"]
+dir = "toolchains/ee-gcc2.96"
+command = "{dir}/bin/ee-gcc -c -B {dir}/bin/ee- -Os -fno-strict-aliasing -fno-exceptions -Iinclude"
+
 [compilers."ee-gcc-2.96-Os-nosib"]
 dir = "toolchains/ee-gcc2.96"
 command = "{dir}/bin/ee-gcc -c -B {dir}/bin/ee- -Os -fno-optimize-sibling-calls -fno-exceptions -Iinclude"
