@@ -1,11 +1,10 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/league_cursor.h"
 
-extern void func_002DF640(void *, f32, f32);
-void func_009721F0(void *arg0, void *arg1) {
-    if (arg0 != NULL) {
-        M2C_FIELD(arg0, f32 *, 0xCC) = (f32) (M2C_FIELD(arg0, f32 *, 0xCC) + M2C_FIELD(arg1, f32 *, 0));
-        M2C_FIELD(arg0, f32 *, 0xD0) = (f32) (M2C_FIELD(arg0, f32 *, 0xD0) + M2C_FIELD(arg1, f32 *, 4));
-        func_002DF640(M2C_FIELD(arg0, void **, 0), M2C_FIELD(arg0, f32 *, 0xCC), M2C_FIELD(arg0, f32 *, 0xD0));
+void func_009721F0(LeagueCursor *cursor, const LeagueRowPosition *offset) {
+    if (cursor) {
+        cursor->x += offset->x;
+        cursor->y += offset->y;
+        func_002DF640(cursor->widget, cursor->x, cursor->y);
     }
 }

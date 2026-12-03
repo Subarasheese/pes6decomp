@@ -1,24 +1,9 @@
 /* compiler: mwcc-3.0.1b210 */
 #pragma inline_depth(8)
 #include "pes6/league_menu_rows.h"
-typedef struct {
-    u8 reserved00[8];
-    void *rows[32];
-    u8 reserved088[0x188 - 0x88];
-    LeagueRowPosition positions[32];
-    u8 reserved388[0x430 - 0x388];
-    s16 selected;
-    u8 reserved432[10];
-    void *scrollbar;
-    u8 first, reserved441;
-    s16 rowHeight;
-    u8 reserved444[0x5c4 - 0x444];
-    s32 count;
-} ScrollPage;
-extern u32 func_00B64F60(void);
-extern s32 func_00B66450(s32 selected);
+#include "pes6/master_selection_list.h"
 
-static inline f32 scrollFraction(ScrollPage *page, s16 current, s32 direction) {
+static inline f32 scrollFraction(MasterSelectionList *page, s16 current, s32 direction) {
     if (current > 0) {
         s16 height = page->rowHeight;
         return ((f32)(page->first * height) + (f32)(current * direction)) /
@@ -29,14 +14,14 @@ static inline f32 scrollFraction(ScrollPage *page, s16 current, s32 direction) {
 
 s32 func_00B661E0(s32 direction, s16 current, s32 step) {
     u32 address;
-    ScrollPage *page;
+    MasterSelectionList *page;
     s16 prior, distance;
     f32 dy;
     s32 row, last, first;
     /* These menu routines clear a 16-byte local on entry. */
     u8 initialState[16] = {0};
     address = func_00B64F60();
-    page = (ScrollPage *)address;
+    page = (MasterSelectionList *)address;
     if (!address)
         return 0;
     prior = current;

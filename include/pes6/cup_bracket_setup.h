@@ -2,11 +2,9 @@
 #ifndef PES6_CUP_BRACKET_SETUP_H
 #define PES6_CUP_BRACKET_SETUP_H
 
-#include "types.h"
+#include "pes6/league_cursor.h"
 #include "pes6/ui_display_value.h"
-typedef struct {
-    float x, y, z, w;
-} BracketPoint;
+typedef LeagueRowPosition BracketPoint;
 typedef struct {
     u8 prefix[8];
     u8 enabled;
@@ -60,7 +58,7 @@ extern void func_001D7880(void *, float), func_001D7D80(void *, s16),
 extern float func_001D79A0(void *, u16);
 extern s32 func_001D7A20(void *, BracketPoint *, u16);
 extern void *func_001F08B0(s32), *func_00220EF0(s32, s32);
-extern void *func_009722D0(void *, s32, s32, s32, s32, s32), *func_001B9B30(void *, s32, s32, s32);
+extern void *func_001B9B30(void *, s32, s32, s32);
 extern void CUP_SET_PHASE(s8), func_0095A980(void);
 #ifndef CUP_EXTRA_STAGE
 extern void CUP_UPDATE_PAGE(void), CUP_FINISH_PAGE(void);
@@ -69,9 +67,6 @@ extern void CUP_UPDATE_PAGE(void), CUP_FINISH_PAGE(void);
 extern void CUP_SET_SELECTION(s32);
 #endif
 #if CUP_ROUNDS == 2 && !defined(CUP_EXTRA_STAGE)
-extern void func_009720E0(void *, s32);
-extern void func_00972040(void *, u8, s32);
-extern void func_009721F0(void *, BracketPoint *);
 static inline void setBracketSelection(s32 selection) {
     CupSetup *page;
     s16 offset = 0;
@@ -81,7 +76,7 @@ static inline void setBracketSelection(s32 selection) {
     if (!page)
         return;
     func_009720E0(page->cursor, page->mode);
-    func_00972040(page->cursor, selection, 0);
+    func_00972040(page->cursor, (u8)selection, 0);
     for (i = 0; i < page->offsetCount; ++i)
         offset = (s16)(page->tabDepth[i] * -1.0f + (float)offset + 0.0f);
     position.x = 0.0f;
