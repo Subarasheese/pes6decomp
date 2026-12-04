@@ -1,11 +1,7 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/widget_texture.h"
 
-extern void * func_001E6E10(s32);
-M2C_UNK func_001EEAC0(s32, void *);                 /* extern */
-
-void func_00B90140(s32 arg0, s32 arg1) {
-    if (arg0 != 0) {
-        func_001EEAC0(arg0, func_001E6E10(arg1));
-    }
+void func_00B90140(void *widget, s32 texture) {
+    if (widget)
+        func_001EEAC0(widget, func_001E6E10(texture));
 }

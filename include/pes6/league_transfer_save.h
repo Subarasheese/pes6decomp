@@ -35,6 +35,7 @@ typedef struct {
     struct {
         u8 flags : 7, high : 1;
     } options;
+    u8 reserved581[0x154e - 0x581], prizeLevel;
 } LeagueSavedSettings;
 
 extern void *Pes6SaveData_GetBlockE970(void);

@@ -2,6 +2,7 @@
 #pragma opt_propagation off
 
 #include "pes6/match_first_touch.h"
+#include "pes6/match_player_selection.h"
 
 extern u8 D_00591E4C[];
 extern u8 D_005926DE[];
@@ -10,15 +11,14 @@ extern f32 D_005926D8[];
 extern s32 func_00AB38D0(TouchActor *);
 extern u8 D_00591E19[];
 extern u8 D_00591F14[];
-extern s32 func_00997EF0(TouchActor *);
 extern s32 Pes6MatchFlow_GetState(s32);
 extern s32 func_00BF6280(void);
 
 s32 func_00A11500(TouchActor *actor) {
     if (actor->player.role == 0xfb)
         return 0;
-    if (actor->touch.controller && actor->player.id != D_00591E4C[0] && !func_00997EF0(actor) &&
-        actor->player.id != D_00591E50[actor->player.side][0])
+    if (actor->touch.controller && actor->player.id != D_00591E4C[0] &&
+        !func_00997EF0(&actor->player) && actor->player.id != D_00591E50[actor->player.side][0])
         return 1;
     if (!((f32)touchMagnitude((s32)touchBall->trajectory.x[0]) <= 13721.f &&
           (f32)touchMagnitude((s32)touchBall->trajectory.z[0]) < 8857.f))

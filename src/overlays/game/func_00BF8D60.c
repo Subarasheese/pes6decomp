@@ -1,6 +1,7 @@
 /* compiler: mwcc-3.0.1b151 */
 #pragma inline_depth(8)
 #pragma opt_lifetimes off
+#include "pes6/match_score_digits.h"
 #include "pes6/model_texture_values.h"
 
 extern ModelValues *D_00CBD7C0[];
@@ -19,7 +20,7 @@ static inline void scoreDigitTile(u8 digit, f32 *x, f32 *y) {
 }
 static inline void scoreTiles(u8 score, f32 *unitsColumn, f32 *unitsRow, f32 *tensColumn,
                               f32 *tensRow) {
-    if (score >= 100) {
+    if (score >= MATCH_SCORE_DIGITS_BLANK) {
         *unitsColumn = *tensColumn = 0.0f;
         *unitsRow = *tensRow = 1.0f;
     } else {

@@ -16,6 +16,9 @@ typedef char check_player_selection_size[sizeof(PlayerSelection) == 0x28 ? 1 : -
 
 extern PlayerSelection D_00592800[MATCH_SELECTION_COUNT];
 extern SelectionByteField D_00592803[MATCH_SELECTION_COUNT];
+extern s32 func_00997D60(const Pes6MatchPlayer *player),
+    func_00997EF0(const Pes6MatchPlayer *player);
+extern s32 func_00997CC0(const Pes6MatchPlayer *player);
 extern s32 func_00997C30(const Pes6MatchPlayer *player);
 extern s32 func_00997E10(const u8 *member);
 extern void func_00278240(s32 index);
