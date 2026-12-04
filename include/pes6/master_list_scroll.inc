@@ -19,7 +19,7 @@ static inline f32 scrollFraction(MasterScrollPage *page, s16 current, s32 direct
         return (f32)(u32)page->first / (f32)(count - MASTER_VISIBLE_ROWS);
 }
 
-s32 MASTER_SCROLL(s32 direction, s16 current, s32 step) {
+s32 MASTER_SCROLL(s32 direction, s16 current, s16 step) {
     u32 pageAddress = (u32)MASTER_SCROLL_GET_PAGE();
     MasterScrollPage *page = (MasterScrollPage *)pageAddress;
     s16 prior, distance;

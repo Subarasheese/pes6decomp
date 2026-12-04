@@ -2,6 +2,7 @@
 #define PES6_CUP_BRACKET_MOVE_H
 
 #include "pes6/cup_navigation.h"
+#include "pes6/league_navigation.h"
 enum BracketDirection { BRACKET_UP, BRACKET_DOWN, BRACKET_LEFT, BRACKET_RIGHT };
 enum { BRACKET_MOVE_CURSOR = 3, BRACKET_SCROLL = 4 };
 
@@ -20,7 +21,6 @@ typedef struct {
 
 extern CupMovePage *CUP_PAGE(void);
 extern s32 CUP_CAN_ADVANCE(void), CUP_CAN_RETREAT(void);
-extern u8 func_00949130(u8 selection, s32 direction, u8 width, u8 cells);
 
 static inline void clampBracketColumn(CupMovePage *page, const u8 *limits) {
     if (page->column >= limits[page->row])

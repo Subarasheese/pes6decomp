@@ -1,33 +1,26 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/master_team_grid.h"
 
+extern void *func_0096DB90(s32 size), *func_001C48E8(void *dest, s32 value, u32 length);
 extern u16 func_00B20EE0(void);
-extern s32 func_00B68260(s32);
-M2C_UNK func_001C48E8(void *, M2C_UNK, M2C_UNK);    /* extern */
-M2C_UNK func_001D5F80(M2C_UNK);                     /* extern */
-void *func_0096DB90(M2C_UNK);                       /* extern */
-s32 func_00B683B0(s32);                             /* extern */
-extern void *D_003EAEE4;
-
+extern void func_001D5F80(s32 id);
 void func_00B687B0(void) {
-    s32 temp_s1;
-    void *temp_s0;
-    void *temp_v0;
-
-    if (D_003EAEE4 == NULL) {
-        if (D_003EAEE4 == NULL) {
-            temp_v0 = func_0096DB90(0x1A0);
-            D_003EAEE4 = temp_v0;
-            func_001C48E8(temp_v0, 0, 0x1A0);
+    MasterTeamGrid *page;
+    u16 team;
+    if (D_003EAEE4 == 0) {
+        if (D_003EAEE4 == 0) {
+            page = func_0096DB90(sizeof(*page));
+            D_003EAEE4 = page;
+            func_001C48E8(page, 0, sizeof(*page));
         }
-        temp_s0 = D_003EAEE4;
-        if (temp_s0 != NULL) {
-            M2C_FIELD(temp_s0, s32 *, 0x148) = 0;
-            temp_s1 = func_00B20EE0() & 0xFFFF;
-            M2C_FIELD(temp_s0, s8 *, 0x144) = (s8) ((s32) (func_00B683B0(temp_s1) & 0xFF) % 16);
-            M2C_FIELD(temp_s0, s32 *, 0x150) = (s32) (func_00B68260(temp_s1) & 0xFF);
+        page = D_003EAEE4;
+        if (page != 0) {
+            page->result = 0;
+            team = func_00B20EE0();
+            page->selection = (s8)((s32)(u8)func_00B683B0(team) % MASTER_GRID_CELLS);
+            page->group = (u8)func_00B68260(team);
         }
-        func_001D5F80(0x1033D);
+        func_001D5F80(0x1033d);
         func_001D5F80(0x10337);
     }
 }

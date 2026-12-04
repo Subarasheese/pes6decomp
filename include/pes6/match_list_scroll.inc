@@ -11,7 +11,7 @@ static inline f32 scrollbarFraction(MatchListPage *page, s16 current, s32 direct
     return (f32)(u32)page->firstRow / (f32)(count - 11);
 }
 
-s32 MATCH_LIST_SCROLL(s32 direction, s16 current, s32 step) {
+s32 MATCH_LIST_SCROLL(s32 direction, s16 current, s16 step) {
     u32 address = MATCH_LIST_GET_PAGE();
     MatchListPage *page = (MatchListPage *)address;
     s16 prior, delta;

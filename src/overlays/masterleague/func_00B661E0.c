@@ -12,7 +12,7 @@ static inline f32 scrollFraction(MasterSelectionList *page, s16 current, s32 dir
     return (f32)(u32)page->first / (f32)(page->count - 11);
 }
 
-s32 func_00B661E0(s32 direction, s16 current, s32 step) {
+s32 func_00B661E0(s32 direction, s16 current, s16 step) {
     u32 address;
     MasterSelectionList *page;
     s16 prior, distance;

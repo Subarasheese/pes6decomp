@@ -1,31 +1,16 @@
 /* compiler: mwcc-3.0.1b210 */
-typedef struct { int first, second, third; } Entry;
-typedef struct { int first, second; } Pair;
-typedef union { Entry entry[8]; Pair pair[12]; } Table;
-
-extern const Table D_00B85F10;
-extern int func_00B68690(void);
-extern void func_001BC300(void);
-extern int func_001BC3D0(int, int, int, int);
+#include "pes6/master_team_grid.h"
+#include "pes6/menu_commands.h"
 
 void func_00B681C0(void) {
-    Table table;
-    const Pair *source = D_00B85F10.pair;
-    Pair *destination = table.pair;
-    int remaining = 12;
-    unsigned int i;
-
-    do {
-        destination->first = source->first;
-        destination->second = source->second;
-        source++;
-        destination++;
-    } while (--remaining > 0);
-    if (!func_00B68690()) {
+    MenuCommandEntry commands[] = {
+        {5, 0, func_00B680F0}, {6, 0, func_00B680B0}, {0, 1, func_00B67FE0}, {1, 1, func_00B67F10},
+        {3, 1, func_00B67E40}, {2, 1, func_00B67D70}, {7, 1, func_00B67D10}, {8, 1, func_00B67CB0}};
+    u32 i;
+    if (!func_00B68690())
         return;
-    }
     func_001BC300();
-    for (i = 0; i < 8; i++) {
-        func_001BC3D0(0, table.entry[i].first, table.entry[i].second, table.entry[i].third);
+    for (i = 0; i < 8; ++i) {
+        func_001BC3D0(0, commands[i].id, commands[i].flags, commands[i].callback);
     }
 }

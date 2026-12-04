@@ -23,7 +23,7 @@ static inline f32 scrollFraction(MenuScrollView *page, s16 current, s32 directio
     return (f32)page->start / (f32)(count - 5);
 }
 
-s32 func_00B5CCF0(s32 direction, s16 current, s32 step) {
+s32 func_00B5CCF0(s32 direction, s16 current, s16 step) {
     u32 address;
     MenuScrollView *page;
     s16 prior, distance;

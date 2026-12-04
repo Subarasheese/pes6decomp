@@ -2,7 +2,7 @@
 #pragma inline_depth(8)
 #include "pes6/master_group_rows.h"
 
-s32 func_00AE75F0(s32 direction, s16 current, s32 step) {
+s32 func_00AE75F0(s32 direction, s16 current, s16 step) {
     u32 address;
     MasterGroupRows *page;
     s32 row, last, first;

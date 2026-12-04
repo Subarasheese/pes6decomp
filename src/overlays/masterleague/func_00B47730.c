@@ -23,7 +23,7 @@ static inline f32 scrollbarFraction(MasterTabbedList *page, u8 tab, u8 count, s1
     return (f32)(u32)page->firstRows[tab] / (f32)(count - 6);
 }
 
-s32 func_00B47730(u8 tab, s32 direction, s16 current, s32 step) {
+s32 func_00B47730(u8 tab, s32 direction, s16 current, s16 step) {
     s32 row, last, first;
     u8 count;
     s16 prior, distance;

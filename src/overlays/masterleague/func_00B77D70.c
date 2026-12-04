@@ -24,7 +24,7 @@ static inline f32 scrollbarFraction(MasterLeagueCommandMenu *page, u8 count, s16
     return (f32)(u32)page->first / (f32)(count - 6);
 }
 
-s32 func_00B77D70(s32 direction, s16 current, s32 step) {
+s32 func_00B77D70(s32 direction, s16 current, s16 step) {
     u32 address;
     MasterLeagueCommandMenu *page;
     s32 row, first, last;

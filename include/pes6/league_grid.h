@@ -2,6 +2,7 @@
 #define PES6_LEAGUE_GRID_H
 
 #include "types.h"
+#include "pes6/league_navigation.h"
 typedef struct {
     u8 reserved00[0x255];
     u8 sideCount;
@@ -14,7 +15,6 @@ extern LeagueGrid *func_00993A80(void);
 extern s32 func_0095ED20(void);
 extern void func_00991CA0(s32);
 extern s32 SD_call(s32);
-extern s32 func_00949130(s32 selection, s32 direction, s32 width, s32 cells);
 
 static inline s32 moveLeagueGridSelection(s32 direction) {
     LeagueGrid *grid = func_00993A80();

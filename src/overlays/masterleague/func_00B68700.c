@@ -1,25 +1,18 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/master_team_grid.h"
 
-
-M2C_UNK func_00B06130();                            /* extern */
-s32 func_00B24BE0(u16);                             /* extern */
-s32 func_00B68190();                                /* extern */
-extern void *D_003EAEE4;
-
+extern s32 func_00B24BE0(u16 team);
+extern void func_00B06130(void);
 s32 func_00B68700(void) {
-    s32 temp_v0;
-    void *temp_s0;
-
-    temp_s0 = D_003EAEE4;
-    if (temp_s0 == NULL) {
+    MasterTeamGrid *page = D_003EAEE4;
+    s32 state;
+    if (page == 0)
         return 0;
-    }
-    temp_v0 = func_00B68190();
-    if ((temp_v0 == 1) && (func_00B24BE0(M2C_FIELD(temp_s0, u16 *, 0x14C)) == 0)) {
+    state = func_00B68190();
+    if (state == 1 && func_00B24BE0(page->teamId) == 0) {
         func_00B06130();
-        M2C_FIELD(temp_s0, s32 *, 0x148) = 0;
+        page->result = 0;
         return 0;
     }
-    return temp_v0;
+    return state;
 }

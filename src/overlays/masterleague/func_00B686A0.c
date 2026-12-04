@@ -1,13 +1,7 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/master_team_grid.h"
 
-
-M2C_UNK func_001D5C40(M2C_UNK);                     /* extern */
-M2C_UNK func_0096DA00(s32);                         /* extern */
-M2C_UNK func_00B67BF0();                            /* extern */
-M2C_UNK func_00B68150();                            /* extern */
-extern s32 D_003EAEE4;
-
+extern void func_0096DA00(void *allocation), func_001D5C40(s32 id);
 void func_00B686A0(void) {
     if (D_003EAEE4 != 0) {
         func_00B68150();
@@ -16,7 +10,7 @@ void func_00B686A0(void) {
             func_0096DA00(D_003EAEE4);
             D_003EAEE4 = 0;
         }
-        func_001D5C40(0x1033D);
+        func_001D5C40(0x1033d);
         func_001D5C40(0x10337);
     }
 }

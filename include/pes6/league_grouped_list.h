@@ -47,7 +47,7 @@ typedef struct {
 
 u32 func_009A8D80(void);
 void func_009B11D0(u8 tab, u8 row);
-s32 func_009B1450(s32 scale, s16 current, s32 step);
+s32 func_009B1450(s32 scale, s16 current, s16 step);
 void func_009A88F0(u8 tab, u16 *teamId, u8 *slot, u8 *index);
 void func_009B1670(u8 tab, u8 row);
 void func_009B1810(u8 tab, u8 row);

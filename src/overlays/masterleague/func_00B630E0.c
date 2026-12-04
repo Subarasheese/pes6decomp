@@ -24,7 +24,7 @@ static inline f32 scrollFraction(MasterRecordMenu *page, u8 team, s16 current, s
     return (f32)(u32)page->firstRows[team] / (f32)(count - 2);
 }
 
-s32 func_00B630E0(u8 team, s32 direction, s16 current, s32 step) {
+s32 func_00B630E0(u8 team, s32 direction, s16 current, s16 step) {
     u32 address;
     MasterRecordMenu *page;
     s16 prior, distance;

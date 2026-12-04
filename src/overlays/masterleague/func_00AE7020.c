@@ -17,7 +17,7 @@ static inline f32 scrollbarFraction(MasterGroupRows *page, s16 current, s32 dire
     return (f32)(u32)page->first / (f32)(page->groups[page->currentGroup].count - 11);
 }
 
-s32 func_00AE7020(s32 direction, s16 current, s32 step) {
+s32 func_00AE7020(s32 direction, s16 current, s16 step) {
     u32 address;
     MasterGroupRows *page;
     s32 row, last, first;

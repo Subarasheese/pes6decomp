@@ -4,7 +4,7 @@
 #include "pes6/league_list_page.h"
 
 extern void LEAGUE_LIST_SELECT_TAB(u8 tab, u8 row);
-extern s32 LEAGUE_LIST_SCROLL(s32 scale, s16 current, s32 step);
+extern s32 LEAGUE_LIST_SCROLL(s32 scale, s16 current, s16 step);
 extern void LEAGUE_LIST_HIGHLIGHT(u8 tab, u8 row);
 
 void LEAGUE_LIST_MOVE_TAB(s32 direction) {

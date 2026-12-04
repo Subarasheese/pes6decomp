@@ -2,9 +2,9 @@
 #define PES6_LEAGUE_MENU_ROWS_H
 
 #include "pes6/league_row_position.h"
+#include "pes6/league_navigation.h"
 
 struct MenuWindow;
-extern s32 func_00949340(s16 *current, s32 target, s32 step);
 extern s32 func_001C02F0(s32 value);
 extern void func_00973C70(void *widget, const LeagueRowPosition *position);
 extern void func_00973B80(void *widget, f32 dx, f32 dy);

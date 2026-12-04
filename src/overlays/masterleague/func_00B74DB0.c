@@ -32,7 +32,7 @@ static inline f32 scrollFraction(ScrollPage *page, s16 current, s32 direction) {
     return (f32)(u32)page->first / (f32)(count - 11);
 }
 
-s32 func_00B74DB0(s32 direction, s16 current, s32 step) {
+s32 func_00B74DB0(s32 direction, s16 current, s16 step) {
     u32 address;
     ScrollPage *page;
     s16 prior, distance;

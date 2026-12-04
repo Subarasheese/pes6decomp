@@ -1,7 +1,7 @@
 /* compiler: mwcc-3.0.1b210 */
 #include "pes6/league_grouped_list.h"
 
-extern s32 func_00949340(s16 *current, s32 target, s32 step);
+#include "pes6/league_navigation.h"
 extern void func_00973C70(void *widget, const LeagueRowPosition *position);
 extern s32 func_001D7A20(void *widget, LeagueRowPosition *position, u16 anchor);
 extern void func_001D7D60(void *widget, s8 enabled);
@@ -9,7 +9,7 @@ extern void func_00973470(s8 *label, s8 enabled);
 extern float func_009ABBD0(u8 visible, u8 count, s16 current, s16 height, u8 first, s32 direction);
 extern void func_0097FA10(void *scrollbar, float fraction);
 
-s32 func_009B1450(s32 scale, s16 current, s32 step) {
+s32 func_009B1450(s32 scale, s16 current, s16 step) {
     GroupedLeagueList *page;
     LeagueListGroup *group;
     s16 prior, distance;
