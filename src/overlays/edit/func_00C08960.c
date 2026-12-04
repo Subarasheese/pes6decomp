@@ -1,5 +1,6 @@
 /* compiler: mwcc-3.0.1b210 */
 #include "pes6/edit_component.h"
+#include "pes6/edit_preview_part_color.h"
 
 extern s32 func_00B91390(EditComponent *entry);
 
@@ -8,8 +9,6 @@ extern s32 func_00B8FFF0(void *handle, void **slot, s32 index);
 extern void func_001D7840(void *handle, s8 mode);
 extern s32 func_00B8FBF0(void **, void *, s32, s32);
 extern void func_001D7D80(void *, s16);
-typedef struct { u8 reserved00[0x2c8]; s32 selection; } EditMenuSelection;
-extern EditMenuSelection *func_00C1A790(void);
 extern s32 D_00CBF740[];
 
 void func_00C08960(EditComponent *entry)

@@ -1,30 +1,17 @@
 /* compiler: mwcc-3.0.1b210 */
 #pragma opt_common_subs off
 #pragma opt_propagation off
-#include "types.h"
-typedef struct {
-    u8 reserved[2];
-    u8 pairFlags[496];
-} LeaguePairFlags;
-extern LeaguePairFlags *func_002260A0(void);
-extern s32 func_009784B0(u8, u8);
-static inline void clearPairFlag(s32 index) {
-    if (index < 496) {
-        LeaguePairFlags *league = func_002260A0();
-        if (league)
-            league->pairFlags[index] = 0;
-    }
-}
+#include "pes6/league_teamwork_pairs.h"
 void func_00978600(u8 player) {
     s32 current = player & 255;
-    if (current < 32) {
+    if (current < SAVED_SQUAD_SIZE) {
         s32 other = 0;
         do {
             if (other != current) {
                 s32 pair = (u8)func_009784B0(player, other & 255);
-                clearPairFlag(pair);
+                setPairTeamwork(pair, 0);
             }
             ++other;
-        } while (other < 32);
+        } while (other < SAVED_SQUAD_SIZE);
     }
 }

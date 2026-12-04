@@ -3,10 +3,10 @@
 #include "pes6/league_slot_count.h"
 
 extern void *func_00229DF0(void);
-M2C_UNK func_00939470(); /* extern */
-M2C_UNK func_00B1D610(); /* extern */
-M2C_UNK func_00B1D980(); /* extern */
-M2C_UNK func_00B2CEF0(); /* extern */
+M2C_UNK func_00939470();         /* extern */
+M2C_UNK func_00B1D610();         /* extern */
+extern void func_00B1D980(void); /* extern */
+M2C_UNK func_00B2CEF0();         /* extern */
 
 void func_00B20B30(void) {
     void *temp_v0;

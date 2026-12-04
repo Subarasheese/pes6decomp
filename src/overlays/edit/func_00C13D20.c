@@ -48,7 +48,7 @@ s32 func_00C13D20(EditPreviewChoice *choice, s32 part, WidgetColor *color) {
     case 11:
     case 12:
     case 13: {
-        EditPreviewStyle *style = choice->second[part - 10];
+        EditNamedStyle *style = choice->second[part - 10];
         func_001C4730(color, &style->secondary[choice->selection], sizeof(*color));
         if (style->enabled == 1)
             kind = 0;

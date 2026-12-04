@@ -1,22 +1,12 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
-#include "pes6/league_transfer_roster.h"
-
-extern u8 func_00225820(void);
-M2C_UNK func_00AFA850(s32, s32);                    /* extern */
-
+#include "pes6/master_transfer_cycle.h"
 void func_00B161D0(void) {
-    s32 var_s1;
-    s32 temp_s0;
-    LeagueTransferSlot *temp_v0;
-
-    temp_s0 = func_00225820() & 0xFF;
-    var_s1 = 0;
+    u8 team = func_00225820();
+    s32 slot = 0;
     do {
-        temp_v0 = func_00994C60(temp_s0, var_s1 & 0xFFFF);
-        if ((temp_v0 != NULL) && (temp_v0->flags.operation.action == 5)) {
-            func_00AFA850(temp_s0, var_s1 & 0xFF);
-        }
-        var_s1 = (var_s1 + 1) & 0xFFFF;
-    } while (var_s1 < 0x25);
+        LeagueTransferSlot *entry = func_00994C60(team, (u16)slot);
+        if (entry && entry->flags.operation.action == 5)
+            func_00AFA850((u8)team, (u8)slot);
+        slot = (slot + 1) & 65535U;
+    } while (slot < LEAGUE_TRANSFER_SLOTS);
 }

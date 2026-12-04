@@ -3,6 +3,6 @@
 
 #include "types.h"
 
-extern void func_00C01540(s32 event, s32 first, s32 second, s32 level, u8 payload);
+extern void func_00C01540(s32 event, s32 first, s32 second, s32 level, s32 payload);
 
 #endif

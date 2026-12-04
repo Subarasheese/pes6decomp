@@ -1,9 +1,7 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/edit_preview_part_color.h"
 
-
-extern char D_00CF2460[];
-
-M2C_UNK *func_00C1A790(void) {
-    return ((void *)D_00CF2460);
+extern EditPreviewChoice D_00CF2460;
+EditPreviewChoice *func_00C1A790(void) {
+    return &D_00CF2460;
 }

@@ -7,7 +7,7 @@ extern void func_00B8F930(void **resource);
 extern void func_00B90260(void **resource);
 extern void func_00B90320(void **resource);
 extern void func_00BE8AB0(void **resource);
-extern void func_00B906B0(void **resource);
+extern void func_00B906B0(void *resource);
 extern void func_00BC7280(void **resource);
 
 void func_00B93260(EditComponentResources *resources)

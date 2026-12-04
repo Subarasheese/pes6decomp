@@ -7,23 +7,23 @@ void func_00B1A0F0(u8 team) {
     dir->teamFlags[team] = 0;
     dir->clubFlags[team] = 0;
     for (i = 0; i < LEAGUE_TRANSFER_SLOTS; ++i) {
-        MasterTransferPair *pair = func_009946E0(team, i);
+        LeagueTransferLocation *pair = func_009946E0(team, i);
         if (pair) {
             pair[0].team = 0xff;
-            pair[0].enabled = 0;
+            pair[0].slot = 0;
             pair[1].team = 0xff;
-            pair[1].enabled = 0;
+            pair[1].slot = 0;
         }
     }
     for (i = 0; i < LEAGUE_TRANSFER_SLOTS; ++i) {
-        MasterTransferPair *pair = func_00994670(team, i);
+        LeagueTransferLocation *pair = func_00994670(team, i);
         if (pair) {
             for (j = 0; j < LEAGUE_TRANSFER_CLUBS; ++j) {
                 pair[j].team = 0xff;
-                pair[j].enabled = 0;
+                pair[j].slot = 0;
             }
             pair[LEAGUE_TRANSFER_CLUBS].team = 0xff;
-            pair[LEAGUE_TRANSFER_CLUBS].enabled = 0;
+            pair[LEAGUE_TRANSFER_CLUBS].slot = 0;
         }
     }
 }

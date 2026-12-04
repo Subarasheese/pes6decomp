@@ -8,15 +8,15 @@ extern u8 D_00592704[];
 /* Both records use the same event-to-slot assignments. */
 #define MATCH_EVENT_SLOTS(ROW)                                                                     \
     ROW(0, 0)                                                                                      \
-    ROW(1, 0) ROW(2, 1) ROW(3, 1) ROW(4, 0) ROW(5, 1) ROW(6, 1) ROW(7, 8) ROW(8, 1) ROW(9, 1)      \
-        ROW(10, 0) ROW(11, 2) ROW(12, 2) ROW(13, 2) ROW(14, 2) ROW(15, 2) ROW(16, 2) ROW(17, 2)    \
-            ROW(18, 2) ROW(19, 1) ROW(20, 3) ROW(21, 3) ROW(22, 3) ROW(23, 3) ROW(24, 7)           \
-                ROW(25, 7) ROW(26, 7) ROW(27, 7) ROW(28, 4) ROW(29, 4) ROW(30, 5) ROW(31, 6)       \
-                    ROW(32, 6) ROW(33, 7) ROW(34, 7) ROW(35, 7) ROW(36, 7) ROW(37, 7) ROW(38, 7)   \
-                        ROW(39, 7) ROW(40, 7) ROW(41, 7) ROW(42, 7) ROW(43, 7) ROW(44, 8)          \
-                            ROW(45, 0)
+    ROW(1, 0)                                                                                      \
+    ROW(2, 1) ROW(3, 1) ROW(4, 0) ROW(5, 1) ROW(6, 1) ROW(7, 8) ROW(8, 1) ROW(9, 1) ROW(10, 0)     \
+        ROW(11, 2) ROW(12, 2) ROW(13, 2) ROW(14, 2) ROW(15, 2) ROW(16, 2) ROW(17, 2) ROW(18, 2)    \
+            ROW(19, 1) ROW(20, 3) ROW(21, 3) ROW(22, 3) ROW(23, 3) ROW(24, 7) ROW(25, 7)           \
+                ROW(26, 7) ROW(27, 7) ROW(28, 4) ROW(29, 4) ROW(30, 5) ROW(31, 6) ROW(32, 6)       \
+                    ROW(33, 7) ROW(34, 7) ROW(35, 7) ROW(36, 7) ROW(37, 7) ROW(38, 7) ROW(39, 7)   \
+                        ROW(40, 7) ROW(41, 7) ROW(42, 7) ROW(43, 7) ROW(44, 8) ROW(45, 0)
 
-static void func_00C01150(s32 event, s32 level, u8 payload) {
+static void func_00C01150(s32 event, s32 level, s32 payload) {
     if (event >= 46)
         event = 0;
     if (level > 12)
@@ -31,7 +31,7 @@ static void func_00C01150(s32 event, s32 level, u8 payload) {
 #undef RECORD_LEVEL
 }
 
-void func_00C01540(s32 event, s32 first, s32 second, s32 level, u8 payload) {
+void func_00C01540(s32 event, s32 first, s32 second, s32 level, s32 payload) {
     if (event >= 46)
         event = 0;
     /* Match events use nonnegative IDs. Values from 32 onward use the second word. */

@@ -3,6 +3,7 @@
 #include "pes6/team_formation.h"
 
 enum { SAVED_TEAM_COUNT = 80, SAVED_SQUAD_SIZE = 32, SAVED_TEAM_RATING_HISTORY = 8 };
+enum { SAVED_SQUAD_PAIRS = SAVED_SQUAD_SIZE * (SAVED_SQUAD_SIZE - 1) / 2 };
 typedef union {
     u8 bytes[2];
     struct {
@@ -92,7 +93,7 @@ typedef struct {
 typedef struct {
     u8 reserved00;
     u8 selectedTeam;
-    u8 reserved02[0x1F0];
+    u8 pairTeamwork[SAVED_SQUAD_PAIRS];
     u8 records54[32][54];
     u8 records24[32][24];
     u8 reservedBB2[2], listSettings[1];

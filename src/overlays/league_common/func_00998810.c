@@ -2,9 +2,8 @@
 #include "pes6/m2c.h"
 #include "pes6/league_transfer_roster.h"
 
-
-s32 func_00210DF0();                                /* extern */
-M2C_UNK func_00B1D980();                            /* extern */
+s32 func_00210DF0();             /* extern */
+extern void func_00B1D980(void); /* extern */
 
 void func_00998810(void) {
     s32 var_s1;
@@ -13,7 +12,7 @@ void func_00998810(void) {
     var_s1 = 0;
     do {
         var_s0 = 0;
-loop_2:
+    loop_2:
         func_00994C60(var_s1, var_s0);
         var_s0 += 1;
         if (var_s0 < 0x25) {
