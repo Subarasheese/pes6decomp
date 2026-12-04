@@ -1,33 +1,30 @@
 /* compiler: mwcc-3.0.1b151 */
 #include "pes6/match_squad_role_masks.h"
 
-typedef struct {
-    s8 representative[6], count[13];
-} MatchRoleCounts;
+#include "pes6/formation_plan.h"
 
-void func_002C8220(MatchRoleCounts *counts, u8 role)
-{
+void func_002C8220(RoleCounts *counts, u8 role) {
     u8 group = (u8)func_002937A0(role);
 
-    ++counts->count[group];
+    ++counts->counts[group];
     switch (group) {
     case 3:
-        counts->representative[0] = role;
+        counts->defaults[0] = role;
         break;
     case 6:
-        counts->representative[1] = role;
+        counts->defaults[1] = role;
         break;
     case 8:
-        counts->representative[2] = role;
+        counts->defaults[2] = role;
         break;
     case 11:
-        counts->representative[3] = role;
+        counts->defaults[3] = role;
         break;
     case 10:
-        counts->representative[4] = role;
+        counts->defaults[4] = role;
         break;
     case 12:
-        counts->representative[5] = role;
+        counts->defaults[5] = role;
         break;
     }
 }

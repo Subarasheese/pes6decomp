@@ -26,7 +26,10 @@ typedef struct {
 } LeagueTransferSave;
 
 typedef struct {
-    u8 reserved00[7], level, reserved08[0x13 - 8], lastStadium, reserved14[0x29 - 0x14], fixtureOffset, reserved2A[0x580 - 0x2a];
+    u8 reserved00[4];
+    u16 teamId;
+    u8 reserved06, level, side, reserved09[0x13 - 9], lastStadium, reserved14[0x29 - 0x14],
+        fixtureOffset, reserved2A[0x580 - 0x2a];
     struct {
         u8 flags : 7, high : 1;
     } options;

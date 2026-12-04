@@ -5,17 +5,18 @@
 #include "pes6/match_event_record.h"
 
 typedef struct {
-    u8 clip, reserved01[3], previousSide, period, minute, side, scoringSide, reserved09[3];
+    u8 clip, actor, otherActor, secondActor, previousSide, period, minute, side, scoringSide, reserved09[3];
     s32 result, stage, mode;
-    u8 playerSide, playerSlot, enabled, reserved1b;
+    u8 playerSide, playerSlot, enabled, secondActorMatch;
     s32 phase1c, phase20, outcome;
     union {
         struct { s16 home, away; };
         s16 goals[2];
     };
     u32 flags;
-    u8 kind30, reserved31[3];
-    u32 flags34, flags38;
+    u8 kind30, primary, secondary, reserved33;
+    u32 flags34;
+    union { u32 flags38; u8 lowFlags38; };
 } MatchScoreDetail;
 typedef struct MatchScoreEvent {
     u8 half, playbackIndex, kind, reportStage, count, competition, active;
@@ -32,6 +33,15 @@ s32 func_00369EF0(struct Pes6BitSet *bits, const MatchScoreEvent *event);
 
 typedef char check_match_score_event_size[sizeof(MatchScoreEvent) == 0x54 ? 1 : -1];
 MatchEvent *func_00C59D90(s32 clip);
+s32 func_00367E20(const MatchScoreDetail *detail);
+s32 func_003680B0(const MatchScoreDetail *detail);
+s32 func_00368150(MatchScoreDetail *detail, MatchEvent *first, MatchEvent *last, s32 actor,
+                  s32 otherActor);
+s32 func_00367E90(MatchScoreDetail *detail, MatchEvent *first, MatchEvent *last, s32 actor,
+                  s32 otherActor);
+s32 func_00368BF0(u32 *flags, u8 *side, u8 *slot, s32 clip, MatchEvent *first, MatchEvent *last);
+s32 func_00368FE0(u32 *flags, u8 *side, u8 *slot, s32 clip, MatchEvent *first,
+                  MatchEvent *last, const MatchScoreEvent *report);
 s32 func_003687A0(MatchScoreDetail *detail);
 s32 func_00368850(s32 *out, const s16 goals[2], s32 side, s32 clip);
 s32 func_00368980(s32 *out, s32 type, s32 clip);

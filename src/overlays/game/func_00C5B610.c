@@ -1,41 +1,28 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "pes6/m2c.h"
+#include "pes6/match_highlight_event_tests.h"
 
-extern u8 func_00C132C0(void *);
-extern u8 func_00C132B0(void *);
-s32 func_002C19F0(s32, s32, s32, s32, s32);           /* extern */
-u32 func_00C13640(s32, M2C_UNK *, s32);             /* extern */
-extern char D_00CB3450[];
-extern char D_00CB3468[];
-extern char D_00CB3470[];
-extern char D_00CB3480[];
+extern const u8 D_00CB3470[];
+extern const s32 D_00CB3480[];
 
-s32 func_00C5B610(s32 arg0, s32 arg1, s32 arg2) {
-    s32 temp_s0;
-    s32 temp_v0;
-    s32 temp_v1;
-    s32 var_s2;
-    u32 temp_s1;
-    u32 temp_v0_2;
-
-    var_s2 = 0;
-    if ((arg0 != -1) && (arg1 != -1)) {
-        temp_s0 = arg2 & 0xFF;
-        temp_v0 = func_002C19F0(arg0, arg1, (((temp_s0 >> 5) & 1) ^ 1) & 0xFF, 0xC, 1);
-        if (temp_v0 != -1) {
-            temp_s1 = func_00C13640(temp_v0, ((void *)D_00CB3450), (*(s32 *)D_00CB3468));
-            temp_v0_2 = func_00C13640(temp_v0, ((void *)D_00CB3470), (*(s32 *)D_00CB3480));
-            if ((temp_s1 != -1U) && ((temp_v0_2 == -1U) || (temp_v0_2 >= temp_s1)) && (temp_s0 == (func_00C132B0((void *) temp_s1) & 0xFF))) {
-                temp_v1 = func_00C132C0((void *) temp_s1) & 0xFF;
-                switch (temp_v1) {
-                case 0x18:
-                case 0x17:
-                case 0x14:
-                    var_s2 = 1;
+s32 func_00C5B610(MatchEvent *first, MatchEvent *last, s32 actor) {
+    s32 found = 0;
+    if (first != NO_EVENT && last != NO_EVENT) {
+        s32 player = (u8)actor;
+        MatchEvent *event = func_002C19F0(first, last, (u8)(((player >> 5) & 1) ^ 1), 12, 1);
+        if (event != NO_EVENT) {
+            MatchEvent *next = func_00C13640(event, D_00CB3450, D_00CB3468[0]);
+            MatchEvent *limit = func_00C13640(event, D_00CB3470, D_00CB3480[0]);
+            if (next != NO_EVENT && (limit == NO_EVENT || limit >= next) &&
+                player == (u8)func_00C132B0((u8 *)next)) {
+                switch ((u8)func_00C132C0((u8 *)next)) {
+                case 24:
+                case 23:
+                case 20:
+                    found = 1;
                     break;
                 }
             }
         }
     }
-    return var_s2;
+    return found;
 }

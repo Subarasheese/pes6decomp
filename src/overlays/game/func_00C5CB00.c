@@ -1,13 +1,8 @@
 /* compiler: mwcc-3.0.1b151 */
 #pragma no_branch_likely on
 
-#include "pes6/match_event_search.h"
+#include "pes6/match_highlight_event_tests.h"
 
-typedef struct {
-    MatchEventDetails common;
-    u8 parameter06;
-    u8 parameter07;
-} MatchEventParameters;
 s32 func_00C5CB00(MatchEvent *first, MatchEvent *last, s32 player, s32 (*test)(f32 *)) {
     s32 result = 0;
     s32 packed = (u8)player;

@@ -138,7 +138,7 @@ typedef struct {
     unsigned int field_3A_0 : 3;
     unsigned int field_3A_3 : 3;
     unsigned int : 10;
-    unsigned int : 9;
+    unsigned int nationality : 9;
     unsigned int age : 5;
     unsigned int : 13;
     unsigned int field_3F_3 : 5;

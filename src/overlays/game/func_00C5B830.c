@@ -1,9 +1,9 @@
 /* compiler: mwcc-3.0.1b151 */
 #pragma no_branch_likely on
 
-#include "pes6/match_event_search.h"
+#include "pes6/match_highlight_event_tests.h"
 
-s32 func_00C5B830(MatchEvent *first, MatchEvent *last, u8 player) {
+s32 func_00C5B830(MatchEvent *first, MatchEvent *last, s32 player) {
     s32 found = 0;
     s32 packed = (u8)player;
     s32 other = (u8)(((packed >> 5) & 1) ^ 1);

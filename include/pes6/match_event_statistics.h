@@ -14,6 +14,12 @@ typedef struct {
     u8 flags;
 } MatchEventDetails;
 
+typedef struct {
+    MatchEventDetails common;
+    u8 parameter06;
+    u8 parameter07;
+} MatchEventParameters;
+
 extern MatchEventDetails *func_00C13280(MatchEvent *record);
 extern u8 func_00C132C0(u8 *record);
 extern u8 func_00C132B0(u8 *record);

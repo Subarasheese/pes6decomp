@@ -8,8 +8,6 @@ extern u8 func_002307F0(void);
 extern void func_0098C700(void), func_0098B950(void), func_0098BF20(void), func_0094BC50(void);
 
 void func_0098C370(void) {
-    LeagueSchedule *schedule;
-    s32 i;
     if (!Pes6SaveData_GetHeaderBlock())
         return;
     switch ((u8)func_00226710()) {
@@ -27,16 +25,7 @@ void func_0098C370(void) {
     func_0094BC50();
     switch (D_003E7B0C->mode) {
     case 0:
-        schedule = func_00229460();
-        if (schedule) {
-            D_003E7B0C->stage = 0;
-            for (i = 0; i < schedule->teamCount; ++i) {
-                if ((s32)(func_00228F20((u8)i) & 255U) > 0) {
-                    D_003E7B0C->stage = func_00234E00((u8)i);
-                    break;
-                }
-            }
-        }
+        selectFirstQualifiedStage();
         break;
     case 4:
     case 1:

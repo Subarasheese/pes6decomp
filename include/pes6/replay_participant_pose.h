@@ -5,7 +5,7 @@
 #include "pes6/match_player.h"
 #include "pes6/replay_actor_variant.h"
 
-extern s32 func_00BB1310(s32 clip);
+extern u16 func_00BB1310(s32 clip);
 extern void func_001A58E0(void *state, s32 enabled);
 extern void func_00B347F0(PairedContext *actor, PairedContext *focus, s32 angle, s32 mode,
                           f32 x, f32 z);

@@ -3,8 +3,6 @@
 #include "pes6/match_ai_selection.h"
 #include "pes6/match_event_statistics.h"
 
-extern MatchEvent *func_00C595D0(s32 clip, s32 (*accept)(const MatchAISelection *));
-
 static inline void classifySelectedHighlight(s32 *out, s32 clip) {
     if (func_00C595D0(clip, func_00370120) != NO_EVENT)
         *out = 1;

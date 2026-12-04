@@ -110,6 +110,24 @@ typedef struct {
     s8 counts[14];
 } RoleCounts;
 
+void func_002C8220(RoleCounts *counts, u8 role);
+void func_002C82C0(RoleCounts *counts, const FormationInstructions *instructions);
+void func_002C96C0(FormationInstructions *instructions, s32 slot, const RoleCounts *counts);
+void func_0028C300(FormationInstructions *instructions);
+void func_002CA080(RoleCounts *counts);
+
+static inline void initializeRoleCounts(RoleCounts *counts) {
+    s32 i;
+    for (i = 0; i < 14; i++)
+        counts->counts[i] = 0;
+    counts->defaults[0] = 3;
+    counts->defaults[1] = 16;
+    counts->defaults[2] = 23;
+    counts->defaults[3] = 33;
+    counts->defaults[4] = 30;
+    counts->defaults[5] = 38;
+}
+
 typedef struct {
     u8 lineup[32];
     const FormationPlayerData *players[32];

@@ -8,6 +8,7 @@ typedef struct {
     u8 reserved2C[8], view;
 } LeagueFixtureSelection;
 
+extern LeagueFixtureSelection *func_00961500(void);
 extern LeagueFixtureSelection *D_003E7B0C;
 
 #endif
