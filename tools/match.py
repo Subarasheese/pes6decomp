@@ -408,7 +408,15 @@ def resolve_literal_references(path, relocs, address, text_addr, text):
             return False
         bases.update(places)
     groups = build.split_initializer_sections(elf)
-    if not bases and not groups and not any(kind == R_MIPS_LITERAL or name == ".data" or
+    gp_arrays = [i for i, s in enumerate(elf["sections"]) if s["name"] == ".sdata" and s["size"]]
+    if len(gp_arrays) > 1:
+        start = project.CONFIG["game"]["text_end"]
+        ranges = [(start, text[start - text_addr:]), *build.resident_data_for_overlay()]
+        group = build.split_gp_halfword_arrays(elf, gp_arrays, address, text_addr, text, gp, ranges)
+        if group is None:
+            return False
+        bases.update(group[0])
+    if not bases and not gp_arrays and not groups and not any(kind == R_MIPS_LITERAL or name == ".data" or
                               (kind == R_MIPS_GPREL16 and not is_text and symbols.address_of(name) is None)
                               for kind, name, value, is_text in relocs.values()):
         return True
@@ -451,7 +459,7 @@ def resolve_literal_references(path, relocs, address, text_addr, text):
             if base is None:
                 return False
             bases[index] = base
-        elif section["name"] in build.GP_DATA_SECTIONS and section["size"]:
+        elif index not in bases and section["name"] in build.GP_DATA_SECTIONS and section["size"]:
             if ranges is None:
                 data_start = project.CONFIG["game"]["text_end"]
                 ranges = [(data_start, text[data_start - text_addr:]), *build.resident_data_for_overlay()]

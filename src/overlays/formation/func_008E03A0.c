@@ -2,7 +2,6 @@
 #include "pes6/formation_review_list.h"
 
 extern s32 func_008B4920(void), func_008B93A0(void);
-extern void func_008E1C70(FormationList *list, u8 index);
 
 void func_008E03A0(FormationSelection *page, u8 row, s32 allow) {
     s32 index;

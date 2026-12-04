@@ -3,6 +3,7 @@
 
 #include "pes6/league_player_status.h"
 extern u8 func_0022F210(u8 kind);
+extern void func_00986B90(LeaguePlayerStageStatus *stage, s32 kind);
 
 static inline void resetLeaguePlayerStage(LeaguePlayerStageStatus *stage, u8 kind) {
     if (stage) {

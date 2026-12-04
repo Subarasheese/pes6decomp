@@ -140,6 +140,46 @@ class OverlayTests(unittest.TestCase):
         self.assertIsNone(place(name=name, opcodes=(0x93820000,) * 3 + (0xa3820000,)))
         self.assertIsNone(place(name=name, pointer_use=True))
 
+    def test_gp_halfword_arrays_require_named_address_uses_and_complete_aligned_bytes(self):
+        import build
+        import match
+
+        entry, gp, base = 0x800000, 0x3f0000, 0x3e8010
+        pointer = 0x27900000  # addiu s0,gp,0
+        data = struct.pack("<4H", 4, 0, 7, 9)
+
+        def place(image=data, op=pointer, second=base + 4, name="D_003E8010", info=(2, 1),
+                  kind=match.R_MIPS_GPREL16, missing=False, addend=0):
+            obj = {"sections": [
+                {"name": ".text", "data": struct.pack("<2I", op | addend, pointer)},
+                {"name": ".sdata", "type": 1, "flags": 3, "alignment": 4, "size": 2, "data": data[:2]},
+                {"name": ".sdata", "type": 1, "flags": 3, "alignment": 4, "size": 4, "data": data[4:]}],
+                "symbols": [(name, 0, 1, True), ("D_003E8014", 0, 2, True)],
+                "symbol_info": [info, (4, 1)], "relocs": {0: [(0, kind, 0), (4, kind, 1)]}}
+            if missing:
+                obj["relocs"][0].pop()
+            original = struct.pack("<2I", op | ((base - gp) & 0xffff), pointer | ((second - gp) & 0xffff))
+            return build.split_gp_halfword_arrays(obj, [1, 2], entry, entry, original, gp, [(base, image)])
+
+        self.assertEqual(place(), ({1: base, 2: base + 4}, (base, len(data))))
+        self.assertIsNone(place(image=bytes(len(data))))
+        self.assertIsNone(place(image=data[:2] + bytes((1, 0)) + data[4:]))
+        self.assertIsNone(place(image=data[:-1]))
+        self.assertIsNone(place(name="D_003E800C"))
+        self.assertIsNone(place(info=(1, 1)))  # truncated symbol
+        self.assertIsNone(place(info=(2, 0)))  # symbol of unknown type
+        self.assertIsNone(place(second=base + 8))
+        self.assertIsNone(place(op=0x27800000))  # zero destination register
+        self.assertIsNone(place(op=0x26100000))  # non-GP base
+        self.assertIsNone(place(op=0x8f900000))  # load instead of address
+        self.assertIsNone(place(kind=match.R_MIPS_LO16))
+        self.assertIsNone(place(addend=2))
+        self.assertIsNone(place(missing=True))
+        script = build.grouped_data_script({".sdata": (base, len(data)), ".data": (0x900000, 16)})
+        self.assertEqual(script.count("*(.sdata)"), 1)
+        self.assertIn("_gp = 0;", script)
+        self.assertIn(".sdata 0 :", script)
+
     def test_function_local_counter_requires_named_zero_fill_and_verified_load_and_store(self):
         import build
         import match

@@ -1,14 +1,11 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "pes6/m2c.h"
+#include "pes6/formation_plan.h"
 
-s8 func_0028C830(s32, s32);
-
-void func_0028CB20(s32 object) {
-    s32 index;
-
-    index = 0;
+extern u8 func_0028C830(const SetPieceSelection *selection, s32 index);
+void func_0028CB20(SetPieceSelection *selection) {
+    s32 i = 0;
     do {
-        M2C_FIELD((object + index), s8 *, 0xC0) = func_0028C830(object, index);
-        index += 1;
-    } while (index < 5);
+        selection->takers[i] = func_0028C830(selection, i);
+        ++i;
+    } while (i < SET_PIECE_SLOTS);
 }

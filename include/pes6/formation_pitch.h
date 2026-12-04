@@ -81,4 +81,12 @@ static inline void formationSlotPoint(FormationPosition *position,
     }
 }
 
+static inline void positionFormationPitchSprite(void *sprite, const FormationPoint *point,
+                                                WidgetPosition *position) {
+    func_001EE5D0(sprite, position);
+    position->x = point->x;
+    position->y = point->y;
+    func_001EF860(sprite, position);
+}
+
 #endif

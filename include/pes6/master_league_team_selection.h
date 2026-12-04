@@ -1,7 +1,7 @@
 #ifndef PES6_MASTER_LEAGUE_TEAM_SELECTION_H
 #define PES6_MASTER_LEAGUE_TEAM_SELECTION_H
 
-#include "types.h"
+#include "pes6/season_player_leaders.h"
 
 typedef struct {
     u8 reserved00[0x10], field10;
@@ -22,8 +22,10 @@ typedef struct {
 typedef struct {
     u8 reserved00[0x61AC4];
     MasterLeagueTeamChoices choices;
+    MasterSeasonStat byPosition[4][5];
 } MasterLeagueTeamSelection;
 
+extern MasterSeasonStat (*func_00AFEB70(void))[5];
 extern MasterLeagueTeamEntry D_00B80B80[];
 extern MasterLeagueTeamSelection *func_00994760(void);
 

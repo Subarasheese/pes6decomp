@@ -69,23 +69,31 @@ typedef struct FormationMenuTeam {
     u8 side;
     union {
         u8 reserved01[0x18];
+        struct { u8 reservedToSavedFlag[0x17], hasSavedOptions; };
         struct { u8 reserved01_15[0x15], dialogPhase, reserved17[2]; };
     };
     u8 selection;
     union {
         u8 reserved1A[0x208 - 0x1a];
+        struct { u8 listMode, reservedToExtra[8], hasExtraAction, reservedToHint[5], hintVisible; };
+        struct { u8 reservedToChanged[2], opponentChanged; };
         struct { u8 reservedToReviewFlags[0x53 - 0x1a], reviewFlags[14]; };
         struct { u8 reserved1A_5a[0x5B - 0x1A], instructionLock; };
     };
     FormationOptions options;
     union {
         u8 panel[0x24c4 - 0xb0c];
+        struct { u8 reservedToActions[8], actionCount, reservedB15, actions[10], reservedToCallbacks[0xc14 - 0xb20]; void (*onPlayer)(struct FormationMenuTeam *, s32); struct FormationMenuTeam *onPlayerContext; void (*onClose)(struct FormationMenuTeam *); struct FormationMenuTeam *onCloseContext; };
+        struct { u8 reservedToMessage[0x1ca8 - 0xb0c], messagePanel[0x1d80-0x1ca8], summaryPanel[12], hintPanel[0x1e64-0x1d8c]; };
+        struct { u8 reservedToProfilePanel[0x2168 - 0xb0c], profilePanel[0x24c4 - 0x2168]; };
+        struct { u8 reservedToLineupPanel[0x1ef4 - 0xb0c], lineupPanel[0x24c4 - 0x1ef4]; };
         struct { u8 reservedToConfirmation[0x2484 - 0xb0c]; FormationConfirmation confirmation; };
         struct { u8 reservedToTacticsPanel[0x129c - 0xb0c], tacticsPanel[0x24c4 - 0x129c]; };
         struct { u8 playerList[0xf8c - 0xb0c], playerDetail[0x24c4 - 0xf8c]; };
     };
     union {
         u8 list[0x3224 - 0x24c4];
+        struct { u8 reservedToOpponentPanel[0x2b0c - 0x24c4], opponentPanel[0x321c - 0x2b0c]; FormationOptions *savedOptions; };
         struct { u8 reservedToPreview[0x254c - 0x24c4]; FormationTactics preview; };
         struct {
             u8 indicator[0x26dc - 0x24c4];

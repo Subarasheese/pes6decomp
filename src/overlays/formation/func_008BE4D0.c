@@ -1,6 +1,5 @@
 /* compiler: mwcc-3.0.1b210 */
 #include "pes6/formation_plan.h"
-extern void func_0028CB20(SetPieceSelection *);
 void func_008BE4D0(FormationOptions *opts, s32 onlyPrimary) {
     SetPieceSelection work;
     s32 i;

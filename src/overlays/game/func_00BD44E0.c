@@ -1,5 +1,5 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "pes6/paired_player_action.h"
+#include "pes6/set_piece_clip_selection.h"
 
 extern u16 D_00CB2418[7];
 

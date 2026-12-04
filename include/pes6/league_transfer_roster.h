@@ -8,7 +8,7 @@ enum { LEAGUE_TRANSFER_CLUBS = 72, LEAGUE_TRANSFER_SLOTS = 37 };
 typedef union {
     struct {
         u8 inactive : 1, state : 6, : 1;
-        u8 : 3, detail : 4, : 1;
+        u8 : 3, detail : 4, flag15 : 1;
     } status;
     struct {
         u16 : 7, action : 4, : 5;

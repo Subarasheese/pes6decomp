@@ -23,10 +23,7 @@ void func_008D5D30(FormationDiagram *diagram, const FormationPoint *points,
         for (i = 0; i < 11; i++) {
             void *sprite = func_001F2410(diagram->windows[1]);
             func_001EF370(sprite, &rect);
-            func_001EE5D0(sprite, &position);
-            position.x = points[i].x;
-            position.y = points[i].y;
-            func_001EF860(sprite, &position);
+            positionFormationPitchSprite(sprite, &points[i], &position);
             if (texture) {
                 func_001EEAC0(sprite, texture);
                 func_008BB260(&uv, layout->option2[i]);

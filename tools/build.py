@@ -542,6 +542,72 @@ def exclusive_counter_placements(placements, parsed):
     return sections[".sbss"]
 
 
+def named_gp_halfword_array(obj, index, address, text_addr, orig_text, gp, data_ranges):
+    """Recover a one- or two-clip initializer from every original GP-relative address use."""
+    section = obj["sections"][index]
+    size = section["size"]
+    if (section["name"] != ".sdata" or section["type"] != 1 or section["flags"] & 7 != 3
+            or size not in (2, 4) or section["alignment"] != 4 or len(section["data"]) != size
+            or obj["relocs"].get(index)):
+        return None
+    labels = [i for i, (_, _, sec, _) in enumerate(obj["symbols"]) if sec == index]
+    if len(labels) != 1 or "symbol_info" not in obj:
+        return None
+    label, = labels
+    name, value, _, local = obj["symbols"][label]
+    named = re.fullmatch(r"D_([0-9A-Fa-f]{8})", name)
+    if not named or not local or value or obj["symbol_info"][label] != (size, 1):  # STB_LOCAL, STT_OBJECT
+        return None
+    base = int(named[1], 16)
+    if base % 4:
+        return None
+    found = False
+    for code_index, relocs in obj["relocs"].items():
+        code = obj["sections"][code_index]
+        for offset, kind, symbol in relocs:
+            if symbol != label:
+                continue
+            pos = address - text_addr + offset
+            if (kind != match.R_MIPS_GPREL16 or code["name"] != ".text" or offset % 4
+                    or not 0 <= offset <= len(code["data"]) - 4 or not 0 <= pos <= len(orig_text) - 4):
+                return None
+            word = struct.unpack_from("<I", code["data"], offset)[0]
+            original = struct.unpack_from("<I", orig_text, pos)[0]
+            # addiu rt,gp,0 takes the object's address. The retail immediate supplies its base.
+            if (word >> 21 != (9 << 5 | 28) or not (word >> 16) & 31 or word & 0xffff
+                    or word >> 16 != original >> 16 or gp + struct.unpack_from("<h", orig_text, pos)[0] != base):
+                return None
+            found = True
+    if found and any(start <= base and data[base-start:base-start+size] == section["data"]
+                     for start, data in data_ranges):
+        return base
+    return None
+
+
+def split_gp_halfword_arrays(obj, parts, address, text_addr, orig_text, gp, data_ranges):
+    """Check each named table's placement and every gap ld inserts between input sections."""
+    from object_info import aligned_offset
+    places = {}
+    combined = bytearray()
+    for index in parts:
+        section = obj["sections"][index]
+        base = named_gp_halfword_array(obj, index, address, text_addr, orig_text, gp, data_ranges)
+        if base is None:
+            return None
+        if not places:
+            start = base
+        end = start + len(combined)
+        if base != aligned_offset(end, section["alignment"]):
+            return None
+        combined.extend(bytes(base - end))
+        combined.extend(section["data"])
+        places[index] = base
+    if places and any(begin <= start and raw[start-begin:start-begin+len(combined)] == combined
+                      for begin, raw in data_ranges):
+        return places, (start, len(combined))
+    return None
+
+
 def literal_pool_address(obj, index, address, text_addr, orig_text, gp, data_ranges):
     """Place GP literals and byte objects whose original loads establish every byte."""
     section = obj["sections"][index]
@@ -551,6 +617,9 @@ def literal_pool_address(obj, index, address, text_addr, orig_text, gp, data_ran
     if not section["size"] or section["size"] % unit or obj["relocs"].get(index):
         return None
     if byte_array:
+        base = named_gp_halfword_array(obj, index, address, text_addr, orig_text, gp, data_ranges)
+        if base is not None:
+            return base
         labels = [(name, value, local) for name, value, sec, local in obj["symbols"] if sec == index]
         if any(name == ".sdata" and (value or not local) for name, value, local in labels):
             return None
@@ -636,6 +705,13 @@ def place_rodata(addrs, data_addr, orig_data, orig_text, text_addr, section=".ro
                 places = verified_bss_places(elf, indices, addr, text_addr, orig_text, gp, overlay_bss_ranges())
                 if places:
                     out[addr] = places[indices[0]]
+            elif section == ".sdata" and len(indices) > 1:
+                group = split_gp_halfword_arrays(elf, indices, addr, text_addr, orig_text, gp, data_ranges)
+                if group is not None:
+                    _, span = group
+                    out[addr] = span[0]
+                    if grouped is not None:
+                        grouped.setdefault(addr, {})[section] = span
             elif len(indices) == 1:
                 if pools:
                     base = literal_pool_address(elf, indices[0], addr, text_addr, orig_text, gp, data_ranges)
@@ -1061,7 +1137,8 @@ def grouped_data_script(groups):
     # preserves the original addend of each GPREL16 relocation in this -r link.
     sections = [".text 0 : { *(.text) }"]
     for name, (base, _) in sorted(groups.items()):
-        sections.append(f"{name} 0x{base:x} : {{ *({name}) }}")
+        if name != ".sdata":  # split GP arrays all align to four bytes, including their verified base
+            sections.append(f"{name} 0x{base:x} : {{ *({name}) }}")
     sections.append(".sdata 0 : { *(.sdata) }")
     return "_gp = 0; SECTIONS { " + " ".join(sections) + " }"
 

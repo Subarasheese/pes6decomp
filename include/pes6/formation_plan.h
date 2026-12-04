@@ -65,7 +65,11 @@ typedef struct {
     void *handles[FORMATION_SQUAD];
     u8 owned[FORMATION_SQUAD];
     FormationPlayerData *players;
-    u8 reserved2F8[0x738 - 0x2f8], allowAdjustment;
+    union {
+        u8 reserved2F8[0x738 - 0x2f8];
+        struct { u16 profileIds[FORMATION_SQUAD]; };
+    };
+    u8 allowAdjustment;
     union { u8 reserved739[0x73e - 0x739]; struct { u8 previewOption, reserved73A[4]; }; };
     FormationTactics tactics;
     FormationInstructions originalInstructions;
@@ -143,6 +147,7 @@ typedef struct {
     const FormationPlayerData *players[32];
     u8 eligible[32], takers[5], roles[11], captainEligible[32], captain;
 } SetPieceSelection;
+void func_0028CB20(SetPieceSelection *selection);
 
 typedef struct {
     u8 kind, reserved01, field02, field03, field04, lineup[32], primary[32], flags[32], status[32],
