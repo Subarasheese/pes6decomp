@@ -3,7 +3,7 @@
 
 #include "pes6/league_transfer_roster.h"
 
-extern void func_00B1B4F0(s32 mode, s32 team, u16 player, s32 extra);
+extern void func_00B1B4F0(s32 mode, u8 team, u16 player, s32 extra);
 extern void func_00B1BC00(u8 team), func_00B1D610(void);
 
 void func_00B1BAF0(void) {
@@ -12,7 +12,7 @@ void func_00B1BAF0(void) {
     for (i = 0; i < MASTER_CLUB_SLOTS; ++i) {
         u16 player = masterClubPlayerAt(team, i);
         if (team != func_00938F10(player))
-            func_00B1B4F0(11, team, player, 0);
+            func_00B1B4F0(11, (u8)team, player, 0);
     }
     for (i = 0; i < MASTER_CLUBS; ++i)
         func_00B1BC00(i);

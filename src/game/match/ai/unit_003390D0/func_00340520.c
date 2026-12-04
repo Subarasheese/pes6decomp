@@ -5,7 +5,7 @@
 extern s32 func_0033FF70(MatchJob *job);
 extern s32 func_00341910(s32, s32, s32);
 extern char D_003E6028[];
-extern s8 D_003E9F3C;
+extern u8 D_003E9F3C;
 
 s32 func_00340520(const void *payload)
 {

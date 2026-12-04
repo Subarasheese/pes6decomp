@@ -1,10 +1,8 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
-M2C_UNK Pes6Job_SendMessage(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
-M2C_UNK Pes6Job_SetDone(s32);                         /* extern */
+#include "pes6/match_score_report.h"
 
-s32 func_0033DA00(s32 arg0) {
-    Pes6Job_SendMessage(0x7A, 0, 1);
-    Pes6Job_SetDone(arg0);
+s32 func_0033DA00(MatchJob *job) {
+    Pes6Job_SendMessage(0x7a, 0, 1);
+    Pes6Job_SetDone(job);
     return 1;
 }

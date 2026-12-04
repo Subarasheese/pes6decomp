@@ -1,12 +1,12 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "types.h"
+#include "pes6/match_score_report.h"
 
 typedef struct {
     s32 kind;
     u8 player, reserved05[0x3b];
 } MatchJobEvent;
 
-typedef struct {
+struct MatchJobEventState {
     s32 state;
     u8 reserved04[4], active, reserved09[4], player, reserved0e[2];
     s32 value10, reserved14;
@@ -18,7 +18,7 @@ typedef struct {
     s32 value31c, value320;
     u8 reserved324[0x84], player3a8, reserved3a9[3];
     s32 value3ac, value3b0, value3b4;
-} MatchJobEventState;
+};
 
 extern void *func_001C48E8(void *data, s32 value, u32 bytes);
 

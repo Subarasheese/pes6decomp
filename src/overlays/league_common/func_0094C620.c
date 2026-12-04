@@ -1,11 +1,11 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "types.h"
+#include "pes6/cup_match_selection.h"
 
 extern s32 func_00226710(void);
-extern void func_0094BE40(s32, s32);
-extern void func_0094C330(s32, s32);
+extern void func_0094BE40(u8, u8);
+extern void func_0094C330(u8, u8);
 
-void func_0094C620(s32 arg0, s32 arg1) {
+void func_0094C620(u8 arg0, u8 arg1) {
     s32 temp_v0;
 
     temp_v0 = func_00226710() & 0xFF;

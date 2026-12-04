@@ -2,14 +2,11 @@
 #include "pes6/match_period_competition.h"
 #include "pes6/match_condition.h"
 #include "pes6/match_stats.h"
+#include "pes6/match_score_report.h"
 
 extern s32 func_00333190(s32 limit), func_0030F2B0(s32 *period);
 extern void func_00333320(s32 enabled);
-extern s32 func_003139F0(struct Pes6BitSet *bits, s32 side),
-    func_00313A10(struct Pes6BitSet *bits, s32 side);
-extern s32 func_0033EFF0(struct Pes6BitSet *bits, MatchJob *job, s32 side);
-extern s32 func_0033EA60(struct Pes6BitSet *bits, MatchJob *job, s32 side);
-extern s32 func_0033E5C0(struct Pes6BitSet *bits, MatchJob *job, s32 side);
+extern s32 func_003139F0(struct Pes6BitSet *bits, s32 side), func_00313A10(struct Pes6BitSet *bits, s32 side);
 extern s32 func_00341910(s32 group, s32 first, s32 last);
 
 static const u16 scoreFlags[11][11] = {
@@ -26,7 +23,8 @@ static const u16 scoreFlags[11][11] = {
     {408, 410, 412, 414, 416, 418, 420, 422, 424, 426, 428},
 };
 
-s32 func_0033F850(MatchJob *job) {
+s32 func_0033F850(MatchJob *job)
+{
     struct Pes6BitSet set;
     u32 storage[17];
     s32 initialPhase, phase;

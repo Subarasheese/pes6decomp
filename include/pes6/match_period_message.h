@@ -3,7 +3,11 @@
 
 #include "pes6/match_job_message.h"
 typedef struct {
-    u8 reserved00[0x37], side;
+    u8 reserved00[8];
+    s32 previousResult[2], currentResult[2];
+    u8 reserved18[0x14];
+    s32 active[2];
+    u8 reserved34[2], previousSide, side, reserved38[0x0c], reportState;
 } SideMatchState;
 typedef struct {
     u8 reserved00[5], side, status, reserved07[0x31];
@@ -22,7 +26,9 @@ typedef struct {
     u8 reserved34[6];
     u16 teamId[2];
     u8 reserved3e[2];
-    s32 team[2];
+    s32 team[2], teamPhase[2];
+    u8 reserved50[0x884];
+    s32 sideState[2];
 } TeamCompetition;
 typedef struct {
     u8 reserved00[0x30];

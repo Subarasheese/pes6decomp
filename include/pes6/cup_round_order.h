@@ -18,7 +18,7 @@ extern CupSavedRound *func_0022C140(u8 round);
 extern CupSavedFixture *func_0022BFF0(u8 round, u8 match);
 extern s32 Pes6SaveData_IsUnavailable(void);
 extern void func_00238850(u8 teams, u8 format, u8 flags, u8 group, u8 seed, u8 round);
-extern u8 func_00239C20(s32 round), func_00239DA0(u8 round, u8 index), func_0022BB90(u8 slot);
+extern u8 func_00239C20(u8 round), func_00239DA0(u8 round, u8 index), func_0022BB90(u8 slot);
 extern void func_00239C70(u8 round);
 extern s32 func_002397F0(u8 round, u8 stage);
 extern void func_002398C0(u8 round);

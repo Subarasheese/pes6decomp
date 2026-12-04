@@ -1,13 +1,9 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
-
-extern s32 func_002260F0(s32);
-u8 func_00B01400(s32 arg0) {
-    s32 temp_v0;
-
-    temp_v0 = func_002260F0(arg0);
-    if (temp_v0 == 0) {
-        return 0xFFU;
+#include "pes6/saved_roster.h"
+u8 func_00B01400(u8 team) {
+    SavedTeam *club = func_002260F0(team);
+    if (club == 0) {
+        return 255U;
     }
-    return M2C_FIELD(temp_v0, u8 *, 0x4A4);
+    return club->rankingPlace;
 }

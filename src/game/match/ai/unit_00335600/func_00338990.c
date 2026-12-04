@@ -1,11 +1,11 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
-M2C_UNK func_001C4730(s32, s32, M2C_UNK);           /* extern */
+#include "pes6/match_score_report.h"
 
-s32 func_00338990(s32 arg0, s32 arg1) {
-    if (arg0 == 0) {
+extern void *func_001C4730(void *dest, const void *src, u32 size);
+
+s32 func_00338990(MatchJob *to, const MatchJob *from) {
+    if (!to)
         return 0;
-    }
-    func_001C4730(arg0 + 0x2C, arg1 + 0x2C, 0x10);
+    func_001C4730(to->arg, from->arg, sizeof(to->arg));
     return 1;
 }

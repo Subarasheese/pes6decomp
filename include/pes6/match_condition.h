@@ -13,7 +13,8 @@ typedef struct {
 } ConditionMode;
 
 typedef struct {
-    u8 reserved[5], side, status, reserved07[7], active[2], state;
+    u8 reserved[5], side, status, reserved07[4], reportState, reserved0c[2], active[2], state;
+    u8 reserved11[0x31], count42[2];
 } ConditionPossession;
 
 typedef struct {

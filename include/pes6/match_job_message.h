@@ -5,7 +5,7 @@
 #include "pes6/bitset.h"
 #include "pes6/match_player_state_rows.h"
 typedef struct {
-    u8 reserved00[8], ready, reserved09[0x6f], player, reserved79[0x2ad], squadFlags[2];
+    u8 reserved00[8], ready, reserved09[0x6f], player, reserved79[0x2ab], sideFlags[2], squadFlags[2];
 } MatchReportRoster;
 
 typedef struct MatchJob MatchJob;

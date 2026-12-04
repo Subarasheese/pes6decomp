@@ -1,7 +1,7 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/cup_round_order.h"
+#include "pes6/cup_match_selection.h"
 extern s32 func_0099C350(void);
-extern void func_0099CC60(u8 round, u8 entry), func_0099E5A0(void), func_0094EA40(void);
+extern void func_0094EA40(void);
 
 void func_0099C4D0(void) {
     CupBracketIndex *cup = func_0022C1E0();

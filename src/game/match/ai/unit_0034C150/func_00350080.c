@@ -1,12 +1,12 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "types.h"
+#include "pes6/match_score_report.h"
 
-typedef struct {
+struct MatchListState {
     u8 reserved00[4];
     s32 count;
     u8 reserved08[0x10];
     s32 field18;
-} MatchListState;
+};
 typedef struct {
     u8 reserved00[9], enabled, reserved0A[2];
 } MatchListEntry;
@@ -18,7 +18,7 @@ extern u16 D_003E9F68;
 extern u8 D_0061C6E0[16];
 extern s32 D_0061C6F0[], D_0061C6F4[];
 
-s32 func_00350080(MatchListState *state, s32 mode, s32 unused) {
+s32 func_00350080(MatchListState *state, s32 mode) {
     s32 i;
     switch (mode) {
     case 1:
