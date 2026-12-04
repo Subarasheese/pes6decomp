@@ -2,6 +2,7 @@
 #define PES6_MATCH_PLAYER_STATE_ROWS_H
 
 #include "pes6/match_player.h"
+#include "pes6/match_state_team_ids.h"
 
 typedef struct {
     u16 playerId;
@@ -29,12 +30,6 @@ typedef struct {
     PlayerStateEntry players[2][32];
     s32 results[2];
 } MatchPlayerStateRows;
-
-typedef struct {
-    u8 reserved00[0x2c], team[2];
-} MatchStateTeamIds;
-
-extern MatchStateTeamIds *D_003E77B0;
 
 extern s32 func_00326B70(s16 *value, MatchPlayerStateRows *state, u8 player);
 extern s32 func_00326E40(s16 *value, MatchPlayerStateRows *state, u8 player);

@@ -1,0 +1,29 @@
+#ifndef PES6_LEAGUE_PLAYER_STATUS_H
+#define PES6_LEAGUE_PLAYER_STATUS_H
+
+#include "pes6/saved_roster.h"
+enum { LEAGUE_STATUS_SLOTS = 1024, LEAGUE_STATUS_GROUPS = 4, LEAGUE_STATUS_CLUBS = 72 };
+typedef struct {
+    u8 active : 1, second : 3, first : 4;
+    u8 reserved01[2];
+    u8 flags : 7, flag : 1;
+} LeaguePlayerStageStatus;
+typedef struct {
+    u16 player;
+    u8 team, reserved03, condition[4], recovery, condition09;
+    LeaguePlayerStageStatus stage[LEAGUE_STATUS_GROUPS];
+} LeaguePlayerStatus;
+typedef struct {
+    u8 reserved00[0x19b20];
+    LeaguePlayerStatus players[];
+} LeagueStatusList;
+typedef char check_league_player_status_size[sizeof(LeaguePlayerStatus) == 0x1a ? 1 : -1];
+extern u8 *func_002260A0(void);
+static inline LeagueStatusList *leaguePlayerStatusList(void) {
+    return (LeagueStatusList *)func_002260A0();
+}
+extern s32 func_00230100(s32 kind), func_00230410(void);
+extern u16 func_0094B510(void), func_0094B600(u16 player, u8 team);
+extern void func_0094B170(u16 record);
+
+#endif

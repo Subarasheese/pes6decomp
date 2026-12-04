@@ -25,8 +25,15 @@ typedef struct {
     u16 playerId;
     u8 teamSlot, shirtNumber;
     u16 total04;
-    SavedTeamPackedCount packedStat06;
-    u8 reserved07;
+    union {
+        struct {
+            SavedTeamPackedCount packedStat06;
+            u8 reserved07;
+        };
+        struct {
+            u16 count : 5, index : 11;
+        } competitionStatus;
+    };
     SavedTeamPackedTotal packedStat08, packedStat0A;
     union {
         u8 bytes[10];

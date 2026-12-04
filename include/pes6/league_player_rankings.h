@@ -28,6 +28,8 @@ typedef struct {
 
 extern LeagueRankingSave *func_0022F190(void);
 extern s32 func_0095D110(s32 group, u16 *ranking), func_0095D750(s32 group, u16 *ranking);
+extern void func_0095CB80(s32 group, u8 rank, PlayersAtRank *out),
+    func_0095CC20(s32 group, u8 rank, PlayersAtRank *out);
 extern void func_0095CCC0(s32 group, u8 rank, const u16 *ranking, s32 size, PlayersAtRank *out);
 extern void func_0095CE20(s32 group, u8 rank, const u16 *ranking, s32 size, PlayersAtRank *out);
 
