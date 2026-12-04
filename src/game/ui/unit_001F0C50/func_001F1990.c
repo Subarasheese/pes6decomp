@@ -1,23 +1,19 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "pes6/m2c.h"
+#include "pes6/menu_label_window.h"
+#include "pes6/menu_text_layout.h"
 
-extern void func_001DF7B0(s32);
-extern void func_001F4080(void *);
-
-void func_001F1990(void *object) {
-    void *next;
-    void *child;
-
-    if ((object != NULL) && (M2C_FIELD(object, u8 *, 0) == 8)) {
-        child = M2C_FIELD(object, void **, 0x2C);
-        if (child != NULL) {
+extern void func_001F4080(void *window);
+void func_001F1990(void *window) {
+    MenuLabelWindow *label = window;
+    if (label && label->window.type == 8) {
+        MenuWindow *child = label->window.firstChild;
+        if (child)
             do {
-                next = M2C_FIELD(child, void **, 0x38);
-                M2C_FIELD(child, void (**)(void *), 0x44)(child);
+                MenuWindow *next = child->next;
+                child->destroy(child);
                 child = next;
-            } while (next != NULL);
-        }
-        func_001DF7B0(M2C_FIELD(object, s32 *, 0x54));
-        func_001F4080(object);
+            } while (child);
+        func_001DF7B0(label->text);
+        func_001F4080(window);
     }
 }

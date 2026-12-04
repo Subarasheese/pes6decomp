@@ -4,8 +4,13 @@
 #include "pes6/scrollbar.h"
 #include "pes6/widget_geometry.h"
 #include "pes6/widget_color.h"
-typedef struct {
-    f32 x, y;
+#include "pes6/menu_window.h"
+
+typedef union {
+    struct {
+        f32 x, y;
+    };
+    WindowSize inset;
 } FormationPoint;
 void *func_008B9F20(void *layer, s32 first, s32 second);
 void *func_008BB4D0(void *layer, const FormationPoint *point, s32 style);

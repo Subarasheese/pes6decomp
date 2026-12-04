@@ -1,7 +1,8 @@
 /* compiler: mwcc-3.0.1b210 */
 #include "pes6/master_calendar_division.h"
+#include "pes6/master_event_competition.h"
 #include "pes6/league_slot_count.h"
-s32 func_00B53320(s32 day, u8 option) {
+s32 func_00B53320(s32 day, s32 option) {
     s32 division = currentMasterDivision();
     switch ((u8)option) {
     case 0:

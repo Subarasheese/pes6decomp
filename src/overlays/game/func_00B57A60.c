@@ -1,6 +1,7 @@
 /* compiler: mwcc-3.0.1b151 */
 #pragma opt_propagation off
 #pragma inline_depth(16)
+#include "pes6/animation_clip_percent.h"
 #include "pes6/paired_action_commands.h"
 #include "pes6/paired_directional_target.h"
 #include "pes6/target_heading.h"
@@ -17,7 +18,6 @@ extern s32 func_00BA87B0(PairedContext *ctx, s32 command);
 extern void func_00B562C0(PairedContext *ctx), func_00B56180(PairedContext *ctx);
 extern void func_00B2ACF0(PairedContext *ctx), func_00BD4040(PairedContext *ctx, u8 mode);
 extern s32 func_00207D10(HeadingMotion *playback);
-extern void func_00209540(HeadingMotion *playback, s32 clip, s32 percent);
 extern void func_002075B0(HeadingMotion *playback, s32 clip, s32 frame, s32 ticks);
 extern void func_00207BE0(HeadingMotion *playback);
 extern s32 func_00BB1310(s32 code);
@@ -29,34 +29,29 @@ extern void func_00B544A0(PairedContext *ctx), func_00B54310(PairedContext *ctx)
 extern void func_00BA8570(PairedContext *ctx), func_00B53A10(PairedContext *ctx);
 extern void func_00B577E0(PairedContext *ctx);
 
-static inline void faceCurrentHeading(PairedContext *ctx)
-{
+static inline void faceCurrentHeading(PairedContext *ctx) {
     ctx->actor->targetHeading = ctx->actor->heading;
 }
 
-static inline s32 distanceToAim(PairedContext *ctx)
-{
+static inline s32 distanceToAim(PairedContext *ctx) {
     return func_009B33A0(ctx->matchPlayer, (s32)ctx->actor->aimX, (s32)ctx->actor->aimZ);
 }
 
-static inline void refreshPairedTarget(PairedContext *ctx)
-{
+static inline void refreshPairedTarget(PairedContext *ctx) {
     PairedActor *actor;
     func_00B619E0(ctx);
     actor = ctx->actor;
     ctx->actor->targetHeading = func_009B3480(ctx->matchPlayer, actor->aimX, actor->aimZ);
 }
 
-static inline void limitSpeedChange(s32 *speed, s32 upper, s32 lower)
-{
+static inline void limitSpeedChange(s32 *speed, s32 upper, s32 lower) {
     if (*speed > upper)
         *speed = upper;
     else if (lower > *speed)
         *speed = lower;
 }
 
-void func_00B57A60(Pes6MatchPlayer *player)
-{
+void func_00B57A60(Pes6MatchPlayer *player) {
     PairedContext *ctx = func_00B2A420(player->id);
     PairedContext *other;
     PairedActor *actor;
@@ -120,7 +115,8 @@ void func_00B57A60(Pes6MatchPlayer *player)
     case 7:
         func_00B2ACF0(ctx);
         if (func_00207D10(ctx->actor->playback)) {
-            func_00209540(ctx->actor->playback, 0x48e, ctx->actor->playback->descriptor->followPercent);
+            func_00209540(ctx->actor->playback, 0x48e,
+                          ctx->actor->playback->descriptor->followPercent);
             faceCurrentHeading(ctx);
             ctx->actor->actionGroup = 0;
             actor = ctx->actor;
@@ -166,7 +162,8 @@ void func_00B57A60(Pes6MatchPlayer *player)
     case 14:
         ctx->actor->targetHeading = func_009B33F0(ctx->matchPlayer, &Pes6MatchPlayers[0]);
         func_00AA6970(ctx->matchPlayer, ctx->actor->targetHeading);
-        if (pairedDistanceSquared((const PairedActor *)&Pes6MatchPlayers[0], ctx->actor) <= 0x400000 &&
+        if (pairedDistanceSquared((const PairedActor *)&Pes6MatchPlayers[0], ctx->actor) <=
+                0x400000 &&
             func_00BA87B0(ctx, 0x38)) {
             faceCurrentHeading(ctx);
             setPairedCommand(ctx, 0x38);

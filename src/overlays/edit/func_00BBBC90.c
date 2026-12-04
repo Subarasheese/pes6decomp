@@ -3,8 +3,7 @@
 
 #include "pes6/heap.h"
 
-extern void func_001E8B90(void *texture, u8 *pixels, WidgetRect *region),
-    func_001E8740(void *texture, WidgetColor *palette);
+#include "pes6/ui_texture.h"
 
 s32 func_00BBBC90(EditCanvas *screen)
 {

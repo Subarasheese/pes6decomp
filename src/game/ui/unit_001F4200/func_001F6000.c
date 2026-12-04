@@ -4,7 +4,6 @@
 #include "pes6/heap.h"
 
 extern void func_001E88B0(void *texture, u8 *pixels, const WidgetRect *rect);
-extern void func_001E8650(void *texture, u32 *palette);
 
 void func_001F6000(void)
 {

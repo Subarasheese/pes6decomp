@@ -1,8 +1,8 @@
 /* compiler: mwcc-3.0.1b210 */
 #include "pes6/formation_review_list.h"
 
-extern void *func_001D6CD0(void *widget, u16 id);
-extern void func_001E4A40(void *font, void *message, u8 *lineHeight);
+#include "pes6/formation_text_lines.h"
+extern void func_001E4A40(s32 font, void *message, u8 *lineHeight);
 extern void *func_008C5740(void *group);
 extern s32 func_001D7A20(void *widget, ScrollbarAnchor *anchor, u16 id);
 extern f32 func_001D79A0(void *widget, u16 id);
@@ -16,7 +16,7 @@ void func_008E14C0(FormationLegend *legend, const s32 messages[14]) {
     ScrollbarAnchor anchor;
     s32 i;
     if (legend->caption) {
-        void *font = func_001D6CD0(legend->caption, 107);
+        s32 font = func_001D6CD0(legend->caption, 107);
         for (i = 0; i < 14; i++) {
             if (messages[i]) {
                 legend->items[i] = (void *)func_001F08B0(messages[i]);

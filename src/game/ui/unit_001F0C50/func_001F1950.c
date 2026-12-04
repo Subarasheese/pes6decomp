@@ -1,11 +1,11 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "pes6/m2c.h"
+#include "pes6/menu_label_window.h"
+#include "pes6/menu_text_layout.h"
 
-extern void func_001DF820(s32);
-
-void func_001F1950(void *object, s32 enabled) {
-    if ((object != NULL) && (enabled != 0)) {
-        func_001DF820(M2C_FIELD(object, s32 *, 0x54));
-        M2C_FIELD(object, u8 *, 1) = 0xFF;
+void func_001F1950(void *window, const char *text) {
+    MenuLabelWindow *label = window;
+    if (label && text) {
+        func_001DF820(label->text, text);
+        label->window.dirty = 255;
     }
 }

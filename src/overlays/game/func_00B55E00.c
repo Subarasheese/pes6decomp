@@ -1,4 +1,5 @@
 /* compiler: mwcc-3.0.1b151 */
+#include "pes6/animation_clip_percent.h"
 #include "pes6/paired_player_action.h"
 
 extern PairedActor Pes6MatchPlayers[];
@@ -7,11 +8,9 @@ extern void func_00B2ACF0(PairedContext *ctx), func_00207BE0(HeadingMotion *moti
 extern s32 func_00BBB990(s32 heading, s32 distance), func_00BBB9C0(s32 heading, s32 distance);
 extern void func_00BD4040(PairedContext *ctx, s32 command);
 
-extern void func_00209540(HeadingMotion *motion, s32 clip, s32 percent);
 extern u8 D_00CBCB37[];
 
-void func_00B55E00(PairedContext *ctx)
-{
+void func_00B55E00(PairedContext *ctx) {
     PairedActor *partner;
     s32 index;
     if (func_00BF6270() != 0xff)
@@ -29,13 +28,15 @@ void func_00B55E00(PairedContext *ctx)
                 func_00209A00(ctx->actor->playback, ctx->control->nextClip, 0);
         }
     } else {
-        if (ctx->actor->playback->clip == 0x2b4 && ctx->control->nextClip == 0x59d && partner->playback->clip == 0x59b) {
+        if (ctx->actor->playback->clip == 0x2b4 && ctx->control->nextClip == 0x59d &&
+            partner->playback->clip == 0x59b) {
             if (ctx->actor->id < partner->id && !(partner->playback->frame < 48.0f))
                 func_00209A00(ctx->actor->playback, ctx->control->nextClip, 0);
             else if (partner->id < ctx->actor->id && !(partner->playback->frame <= 48.0f))
                 func_00209A00(ctx->actor->playback, ctx->control->nextClip, 0);
         }
-        if (ctx->actor->playback->clip == 0x2b4 && ctx->control->nextClip == 0x59c && partner->playback->clip == 0x59b) {
+        if (ctx->actor->playback->clip == 0x2b4 && ctx->control->nextClip == 0x59c &&
+            partner->playback->clip == 0x59b) {
             if (ctx->actor->id < partner->id && !(partner->playback->frame < 52.0f))
                 func_00209A00(ctx->actor->playback, ctx->control->nextClip, 0);
             else if (partner->id < ctx->actor->id && !(partner->playback->frame <= 52.0f))

@@ -26,7 +26,9 @@ extern void *func_001E81B0(s32 key, s32 newKey, s32 mode);
 extern void *func_001E8350(s32 key, s32 format, WidgetRect *rect, u8 *pixels, u32 *palette);
 extern void *func_001E8200(s32 format, u8 *pixels, s32 clutFormat, u32 *palette, s32 key,
     TexturePixelSize *full, TexturePixelSize *cropped);
-extern void func_001E8B90(void *texture, u8 *pixels, WidgetRect *rect), func_001E8740(void *texture, u32 *palette);
+extern void func_001E8B90(void *texture, u8 *pixels, WidgetRect *rect);
+extern void *func_001E8650(UiTexture *texture, void *palette),
+    *func_001E8740(UiTexture *texture, void *palette);
 
 static inline UiTexture *findUiTextureFrom(UiTexture *texture, s32 key)
 {

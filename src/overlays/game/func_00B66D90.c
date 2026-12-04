@@ -1,4 +1,5 @@
 /* compiler: mwcc-3.0.1b151 */
+#include "pes6/animation_clip_percent.h"
 #include "pes6/paired_player_action.h"
 #include "pes6/player_clip_transition.h"
 #include "pes6/match_player.h"
@@ -8,7 +9,6 @@ extern s32 func_00BBB8C0(s32 range), func_00BF7290(Pes6MatchPlayer *player);
 extern void func_00B67AD0(PairedContext *ctx), func_00B67B80(PairedContext *ctx),
     func_00B66700(PairedContext *ctx);
 extern s32 func_00207920(HeadingMotion *playback);
-extern void func_00209540(HeadingMotion *playback, s32 clip, s32 percent);
 extern void func_0097A6D0(Pes6MatchPlayer *, u16 heading);
 extern s32 func_00B62880(PairedContext *), func_00B6CA90(PairedContext *),
     func_00B6CA40(PairedContext *), func_00B63030(PairedContext *);

@@ -7,9 +7,7 @@
 #include "pes6/menu_label_binding.h"
 #include "pes6/widget_color.h"
 
-extern MenuWindow *func_001F1A20(MenuWindow *parent, s32 font, const WindowSize *size, const char *text);
-extern void func_001F1860(void *label, s32 width), func_001F1810(void *label, s32 alignment);
-extern void func_001F18D0(void *label, const WidgetColor *color), func_001F1950(void *label, const char *text);
+#include "pes6/menu_label_window.h"
 extern s32 func_001F3D10(MenuWindow *window, u8 enabled);
 extern const WidgetPosition D_003B36F0[3];
 extern void *memcpy(void *destination, const void *source, u32 size);

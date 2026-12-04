@@ -4,6 +4,8 @@
 #include "pes6/texture_conversion.h"
 #include "pes6/heap.h"
 
+extern void func_001EAE30(s32 format, ImageVertexColor *palette),
+    func_001EAF80(s32 format, ImageVertexColor *palette);
 extern const s32 D_00399390[4];
 extern void *func_00154070(u32 bytes);
 

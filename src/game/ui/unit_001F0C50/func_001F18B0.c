@@ -1,7 +1,8 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
-void func_001F18B0(void *arg0, s8 arg1) {
-    if (arg0 != NULL) {
-        M2C_FIELD(arg0, s8 *, 0x53) = arg1;
-    }
+#include "pes6/menu_label_window.h"
+
+void func_001F18B0(void *window, s32 alpha) {
+    MenuLabelWindow *label = window;
+    if (label)
+        label->color.a = (u8)alpha;
 }

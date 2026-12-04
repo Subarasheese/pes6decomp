@@ -23,7 +23,7 @@ typedef struct {
     u8 : 1;
 } LeagueSeedRound;
 typedef struct {
-    u8 reserved00[8], firstSlot, reserved09;
+    u8 reserved00[8], firstSlot, teamCount;
     u8 containsPlayer;
 } LeagueSeedSide;
 extern const u8 D_009C0540[16];
