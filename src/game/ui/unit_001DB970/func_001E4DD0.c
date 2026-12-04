@@ -1,9 +1,8 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
-M2C_UNK func_001DCCF0();                            /* extern */
-extern char D_0052ADFC[];
+#include "pes6/menu_glyph_metrics.h"
+#include "pes6/menu_text_command.h"
 
-u8 func_001E4DD0(void) {
-    func_001DCCF0();
-    return (*(u8 *)D_0052ADFC);
+u8 func_001E4DD0(const u8 *text) {
+    func_001DCCF0(text);
+    return D_0052ADF0[0].consumed;
 }

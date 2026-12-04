@@ -2,13 +2,14 @@
 #define PES6_CLUB_ROSTER_H
 
 #include "pes6/player_db.h"
+#include "pes6/team_formation.h"
 
 enum {
     CLUB_FIRST = 0x40,
     CLUB_LIMIT = 0xCC,
     SAVED_FIRST = 0x126,
     NATIONAL_SLOTS = 23,
-    CLUB_SLOTS = 32
+    CLUB_SLOTS = PES6_FORMATION_SLOTS
 };
 
 /* The default-data overlay creates 140 consecutive 0x58-byte club records. */
@@ -22,11 +23,6 @@ typedef struct {
     u32 sideData[2];
     u8 value50, homeStadium, value50Edited, stadiumEdited, reserved54[4];
 } Pes6ClubInfo;
-
-typedef struct {
-    u16 team;
-    u8 reserved02[4], lineup[CLUB_SLOTS], reserved26[0x16C - 0x26];
-} Pes6TeamFormation;
 
 /* One of the two saved match teams (IDs 0x126 and 0x127). */
 typedef struct {

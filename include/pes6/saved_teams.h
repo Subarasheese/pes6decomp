@@ -1,6 +1,6 @@
 #ifndef PES6_SAVED_TEAMS_H
 #define PES6_SAVED_TEAMS_H
-#include "types.h"
+#include "pes6/team_formation.h"
 
 enum { SAVED_TEAM_COUNT = 80, SAVED_SQUAD_SIZE = 32, SAVED_TEAM_RATING_HISTORY = 8 };
 typedef union {
@@ -67,9 +67,14 @@ typedef struct {
     s32 transferFunds;
     u8 field38, reserved39;
     u16 rating, ratingHistory[SAVED_TEAM_RATING_HISTORY];
-    u8 reserved4C[0x52 - 0x4c];
-    u8 selectionOrder[SAVED_SQUAD_SIZE], reserved72[0xd6 - 0x72];
-    u8 formationRoles[11], reservedE1[0x1b8 - 0xe1];
+    union {
+        struct {
+            u8 reserved4C[0x52 - 0x4c];
+            u8 selectionOrder[SAVED_SQUAD_SIZE], reserved72[0xd6 - 0x72];
+            u8 formationRoles[11], reservedE1[0x1b8 - 0xe1];
+        };
+        Pes6TeamFormation formation;
+    };
     SavedTeamSettings settings;
     SavedTeamPlayer players[SAVED_SQUAD_SIZE];
     union {

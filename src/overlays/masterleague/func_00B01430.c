@@ -25,7 +25,7 @@ typedef union {
 typedef char check_initial_club_storage[sizeof(MasterInitialClubStorage) == 0x230 ? 1 : -1];
 extern MasterInitialClubStorage D_00B7F540;
 
-extern s32 func_00238330(u8 team);
+extern u8 func_00238330(u8 team);
 extern void func_00B01980(void);
 
 void func_00B01430(void) {

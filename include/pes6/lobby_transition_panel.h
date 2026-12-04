@@ -5,7 +5,9 @@
 
 typedef struct {
     LobbyMatchPanel panel;
-    u8 reserved10[0x285];
+    u8 reserved10[0x290 - 0x10];
+    s32 count;
+    u8 active;
     u8 field295;
     u8 state;
 } LobbyTransitionPanel;

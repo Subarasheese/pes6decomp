@@ -3,7 +3,7 @@
 #include "pes6/competition_match_flags.h"
 extern s32 Pes6Settings_Get_B04_b7_w1(void);
 extern u8 func_00225820(void);
-extern s32 func_00238330(u8 team);
+extern u8 func_00238330(u8 team);
 extern u8 func_0094C730(void);
 extern void func_00957990(void);
 extern void func_0095EB80(void);

@@ -10,7 +10,8 @@ extern void SD_call(u32 sound);
 extern s32 func_009B7B30(u8 selection), func_009B79F0(u8 selection);
 extern u8 func_00225820(void);
 extern u16 func_00225680(u8 slot);
-extern s32 func_00995330(u8 selection, u8 slot), func_009B71E0(u8 selection);
+#include "pes6/league_slot_count.h"
+extern s32 func_009B71E0(u8 selection);
 extern u8 D_00591C09[];
 extern void func_009B5940(s8 side);
 

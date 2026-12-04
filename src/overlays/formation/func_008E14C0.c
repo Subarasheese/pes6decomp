@@ -2,7 +2,7 @@
 #include "pes6/formation_review_list.h"
 
 #include "pes6/formation_text_lines.h"
-extern void func_001E4A40(s32 font, void *message, u8 *lineHeight);
+#include "pes6/menu_glyph_metrics.h"
 extern void *func_008C5740(void *group);
 extern s32 func_001D7A20(void *widget, ScrollbarAnchor *anchor, u16 id);
 extern f32 func_001D79A0(void *widget, u16 id);

@@ -2,9 +2,9 @@
 #include "pes6/m2c.h"
 
 extern u8 func_00225820(void);
-extern s32 func_00238330(u8);
-s32 func_00B542D0();                                /* extern */
-s32 func_00B54300();                                /* extern */
+extern u8 func_00238330(u8);
+s32 func_00B542D0(); /* extern */
+s32 func_00B54300(); /* extern */
 
 s32 func_00B56A40(void) {
     u8 temp_a0;

@@ -3,8 +3,8 @@
 #include "pes6/saved_roster.h"
 #include "pes6/league_transfer_save.h"
 #include "pes6/postmatch_player_stats.h"
-extern s32 func_00238330(u8 team), func_002383D0(u8 team), func_0099B880(void),
-    func_00B2B250(u8 team, u8 rival);
+extern u8 func_00238330(u8 team);
+extern s32 func_002383D0(u8 team), func_0099B880(void), func_00B2B250(u8 team, u8 rival);
 extern u8 D_00B7D6D0[2][44], D_00B7D728[4][3];
 enum { CLUB_WIN = 1, CLUB_LOSS, CLUB_DRAW };
 enum { STRONGER_OPPONENT, EVEN_OPPONENT, WEAKER_OPPONENT };

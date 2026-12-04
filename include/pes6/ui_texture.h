@@ -7,7 +7,9 @@
 typedef struct UiTexture {
     struct UiTexture *previous, *next;
     Pes6TextureFile *file;
-    u8 reserved0c[12], references, kind, reserved1a[6];
+    u8 reserved0c[4];
+    s64 binding;
+    u8 references, kind, reserved1a[6];
 } UiTexture;
 
 typedef struct {
