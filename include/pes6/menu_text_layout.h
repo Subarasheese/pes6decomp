@@ -53,7 +53,8 @@ typedef struct {
     MenuTextGlyph *first, *last;
     FontScale spacing;
     f32 width;
-    u8 reserved1c[0x10], kind, command, lineStart, reserved2f;
+    f32 lineWidth, wordWidth;
+    u8 reserved24[8], kind, command, lineStart, spaces;
 } MenuTextRun;
 
 struct MenuTextLayout {

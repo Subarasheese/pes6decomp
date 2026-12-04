@@ -6,7 +6,7 @@
 #include "pes6/master_player_ratings.h"
 
 typedef struct {
-    u8 state : 6, useStandardGrowthAge : 1, : 1;
+    u8 state : 6, useStandardGrowthAge : 1, transferUpdated : 1;
 } SavedPlayerStatus;
 
 typedef struct {
@@ -20,10 +20,19 @@ typedef struct {
     u8 reserved08[4];
     s8 level;
     u8 field0D;
-    u8 reserved0E[6];
-    struct {
-        u8 team, detail;
-    } history[5];
+    union {
+        u8 reserved0E[6];
+        struct {
+            u8 team, reserved0F;
+            u8 historyDetails[4];
+        } transfer;
+    };
+    union {
+        struct {
+            u8 team, detail;
+        } history[5];
+        u16 clubHistory[5];
+    };
     u8 reserved1E[2];
 } SavedPlayerRecord;
 typedef char saved_player_record_size_check[sizeof(SavedPlayerRecord) == 32 ? 1 : -1];

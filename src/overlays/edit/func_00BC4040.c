@@ -1,13 +1,10 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/edit_preview_part_color.h"
 
-
-typedef struct C { u16 r : 5; u16 g : 5; u16 b : 5; u16 a : 1; } C;
-
-void func_00BC4040(C *arg0, u8 *arg1) {
-    arg1[0] = arg0->r * 8;
-    arg1[1] = arg0->g * 8;
-    arg1[2] = arg0->b * 8;
-    arg1[3] = arg0->a ? 0x80 : 0;
-    arg1[3] = 0xFF;
+void func_00BC4040(const EditPackedColor *packed, WidgetColor *out) {
+    out->r = packed->r * 8;
+    out->g = packed->g * 8;
+    out->b = packed->b * 8;
+    out->a = packed->a ? 0x80 : 0;
+    out->a = 255;
 }

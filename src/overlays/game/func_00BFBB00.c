@@ -1,14 +1,13 @@
 /* compiler: mwcc-3.0.1b151 */
+#include "pes6/match_event_recorder.h"
 #include "pes6/m2c.h"
 
-
-s32 func_00B29C50(M2C_UNK);                         /* extern */
-s32 func_00BCC670(M2C_UNK);                         /* extern */
-s32 func_00BCC980();                                /* extern */
-M2C_UNK func_00BFA810(M2C_UNK, M2C_UNK);            /* extern */
-s32 func_00C01090(s32);                             /* extern */
-M2C_UNK func_00C010E0(M2C_UNK);                     /* extern */
-M2C_UNK func_00C01540(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+s32 func_00B29C50(M2C_UNK);              /* extern */
+s32 func_00BCC670(M2C_UNK);              /* extern */
+s32 func_00BCC980();                     /* extern */
+M2C_UNK func_00BFA810(M2C_UNK, M2C_UNK); /* extern */
+s32 func_00C01090(s32);                  /* extern */
+M2C_UNK func_00C010E0(M2C_UNK);          /* extern */
 extern char D_00591C09[];
 extern char D_005922E8[];
 extern char D_005922E9[];
@@ -19,7 +18,7 @@ void func_00BFBB00(void) {
 
     var_s0 = 0x2E;
     temp_v0 = func_00BCC980();
-    switch (temp_v0) {                              /* irregular */
+    switch (temp_v0) { /* irregular */
     case 1:
         var_s0 = 0x2B;
         break;
@@ -31,7 +30,7 @@ void func_00BFBB00(void) {
         goto block_6;
     }
     if (func_00B29C50(5) != 0) {
-block_6:
+    block_6:
         if (var_s0 < 0x2E) {
             func_00C01540(var_s0, 0x17, 0x17, 0xC, 6);
         }

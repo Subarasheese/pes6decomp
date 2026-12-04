@@ -12,4 +12,5 @@ static inline void initializePlayerContract(MasterPlayerContract *terms, u16 pla
     terms->remainingYears = terms->years = func_00AF97B0(player);
     terms->salary = terms->initialSalary = func_00B05280(player);
 }
+extern void func_00938E60(u8 team, u8 slot, u8 state, u8 years, u16 salary);
 #endif
