@@ -10,7 +10,7 @@ void func_0099E380(void) {
     CupBracketIndex *cup = func_0022C1E0();
     u8 round = cup->selected;
     CupSavedFixture *f = func_0022BFF0(round, func_00239C20(round) & 255U);
-    u8 first;
+    s32 homeControl, awayControl;
     u8 home, away;
     if (!f)
         return;
@@ -29,9 +29,10 @@ void func_0099E380(void) {
     D_003E77B0->teamId[1] = D_00591BB2[0];
     D_003E77B0->selected[0] = D_003E77B0->team[0];
     D_003E77B0->selected[1] = D_003E77B0->team[1];
-    first = func_0022BB90(home) & 255U;
-    away = func_0022BB90(away) & 255U;
-    if ((first & 255U) != (away & 255U) && ((s32)(first & 255U) > 0 || (s32)(away & 255U) > 0)) {
-        func_0094C620(first, away);
+    homeControl = func_0022BB90(home) & 255U;
+    awayControl = func_0022BB90(away) & 255U;
+    if ((homeControl & 255U) != (awayControl & 255U) &&
+        ((s32)(homeControl & 255U) > 0 || (s32)(awayControl & 255U) > 0)) {
+        func_0094C620(homeControl, awayControl);
     }
 }

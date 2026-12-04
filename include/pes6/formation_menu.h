@@ -66,10 +66,12 @@ typedef struct FormationMenuTeam {
     FormationOptions options;
     union {
         u8 panel[0x24c4 - 0xb0c];
+        struct { u8 reservedToTacticsPanel[0x129c - 0xb0c], tacticsPanel[0x24c4 - 0x129c]; };
         struct { u8 playerList[0xf8c - 0xb0c], playerDetail[0x24c4 - 0xf8c]; };
     };
     union {
         u8 list[0x3224 - 0x24c4];
+        struct { u8 reservedToPreview[0x254c - 0x24c4]; FormationTactics preview; };
         struct {
             u8 indicator[0x26dc - 0x24c4];
             FormationSelection selector;
@@ -111,6 +113,7 @@ void func_008D8210(FormationDiagram *, s32, const void *, s32, u8);
 void func_008E16C0(FormationLegend *), func_008E1660(FormationLegend *);
 void func_008E1EF0(FormationList *), func_008E1E50(FormationList *);
 void func_008B2E50(FormationMenuTeam *, const FormationTactics *);
+void func_008B3050(FormationMenuTeam *team, FormationOptions *options);
 void func_008C5230(FormationWindowLayout *, s32, s32);
 
 static inline void resetFormationList(FormationList *list) {

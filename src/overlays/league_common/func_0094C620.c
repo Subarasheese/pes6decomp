@@ -2,10 +2,10 @@
 #include "pes6/cup_match_selection.h"
 
 extern s32 func_00226710(void);
-extern void func_0094BE40(u8, u8);
-extern void func_0094C330(u8, u8);
+extern void func_0094BE40(s32 home, s32 away);
+extern void func_0094C330(s32 home, s32 away);
 
-void func_0094C620(u8 arg0, u8 arg1) {
+void func_0094C620(s32 home, s32 away) {
     s32 temp_v0;
 
     temp_v0 = func_00226710() & 0xFF;
@@ -40,10 +40,10 @@ void func_0094C620(u8 arg0, u8 arg1) {
     case 0x37:
     case 0x38:
     case 0x39:
-        func_0094C330(arg0, arg1);
+        func_0094C330(home, away);
         return;
     default:
-        func_0094BE40(arg0, arg1);
+        func_0094BE40(home, away);
         return;
     }
 }

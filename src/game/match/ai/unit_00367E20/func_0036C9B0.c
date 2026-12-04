@@ -1,12 +1,9 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/formation_review_state.h"
 #include "pes6/formation_assessment.h"
 
 extern void func_001C6158(void *rows, u32 count, u32 size,
                           s32 (*compare)(const void *, const void *));
-extern s32 func_0017F8A0(s32 index), func_001FC770(s32 slot);
 extern s32 func_00C2E7B0(FormationReviewState *, SquadRoleSettings *);
-extern s32 func_00C30290(FormationReviewState *, SquadRoleSettings *, s32, s32, s32, s32 *);
 
 void func_0036C9B0(FormationMenuTeam *team, u8 flags[14]) {
     u8 special = 0;

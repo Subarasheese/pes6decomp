@@ -16,7 +16,7 @@ void func_002396B0(u8 round) {
     i = 0;
     count = 0;
     for (; i < roundRecord->teamCount; i++) {
-        if (func_00225940(cupRoundTeam(round, i)) != 0)
+        if ((u8)func_00225940(cupRoundTeam(round, i)) != 0)
             count++;
     }
     roundRecord->activeTeams = count;

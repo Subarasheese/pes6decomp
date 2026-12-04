@@ -37,7 +37,7 @@ static inline u8 selectedKnockoutRound(void)
 }
 
 #ifdef KNOCKOUT_TEAM_SIDE
-u8 KNOCKOUT_TEAM_SIDE(u8 index)
+s32 KNOCKOUT_TEAM_SIDE(u8 index)
 #else
 static inline u8 cupTeamSide(u8 index)
 #endif

@@ -5,6 +5,9 @@
 
 extern u8 func_00236870(u8 *results, u8 team, u8 match);
 extern void func_00233E80(u8 *results,u8 team,u8 match,u8 value);
+extern s32 func_00233EF0(u8 team,u8 day);
+extern void func_00234C10(u8 team,u8 day,u8 part,u8 value);
+
 extern u8 *func_00232510(u8 *results, u8 team, u8 match);
 extern u8 func_00234E00(u8 team);
 

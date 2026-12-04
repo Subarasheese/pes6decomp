@@ -8,7 +8,7 @@ typedef struct {
     u8 first[MATCH_STAT_PERIODS], reserved04[8], second[MATCH_STAT_PERIODS], yellowCards, redCards, minutesPlayed, matchRating;
 } MatchPeriodCounts;
 typedef struct {
-    u8 homeGoals, reserved01, awayGoals, reserved03[0xc - 3];
+    u8 homeGoals, reserved01, awayGoals, reserved03, periodGoals[MATCH_STAT_SIDES][MATCH_STAT_PERIODS];
     u8 shootoutGoals[MATCH_STAT_SIDES], reserved0E[0x4c - 0xe];
     MatchPeriodCounts players[MATCH_STAT_SIDES][MATCH_STAT_SQUAD];
 } MatchPeriodStats;

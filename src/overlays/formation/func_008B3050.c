@@ -1,11 +1,10 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/formation_menu.h"
 
+extern void func_008CB190(void *panel);
+extern void func_008E6650(void *panel, FormationOptions *options);
 
-M2C_UNK func_008CB190(s32);                         /* extern */
-M2C_UNK func_008E6650(s32, s32);                    /* extern */
-
-void func_008B3050(s32 arg0, s32 arg1) {
-    func_008CB190(arg0 + 0xB0C);
-    func_008E6650(arg0 + 0x129C, arg1);
+void func_008B3050(FormationMenuTeam *team, FormationOptions *options) {
+    func_008CB190(team->playerList);
+    func_008E6650(team->tacticsPanel, options);
 }

@@ -37,8 +37,13 @@ typedef struct {
 typedef char check_lineup_maps_size[sizeof(LineupMaps) == 0xf4 ? 1 : -1];
 extern LineupMaps D_00CCAE40, *D_003EA7D4;
 typedef struct {
+    u8 outgoing, incoming, reserved02[6];
+} MatchLineupChange;
+typedef struct {
     u8 reserved00[6], captain, startingSlots[32];
-    u8 reserved27[0x47 - 0x27], selected[11], reserved52[0x8b - 0x52];
+    u8 reserved27[0x47 - 0x27], selected[11];
+    MatchLineupChange changes[7];
+    u8 reserved8a;
 } MatchTeamSheet;
 typedef char check_match_team_sheet_stride[sizeof(MatchTeamSheet) == 0x8b ? 1 : -1];
 extern MatchTeamSheet D_00591A90[];

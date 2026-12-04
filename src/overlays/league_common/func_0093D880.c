@@ -1,6 +1,6 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/saved_roster.h"
-void func_0093D880(u8 team, u8 slot, u8 competition) {
+#include "pes6/league_player_discipline.h"
+void func_0093D880(u8 team, u8 slot, s32 competition) {
     u8 lineup = (u8)func_002243B0(team, slot);
     SavedTeamPlayer *player = func_00224E20(team, (u8)lineup);
     if (!player)

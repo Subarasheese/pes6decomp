@@ -7,7 +7,7 @@
 
 extern LeagueSchedule *D_003E77B4;
 extern s32 func_00236DC0(void), func_00230410(void), func_00230380(void);
-extern u8 func_00228F20(u8 team);
+extern s32 func_00228F20(u8 team);
 extern void func_002332F0(void);
 extern u8 D_00591C09[];
 extern void func_0098C510(void), func_0098C5E0(void);

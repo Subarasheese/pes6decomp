@@ -88,7 +88,10 @@ typedef struct Pes6MatchState {
     u8 lastTouch;      /* 0x3F 0x591E57 */
     u8 pad40[0xC];
     u8 lastSide[3];    /* 0x4C, three match actor IDs in touch order */
-    u8 pad4F[0xAD];
+    union {
+        u8 pad4F[0xAD];
+        struct { u8 reserved4f[0xe0 - 0x4f], firstChange[2]; };
+    };
     u8 unkFC;          /* 0xFC 0x591F14 */
 } Pes6MatchState;
 extern Pes6MatchState Pes6MatchState_Current;

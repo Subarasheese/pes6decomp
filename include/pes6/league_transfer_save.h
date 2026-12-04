@@ -20,9 +20,11 @@ typedef struct {
     u16 groupPlayers[4][32];
     u8 reserved33ade[0x33dde - 0x33ade];
     u16 groupIds[4];
-    u8 reserved33de6[2];
+    u16 field33DE6;
     u8 groupTeams[4][32];
     u8 status[LEAGUE_TRANSFER_CLUBS];
+    u8 reserved33eb0;
+    u8 registeredPlayers[LEAGUE_TRANSFER_CLUBS],retiredPlayers[LEAGUE_TRANSFER_CLUBS];
 } LeagueTransferSave;
 
 typedef struct {

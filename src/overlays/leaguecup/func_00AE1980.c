@@ -2,7 +2,7 @@
 #include "pes6/league_fixture_schedule.h"
 
 extern LeagueSchedule *D_003E77B4;
-extern u8 func_00228F20(u8 team);
+extern s32 func_00228F20(u8 team);
 extern s32 func_00233EF0(u8 team, u8 day);
 extern void func_00955680(u8 stage, u8 day, u8 home, u8 away);
 extern s32 func_00AE1880(u8 team);
@@ -31,7 +31,7 @@ void func_00AE1980(void) {
             D_003E77B4->stages[D_003E77B4->selectedStage].controlledAppearances / controlledTeams;
     if (day < rounds) {
         for (team = 0; team < teams; ++team) {
-            if (func_00228F20(team) <= 0 && func_00AE1880(team) < targetMatches) {
+            if ((u8)func_00228F20(team) <= 0 && func_00AE1880(team) < targetMatches) {
                 for (round = 0; round < rounds; ++round) {
                     opponent = func_00234580(round, team);
                     if (func_00AE1880(opponent) < targetMatches &&

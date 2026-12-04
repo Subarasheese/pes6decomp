@@ -9,7 +9,7 @@
 extern u8 func_00983E70(u8 group);
 extern u8 func_00983E20(u8 group);
 extern u16 func_00225680(u8 slot);
-extern u8 func_00225940(u8 slot);
+extern s32 func_00225940(u8 slot);
 extern s32 func_00236E90(u8 slot, u8 day);
 extern void func_009BAEA0(u8 row);
 extern u8 func_00225820(void);

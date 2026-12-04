@@ -102,7 +102,7 @@ static inline u8 leagueTeamSlot(u8 index) {
 }
 
 extern u16 func_00225680(u8 slot);
-extern u8 func_00225940(u8 slot);
+extern s32 func_00225940(u8 slot);
 
 static inline KnockoutMatch *knockoutFixture(u8 index, u8 match) {
     KnockoutCompetition *cup = knockoutCompetition();
