@@ -5,7 +5,7 @@
 
 typedef struct {
     s32 kind;
-    u8 reserved04[0x1d];
+    u8 reserved04[0x1c], subtype;
     u8 code;
 } MatchAIAction;
 

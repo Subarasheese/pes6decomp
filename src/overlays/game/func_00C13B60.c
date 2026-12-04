@@ -1,11 +1,9 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/match_lineup_statistics.h"
 
+extern void *func_001C48E8(void *dest, s32 value, u32 size);
 
-extern void func_001C48E8(s32, s32, s32);
-
-void func_00C13B60(s32 arg0) {
-    if (arg0 != 0) {
-        func_001C48E8(arg0, 0, 0xC);
-    }
+void func_00C13B60(StatListeners *listeners) {
+    if (listeners)
+        func_001C48E8(listeners, 0, sizeof(*listeners));
 }

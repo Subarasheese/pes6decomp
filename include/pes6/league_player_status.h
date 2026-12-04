@@ -29,6 +29,8 @@ static inline LeagueStatusList *leaguePlayerStatusList(void) {
 }
 extern s32 func_00230100(s32 kind), func_00230410(void);
 extern u16 func_0094B510(void), func_0094B600(u16 player, u8 team);
+extern void func_0094AB10(s32 kind, u16 player, u8 team, u8 enabled),
+    func_0094AC30(s32 kind, u16 player, u8 team, u8 event);
 extern void func_0094B170(u16 record);
 
 #endif

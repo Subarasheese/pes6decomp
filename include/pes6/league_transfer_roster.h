@@ -29,6 +29,7 @@ typedef struct {
     u8 team, slot;
 } LeagueTransferLocation;
 
+extern void func_0096FB20(LeagueTransferLocation *out, u16 player);
 extern u8 func_00225820(void);
 extern u8 func_00B1A030(u8 team, u16 player);
 extern s32 func_00B19310(u8 team, u16 slot, u16 player);

@@ -2,10 +2,11 @@
 #pragma no_branch_likely on
 
 #include "pes6/partial_005a2330.h"
+#include "pes6/match_result.h"
 
 extern void *memset(void *, s32, u32);
 extern void func_002B8F40(void);
-extern void (*D_005A22F0[7])(s32, s16, s16);
+
 extern s32 (*D_005A2310[7])(s32, s16, s16);
 
 static inline void setMatchOption(u8 *field, u8 value) { *field = value; }

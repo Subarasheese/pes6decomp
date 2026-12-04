@@ -1,8 +1,9 @@
 /* compiler: mwcc-3.0.1b210 */
 #include "pes6/match_condition.h"
+#include "pes6/match_stats.h"
 #include "pes6/match_period_flags.h"
 
-extern s16 func_0030DAF0(s32 side), Pes6MatchStats_GetS16(u8 side, u8 stat);
+extern s16 func_0030DAF0(s32 side);
 extern s32 func_003197C0(u8 *possession, s32 side);
 extern s32 func_0030DA50(void);
 extern s32 func_00333600(s32 key), func_003336B0(s32 kind), func_00341010(s32 kind);

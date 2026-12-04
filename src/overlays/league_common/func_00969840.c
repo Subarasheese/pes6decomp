@@ -2,7 +2,7 @@
 #include "pes6/m2c.h"
 
 extern void func_002332F0(void);
-M2C_UNK func_0094BC50();                            /* extern */
+extern void func_0094BC50(void);
 M2C_UNK func_0094C790(M2C_UNK);                     /* extern */
 s32 func_00965130();                                /* extern */
 s32 func_00997DC0();                                /* extern */

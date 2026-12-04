@@ -2,7 +2,6 @@
 #include "pes6/match_period_flags.h"
 #include "pes6/match_report_rank.h"
 
-extern s32 func_003258F0(RankState *state, u8 side);
 extern u8 D_00591C09[];
 s32 func_0033BCC0(struct Pes6BitSet *bits, MatchJob *job) {
     s32 side = (u8)Pes6Job_GetArg(job, 0);
@@ -20,7 +19,7 @@ s32 func_0033BCC0(struct Pes6BitSet *bits, MatchJob *job) {
         return 0;
     if (D_00591C09[0] == 14)
         return 0;
-    record = func_00325730(state, (u16)func_003258F0(state, (u8)side));
+    record = func_00325730(state, (u16)func_003258F0((const TeamCompetition *)state, (u8)side));
     if (!record || !state->selection.active)
         return 0;
     if (record->inactive)

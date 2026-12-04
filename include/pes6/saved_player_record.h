@@ -20,7 +20,11 @@ typedef struct {
     u8 reserved08[4];
     s8 level;
     u8 field0D;
-    u8 reserved0E[18];
+    u8 reserved0E[6];
+    struct {
+        u8 team, detail;
+    } history[5];
+    u8 reserved1E[2];
 } SavedPlayerRecord;
 typedef char saved_player_record_size_check[sizeof(SavedPlayerRecord) == 32 ? 1 : -1];
 extern SavedPlayerRecord *func_00223E00(u16 player);
@@ -33,8 +37,8 @@ static inline SavedPlayerRecord *savedPlayerRecord(u16 player) {
     if (Pes6SaveData_IsUnavailable() == 1)
         return 0;
     if ((u16)player < 5000)
-        return (SavedPlayerRecord *)(Pes6SaveData_Current + (u16)player * sizeof(SavedPlayerRecord) +
-                                     0x62D70);
+        return (SavedPlayerRecord *)(Pes6SaveData_Current +
+                                     (u16)player * sizeof(SavedPlayerRecord) + 0x62D70);
     index = (u8)func_00229600(player);
     if (index != 0xff) {
         extra = (u8 *)Pes6SaveData_GetBlockE970();

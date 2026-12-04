@@ -12,14 +12,16 @@ typedef struct {
     } team[2];
 } TeamMinutes;
 typedef struct {
-    s32 kind;
-    u8 reserved04[0x10];
+    s32 kind, state04, flags08;
+    u8 matchup, reserved0d[7];
     s32 stage;
     s32 field18;
     s32 round;
     u8 reserved20[0xc];
     s32 competition, mode;
-    u8 reserved34[0x0c];
+    u8 reserved34[6];
+    u16 teamId[2];
+    u8 reserved3e[2];
     s32 team[2];
 } TeamCompetition;
 typedef struct {
@@ -47,6 +49,7 @@ s32 Pes6Job_GetArg(void *job, s32 index);
 s32 Pes6MatchContext_GetHalf(void);
 s32 func_0030EA70(void);
 s32 func_003414D0(u8 *side, s32 kind, s32 player);
+s32 func_003258F0(const TeamCompetition *round, s32 side);
 s32 func_00325930(const TeamCompetition *round);
 s32 func_00333710(void *match, s32 side);
 s32 func_00333740(void *match, s32 side);

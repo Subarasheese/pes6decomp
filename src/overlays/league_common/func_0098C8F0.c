@@ -8,5 +8,5 @@ extern void func_0098C930(void);
 u8 func_0098C8F0(s32 index)
 {
     func_0098C930();
-    return D_003E77B4->table[index & 255].reserved0A[1];
+    return D_003E77B4->table[index & 255].value0B;
 }
