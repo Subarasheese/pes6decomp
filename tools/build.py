@@ -924,10 +924,10 @@ def named_initializer_symbols(obj, section):
 
 
 def split_initializer_sections(obj):
-    """MW can emit each writable table and each read-only string in its own section."""
+    """Find split writable tables accompanied by read-only data or a switch table."""
     groups = {name: [i for i, s in enumerate(obj["sections"]) if s["name"] == name and s["data"]]
               for name in (".data", ".rodata")}
-    return groups if all(len(parts) > 1 for parts in groups.values()) else {}
+    return groups if len(groups[".data"]) > 1 and groups[".rodata"] else {}
 
 
 def split_initializer_places(obj, groups, addr, text_addr, orig_text, data_addr, orig_data, gp_ranges):

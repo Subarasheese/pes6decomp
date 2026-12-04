@@ -442,6 +442,19 @@ class OverlayTests(unittest.TestCase):
         obj["symbols"][0] = ("D_00128008", 0, 2, True)
         self.assertIsNone(place(raw, original))
 
+        # The compiler also emits multiple writable tables beside a single
+        # read-only section. Both code references point inside that section.
+        obj["symbols"][0] = ("D_00128000", 0, 2, True)
+        obj["sections"][4:] = [section(".rodata", bytes(original[24:]), 2, 8)]
+        obj["symbols"][3] = ("D_00128020", 8, 4, True)
+        groups = build.split_initializer_sections(obj)
+        self.assertEqual(groups, {".data": [2, 3], ".rodata": [4]})
+        self.assertEqual(place(raw, original), {".data": (base, 12), ".rodata": (base + 24, 12)})
+        changed = bytearray(original)
+        changed[30] ^= 1
+        self.assertIsNone(place(raw, changed))
+        self.assertIsNone(place(code([base, base + 8, base + 24, base + 28]), original))
+
     def test_text_splits_use_only_assembly_in_each_address_range(self):
         with tempfile.TemporaryDirectory() as directory, patch.object(overlays, 'ROOT', Path(directory)):
             root = Path(directory)
