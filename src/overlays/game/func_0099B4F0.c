@@ -1,17 +1,10 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "types.h"
+#include "pes6/match_player_selection.h"
 
 extern void func_00278280(s32);
 extern void func_0099C5D0(void);
 extern void func_0099C680(void);
 extern u8 D_00591DCC[];
-typedef struct {
-    u8 kind, side, slot, state;
-    u8 reserved04[8], player, reserved0D, flag0E, flag0F, member;
-    u8 reserved11[0x17];
-} PlayerSelection;
-extern PlayerSelection D_00592800[];
-
 void func_0099B4F0(void) {
     u8 kind;
     s32 index;

@@ -1,14 +1,8 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/edit_widget_text.h"
 
-extern void func_001DF370(void *, s32);
-void func_00B8FA90(void *arg0, s32 arg1) {
-    void *var_a0;
+extern void func_001DF370(void *label, s32 flags);
 
-    if (arg0 == NULL) {
-        var_a0 = NULL;
-    } else {
-        var_a0 = M2C_FIELD(arg0, void **, 0xC);
-    }
-    func_001DF370(var_a0, arg1);
+void func_00B8FA90(void *label, s32 flags) {
+    func_001DF370(getEditMenuText(label), flags);
 }

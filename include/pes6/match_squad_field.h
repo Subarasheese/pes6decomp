@@ -13,6 +13,12 @@ typedef struct {
     s32 value;
     u8 reserved[sizeof(Pes6SquadSetupPlayer) - sizeof(s32)];
 } SquadWordField;
+typedef struct {
+    s16 value;
+    u8 reserved[sizeof(Pes6SquadSetupPlayer) - sizeof(s16)];
+} SquadHalfField;
+extern SquadHalfField D_00592A64[2][32]; /* fieldE4 */
+extern const SquadHalfField D_00592A66[2][32]; /* fieldE6 */
 extern const SquadByteField D_00592994[2][32]; /* emptyPlayer, offset 0x14 */
 extern const SquadWordField D_00592998[2][32]; /* field18 */
 extern const SquadWordField D_00592A40[2][32]; /* starting stamina, offset 0xc0 */

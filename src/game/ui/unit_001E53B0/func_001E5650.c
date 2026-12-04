@@ -1,7 +1,7 @@
 /* compiler: mwcc-3.0.1b151 */
 #include "pes6/menu_viewport.h"
 extern void *func_001C48E8(void *dest, s32 value, u32 size);
-extern u64 func_0013E1F0(s32 mode);
+#include "pes6/gs_render_buffer.h"
 
 void func_001E5650(void) {
     func_001C48E8(D_0052B0A0, 0, sizeof(*D_0052B0A0));

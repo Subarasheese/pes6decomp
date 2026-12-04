@@ -1,13 +1,8 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
-M2C_UNK Pes6Heap_Free(void *);                      /* extern */
-M2C_UNK func_001B92F0(s32, s32);                    /* extern */
-
-void func_001B9640(void *arg0) {
-    if (arg0 != NULL) {
-        func_001B92F0(M2C_FIELD(arg0, s32 *, 0), M2C_FIELD(arg0, s32 *, 4));
-        if (arg0 != NULL) {
-            Pes6Heap_Free(arg0);
-        }
+#include "pes6/match_resource_list.h"
+void func_001B9640(MatchLoadJob *job) {
+    if (job) {
+        func_001B92F0(job->records, job->count);
+        freeMatchLoadJob(job);
     }
 }

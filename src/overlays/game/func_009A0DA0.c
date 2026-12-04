@@ -3,13 +3,13 @@
 
 extern void func_002CA1B0(void);
 extern void func_00278400(void);
-M2C_UNK func_00287C00();                            /* extern */
-M2C_UNK func_0028C320(M2C_UNK);                     /* extern */
-M2C_UNK func_0093FDF0();                            /* extern */
-M2C_UNK func_0099D520(u8 *);                   /* extern */
-M2C_UNK func_009A0F10();                            /* extern */
-s32 func_00B29E20();                                /* extern */
-M2C_UNK func_00BEC040();                            /* extern */
+M2C_UNK func_00287C00(); /* extern */
+extern void func_0028C320(u8 team);
+M2C_UNK func_0093FDF0();     /* extern */
+M2C_UNK func_0099D520(u8 *); /* extern */
+M2C_UNK func_009A0F10();     /* extern */
+s32 func_00B29E20();         /* extern */
+M2C_UNK func_00BEC040();     /* extern */
 extern char D_0058E7F0[];
 extern char D_005900B0[];
 extern char D_00591C09[];
@@ -30,7 +30,8 @@ void func_009A0DA0(void) {
     if (((*(u8 *)D_00591EF6) != 0) || ((*(u8 *)D_00591EF7) != 0)) {
         func_009A0F10();
     }
-    if (((*(u8 *)D_00591EF8) != (*(u8 *)D_00591EFA)) || ((*(u8 *)D_00591EF9) != (*(u8 *)D_00591EFB))) {
+    if (((*(u8 *)D_00591EF8) != (*(u8 *)D_00591EFA)) ||
+        ((*(u8 *)D_00591EF9) != (*(u8 *)D_00591EFB))) {
         func_0028C320(0);
         func_0028C320(1);
     }

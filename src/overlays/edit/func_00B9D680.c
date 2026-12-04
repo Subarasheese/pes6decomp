@@ -7,17 +7,15 @@ extern s32 func_002E8CB0(s32, s8);
 extern s32 func_002E8C60(void);
 extern s32 func_00B91150(void);
 extern s32 func_00B91100(void);
-extern s32 func_00B911B0(void);
-extern s32 func_00B90CB0(void);
-extern s32 func_00B90BA0(void);
-extern void * func_00B9C490(void);
+#include "pes6/edit_message_controller.h"
+
+extern void *func_00B9C490(void);
 extern void func_002E92D0(int);
 extern void func_002E8BA0(void);
-extern void func_00B90FB0(s32, s32);
 extern void func_00B90E70(u8);
-M2C_UNK func_00B90D50();                            /* extern */
-M2C_UNK func_00BC3F80();                            /* extern */
-M2C_UNK func_00BC3FB0(M2C_UNK);                     /* extern */
+M2C_UNK func_00B90D50();        /* extern */
+M2C_UNK func_00BC3F80();        /* extern */
+M2C_UNK func_00BC3FB0(M2C_UNK); /* extern */
 
 s32 func_00B9D680(void) {
     s32 var_s0;
@@ -25,7 +23,7 @@ s32 func_00B9D680(void) {
 
     temp_v0 = func_00B9C490();
     var_s0 = 0;
-    switch (D_00CE40C8[0]) {                           /* irregular */
+    switch (D_00CE40C8[0]) { /* irregular */
     default:
         if (M2C_FIELD(temp_v0, u8 *, 0x38) == 0) {
             var_s0 = 1;

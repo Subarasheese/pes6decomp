@@ -18,8 +18,20 @@ typedef struct {
     LeaguePlayerRecovery injury;
     LeaguePlayerStageStatus stage[LEAGUE_STATUS_GROUPS];
 } LeaguePlayerStatus;
+enum {
+    MASTER_PRIZE_PLACING,
+    MASTER_PRIZE_GOALS,
+    MASTER_PRIZE_ASSISTS,
+    MASTER_PRIZE_RATING,
+    MASTER_SEASON_PRIZES
+};
 typedef struct {
-    u8 reserved00[0x19b20];
+    u16 amounts[MASTER_SEASON_PRIZES];
+} MasterSeasonPrizes;
+
+typedef struct {
+    u8 reserved00[0x19b18];
+    MasterSeasonPrizes prizes;
     LeaguePlayerStatus players[];
 } LeagueStatusList;
 typedef char check_league_player_status_size[sizeof(LeaguePlayerStatus) == 0x1a ? 1 : -1];

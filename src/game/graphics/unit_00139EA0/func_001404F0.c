@@ -1,20 +1,5 @@
-
-int func_001404F0()
-{
-  int v2;
-  int new_var;
-  if (new_var)
-  {
-    v2 = *((int *) 0x004FDC04);
-  }
-  else
-  {
-    v2 = *((int *) 0x004FDC04);
-  }
-  if (1)
-  {
-    new_var = 0x8;
-    ;
-  }
-  return *((short *) (((char *) v2) + new_var));
+/* compiler: mwcc-3.0.1b210 */
+#include "pes6/gs_render_buffer.h"
+s16 func_001404F0(void) {
+    return D_004FDC04[0]->height;
 }

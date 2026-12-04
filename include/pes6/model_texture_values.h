@@ -9,6 +9,12 @@ typedef struct {
     s32 offset;
 } TextureValueTable;
 
+/* Model texture coordinates occupy the translation row of the 4-by-4 UV transform. */
+typedef struct {
+    f32 basis[3][4];
+    f32 u, v, z, w;
+} ModelTextureTransform;
+
 typedef struct {
     u8 reserved00[0xc];
     u8 *flags;
@@ -16,6 +22,7 @@ typedef struct {
     s32 *alternate;
     u8 reserved18[4];
     s32 field1c;
+    ModelTextureTransform *transforms;
 } TextureValueOwner;
 
 typedef struct {
@@ -61,6 +68,9 @@ typedef struct {
 
 typedef void AssignTextureValue(TextureValueTable *table, TextureValueOwner *owner, s32 id, s32 value);
 
+extern ModelTextureTransform *func_001432B0(TextureValueTable *table, TextureValueOwner *owner, s32 id);
+extern void func_0017DCE0(ModelValues *model, s32 id, u8 value);
+extern void func_0017DB10(ModelValues *model, s32 id, f32 u, f32 v);
 extern void func_00143300(TextureValueTable *table, TextureValueOwner *owner, s32 id, u8 value);
 extern AssignTextureValue func_00143180, func_001431D0, func_00143220;
 extern void func_0017DF80(AssignTextureValue *assign, ModelValues *model, s32 id, s32 value);
