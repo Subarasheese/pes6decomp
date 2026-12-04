@@ -1,12 +1,6 @@
 /* compiler: mwcc-3.0.1b210 */
 #include "pes6/match_score_report.h"
 
-struct MatchListState {
-    u8 reserved00[4];
-    s32 count;
-    u8 reserved08[0x10];
-    s32 field18;
-};
 typedef struct {
     u8 reserved00[9], enabled, reserved0A[2];
 } MatchListEntry;

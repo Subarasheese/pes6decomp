@@ -20,4 +20,7 @@ extern MasterTransferDirectory *func_00994750(void);
 extern MasterTransferPair *func_009946E0(u8 team, u8 slot);
 extern MasterTransferPair *func_00994670(u8 team, u8 slot);
 
+extern void func_00B1B4F0(s32 mode, u8 team, u16 player, u16 replacement);
+
+
 #endif

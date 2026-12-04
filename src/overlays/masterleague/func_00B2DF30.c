@@ -1,11 +1,11 @@
 /* compiler: mwcc-3.0.1b210 */
 #include "pes6/master_club_player_slots.h"
+#include "pes6/master_transfer_directory.h"
 #include "pes6/master_transfer_values.h"
 extern s32 func_0099B4B0(void), func_002383D0(u8 team), func_00B2BE50(u8 team, u16 player);
 extern u8 func_00B2A6D0(u16 player), func_00937F90(u16 player), func_00B03CE0(u8 team);
 extern u8 func_00B01400(u8 team);
 extern u8 *func_0093B550(u16 player);
-extern void func_00B1B4F0(s32 mode, u8 team, u16 player, s32 extra);
 typedef struct {
     u8 reserved;
     u8 : 2, elapsed : 6;

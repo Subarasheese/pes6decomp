@@ -13,8 +13,8 @@ typedef struct {
 } PlayerStateEntry;
 
 typedef struct {
-    s32 mode;
-    u8 reserved04[0x24 - 4];
+    s32 mode, reportState;
+    u8 reserved08[0x24 - 8];
     s16 scores[2];
     u8 previous, current, rating, reserved2B[0x3c - 0x2b];
 } MatchStateSide;

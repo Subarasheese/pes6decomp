@@ -50,7 +50,10 @@ typedef struct {
     } attributes;
 } SavedTeamPlayer;
 typedef struct {
-    s16 values[19];
+    union {
+        s16 values[19];
+        u16 previousPlayers[19];
+    };
     u8 status[5], reserved2B;
 } SavedTeamSettings;
 

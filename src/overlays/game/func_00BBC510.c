@@ -1,6 +1,6 @@
 /* compiler: mwcc-3.0.1b151 */
 #include "pes6/match_camera_playback.h"
-void func_00BBC510(u8 actor, u8 other, u8 preset, f32 param, f32 duration) {
+void func_00BBC510(u8 actor, u8 other, s32 preset, f32 param, f32 duration) {
     resetMatchCamera();
     D_005E24B0.mode = 2;
     D_005E24B0.actor = actor;

@@ -27,7 +27,8 @@ typedef struct {
     u16 teamId[2];
     u8 reserved3e[2];
     s32 team[2], teamPhase[2];
-    u8 reserved50[0x884];
+    MatchStateSide sides[2];
+    u8 reservedc8[0x8d4 - 0xc8];
     s32 sideState[2];
 } TeamCompetition;
 typedef struct {
@@ -42,8 +43,10 @@ typedef struct {
 /* Fields of the job manager written by the period, rank and player-group messages. */
 typedef struct {
     u8 reserved00[0x1008];
-    s32 side;
-    u8 reserved100c[0x18];
+    s32 side, currentSide;
+    u8 reserved1010[4];
+    s32 previousSide;
+    u8 reserved1018[0xc];
     s32 slot, previousSlot, rank;
     u8 reserved1030[0x10], group, reserved1041[3];
     s32 index[2];

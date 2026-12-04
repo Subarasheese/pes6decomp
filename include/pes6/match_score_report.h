@@ -5,12 +5,17 @@
 #include "pes6/match_period_message.h"
 #include "pes6/match_condition.h"
 
-typedef struct MatchListState MatchListState;
+typedef struct MatchListState {
+    u8 reserved00[4];
+    s32 count, score[2][2], field18;
+} MatchListState;
 typedef struct MatchJobEventState MatchJobEventState;
 s32 func_0031BC70(MatchJobEventState *state, s32 phase);
 s32 func_00350080(MatchListState *state, s32 phase);
 s32 func_00338990(MatchJob *to, const MatchJob *from);
 
+s32 func_0031BBE0(s32 priority, void *context, s32 value);
+s32 func_0033F850(MatchJob *job), func_0033FBD0(MatchJob *job), func_0033FEC0(MatchJob *job);
 s32 func_0033F7E0(MatchJob *job);
 s32 func_0033F770(MatchJob *job);
 s32 func_0033F6E0(MatchJob *job);

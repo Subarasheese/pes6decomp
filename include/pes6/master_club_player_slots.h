@@ -49,8 +49,7 @@ static inline u8 freeMasterClubSlot(u8 team, u16 player)
     return 0xff;
 }
 
-static inline u16 masterClubPlayerAt(u8 team, u8 slot)
-{
+static inline u16 masterClubPlayerAt(u8 team, u8 slot) {
     MasterTeamEntries *save;
     if (team >= MASTER_CLUBS)
         return 0;
@@ -60,6 +59,33 @@ static inline u16 masterClubPlayerAt(u8 team, u8 slot)
     if (!save)
         return 0;
     return save->clubs[team][slot];
+}
+
+static inline u8 reservePlayerSlot(s32 key) {
+    s32 index;
+    MasterTeamEntries *save;
+    if (key == 0)
+        return 0xff;
+    save = Pes6SaveData_GetBlockE970();
+    if (!save)
+        return 0xff;
+    for (index = 0; index < MASTER_TEAM_SLOTS; ++index)
+        if (key == save->ids[index])
+            return index;
+    return 0xff;
+}
+
+static inline void addClubPlayer(u8 team, u16 player) {
+    MasterTeamEntries *save;
+    u8 slot;
+    if ((u8)team >= MASTER_CLUBS)
+        return;
+    slot = freeMasterClubSlot(team, player);
+    if ((u8)slot < MASTER_CLUB_SLOTS) {
+        save = Pes6SaveData_GetBlockE970();
+        if (save)
+            save->clubs[(u8)team][(u8)slot] = player;
+    }
 }
 
 #endif

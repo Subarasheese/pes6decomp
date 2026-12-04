@@ -39,6 +39,7 @@ typedef struct Pes6MatchTeamStats {
 
 extern Pes6MatchTeamStats *D_00CB3300[];
 s32 Pes6MatchStats_GetS16(u8 team, u8 stat);
+s32 func_00310CF0(u8 team), func_00310D20(u8 team);
 u8 func_00C17E10(u8 team, u8 slot);
 
 #endif

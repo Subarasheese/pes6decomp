@@ -45,7 +45,7 @@ extern void func_002A11B0(MatchPosition *position, u8 actor), func_002A7D00(u8 f
 extern u8 *func_002A96B0(s32 preset);
 extern void func_00BBC060(u8 actor, u8 target, u8 flags, s32 view);
 extern void func_00BBC290(u8 actor, s8 target, u8 flags, s32 view, f32 duration);
-extern void func_00BBC510(u8 actor, u8 other, u8 preset, f32 parameter, f32 duration);
+extern void func_00BBC510(u8 actor, u8 other, s32 preset, f32 parameter, f32 duration);
 extern void func_00BBBD40(u8 actor, f32 duration);
 static inline u32 matchPresetTracksActor(u8 preset) {
     const MatchCameraPreset *entry = (const MatchCameraPreset *)func_002A96B0(preset);
