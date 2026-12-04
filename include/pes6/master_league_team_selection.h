@@ -4,8 +4,9 @@
 #include "types.h"
 
 typedef struct {
-    u8 reserved00[0x10], field10, reserved11, field12;
-    u8 reserved13[8], field1B, reserved1C[4];
+    u8 reserved00[0x10], field10;
+    s8 priority;
+    u8 field12, active[3], category[5], field1B, reserved1C[4];
 } MasterLeagueTeamEntry;
 
 typedef struct {

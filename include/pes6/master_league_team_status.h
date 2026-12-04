@@ -1,7 +1,7 @@
 #ifndef PES6_MASTER_LEAGUE_TEAM_STATUS_H
 #define PES6_MASTER_LEAGUE_TEAM_STATUS_H
 
-#include "types.h"
+#include "pes6/league_transfer_save.h"
 
 enum {
     MASTER_LEAGUE_FLAGS_OFFSET = 0x102BE,
@@ -12,13 +12,15 @@ enum {
 typedef struct {
     u8 first : 1;
     u8 second : 1;
-    u8 : 6;
+    u8 third : 1;
+    u8 : 5;
 } MasterLeagueTeamFlag;
 
 typedef struct {
-    u8 reserved00[MASTER_LEAGUE_FLAGS_OFFSET];
+    u8 reserved00[0xFE02];
+    u16 primaryIds[MASTER_LEAGUE_PRIMARY_TEAMS];
     MasterLeagueTeamFlag primary[MASTER_LEAGUE_PRIMARY_TEAMS];
-    u8 reserved1051C[0x14];
+    u16 extraIds[MASTER_LEAGUE_FLAG_COUNT - MASTER_LEAGUE_PRIMARY_TEAMS];
     MasterLeagueTeamFlag extra[MASTER_LEAGUE_FLAG_COUNT - MASTER_LEAGUE_PRIMARY_TEAMS];
 } MasterLeagueFlagLayout;
 
@@ -27,7 +29,6 @@ typedef union {
     MasterLeagueTeamFlag bytes[sizeof(MasterLeagueFlagLayout)];
 } MasterLeagueFlagSave;
 
-extern MasterLeagueFlagSave *func_00228A80(void);
 extern s32 func_00B56910(s32 team), func_00B569A0(s32 team);
 extern u8 func_00B54300(void);
 extern s32 func_00B52C70(s32 selection, s32 option);
@@ -35,7 +36,7 @@ extern s32 func_00B52F80(s32 selection, s32 option, s32 mode);
 
 static inline MasterLeagueTeamFlag *masterLeagueFlagForTeam(s32 team)
 {
-    MasterLeagueFlagSave *save = func_00228A80();
+    MasterLeagueFlagSave *save = Pes6SaveData_GetBlockE970();
     MasterLeagueTeamFlag *flag;
     s32 index;
 

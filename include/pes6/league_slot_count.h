@@ -4,6 +4,8 @@
 #include "types.h"
 
 extern u8 D_009C64B0[10][45];
+extern s32 func_0099B6E0(u8 group, s32 slot);
+extern u8 func_00995400(u8 group, u8 slot);
 
 static inline s32 leagueSlotUsed(u8 group, u8 slot) {
     if (group >= 10)

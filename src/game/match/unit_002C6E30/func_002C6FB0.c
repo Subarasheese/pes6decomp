@@ -1,11 +1,6 @@
-/* compiler: mwcc-3.0.1b210 */
-#include "types.h"
+/* compiler: mwcc-3.0.1b151 */
+#include "pes6/match_squad_rating.h"
 
-s32 func_002C6FB0(const u8 *ratings, s32 *total)
-{
-    s32 score = ((ratings[4] & 0x7F) + 1) / 2 +
-                ((ratings[2] & 0x7F) + 2 + (ratings[25] & 0x7F));
-
-    *total += 250;
-    return score;
+s32 func_002C6FB0(const SquadPlayerProfile *player, s32 *maximum) {
+    return squadAttackRating(player, maximum);
 }

@@ -4,7 +4,9 @@
 #include "types.h"
 
 typedef struct {
-    u8 reserved00[0x1c];
+    u8 reserved00[0x14];
+    u32 padSides;
+    u8 reserved18[4];
     u16 teamId[2];
     u8 reserved20[0xc], team[2], selected[2];
 } MatchStateTeamIds;
