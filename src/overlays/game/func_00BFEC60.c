@@ -1,8 +1,9 @@
 /* compiler: mwcc-3.0.1b151 */
 #pragma opt_propagation off
+#include "pes6/match_event_phase.h"
 #include "pes6/match_event_submission.h"
 
-extern void func_00BFD1F0(void), func_00BFC440(s32 mode), func_00BFC1B0(void);
+extern void func_00BFD1F0(void);
 extern void func_00BFBFE0(void), func_00BFBB00(void);
 
 void func_00BFEC60(void) {

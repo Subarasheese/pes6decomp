@@ -1,15 +1,12 @@
 /* compiler: mwcc-3.0.1b151 */
 #pragma opt_common_subs off
 #include "pes6/menu_viewport.h"
-#include "pes6/vif_packet.h"
+#include "pes6/menu_primitive.h"
 extern Pes6VifQuadword D_0052AF80[];
 extern Pes6VifQuadword *D_003E9964;
 extern Pes6VifPacket D_0052B080[];
 /* The GIF tag ends this packet and selects one A+D register descriptor. */
-typedef union {
-    u64 words[2];
-    Pes6VifQuadword packed;
-} MenuGifTag;
+
 MenuGifTag D_00399380 = {{(1ULL << 15) | (1ULL << 60), 0xE}};
 void func_001E5810(void) {
     Pes6VifQuadword *buffer;

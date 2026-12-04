@@ -3,11 +3,7 @@
 #include "pes6/match_clock_duration.h"
 #include "pes6/match_lineup_statistics.h"
 #include "pes6/ball.h"
-typedef struct {
-    u8 eligible;
-    u8 reserved01[0x347];
-} EligibilityColumn;
-extern EligibilityColumn D_00592A54[][32];
+#include "pes6/match_squad_field.h"
 typedef struct {
     u8 starter;
     u8 reserved[0x8a];
@@ -18,7 +14,7 @@ extern s32 func_002781A0(s32 side);
 void func_00274760(u8 team, u8 slot, s32 check) {
     s32 i;
     s32 count;
-    D_00592A54[team][slot].eligible = 0;
+    D_00592A54[team][slot].value = 0;
     func_009A0270();
     if (!func_002781A0(team) && check) {
         count = D_00591EF6[team];

@@ -24,11 +24,5 @@ extern void func_002F3AA0(void *widget, const WindowBounds *bounds),
     func_002F3AE0(void *widget, const WindowBounds *bounds),
     func_002F4D80(void *widget, u8 visible);
 extern s32 func_002F3A00(u8 *widget), func_002F39A0(void *widget), func_002F3850(u8 *widget);
-typedef struct {
-    u8 state, dirty, reserved02[10];
-    MenuDialogRegion region;
-    u8 reservedToMode[0x9fc - 0xc - sizeof(MenuDialogRegion)];
-    s32 mode;
-} MenuDialogPlacement;
 
 #endif

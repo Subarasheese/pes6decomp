@@ -1,9 +1,7 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/game_flags.h"
+#include "pes6/match_restart_event.h"
 
-
-extern char D_00CBBF0F[];
-
-u64 func_00B244D0(void) {
-    return (u64) ((s64) (*(u8 *)D_00CBBF0F) << 0x3E) >> 0x3F;
+s32 func_00B244D0(void) {
+    return D_00CBBF0F[0].bit1;
 }

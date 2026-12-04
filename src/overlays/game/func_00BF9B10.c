@@ -1,13 +1,12 @@
 /* compiler: mwcc-3.0.1b151 */
 #pragma inline_depth(8)
+#include "pes6/match_restart_event.h"
 #include "pes6/match_player.h"
 #include "pes6/match_event_actors.h"
 #include "pes6/match_event_phase.h"
 
 #include "pes6/match_player_decision.h"
 #include "pes6/match_squad_field.h"
-/* The free-training event query reads this transient flag. */
-extern volatile u8 D_00591DD0[];
 extern u8 D_00592705[], D_00592706[], D_00592707[];
 extern u8 D_00CBCDB1[], D_00CBCDE1[], D_00CBCD92[];
 extern void func_00B94C80(Pes6MatchPlayer *player, s32 decision);

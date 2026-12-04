@@ -1,4 +1,5 @@
 /* compiler: mwcc-3.0.1b210 */
+#include "pes6/match_restart_event.h"
 #include "types.h"
 
 extern s32 func_001BDAB0();
@@ -29,8 +30,6 @@ extern s32 func_00B24200();
 extern s32 func_00B24250();
 extern s32 func_00B242A0();
 extern s32 func_00B242F0();
-extern s32 func_00B244B0();
-extern s32 func_00B244D0();
 extern s32 func_00B244F0();
 extern s32 func_00B24590();
 extern s32 func_00B245B0();
@@ -140,7 +139,7 @@ extern s32 func_00C6DEC0();
 extern s32 func_00C6DF20();
 extern s32 func_00C6E060();
 extern s32 func_00C6F420();
-extern s32 func_00C6F940();
+extern void func_00C6F940(s32 mode, s32 value);
 extern s32 func_00C706F0();
 extern s32 func_00C70720();
 extern s32 func_00C71FC0();

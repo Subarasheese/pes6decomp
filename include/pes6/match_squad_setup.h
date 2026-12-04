@@ -76,17 +76,18 @@ typedef struct {
     u8 bytes[8];
 } Pes6SquadState8;
 typedef struct {
+    u8 reserved100[2], flag102, reserved103;
+    s32 active104;
+    s32 recoveryClock, incidentClock;
+    s32 flag110;
+    u8 reserved114[16];
+} Pes6SquadMatchStatus;
+typedef struct {
     RecoveryCondition recovery;
     Pes6SquadState8 second;
     union {
         u8 last[36];
-        struct {
-            u8 reserved100[2], flag102, reserved103;
-            s32 active104;
-            u8 reserved108[8];
-            s32 flag110;
-            u8 reserved114[16];
-        } match;
+        Pes6SquadMatchStatus match;
     } tail;
 } Pes6SquadExtraState;
 typedef struct {

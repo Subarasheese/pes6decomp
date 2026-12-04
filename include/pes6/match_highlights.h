@@ -62,6 +62,7 @@ extern HighlightQueue D_00CBD5D0;
 extern s32 func_00C008A0(u64 event), func_00C00640(u64 event);
 extern void func_00BC8D40(HighlightRequest *request, u8 keep);
 extern HighlightRequest *func_00BC8DB0(s32 index);
+extern s32 func_00BC92F0(s32 index), func_00BC93C0(HighlightRequest *request);
 extern void func_00BC6A60(s32 index), func_00BC9000(s32 force);
 extern s32 func_00BC71E0(ReplayBuffer *, u8 actor, u8 secondActor, u8 priority, u8 event, s32 mode);
 typedef char check_highlight_frame_size[sizeof(HighlightFrame) == 0x270 ? 1 : -1];

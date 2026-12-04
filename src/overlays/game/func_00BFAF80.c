@@ -4,7 +4,6 @@
 #include "pes6/match_event_phase.h"
 
 #include "pes6/match_player_decision.h"
-extern void func_00277C30(RecoveryCondition *condition, s8 adjustment);
 extern u8 D_005927B8[], D_005927BA[], D_005927BB[];
 
 void func_00BFAF80(s32 event) {

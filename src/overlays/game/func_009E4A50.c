@@ -1,15 +1,5 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "types.h"
-typedef struct {
-    u8 : 1;
-    u8 active : 1;
-    u8 : 1;
-    u8 complete : 1;
-    u8 : 1;
-    u8 longWait : 1;
-    u8 : 2;
-} ShootoutPresentationFlags;
-extern ShootoutPresentationFlags D_008B14CC[];
+#include "pes6/match_restart_event.h"
 extern u8 D_00591DB4[], D_00CBBDF4[], D_00CBBE00[], D_008B14E2[], D_003EA758;
 extern s32 D_00591E14[], D_008B14DC[], D_008B14D0[];
 extern s16 *func_008472D0(void);

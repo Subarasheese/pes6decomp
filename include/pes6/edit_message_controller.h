@@ -1,7 +1,7 @@
 #ifndef PES6_EDIT_MESSAGE_CONTROLLER_H
 #define PES6_EDIT_MESSAGE_CONTROLLER_H
 
-#include "pes6/edit_message.h"
+#include "pes6/menu_dialog_controls.h"
 #include "pes6/menu_dialog_region.h"
 
 typedef struct {
@@ -9,7 +9,7 @@ typedef struct {
     EditMessage message;
     u32 flags;
     WindowBounds bounds;
-    u8 opacity, reserved109[3];
+    u8 selectedIndex, reserved109[3];
 } EditMessageController;
 extern EditMessageController D_00CDF8F0;
 extern u32 D_00CDF9E4;
@@ -18,9 +18,7 @@ extern const WindowBounds D_00CB3EC0;
 extern void *func_002F4E90(s32 index);
 extern void func_002F4E10(void *widget), func_002F3C70(u8 *widget, s32 mode),
     func_002F3C30(u8 *widget, s32 enabled);
-extern void func_002F4980(void *widget, const EditMessage *message),
-    func_002F38E0(void *widget, const EditMessage *message),
-    func_002F4CE0(void *widget, s32 opacity), func_002F2ED0(void *widget);
+extern void func_002F2ED0(void *widget);
 extern void func_00B909D0(void);
 extern s32 func_00B911B0(void);
 typedef char check_edit_message_controller_size[sizeof(EditMessageController) == 0x10c ? 1 : -1];

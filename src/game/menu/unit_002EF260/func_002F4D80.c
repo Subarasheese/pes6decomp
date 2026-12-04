@@ -1,5 +1,5 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/menu_dialog_region.h"
+#include "pes6/menu_dialog_page.h"
 
 void func_002F4D80(void *widget, u8 visible) {
     MenuDialogPlacement *dialog = widget;

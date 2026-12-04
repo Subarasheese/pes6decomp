@@ -1,8 +1,7 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "types.h"
+#include "pes6/menu_dialog_controls.h"
 
-extern s32 func_001F08B0(s32);
-extern void func_002F4130(void *, s32, s32, s32);
+extern char *func_001F08B0(s32 message);
 
 void func_00B076C0(s32 arg0, s32 arg1) {
     s32 temp_s0;

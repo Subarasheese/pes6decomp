@@ -20,7 +20,7 @@ void func_00B909D0(void) {
             D_00CDF9E4 &= ~8;
         }
         if ((D_00CDF9E4 >> 4) & 1) {
-            func_002F4CE0(ui->widget, ui->opacity);
+            func_002F4CE0(ui->widget, ui->selectedIndex);
             D_00CDF9E4 &= ~16;
         }
         if ((D_00CDF9E4 >> 5) & 1) {

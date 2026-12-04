@@ -1,7 +1,6 @@
 /* compiler: mwcc-3.0.1b151 */
 
-#include "pes6/resource_bank_load.h"
-extern void func_001E77F0(LoadedResource *resource);
+#include "pes6/ui_texture_bank.h"
 
 void func_001E72C0(s32 id, s32 *args) {
     ResourceLoadOptions options = {0};
