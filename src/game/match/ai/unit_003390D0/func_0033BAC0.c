@@ -1,21 +1,15 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "types.h"
-#include "pes6/bitset.h"
+#include "pes6/match_period_flags.h"
 typedef struct {
     s32 kind;
     u8 reserved04[9];
     u8 mode;
 } Scenario;
-typedef struct {
-    u8 reserved00[0x44];
-    Scenario *scenario;
-} ActionJob;
-extern s32 Pes6Job_GetArg(s32 job, s32 index);
 extern s32 func_00325910(s32 side);
-s32 func_0033BAC0(struct Pes6BitSet *bits, ActionJob *job) {
-    Scenario *scenario = job->scenario;
-    u8 side = (u8)Pes6Job_GetArg((s32)job, 0);
-    s32 stage = Pes6Job_GetArg((s32)job, 2);
+s32 func_0033BAC0(struct Pes6BitSet *bits, MatchJob *job) {
+    Scenario *scenario = job->payload[2];
+    u8 side = (u8)Pes6Job_GetArg(job, 0);
+    s32 stage = Pes6Job_GetArg(job, 2);
     s32 state = func_00325910((u8)side);
     if (scenario->kind != 7)
         return 0;

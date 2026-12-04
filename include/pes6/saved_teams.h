@@ -2,7 +2,7 @@
 #define PES6_SAVED_TEAMS_H
 #include "types.h"
 
-enum { SAVED_TEAM_COUNT = 80, SAVED_SQUAD_SIZE = 32 };
+enum { SAVED_TEAM_COUNT = 80, SAVED_SQUAD_SIZE = 32, SAVED_TEAM_RATING_HISTORY = 8 };
 typedef union {
     u8 bytes[2];
     struct {
@@ -22,6 +22,11 @@ typedef union {
 } SavedTeamPackedCount;
 
 typedef struct {
+    u8 reserved00[3];
+    u8 flags : 5, reserved : 3;
+} LeagueRosterAttributes;
+
+typedef struct {
     u16 playerId;
     u8 teamSlot, shirtNumber;
     u16 total04;
@@ -37,6 +42,7 @@ typedef struct {
     SavedTeamPackedTotal packedStat08, packedStat0A;
     union {
         u8 bytes[10];
+        LeagueRosterAttributes status;
         struct {
             u8 reserved0C[4];
             u8 state : 4, : 4;
@@ -55,12 +61,21 @@ typedef struct {
     u8 category;
     char name[49];
     s32 transferFunds;
-    u8 field38, reserved39[0x52 - 0x39];
+    u8 field38, reserved39;
+    u16 rating, ratingHistory[SAVED_TEAM_RATING_HISTORY];
+    u8 reserved4C[0x52 - 0x4c];
     u8 selectionOrder[SAVED_SQUAD_SIZE], reserved72[0xd6 - 0x72];
     u8 formationRoles[11], reservedE1[0x1b8 - 0xe1];
     SavedTeamSettings settings;
     SavedTeamPlayer players[SAVED_SQUAD_SIZE];
-    u8 field4A4, reserved4A5;
+    union {
+        struct {
+            u8 field4A4, reserved4A5;
+        };
+        struct {
+            u8 rankingPlace, previousRankingPlace;
+        };
+    };
     u8 starters[11];
     u8 lineup[SAVED_SQUAD_SIZE];
     u8 reserved4D1[3];

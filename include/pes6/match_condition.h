@@ -13,9 +13,12 @@ typedef struct {
 } ConditionMode;
 
 typedef struct {
-    u8 reserved[5], side;
-    u8 reserved6[0xa], state;
+    u8 reserved[5], side, status, reserved07[7], active[2], state;
 } ConditionPossession;
+
+typedef struct {
+    u8 reserved00[0x60], side;
+} ConditionReportPlayer;
 
 typedef struct {
     u8 reserved[0x40];

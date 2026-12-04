@@ -7,11 +7,6 @@ extern SavedTeamPlayer *func_00224E20(u8 slot, u8 index);
 extern u8 *func_00224520(u8 slot, u8 index);
 extern s32 func_00230410(void);
 
-typedef struct {
-    u8 reserved00[3];
-    u8 flags : 5, reserved : 3;
-} LeagueRosterAttributes;
-
 static inline s32 eligibleRosterPlayer(const SavedTeamPlayer *player) {
     if (!player)
         return 0;

@@ -34,8 +34,15 @@ typedef struct {
     Pes6TeamFormation formation;
     u16 originalTeam, reserved172;
     Pes6PlayerRecord players[CLUB_SLOTS];
-    u16 originalPlayerIds[CLUB_SLOTS], playerIds[CLUB_SLOTS];
-    u8 shirtNumbers[CLUB_SLOTS];
+    u16 originalPlayerIds[CLUB_SLOTS];
+    union {
+        struct {
+            u16 playerIds[CLUB_SLOTS];
+            u8 shirtNumbers[CLUB_SLOTS];
+        };
+        /* The compaction loop probes the next halfword before testing its final slot. */
+        u16 playerAndShirtWords[CLUB_SLOTS + 1];
+    };
 } Pes6MatchTeamData;
 
 extern Pes6MatchTeamData *func_00223960(u16 team), *func_00237530(u16 team);

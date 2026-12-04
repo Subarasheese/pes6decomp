@@ -5,12 +5,12 @@
 enum { LEAGUE_STATUS_SLOTS = 1024, LEAGUE_STATUS_GROUPS = 4, LEAGUE_STATUS_CLUBS = 72 };
 typedef struct {
     u8 active : 1, second : 3, first : 4;
-    u8 reserved01[2];
-    u8 flags : 7, flag : 1;
+    u8 limit, delay;
+    u8 count : 6, reservedBit : 1, flag : 1;
 } LeaguePlayerStageStatus;
 typedef struct {
     u16 player;
-    u8 team, reserved03, condition[4], recovery, condition09;
+    u8 team, reserved03, condition[4], recovery, followup;
     LeaguePlayerStageStatus stage[LEAGUE_STATUS_GROUPS];
 } LeaguePlayerStatus;
 typedef struct {

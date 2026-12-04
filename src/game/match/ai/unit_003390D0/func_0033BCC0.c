@@ -1,16 +1,12 @@
 /* compiler: mwcc-3.0.1b198 */
-#include "pes6/match_period_message.h"
+#include "pes6/match_period_flags.h"
 #include "pes6/match_report_rank.h"
 
-typedef struct {
-    u8 reserved00[0x44];
-    RankState *state;
-} RankJob;
 extern s32 func_003258F0(RankState *state, u8 side);
 extern u8 D_00591C09[];
-s32 func_0033BCC0(struct Pes6BitSet *bits, RankJob *job) {
+s32 func_0033BCC0(struct Pes6BitSet *bits, MatchJob *job) {
     s32 side = (u8)Pes6Job_GetArg(job, 0);
-    RankState *state = job->state;
+    RankState *state = job->payload[2];
     s32 mode = Pes6Job_GetArg(job, 1);
     RankRecord *record;
     RankSelection *selection;

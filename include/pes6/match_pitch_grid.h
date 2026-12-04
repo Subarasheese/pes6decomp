@@ -36,7 +36,7 @@ typedef struct {
     s32 counts[PITCH_SIDES][PITCH_PLAYERS];
     u8 assignment[PITCH_SIDES][PITCH_PLAYERS];
     MatchPitchSide sides[PITCH_SIDES];
-    u8 reserved1BBC[8];
+    u32 flaggedTotals[PITCH_SIDES];
 } MatchPitchContext;
 typedef char check_match_pitch_context_size[sizeof(MatchPitchContext) == 0x1bc4 ? 1 : -1];
 extern MatchPitchContext D_00CBDED0;
