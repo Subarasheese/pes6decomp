@@ -41,7 +41,7 @@ void func_00BE1E90(PairedContext *ctx) {
     } else {
         HeadingMotion *playback = ctx->actor->playback;
         if (func_00207D80(playback, playback->descriptor->phase2 * 2) &&
-            func_009B3070(ctx->actor->heading, heading) < 0x1000 &&
+            (u16)func_009B3070(ctx->actor->heading, heading) < 0x1000 &&
             (u32)func_009B33A0(ctx->matchPlayer, (s32)ctx->actor->aimX, (s32)ctx->actor->aimZ) >
                 limit) {
             playback = ctx->actor->playback;

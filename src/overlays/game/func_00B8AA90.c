@@ -20,7 +20,7 @@ s32 func_00B8AA90(PairedContext *ctx) {
         candidateId = ctx->actor->id;
         if (player->distanceSquaredTo[candidateId] < 0x400000)
             return 0;
-        return func_009B3070(D_00CBCAFE[0], player->headingTo[candidateId]) >= 0x5000;
+        return (u16)func_009B3070(D_00CBCAFE[0], player->headingTo[candidateId]) >= 0x5000;
     }
     return 0;
 }

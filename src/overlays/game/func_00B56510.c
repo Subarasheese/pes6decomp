@@ -46,7 +46,7 @@ static inline s32 headingTowardActor(PairedContext *ctx, const PairedActor *targ
     return func_009B33F0(ctx->matchPlayer, (const struct Pes6MatchPlayer *)target);
 }
 static inline u16 turnTowardActor(PairedContext *ctx, const PairedActor *target) {
-    return func_009B3070(ctx->actor->heading, headingTowardActor(ctx, target));
+    return (u16)func_009B3070(ctx->actor->heading, headingTowardActor(ctx, target));
 }
 static inline PairedActor *const *actorSlot(u8 player) {
     return &func_00B2A420(player)->actor;
@@ -80,7 +80,7 @@ void func_00B56510(PairedContext *ctx) {
             turnTowardActor(ctx, *support) <= 0x1000 && !func_00BA8740(0x51) &&
             !func_00BA8740(0x18) && ctx->actor->speed >= 0x800 && !D_0059237C[0]) {
             updatePairedAim(ctx);
-            if (func_009B3070(ctx->actor->heading, ctx->actor->targetHeading) > 0x4000) {
+            if ((u16)func_009B3070(ctx->actor->heading, ctx->actor->targetHeading) > 0x4000) {
                 if (((*support)->role == 0x14 || (*support)->role == 0x4f) &&
                     (u32)(D_00CBCDE1[0] - 1) < 2 && ctx->actor->side != (*support)->side)
                     ctx->control->command = 0x51;

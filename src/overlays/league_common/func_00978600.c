@@ -7,7 +7,7 @@ typedef struct {
     u8 pairFlags[496];
 } LeaguePairFlags;
 extern LeaguePairFlags *func_002260A0(void);
-extern s32 func_009784B0(s32, s32);
+extern s32 func_009784B0(u8, u8);
 static inline void clearPairFlag(s32 index) {
     if (index < 496) {
         LeaguePairFlags *league = func_002260A0();
@@ -15,7 +15,7 @@ static inline void clearPairFlag(s32 index) {
             league->pairFlags[index] = 0;
     }
 }
-void func_00978600(s32 player) {
+void func_00978600(u8 player) {
     s32 current = player & 255;
     if (current < 32) {
         s32 other = 0;

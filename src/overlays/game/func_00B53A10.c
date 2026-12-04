@@ -8,8 +8,7 @@ extern s32 func_00BF6280(void);
 extern u32 func_00BF6260(void);
 extern void func_00BD4040(PairedContext *ctx, s32 motion);
 
-static inline void approachFromHeading(PairedContext *ctx, PairedContext *other)
-{
+static inline void approachFromHeading(PairedContext *ctx, PairedContext *other) {
     PairedActor *actor;
     ctx->actor->targetHeading = (other->actor->heading + 0x3000) % 0x10000;
     actor = ctx->actor;
@@ -19,8 +18,7 @@ static inline void approachFromHeading(PairedContext *ctx, PairedContext *other)
     setPairedCommand(ctx, 0x39);
 }
 
-void func_00B53A10(PairedContext *ctx)
-{
+void func_00B53A10(PairedContext *ctx) {
     PairedContext *lead, *partner, *first;
     PairedActor *actor;
     if (Pes6MatchFlow_GetState(1) == 0x0c && func_00BF6280() == 2) {
@@ -35,18 +33,18 @@ void func_00B53A10(PairedContext *ctx)
     switch (actor->playback->clip) {
     case 0x1bf:
     case 0x489:
-        if ((u32)func_009B33A0((struct Pes6MatchPlayer *)actor,
-                            (s32)actor->aimX, (s32)actor->aimZ) <= 0x40000) {
+        if ((u32)func_009B33A0((struct Pes6MatchPlayer *)actor, (s32)actor->aimX,
+                               (s32)actor->aimZ) <= 0x40000) {
             ctx->actor->repeats = 0xff;
             ctx->actor->action = 0x0d;
         } else if (pairedDistanceSquared(lead->actor, ctx->actor) <= 0x640000 &&
-                   func_009B3070(ctx->actor->heading, lead->actor->heading) >= 0x4000) {
+                   (u16)func_009B3070(ctx->actor->heading, lead->actor->heading) >= 0x4000) {
             approachFromHeading(ctx, lead);
         } else if (pairedDistanceSquared(partner->actor, ctx->actor) <= 0x640000 &&
-                   func_009B3070(ctx->actor->heading, partner->actor->heading) >= 0x4000) {
+                   (u16)func_009B3070(ctx->actor->heading, partner->actor->heading) >= 0x4000) {
             approachFromHeading(ctx, partner);
         } else if (pairedDistanceSquared(first->actor, ctx->actor) <= 0x640000 &&
-                   func_009B3070(ctx->actor->heading, first->actor->heading) >= 0x4000) {
+                   (u16)func_009B3070(ctx->actor->heading, first->actor->heading) >= 0x4000) {
             approachFromHeading(ctx, first);
         } else {
             ctx->actor->repeats = D_00591BE4[0] * (func_00BBB8C0(2) + 1);

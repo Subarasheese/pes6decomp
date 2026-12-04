@@ -28,7 +28,7 @@ void func_00BE3AA0(PairedContext *ctx) {
         startSetPiecePartnerClip(ctx, 0x59c, 0);
         ctx->actor->action = 0x60;
     } else if (func_00B36450() && distance < 256u * 256u &&
-               func_009B3070(ctx->actor->heading, lead->actor->heading) < 0x2000) {
+               (u16)func_009B3070(ctx->actor->heading, lead->actor->heading) < 0x2000) {
         D_00CBCD81[0] = 1;
     }
 }

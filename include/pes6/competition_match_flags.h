@@ -4,7 +4,7 @@
 #include "types.h"
 
 typedef struct {
-    u8 reserved00[0x20];
+    u8 reserved00[7], level, reserved08[0x20 - 8];
     u32 flags;
     u8 roundPending : 1, : 1, flag24_2 : 1, flag24_3 : 1, : 1, adjustForm : 1, : 2;
     u8 : 5, flag25_5 : 1, flag25_6 : 1, : 1;

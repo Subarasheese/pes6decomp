@@ -1,7 +1,7 @@
 #ifndef PES6_MATCH_SIDE_H
 #define PES6_MATCH_SIDE_H
 
-#include "types.h"
+#include "pes6/formation_plan.h"
 
 enum { TOUCH_TEAM_SLOTS = 3 };
 
@@ -10,7 +10,13 @@ typedef struct {
 } Pes6FormationPosition;
 
 typedef struct {
-    u8 pad00[0x114];
+    union {
+        u8 pad00[0x114];
+        struct {
+            u8 field00, activeLayout, reserved02[5];
+            FormationLayout layouts[FORMATION_LAYOUTS];
+        } formation;
+    };
     Pes6FormationPosition positions[12];
     u8 pad144[0x10];
     u16 slot[TOUCH_TEAM_SLOTS];

@@ -20,7 +20,7 @@ void func_00BE4120(PairedContext *ctx) {
         ctx->actor->action = 0x60;
     } else if ((distance < 48u * 48u ||
                 (distance < 304u * 304u && func_002079F0(lead->actor->playback, 4444))) &&
-               func_009B3070(ctx->actor->heading, lead->actor->heading) > 0x6000) {
+               (u16)func_009B3070(ctx->actor->heading, lead->actor->heading) > 0x6000) {
         D_00CBCD81[0] = 3;
     }
 }

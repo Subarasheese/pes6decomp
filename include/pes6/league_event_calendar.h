@@ -4,7 +4,7 @@
 #include "types.h"
 enum { LEAGUE_EVENT_PAGES = 15, LEAGUE_EVENTS_PER_PAGE = 6 };
 typedef struct {
-    u8 reserved00[0xda];
+    u8 reserved00[0xcf], level, reservedD0[4], date[6];
     u8 events[LEAGUE_EVENTS_PER_PAGE];
 } LeagueEventPage;
 typedef struct {
@@ -12,6 +12,15 @@ typedef struct {
     LeagueEventPage pages[LEAGUE_EVENT_PAGES];
 } LeagueEventCalendar;
 extern u8 *func_00226000(void);
+static inline LeagueEventCalendar *eventCalendar(void) {
+    return (LeagueEventCalendar *)func_00226000();
+}
+static inline LeagueEventPage *calendarPage(void) {
+    s32 offset = (eventCalendar()->current % LEAGUE_EVENT_PAGES) * (s32)sizeof(LeagueEventPage);
+    LeagueEventCalendar *calendar = eventCalendar();
+    return &((LeagueEventCalendar *)((u32)calendar + offset))->pages[0];
+}
+
 #ifdef LEAGUE_APPEND_EVENT_FUNCTION
 s32 LEAGUE_APPEND_EVENT_FUNCTION(u8 event)
 #else

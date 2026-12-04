@@ -65,7 +65,7 @@ typedef struct {
     void *handles[FORMATION_SQUAD];
     u8 owned[FORMATION_SQUAD];
     FormationPlayerData *players;
-    u8 reserved2F8[0x73e - 0x2f8];
+    u8 reserved2F8[0x738 - 0x2f8], allowAdjustment, reserved739[0x73e - 0x739];
     FormationTactics tactics;
     FormationInstructions originalInstructions;
 } FormationOptions;
@@ -128,6 +128,13 @@ static inline void initializeRoleCounts(RoleCounts *counts) {
     counts->defaults[3] = 33;
     counts->defaults[4] = 30;
     counts->defaults[5] = 38;
+}
+
+static inline void countFormationRoles(RoleCounts *counts, const FormationInstructions *instructions) {
+    s32 i;
+    initializeRoleCounts(counts);
+    for (i = 0; i < FORMATION_STARTERS; i++)
+        func_002C8220(counts, instructions->role[i]);
 }
 
 typedef struct {

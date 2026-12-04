@@ -4,6 +4,7 @@
 #include "pes6/competition_records.h"
 
 extern u8 func_00236870(u8 *results, u8 team, u8 match);
+extern void func_00233E80(u8 *results,u8 team,u8 match,u8 value);
 extern u8 *func_00232510(u8 *results, u8 team, u8 match);
 extern u8 func_00234E00(u8 team);
 

@@ -21,7 +21,12 @@ typedef struct {
     u16 targetHeading;
     union {
         u8 pad2e[0xe];
-        struct { u8 reserved2e[0x38 - 0x2e]; u16 turnStep; u8 reserved3a[2]; };
+        struct {
+            u16 presentationHeading;
+            u8 reserved30[0x38 - 0x30];
+            u16 turnStep;
+            u8 reserved3a[2];
+        };
     };
     s16 movementTicks;
     union {
