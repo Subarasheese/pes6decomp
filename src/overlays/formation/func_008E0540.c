@@ -1,10 +1,6 @@
 /* compiler: mwcc-3.0.1b210 */
 #include "pes6/formation_confirmation.h"
-
-extern u8 func_00292F00(u8 role);
-extern void func_008D7F40(FormationDiagram *diagram, u8 line, u8 selected,
-                          const FormationInstructions *opponent,
-                          const u8 active[FORMATION_STARTERS]);
+#include "pes6/formation_pitch.h"
 
 void func_008E0540(FormationSelection *selection, const FormationOptions *options,
                    const FormationOptions *opponent, const FormationTactics *preview, u8 slot) {

@@ -1,15 +1,11 @@
 #ifndef PES6_HTTPS_RANDOM_WORD_H
 #define PES6_HTTPS_RANDOM_WORD_H
 
-#include "types.h"
-
-typedef struct {
-    u8 status, second, minute, hour, reserved, day, month, year;
-} HttpsDiscClock;
+#include "pes6/disc_clock.h"
 
 typedef s32 (*HttpsNextRandom)(void);
 
-static inline u32 seedFromDiscClock(const HttpsDiscClock *clock)
+static inline u32 seedFromDiscClock(const Ps2DiscClock *clock)
 {
     union {
         u32 value;

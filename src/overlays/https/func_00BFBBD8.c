@@ -6,7 +6,7 @@ extern void func_00BFBB58(s32 seed);
 
 s32 func_00BFBBD8(void)
 {
-    HttpsDiscClock clock;
+    Ps2DiscClock clock;
     func_00BFAE28(&clock);
     func_00BFBB58(seedFromDiscClock(&clock));
     return 0;

@@ -3,7 +3,7 @@
 #include "pes6/competition_match_flags.h"
 
 extern void *memset(void *dest, s32 value, u32 length);
-extern void func_009762D0(void), func_00931180(u8 *date);
+extern void func_009762D0(void);
 
 void func_009766F0(void) {
     LeagueEventCalendar *calendar = eventCalendar();
@@ -26,5 +26,5 @@ void func_009766F0(void) {
     func_009762D0();
     current = D_003E77B0->level;
     calendarPage()->level = current;
-    func_00931180(calendarPage()->date);
+    func_00931180(&calendarPage()->date);
 }

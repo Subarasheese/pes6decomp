@@ -4,7 +4,6 @@
 
 extern void *memmove(void *dest, const void *src, u32 length);
 extern void *memset(void *dest, s32 value, u32 length);
-extern void func_00931180(u8 *date);
 
 void func_00976620(void) {
     LeagueSavedSettings *settings = Pes6SaveData_GetHeaderBlock();
@@ -20,5 +19,5 @@ void func_00976620(void) {
     ++settings->level;
     current = settings->level;
     calendarPage()->level = current;
-    func_00931180(calendarPage()->date);
+    func_00931180(&calendarPage()->date);
 }

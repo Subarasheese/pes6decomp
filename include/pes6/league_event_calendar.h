@@ -4,7 +4,16 @@
 #include "types.h"
 enum { LEAGUE_EVENT_PAGES = 15, LEAGUE_EVENTS_PER_PAGE = 6 };
 typedef struct {
-    u8 reserved00[0xcf], level, reservedD0[4], date[6];
+    u16 year;
+    u16 month : 4, day : 6, hour : 6;
+    u8 minute, second;
+} LeagueCalendarDate;
+typedef char check_league_calendar_date_size[sizeof(LeagueCalendarDate) == 6 ? 1 : -1];
+extern void func_00931180(LeagueCalendarDate *date);
+
+typedef struct {
+    u8 reserved00[0xcf], level, reservedD0[4];
+    LeagueCalendarDate date;
     u8 events[LEAGUE_EVENTS_PER_PAGE];
 } LeagueEventPage;
 typedef struct {

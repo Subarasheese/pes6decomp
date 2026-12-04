@@ -1,10 +1,6 @@
 /* compiler: mwcc-3.0.1b210 */
 #include "pes6/formation_confirmation.h"
-
-extern void func_008D7C70(FormationDiagram *, const FormationInstructions *, const u8 *, const u8 *,
-                          void *const *);
-extern void func_008D7030(FormationDiagram *, const FormationInstructions *, const u8 *);
-extern void func_008D7630(FormationDiagram *, const u8 *);
+#include "pes6/formation_pitch.h"
 
 void func_008E0870(FormationSelection *selection, const FormationOptions *options,
                    const FormationOptions *opponent, const FormationTactics *preview) {
