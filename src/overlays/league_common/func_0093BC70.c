@@ -3,7 +3,7 @@
 
 
 M2C_UNK func_0093C8F0();                            /* extern */
-M2C_UNK func_0098C5E0();                            /* extern */
+extern void func_0098C5E0(void);
 
 void func_0093BC70(void) {
     func_0093C8F0();

@@ -6,5 +6,5 @@ extern void func_0098CF50(void);
 
 u8 func_0098CF10(u8 slot) {
     func_0098CF50();
-    return D_003E77B4->table[slot].longestStreak;
+    return D_003E77B4->table[slot].winningStreak;
 }

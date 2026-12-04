@@ -10,7 +10,6 @@ extern s32 func_0033E1C0(MatchJob *job);
 extern s32 func_0030F930(s32 *first, s32 *second, s32 half);
 extern s32 func_00338600(s32 value), func_0024ECF0(s32 mode);
 extern void func_00C6C980(u32 value);
-extern s32 func_0036C4E0(void *sides, s32 kind, s32 active);
 extern s32 func_00338770(u8 *job, u8 value), func_00338720(u8 *job, s32 delay);
 extern void func_003226A0(TeamCompetition *round);
 extern s16 func_0030DB60(u8 side);

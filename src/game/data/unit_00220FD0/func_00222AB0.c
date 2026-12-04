@@ -1,5 +1,5 @@
 /* compiler: mwcc-3.0.1b210 */
-extern void Pes6Player_FindRecord();
-void func_00222AB0(int a0, int a1) {
-    Pes6Player_FindRecord((((a0) + 32767) + 1) & 65535, 0);
+#include "pes6/player_db.h"
+Pes6PlayerRecord *func_00222AB0(s32 index) {
+    return Pes6Player_FindRecord(((index + 32767) + 1) & 65535U, 0);
 }

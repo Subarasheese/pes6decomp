@@ -29,6 +29,7 @@ s32 func_0033D730(MatchJob *job);
 s32 func_0033DE80(MatchJob *job);
 s32 func_0033DDD0(MatchJob *job);
 s32 func_0033FF70(MatchJob *job);
+s32 func_0036C4E0(SideMatchState *sides, s32 kind, s32 active);
 
 s32 func_0033E280(struct Pes6BitSet *bits, MatchJob *job, s32 side);
 s32 func_0033E5C0(struct Pes6BitSet *bits, MatchJob *job, s32 side);

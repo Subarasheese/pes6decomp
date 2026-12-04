@@ -23,7 +23,7 @@ typedef union {
 
 typedef struct {
     u8 reserved00[3];
-    u8 flags : 5, reserved : 3;
+    u8 flags : 5, appearanceState : 3;
 } LeagueRosterAttributes;
 
 typedef struct {

@@ -7,7 +7,7 @@ enum { LEAGUE_TEAM_COUNT = 113 };
 
 typedef struct {
     u16 goalsFor, goalsAgainst;
-    u8 wins, losses, draws, points, value08, value09, longestStreak, value0B;
+    u8 wins, losses, draws, points, value08, value09, winningStreak, losingStreak;
 } LeagueStanding;
 
 #endif

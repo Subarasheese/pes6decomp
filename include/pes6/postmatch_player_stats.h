@@ -5,7 +5,7 @@
 
 enum { MATCH_STAT_PERIODS = 4, MATCH_STAT_SIDES = 2, MATCH_STAT_SQUAD = 32 };
 typedef struct {
-    u8 first[MATCH_STAT_PERIODS], reserved04[8], second[MATCH_STAT_PERIODS], yellowCards, redCards, reserved12, matchRating;
+    u8 first[MATCH_STAT_PERIODS], reserved04[8], second[MATCH_STAT_PERIODS], yellowCards, redCards, participation, matchRating;
 } MatchPeriodCounts;
 typedef struct {
     u8 homeGoals, reserved01, awayGoals, reserved03[0xc - 3];

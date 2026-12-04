@@ -6,7 +6,7 @@ extern u8 D_00592740[];
 extern u32 D_008B145C[];
 extern s8 D_00591DB4[];
 extern const CueTrack D_003B91B0[];
-extern void func_002BB870(s32 actor, s8 weight), func_002BB820(s32 actor, s32 cue);
+extern void func_002BB870(u8 actor, s8 weight), func_002BB820(s32 actor, s32 cue);
 extern void func_002BBF20(const CueTrack *track), func_002BC2B0(void), func_002BC000(void);
 extern u32 func_00BF6270(void), func_00BF6260(void);
 extern s32 func_00BF62A0(void), func_00BF6280(void);

@@ -4,17 +4,22 @@
 #include "pes6/match_job_message.h"
 
 typedef struct {
-    u8 reserved00[5], period, minute, side, reserved08[4];
+    u8 clip, reserved01[3], previousSide, period, minute, side, scoringSide, reserved09[3];
     s32 result, stage, mode;
     u8 playerSide, playerSlot, enabled, reserved1b;
     s32 phase1c, phase20, outcome;
-    s16 home, away;
+    union {
+        struct { s16 home, away; };
+        s16 goals[2];
+    };
     u32 flags;
     u8 kind30, reserved31[3];
     u32 flags34, flags38;
 } MatchScoreDetail;
 typedef struct MatchScoreEvent {
-    u8 reserved00[2], kind, reserved03[0x11];
+    u8 half, playbackIndex, kind, reportStage, count, competition, active;
+    u8 clips[2], halfUsed[2], reserved0b;
+    s16 goals[2], penalties[2];
     s16 previousHome, previousAway;
     MatchScoreDetail match;
 } MatchScoreEvent;
@@ -23,5 +28,28 @@ s32 func_0036A5D0(struct Pes6BitSet *bits, const MatchScoreEvent *event);
 s32 func_0036A9B0(struct Pes6BitSet *bits, const MatchScoreEvent *event);
 s32 func_0036A230(struct Pes6BitSet *bits, const MatchScoreEvent *event);
 s32 func_00369EF0(struct Pes6BitSet *bits, const MatchScoreEvent *event);
+
+typedef char check_match_score_event_size[sizeof(MatchScoreEvent) == 0x54 ? 1 : -1];
+extern s32 func_00BC8BC0(void);
+extern u32 func_00BC8D30(void);
+s32 func_0036B030(MatchJob *job), func_0036C170(MatchJob *job), func_0036BDE0(MatchJob *job);
+s32 func_0036BBD0(struct Pes6BitSet *bits, MatchJob *job, const MatchScoreEvent *event);
+s32 func_0036B990(struct Pes6BitSet *bits, MatchJob *job, const MatchScoreEvent *event);
+s32 func_0036B580(struct Pes6BitSet *bits, const MatchScoreEvent *event);
+s32 func_0036B170(struct Pes6BitSet *bits, const MatchScoreEvent *event);
+s32 func_00369800(struct Pes6BitSet *bits, const MatchScoreEvent *event);
+s32 func_00369CF0(struct Pes6BitSet *bits, const MatchScoreEvent *event);
+
+static inline s32 highlightPlaybackStatus(s32 current, s32 index) {
+    if (!func_00BC8D30())
+        return 4;
+    if (current >= (u8)func_00BC8BC0())
+        return 1;
+    if ((u8)index == current)
+        return 3;
+    if ((u8)index < current)
+        return 2;
+    return 4;
+}
 
 #endif

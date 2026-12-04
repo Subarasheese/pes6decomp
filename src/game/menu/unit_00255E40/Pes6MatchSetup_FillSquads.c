@@ -13,12 +13,12 @@ extern u32 func_00222D70(u32 player);
 extern void *memset(void *, s32, u32);
 extern void *memcpy(void *, const void *, u32);
 extern s32 func_0024EC90(s32 team);
-extern const void *func_00222850(u16 player, s32 variant), *func_002223E0(u16 player, s32 variant);
+extern const void *func_00222850(u16 player, s32 variant);
+extern const char *func_002223E0(u16 player, s32 variant);
 extern u8 func_00221D10(u16 team, u8 index, s32 kind);
 extern u8 func_00842210(s32 index), func_00842110(s32 index);
 extern int Pes6Player_GetNationality(u16 player);
-extern void func_00278170(void *state), func_00278130(void *state),
-    func_00277E60(void *state);
+extern void func_00278170(void *state), func_00278130(void *state), func_00277E60(void *state);
 extern void func_002CA620(s32 side, s32 slot);
 extern s32 func_00230410(void);
 extern s32 func_0096F230(u16, u8), func_0096EA70(u16, u8), func_0096EE50(u16, u8);

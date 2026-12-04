@@ -1,13 +1,13 @@
 /* compiler: mwcc-3.0.1b210 */
 #include "pes6/master_pending_players.h"
 #include "pes6/saved_player_record.h"
-extern s32 func_0096E440(void);
+extern s32 func_0096E440(u16 player);
 void func_00B2B5D0(u16 player) {
     u8 added = 0;
     s32 i;
     MasterPendingPlayers *save;
     SavedPlayerRecord *record;
-    if (!func_0096E440())
+    if (!func_0096E440(player))
         return;
     save = Pes6SaveData_GetBlockE970();
     if (!save)

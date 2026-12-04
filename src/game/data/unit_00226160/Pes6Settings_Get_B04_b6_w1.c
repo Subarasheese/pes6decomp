@@ -2,7 +2,9 @@
 #include "pes6/m2c.h"
 
 typedef struct {
-    u8 pad0[4]; u8 a : 6; u8 f : 1;
+    u8 pad0[4];
+    u8 a : 6;
+    u8 f : 1;
 } Blk;
 
 extern u8 *Pes6SaveData_Current;
@@ -18,7 +20,7 @@ static inline Blk *get_block(void) {
     return NULL;
 }
 
-u8 Pes6Settings_Get_B04_b6_w1(void) {
+s32 Pes6Settings_Get_B04_b6_w1(void) {
     Blk *p = get_block();
 
     if (Pes6SaveData_IsUnavailable() == 1) {
