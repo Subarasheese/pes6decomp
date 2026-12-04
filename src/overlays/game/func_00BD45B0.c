@@ -1,13 +1,13 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "types.h"
+#include "pes6/set_piece_movement_group.h"
 
-extern const u16 D_00CB2428[];
-extern const u16 D_00CB2430[];
-extern const u16 D_00CB2438[];
-extern const u16 D_00CB2440[];
-extern const u16 D_00CB2448[];
-extern const u16 D_00CB2450[];
-extern const u16 D_00CB2458[];
+const u16 D_00CB2428[4] = {0x489, 0x442};
+const u16 D_00CB2430[4] = {0x48e, 0x48f, 0x490};
+const u16 D_00CB2438[4] = {0x409, 0x406, 0x413};
+const u16 D_00CB2440[4] = {0x40a, 0x40b, 0x40c};
+const u16 D_00CB2448[4] = {0x408, 0x487, 0x488};
+const u16 D_00CB2450[4] = {0x486};
+const u16 D_00CB2458[4] = {0x404};
 
 s32 func_00BD45B0(u16 clip) {
     enum { GROUP_COUNT = 7 };

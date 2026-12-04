@@ -2,17 +2,10 @@
 #pragma opt_propagation off
 #include "pes6/lobby_panel_release.h"
 
-typedef struct { u8 layout[0x128]; } MatchSetupRow;
-typedef struct {
-    void *owner, *bank, *list, *cursor;
-    MatchSetupRow rows[5];
-    void *window;
-} MatchSetupList;
-extern MatchSetupList *D_00A7DEB8[];
-extern void func_001B9C60(void *bank), func_009DC190(MatchSetupRow *row);
+#include "pes6/lobby_match_list_input.h"
+extern void func_001B9C60(void *bank), func_009DC190(LobbyMatchBrowseRow *row);
 
-s32 func_009DD5F0(void)
-{
+s32 func_009DD5F0(void) {
     s32 i;
     if (!D_00A7DEB8[0])
         return 0;

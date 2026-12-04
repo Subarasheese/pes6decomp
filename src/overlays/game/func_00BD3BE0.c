@@ -1,10 +1,7 @@
 /* compiler: mwcc-3.0.1b151 */
 #include "pes6/paired_player_action.h"
 
-extern s32 func_00BD45B0(u16 clip);
-extern u16 func_00BD4780(s32 group);
-
-void func_00BD3BE0(PairedContext *ctx, s32 requested) {
+void func_00BD3BE0(PairedContext *ctx, u8 requested) {
     PairedActor *actor;
     PairedControl *control;
     s32 group;

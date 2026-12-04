@@ -30,4 +30,6 @@ typedef struct {
 } MasterRankingTables;
 typedef char check_master_season_leaders[sizeof(MasterSeasonLeaders) == 0x1e0 ? 1 : -1];
 
+extern u8 func_00B16CE0(u32 position);
+
 #endif

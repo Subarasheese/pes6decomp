@@ -3,8 +3,6 @@
 
 #include "pes6/lobby_competition_list_rows.h"
 
-extern CompetitionList *D_003EAD1C;
-
 void func_009B43E0(void)
 {
     CompetitionList *page = D_003EAD1C;

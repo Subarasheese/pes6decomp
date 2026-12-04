@@ -3,10 +3,10 @@
 #include "pes6/lobby_match_list_input.h"
 
 s32 func_009DCD30(void) {
-    LobbyMatchBrowseList *page = (LobbyMatchBrowseList *)D_00A7DEB8[0];
+    LobbyMatchBrowseList *page = D_00A7DEB8[0];
     if (!page)
         return 0;
     if (page->count == 0)
         return 0;
-    return lobbyListAcceptsInput(page->panel.list08);
+    return lobbyListAcceptsInput(page->list);
 }

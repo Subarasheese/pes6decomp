@@ -2,6 +2,7 @@
 #define PES6_PAIRED_PLAYER_ACTION_H
 
 #include "pes6/heading_motion.h"
+#include "pes6/set_piece_movement_group.h"
 
 struct Pes6MatchPlayer;
 struct ClipTransitionActor;
@@ -87,7 +88,7 @@ typedef struct {
     u8 pad53;
     u8 patternId;    /* 0x54 */
 } PairedControl;
-typedef struct {
+typedef struct PairedContext {
     union {
         PairedActor *actor;
         struct Pes6MatchPlayer *matchPlayer;
@@ -99,7 +100,6 @@ extern u32 func_00BF6270(void);
 extern s32 func_00B364C0(void);
 extern PairedContext *func_00B2A420(u32 player);
 extern u32 func_00B2ABD0(PairedContext *, s32 clip, s32 endFrame);
-extern void func_00BD3BE0(PairedContext *, s32 group);
 extern void func_00BD3CF0(PairedContext *, float, float);
 extern s32 func_00B3B1F0(PairedContext *);
 extern void func_0027A600(struct Pes6MatchPlayer *, u8);

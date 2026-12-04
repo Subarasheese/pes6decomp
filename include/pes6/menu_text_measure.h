@@ -41,7 +41,7 @@ extern void func_001DF070(MenuTextLayout *layout, const FontScale *scale);
 extern void func_001DF510(MenuTextLayout *layout, f32 width, f32 height);
 extern void func_001E2E30(MenuTextLayout *layout), func_001DF7B0(MenuTextLayout *layout), func_001E2DD0(void);
 extern void func_001E2D00(s32 line, const char **start, const char **end);
-extern void func_001E21D0(MenuTextLayout *layout, u8 line, TextLineRange *range);
+extern void func_001E21D0(MenuTextLayout *layout, s32 line, TextLineRange *range);
 extern char *strncpy(char *out, const char *text, u32 count);
 
 static inline MenuTextLayout *createMeasurementLayout(void)

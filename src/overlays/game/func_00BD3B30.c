@@ -1,8 +1,6 @@
 /* compiler: mwcc-3.0.1b151 */
+#include "pes6/set_piece_movement_group.h"
 #include "pes6/m2c.h"
-
-
-M2C_UNK func_00BD3BE0(void *, u8);                          /* extern */
 
 u8 func_00BD3B30(void *arg0) {
     s32 temp_v1;
@@ -12,7 +10,7 @@ u8 func_00BD3B30(void *arg0) {
     temp_v1 = var_s0 + 1;
     if (temp_v1 < 7) {
         var_s0 = temp_v1 & 0xFF;
-        func_00BD3BE0(arg0, var_s0);
+        func_00BD3BE0((struct PairedContext *)arg0, var_s0);
     }
     return var_s0;
 }

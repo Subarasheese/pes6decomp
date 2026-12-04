@@ -1,7 +1,6 @@
 /* compiler: mwcc-3.0.1b151 */
 #include "pes6/player_pattern.h"
 extern void func_00C38AC0(f32 point[2], PairedContext *pair);
-extern void func_00BD3BE0(PairedContext *pair, s32 mode);
 extern const u8 D_00CA7E78[], D_00CA7E08[];
 void func_00C37F30(PairedContext *pair) {
     f32 point[2];

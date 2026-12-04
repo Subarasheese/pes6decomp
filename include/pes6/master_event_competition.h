@@ -1,7 +1,7 @@
 #ifndef PES6_MASTER_EVENT_COMPETITION_H
 #define PES6_MASTER_EVENT_COMPETITION_H
 #include "pes6/league_transfer_save.h"
-extern u8 func_00B57EB0(s32 league, u8 round), func_00B57F70(void), func_00B58000(void);
+extern u8 func_00B57EB0(s32 league, s32 round), func_00B57F70(void), func_00B58000(void);
 extern s32 func_00B53320(s32 day, s32 option);
 #ifdef MASTER_EVENT_SEASON_ROUND
 u8 MASTER_EVENT_SEASON_ROUND(void) {

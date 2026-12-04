@@ -1,19 +1,8 @@
 /* compiler: mwcc-3.0.1b210 */
 #include "pes6/lobby_panel_release.h"
 
-typedef struct {
-    void *widget;
-    u8 reserved04[0x38 - 4];
-    void *badges[2];
-} CompetitionBadgeRow;
+#include "pes6/lobby_competition_badge_list.h"
 
-typedef struct {
-    void *resource, *scrollbar, *list, *reserved0c;
-    CompetitionBadgeRow rows[6];
-    void *cursor;
-} CompetitionBadgePage;
-
-extern CompetitionBadgePage *D_003EAD18;
 extern void func_0099A2F0(void *widget);
 
 void func_009B33A0(void)

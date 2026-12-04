@@ -1,6 +1,6 @@
 /* compiler: mwcc-3.0.1b210 */
 #include "pes6/master_event_competition.h"
-u8 func_00B57EB0(s32 league, u8 round) {
+u8 func_00B57EB0(s32 league, s32 round) {
     u8 group;
     if (league == 1) {
         switch ((u8)round) {

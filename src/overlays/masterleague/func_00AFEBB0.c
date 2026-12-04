@@ -4,7 +4,6 @@
 #include "pes6/league_transfer_save.h"
 #include "pes6/saved_player_record.h"
 
-extern u8 func_00B16CE0(u8 position);
 extern void *memcpy(void *dest, const void *source, u32 size);
 void func_00AFEBB0(u16 player, u8 team) {
     const Pes6EditPlayerParams *params = func_00970870(player);

@@ -3,7 +3,7 @@
 
 extern u8 D_00591BE4[];
 extern void func_00B35E10(PairedContext *, f32 *x, f32 *z), func_00B84FD0(PairedContext *);
-extern u8 func_00B84E00(PairedContext *);
+extern s32 func_00B84E00(PairedContext *);
 
 void func_00B84BA0(PairedContext *ctx) {
     f32 x, z;
@@ -25,8 +25,8 @@ void func_00B84BA0(PairedContext *ctx) {
         func_00BD3BE0(ctx, (u8)func_00B84E00(ctx));
     } else if (control->mode12 == 4) {
         actor = ctx->actor;
-        if ((u32)func_009B33A0((struct Pes6MatchPlayer *)actor,
-                              (s32)actor->aimX, (s32)actor->aimZ) > 7680 * 7680 &&
+        if ((u32)func_009B33A0((struct Pes6MatchPlayer *)actor, (s32)actor->aimX,
+                               (s32)actor->aimZ) > 7680 * 7680 &&
             ctx->actor->field50++ > D_00591BE4[0] * 2)
             func_00BD3BE0(ctx, 2);
     }

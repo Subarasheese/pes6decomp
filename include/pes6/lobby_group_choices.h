@@ -10,6 +10,10 @@ typedef struct {
 } LobbyGroupMemberPicker;
 typedef char check_lobby_group_choices[sizeof(LobbyGroupChoicePage) == 0x1c ? 1 : -1];
 typedef char check_lobby_group_picker[sizeof(LobbyGroupMemberPicker) == 0xc ? 1 : -1];
+typedef struct {
+    s32 message, field04, result, field0c, field10, listIndex;
+} LobbyGroupMatchPicker;
+extern LobbyGroupMatchPicker *D_00A68D38 __attribute__((section(".bss")));
 extern LobbyGroupChoicePage *D_00A68CC8 __attribute__((section(".bss")));
 extern LobbyGroupMemberPicker *D_00A68CF8 __attribute__((section(".bss")));
 extern s32 func_0093D140(s32 index);

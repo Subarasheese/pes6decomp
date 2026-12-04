@@ -9,7 +9,9 @@ typedef struct {
     void *widget0C;
 } LobbyMatchPanel;
 
-extern LobbyMatchPanel *D_00A7DEA0[], *D_00A7DEB0[], *D_00A7DEB8[];
+extern LobbyMatchPanel *D_00A7DEA0[], *D_00A7DEB0[];
+typedef struct LobbyMatchBrowseList LobbyMatchBrowseList;
+extern LobbyMatchBrowseList *D_00A7DEB8[];
 extern s32 func_002DB940(void *list);
 
 typedef struct {

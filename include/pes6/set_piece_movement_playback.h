@@ -6,12 +6,10 @@
 #include "pes6/set_piece_speed_tier.h"
 
 extern s32 func_00207920(HeadingMotion *playback);
-extern s32 func_00BD45B0(u16 clip);
-extern u16 func_00BD4780(s32 tier);
 
 static inline void updateMovementClip(PairedContext *ctx)
 {
-    s32 tier;
+    u8 tier;
     u16 clip;
     clip = 0;
     tier = (u8)pairedSpeedTier(ctx);
