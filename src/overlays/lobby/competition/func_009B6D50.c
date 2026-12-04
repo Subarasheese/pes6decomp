@@ -1,15 +1,15 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/lobby_group_list.h"
 
+extern void func_002DF730(void *widget, s32 mode);
 
-M2C_UNK func_002DF730(s32, M2C_UNK);                /* extern */
-
-void func_009B6D50(void *arg0, s32 arg1) {
-    if (arg1 != 0) {
-        func_002DF730(M2C_FIELD(arg0, s32 *, 0x2AC), 0);
-        func_002DF730(M2C_FIELD(arg0, s32 *, 0x2CC), 0);
+void func_009B6D50(LobbyGroupList *page, s32 show)
+{
+    if (show) {
+        func_002DF730(page->firstArrow, 0);
+        func_002DF730(page->cursor, 0);
         return;
     }
-    func_002DF730(M2C_FIELD(arg0, s32 *, 0x2AC), 2);
-    func_002DF730(M2C_FIELD(arg0, s32 *, 0x2CC), 2);
+    func_002DF730(page->firstArrow, 2);
+    func_002DF730(page->cursor, 2);
 }

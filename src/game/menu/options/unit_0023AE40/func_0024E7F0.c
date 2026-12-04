@@ -1,16 +1,7 @@
 /* compiler: mwcc-3.0.1b198 */
 #include "pes6/match_pad_setup.h"
 
-typedef struct {
-    u8 pad, side, peer, assignment, option, nameMode, setting, pad07, alternate;
-    u8 reserved09[31];
-} TeamPad;
-typedef struct {
-    TeamPad slots[8];
-    u8 pad140[27], captain[2];
-} MatchTeamPads;
-
-extern MatchTeamPads D_00592800;
+#include "pes6/match_team_pads.h"
 
 s32 func_0024E7F0(u8 side) {
     s32 i;

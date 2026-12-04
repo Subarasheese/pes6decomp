@@ -8,6 +8,6 @@ typedef struct {
     u8 value;
 } UiDisplayValue;
 
-void func_001D7D60(UiDisplayValue *display, u8 value);
+void func_001D7D60(void *widget, u8 value);
 
 #endif

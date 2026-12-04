@@ -1,7 +1,8 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/match_load_steps.h"
 
 extern s32 Pes6File_AllChannelsIdle(void);
-void func_00BF9320(void) {
-    Pes6File_AllChannelsIdle();
+
+s32 func_00BF9320(void) {
+    return Pes6File_AllChannelsIdle();
 }

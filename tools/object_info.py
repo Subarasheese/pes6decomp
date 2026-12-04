@@ -41,9 +41,15 @@ def read_info(path):
         return table[offset:end].decode()
 
     section_names = content(sections[names_index])
+    names = [string(section_names, section[0]) for section in sections]
     sizes, undefined = {}, []
-    for section in sections:
-        name = string(section_names, section[0])
+    code_sections = [i for i, name in enumerate(names) if sections[i][5] and
+                     (name == ".text" or name.startswith(".gnu.linkonce.t."))]
+    text_index = code_sections[0] if len(code_sections) == 1 else None
+    if text_index is not None and sections[text_index][2] & 6 != 6:
+        text_index = None
+    members = set()
+    for section, name in zip(sections, names):
         if name:
             if name.startswith(".gnu.linkonce.t."):
                 name = ".text"
@@ -59,10 +65,16 @@ def read_info(path):
         table = content(section)
         strings = content(sections[section[6]])
         for offset in range(0, len(table), 16):
-            name_offset, _, _, _, _, index = struct.unpack_from("<IIIBBH", table, offset)
+            name_offset, value, size, info, _, index = struct.unpack_from("<IIIBBH", table, offset)
             if index == 0 and name_offset:
                 undefined.append(string(strings, name_offset))
-    return {"sections": sizes, "undefined": sorted(undefined)}
+            elif index == text_index and info & 0xF == 2:
+                if name_offset and value > 0 and 0 < size <= sections[index][5] - value:
+                    members.add((value, size))
+    result = {"sections": sizes, "undefined": sorted(undefined)}
+    if members:
+        result["text_members"] = sorted(members)
+    return result
 
 
 def collect(directory, listing):

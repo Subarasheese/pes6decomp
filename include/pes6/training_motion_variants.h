@@ -28,4 +28,17 @@ static inline void trainingSelectPlayerSides(TrainingSideSelection *selection, s
     selection->second = D_00591E50[(player->side ^ secondOpposite) * 2];
 }
 
+typedef struct {
+    TrainingSideSelection selection;
+    s32 opposite;
+} TrainingOpponentSelection;
+
+static inline void trainingReadOpponentSelection(TrainingOpponentSelection *sides)
+{
+    const Pes6MatchPlayer *player = Pes6MatchPlayer_Get(D_00592810[0]);
+    sides->selection.first = D_00591E4F[player->side * 2];
+    sides->selection.second = D_00591E50[player->side * 2];
+    sides->opposite = D_00591E4F[(player->side ^ 1) * 2];
+}
+
 #endif

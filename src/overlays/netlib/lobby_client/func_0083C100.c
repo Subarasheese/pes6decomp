@@ -1,9 +1,9 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/lobby_request_completion.h"
 
-extern s32 func_0083C130(s32);
-s32 func_00836E20();                                /* extern */
+extern s32 func_00836E20(void);
+extern s32 func_0083C130(s32 channel);
 
-void func_0083C100(void) {
-    func_0083C130(func_00836E20());
+s32 func_0083C100(void) {
+    return func_0083C130(func_00836E20());
 }

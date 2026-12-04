@@ -1,6 +1,7 @@
 /* compiler: mwcc-3.0.1b210 */
-void func_001034D0(int *a0, int a1) {
-    *(int *)((char *)a0 + 0x0) = a1;
-    *(int *)((char *)a0 + 0x8) = 0;
-    *(int *)((char *)a0 + 0x4) = a1;
+#include "pes6/vif_packet.h"
+void func_001034D0(Pes6VifPacket *packet, s32 address) {
+    packet->stream.cursor = (s32 *)address;
+    packet->dmaTag = 0;
+    packet->base = (Pes6VifQuadword *)address;
 }

@@ -4,7 +4,11 @@
 #include "types.h"
 
 typedef struct Pes6PlayerAppearance {
-    u8 flags0, phase1, phase2, recoveryFrame, pad04[4];
+    u8 flags0, phase1, phase2, recoveryFrame;
+    union {
+        u8 pad04[4];
+        struct { u16 followPercent, followClip; };
+    };
     u16 eventFrame, duration;
     u8 pad0C;
     union {

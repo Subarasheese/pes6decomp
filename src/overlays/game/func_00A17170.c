@@ -1,9 +1,9 @@
 /* compiler: mwcc-3.0.1b151 */
 
+#include "pes6/match_clock_duration.h"
 #include "pes6/match_first_touch.h"
 
 extern s32 func_00991380(u8);
-extern u8 func_009A0270(void);
 extern u8 D_00591BBC[];
 extern u8 Pes6MatchContext_Half[];
 

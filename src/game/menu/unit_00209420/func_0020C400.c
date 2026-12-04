@@ -1,9 +1,9 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/match_team_resource_slots.h"
 
-extern s32 D_003E99E8;
-void func_0020A120(s32 a, s32 b, s32 c, s32 d, s32 e);
+extern MenuTree *D_003E99E8;
 
-void func_0020C400(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    func_0020A120(D_003E99E8, arg0, arg1, arg2, arg3);
+void *func_0020C400(s32 kind, s32 team, TextureCoordinate **coordinates, TextureBounds *bounds)
+{
+    return func_0020A120(D_003E99E8, kind, team, coordinates, bounds);
 }

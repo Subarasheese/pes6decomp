@@ -1,20 +1,14 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/menu_widget_anchor.h"
 
-extern s32 func_002F9370(void *);
-extern void func_002D57E0(void *, int, void *, int);
-extern s32 func_0020D040(s32, s32);
-M2C_UNK func_002FA170(void *, s32, s32, s32, s32, M2C_UNK); /* extern */
-extern char D_00CA8760[];
+extern s32 func_002F9370(void *layout);
+extern void func_002D57E0(void *widget, s32 key, const s32 *entries, s32 count);
+extern s32 D_00CA8760[], D_00CCC194[], D_00CCC1A4[], D_00CCC1A8[];
 extern void *D_00CCC130[];
-extern char D_00CCC194[];
-extern char D_00CCC1A4[];
-extern char D_00CCC1A8[];
 
-void func_00C81220(void *arg0, M2C_UNK arg1, s32 arg2, s32 arg3) {
-    s32 temp_s3;
-
-    temp_s3 = func_0020D040((*(s32 *)D_00CCC1A8), (*(s32 *)D_00CCC1A4));
-    func_002FA170(arg0, temp_s3, func_002F9370(D_00CCC130[0]), arg2, arg3, 1);
-    func_002D57E0(arg0, (*(s32 *)D_00CCC194), ((void *)D_00CA8760), 8);
+void func_00C81220(ColoredQuad *text, s32 unused, s32 corner, s32 origin)
+{
+    MenuSprite *sprite = func_0020D040(D_00CCC1A8[0], D_00CCC1A4[0]);
+    func_002FA170(text, sprite, (void *)func_002F9370(D_00CCC130[0]), corner, origin, 1);
+    func_002D57E0(text, D_00CCC194[0], D_00CA8760, 8);
 }

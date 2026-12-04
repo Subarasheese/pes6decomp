@@ -46,6 +46,6 @@ static inline PlayerName *playerNameRecord(u16 index) {
     return (PlayerName *)(D_0058D810[0] + sizeof(PlayerNameHeader) +
                           D_0058D818[0]->count * sizeof(u16) + index * sizeof(PlayerName));
 }
-extern u8 func_00221300(s32 player);
+extern u8 func_00221300(u16 player);
 
 #endif

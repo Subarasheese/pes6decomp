@@ -1,9 +1,8 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "types.h"
+#include "pes6/master_team_grid.h"
 
 extern void func_001BC2B0(void);
 extern void func_001BC350(void);
-extern u32 func_00B68690(void);
 
 void func_00B68150(void) {
     if (func_00B68690() != 0) {

@@ -1,7 +1,7 @@
 /* compiler: mwcc-3.0.1b198-O3 */
 #pragma inline_depth(16)
 #include "pes6/lobby_result_entries.h"
-u16 func_00958B70(s8 index) {
+s32 func_00958B70(s8 index) {
     LobbyResultEntries *owner = (LobbyResultEntries *)func_0082C2A0();
     if (!owner)
         return 0;

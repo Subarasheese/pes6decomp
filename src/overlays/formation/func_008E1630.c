@@ -1,12 +1,13 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/formation_review_list.h"
 
-extern void func_001DF820(void *, s32);
-void func_008E1630(void *arg0, s32 arg1) {
-    void *temp_v1;
-
-    temp_v1 = M2C_FIELD(arg0, void **, 0x64);
-    if (temp_v1 != NULL) {
-        func_001DF820(M2C_FIELD(temp_v1, void **, 0xC), arg1);
-    }
+typedef struct {
+    u8 reserved00[12];
+    void *label;
+} FormationLegendCaption;
+extern void func_001DF820(void *label, const char *text);
+void func_008E1630(FormationLegend *legend, s32 message) {
+    FormationLegendCaption *caption = legend->cursor;
+    if (caption)
+        func_001DF820(caption->label, (const char *)message);
 }

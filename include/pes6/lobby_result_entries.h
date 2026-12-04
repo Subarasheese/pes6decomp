@@ -18,6 +18,11 @@ typedef struct {
 typedef struct {
     u8 reserved00[0x486c];
     LobbyResultEntry entries[3];
+    u8 reserved4998[0x4c];
+    u8 selectedSlot, reserved49e5[3];
+    s32 selectedId;
 } LobbyResultEntries;
+
+extern s32 func_00958B70(s8 index), func_00959B10(void);
 
 #endif

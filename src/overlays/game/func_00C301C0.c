@@ -1,17 +1,17 @@
 /* compiler: mwcc-3.0.1b151 */
+#include "pes6/match_clock_duration.h"
 #include "pes6/m2c.h"
+#include "pes6/formation_review_state.h"
 
-extern void * func_002CA180(s32);
+extern void *func_002CA180(s32);
 extern int func_002DCA30(void);
-s32 func_002C7D80(s32);                             /* extern */
-s32 func_009A0270();                                /* extern */
-s32 Pes6MatchFlow_GetState(M2C_UNK);                         /* extern */
-s32 func_00C2FE10(s32, void *);                     /* extern */
+s32 Pes6MatchFlow_GetState(M2C_UNK);               /* extern */
+s32 func_00C2FE10(FormationReviewState *, void *); /* extern */
 
 s32 func_00C301C0(void) {
     s32 var_s0;
     s32 var_s2;
-    s32 temp_s1;
+    FormationReviewState *state;
 
     var_s0 = 0;
     if (func_009A0270() & 0xFF) {
@@ -20,8 +20,8 @@ s32 func_00C301C0(void) {
                 if (func_002DCA30() == 0) {
                     var_s2 = 0;
                     do {
-                        temp_s1 = func_002C7D80(var_s2);
-                        var_s0 |= func_00C2FE10(temp_s1, func_002CA180(var_s2));
+                        state = func_002C7D80(var_s2);
+                        var_s0 |= func_00C2FE10(state, func_002CA180(var_s2));
                         var_s2 += 1;
                     } while (var_s2 < 2);
                     return var_s0;
@@ -30,7 +30,7 @@ s32 func_00C301C0(void) {
             }
             goto block_7;
         }
-block_7:
+    block_7:
         return 0;
     }
     return 0;

@@ -1,10 +1,9 @@
-/* compiler: ee-gcc-2.96-Os */
-#include "pes6/ntgui_font_metrics.h"
+/* compiler: ee-gcc-2.96-Os-nsa */
+#include "pes6/soft_keyboard_font.h"
 
-void func_001195BC(f32 *x, f32 *y)
-{
+void func_001195BC(f32 *x, f32 *y) {
     if (x)
-        *x = NTGUI_FONT_MEMBER(f32, x);
+        *x = D_006024F0->textPosition[0];
     if (y)
-        *y = NTGUI_FONT_MEMBER(f32, y);
+        *y = D_006024F0->textPosition[1];
 }

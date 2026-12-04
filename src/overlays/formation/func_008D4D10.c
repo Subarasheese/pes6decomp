@@ -1,18 +1,18 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/formation_widget_panel.h"
 
-
-void func_008D4D10(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0) = 0;
-    M2C_FIELD(arg0, s8 *, 1) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x24) = 0;
-    M2C_FIELD(arg0, s32 *, 0x20) = 0;
-    M2C_FIELD(arg0, s32 *, 0x28) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+void func_008D4D10(FormationWidgetPanel *panel)
+{
+    panel->active = 0;
+    panel->visible = 0;
+    panel->group = 0;
+    panel->resource = 0;
+    panel->list = 0;
+    panel->cursor = 0;
+    panel->second[0] = 0;
+    panel->third[0] = 0;
+    panel->second[1] = 0;
+    panel->third[1] = 0;
+    panel->first[0] = 0;
+    panel->first[1] = 0;
 }

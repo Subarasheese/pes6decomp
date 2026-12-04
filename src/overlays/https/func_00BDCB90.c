@@ -1,6 +1,16 @@
 /* compiler: ee-gcc-2.9-G0 */
-#include "pes6/m2c.h"
+#include "pes6/https/certificate_entry.h"
 
-s32 func_00BDCB90(void *arg0) {
-    return M2C_FIELD(M2C_FIELD(arg0, void **, 4), s32 *, 0x14);
+typedef struct {
+    u8 reserved00[0x14];
+    X509_NAME *subject;
+} CertificateInfo;
+
+struct x509_st {
+    u8 reserved00[4];
+    CertificateInfo *info;
+};
+
+X509_NAME *func_00BDCB90(X509 *certificate) {
+    return certificate->info->subject;
 }

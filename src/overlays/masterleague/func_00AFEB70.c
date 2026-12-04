@@ -1,18 +1,11 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "types.h"
-
-extern s32 *func_00994760(void);
-
-int func_00AFEB70(void)
-
-{
-    int *entry;
-
-    entry = func_00994760();
-    if (entry == (int *)0x0) {
-        entry = (int *)0x0;
-        return (int)entry;
+#include "pes6/master_league_team_selection.h"
+MasterSeasonStat (*func_00AFEB70(void))[5] {
+    void *leaders = func_00994760();
+    if (!leaders) {
+        leaders = 0;
+        return leaders;
     }
-    entry = entry + 0x186ba;
-    return (int)entry;
+    leaders = ((MasterLeagueTeamSelection *)leaders)->byPosition;
+    return leaders;
 }

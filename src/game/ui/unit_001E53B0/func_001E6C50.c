@@ -1,39 +1,30 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "pes6/m2c.h"
+#include "pes6/ui_texture.h"
+#include "pes6/heap.h"
 
-typedef struct Node {
-    struct Node *prev;
-    struct Node *next;
-    void *data;
-    u8 pad[0xC];
-    u8 ref;
-    u8 type;
-} Node;
+extern void func_00145590(Pes6TextureFile *file);
 
-extern Node *D_0052B130[];
-extern Node *D_0052B134[];
-extern void func_00145590(void *);
-extern void Pes6Heap_Free(void *);
-
-s32 func_001E6C50(Node *n) {
-    Node *prev;
-    Node *next;
-    if (n == NULL) return 0;
-    if (--n->ref != 0) return 0;
-    prev = n->prev;
-    next = n->next;
-    if (prev != NULL) {
-        prev->next = next;
-    } else {
+s32 func_001E6C50(void *handle)
+{
+    UiTexture *texture = handle;
+    UiTexture *previous, *next;
+    if (texture == 0)
+        return 0;
+    if (--texture->references != 0)
+        return 0;
+    previous = texture->previous;
+    next = texture->next;
+    if (previous != 0)
+        previous->next = next;
+    else
         D_0052B130[0] = next;
-    }
-    if (next != NULL) {
-        next->prev = prev;
-    } else {
-        D_0052B134[0] = prev;
-    }
-    if (n->type != 2) func_00145590(n->data);
-    Pes6Heap_Free(n->data);
-    Pes6Heap_Free(n);
+    if (next != 0)
+        next->previous = previous;
+    else
+        D_0052B134[0] = previous;
+    if (texture->kind != 2)
+        func_00145590(texture->file);
+    Pes6Heap_Free(texture->file);
+    Pes6Heap_Free(texture);
     return 1;
 }

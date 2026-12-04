@@ -1,14 +1,11 @@
 /* compiler: mwcc-3.0.1b210 */
 
 #include "pes6/match_period_message.h"
-typedef struct {
-    u8 reserved00[0x44];
-    TeamCompetition *period;
-} PeriodMessageJob;
+#include "pes6/match_score_report.h"
 #include "pes6/match_random.h"
 extern s32 func_0030F130(void);
 
-s32 func_0033D730(PeriodMessageJob *job) {
+s32 func_0033D730(MatchJob *job) {
     struct Pes6BitSet flags;
     u32 storage;
     TeamCompetition *period;
@@ -16,7 +13,7 @@ s32 func_0033D730(PeriodMessageJob *job) {
     s32 mode;
     struct Pes6BitSet *bits;
     s32 eligible;
-    period = job->period;
+    period = job->payload[2];
     enabled = Pes6Job_GetArg(job, 1);
     mode = func_0032E980(2);
     bits = &flags;
@@ -31,6 +28,6 @@ s32 func_0033D730(PeriodMessageJob *job) {
     Pes6BitSet_Write(bits, 0x7, !mode);
     Pes6BitSet_Write(bits, 0x8, mode);
     Pes6Job_SendMessage(0x7c, bits, 1);
-    Pes6Job_SetDone((MatchJob *)job);
+    Pes6Job_SetDone(job);
     return 1;
 }

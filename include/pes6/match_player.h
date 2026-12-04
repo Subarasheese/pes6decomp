@@ -2,6 +2,7 @@
 #define PES6_MATCH_PLAYER_H
 
 #include "types.h"
+#include "pes6/match_player_index.h"
 #include "pes6/match_squad_setup.h"
 #include "pes6/player_appearance.h"
 
@@ -36,7 +37,8 @@ typedef struct Pes6MatchPlayer {
     u8 id;            /* 0x00: match object id */
     u8 pad01[3];
     Pes6PlayerInfo *info; /* 0x04 */
-    u8 pad08[4], replaySlot, pad0D[4];
+    u8 pad08[4], replaySlot, pad0D[3];
+    u8 controller;    /* 0x10 */
     u8 slot;          /* 0x11: squad slot */
     u8 team;          /* 0x12: squad (0 or 1) */
     u8 side;          /* 0x13 */
@@ -46,14 +48,29 @@ typedef struct Pes6MatchPlayer {
     s16 action;       /* 0x18 */
     u8 pad1A[2];
     s32 speed;        /* 0x1C */
-    u8 pad20[8];
+    union {
+        u8 pad20[8];
+        struct { u8 reserved20[4], useFixedKickPower, reserved25[3]; };
+    };
     u16 movementAngle; /* 0x28 */
     u16 angle;        /* 0x2A */
-    u8 pad2C[0x3A];
+    union {
+        u8 pad2C[0x3A];
+        struct { u8 reserved2c[0x4d - 0x2c], kickPower, reserved4e[0x66 - 0x4e]; };
+    };
     u8 actionGroup;   /* 0x66 */
     u8 pad67[5];
     float aimX, aimZ; /* 0x6C, 0x70 */
-    u8 pad74[0x6C];
+    union {
+        u8 pad74[0x6C];
+        struct {
+            u8 reserved74[0x94 - 0x74];
+            u32 positioningFlags;
+            u8 reserved98[4];
+            s32 positionGroup;
+            u8 reservedA0[0xE0 - 0xA0];
+        };
+    };
     float x, y, z;    /* 0xE0: match-space position */
     u8 padEC[4];
     float velocityX, velocityY, velocityZ;
@@ -61,11 +78,17 @@ typedef struct Pes6MatchPlayer {
     u32 distance114;  /* 0x114 */
     u8 pad118[8];
     u16 referenceHeading; /* 0x120 */
-    u8 pad122[6];
+    u8 pad122[2];
+    u32 approachDistanceSquared; /* 0x124 */
     u16 headingTo[23];  /* 0x128, indexed by match object id */
     u8 pad156[2];
     u32 distanceSquaredTo[23]; /* 0x158 */
-    u8 pad1B4[0x8C];
+    union {
+        u8 pad1B4[0x1d4 - 0x1b4];
+        struct { u8 reserved1b4[0x1ca - 0x1b4], scaledRating, reserved1cb[0x1d4 - 0x1cb]; };
+    };
+    u8 field1D4, pad1D5[0x20d - 0x1d5];
+    u8 field20D, pad20E[0x240 - 0x20e];
 } Pes6MatchPlayer;
 
 typedef struct {
@@ -76,11 +99,21 @@ typedef struct {
 /* A squad player's record (0x348 bytes); the bytes from 0x96 hold 7-bit ability values. */
 typedef struct Pes6SquadPlayer {
     s32 value00;      /* 0x00: checked against -1 by func_00311390 */
-    u8 pad04[0x81];
+    union {
+        u8 pad04[0x81];
+        struct { u8 reserved04[0x7f - 4], rating7f, reserved80[5]; };
+    };
     u8 : 3;
     u8 ratingScale : 3; /* 0x85 bits 3-5 */
     u8 : 2;
-    u8 pad86[3];
+    union {
+        u8 pad86[3];
+        struct {
+            u8 reserved86[2];
+            u8 : 7;
+            u8 extendedKickRange : 1;
+        };
+    };
     u8 : 3;
     u8 responseStyle : 2; /* 0x89 bits 3 and 4, used by func_00B68390 */
     u8 : 3;
@@ -116,19 +149,6 @@ extern void func_0027A5B0(Pes6MatchPlayer *, u8), func_0027A550(Pes6MatchPlayer 
 extern u8 func_0027A5F0(Pes6MatchPlayer *), func_0027A5A0(Pes6MatchPlayer *),
     func_0027A510(Pes6MatchPlayer *);
 extern u16 func_0027A540(Pes6MatchPlayer *), func_0027A530(Pes6MatchPlayer *);
-
-/* Index of match player id in Pes6MatchPlayers (0xFF stands for player 1). */
-static inline int Pes6MatchPlayer_Index(int id)
-{
-    int index;
-
-    if (id != 0xFF) {
-        index = id % 23;
-    } else {
-        index = 1;
-    }
-    return index;
-}
 
 static inline Pes6MatchPlayer *Pes6MatchPlayer_Get(int id)
 {

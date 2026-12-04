@@ -1,12 +1,12 @@
 /* compiler: mwcc-3.0.1b210 */
 #include "pes6/m2c.h"
+#include "pes6/league_slot_count.h"
 
-extern void * func_00229DF0(void);
-M2C_UNK func_00939470();                            /* extern */
-s32 func_0099B6E0(M2C_UNK, u8);                     /* extern */
-M2C_UNK func_00B1D610();                            /* extern */
-M2C_UNK func_00B1D980();                            /* extern */
-M2C_UNK func_00B2CEF0();                            /* extern */
+extern void *func_00229DF0(void);
+M2C_UNK func_00939470();         /* extern */
+extern void func_00B1D610(void); /* extern */
+extern void func_00B1D980(void); /* extern */
+M2C_UNK func_00B2CEF0();         /* extern */
 
 void func_00B20B30(void) {
     void *temp_v0;

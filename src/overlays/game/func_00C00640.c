@@ -1,5 +1,5 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "types.h"
+#include "pes6/match_highlights.h"
 
 extern u8 D_00CBD8B3[];
 extern u8 D_00CBD8B4[];
@@ -11,11 +11,11 @@ extern u8 D_00CBD8B7[];
 extern u8 D_00CBD8B8[];
 extern u8 D_00CBD8B9[];
 
-u8 func_00C00640(u64 param_1) {
-    u8 value;
+s32 func_00C00640(u64 event) {
+    s32 value;
 
     value = 0;
-    switch (param_1) {
+    switch (event) {
     case 0:
         value = D_00CBD8B3[0];
         break;

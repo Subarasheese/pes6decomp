@@ -165,6 +165,39 @@ def record_source_coverage(status, objects, function_sizes):
     return status
 
 
+def terminal_group_members(status, objects, parsed, spans, text_addr, original):
+    """Find final group members whose inventory span includes linker alignment.
+
+    The linked source object must end at its own function symbol. Independently,
+    the retail instructions must end in a return or direct tail jump and its
+    delay slot, followed only by alignment zeros up to the next inventory entry.
+    """
+    confirmed = {}
+    for parent, object_size in objects.items():
+        if status.get(parent) != "linked":
+            continue
+        members = parsed[parent].get("text_members", ())
+        for offset, size in members:
+            address = parent + offset
+            span = spans.get(address, 0)
+            if offset <= 0 or size < 8 or (offset | size) & 3 or offset + size != object_size:
+                continue
+            if span - size not in (4, 8, 12) or any(o == offset and n != size for o, n in members):
+                continue
+            pos = address - text_addr
+            if pos < 0 or pos + span > len(original) or any(original[pos + size:pos + span]):
+                continue
+            jump = struct.unpack_from("<I", original, pos + size - 8)[0]
+            if jump != 0x03E00008:  # jr $ra
+                if jump >> 26 != 2:  # j target
+                    continue
+                target = ((address + size - 4) & 0xF0000000) | ((jump & 0x03FFFFFF) << 2)
+                if address <= target < address + span:
+                    continue
+            confirmed[address] = size
+    return confirmed
+
+
 def select_source_objects(parsed, sources, text_end, section_places, resolve=symbols.address_of):
     """Choose nonoverlapping source objects after their data has been verified.
 
@@ -235,11 +268,216 @@ def zero_fill_ranges():
             if kind == 1 and flags & 2 and 0 < filesz < memsz]
 
 
-def local_counter_address(obj, index, address, text_addr, orig_text, gp, bss_ranges):
-    """Verify a MW function-local static word against its named address and every retail access."""
+@functools.lru_cache(maxsize=1)
+def overlay_bss_ranges():
+    """Read the overlay's zero-fill extent from its original MWo3 header and resident reservation."""
+    if project.TARGET == "main" or project.target["kind"] != "mwo3":
+        return []
+    target = project.target
+    resident = Path(project.path(project.RESIDENT_GAME["executable"])).read_bytes()
+    if overlays.sha(resident) != overlays.MAIN_SHA1:
+        raise ValueError("Unexpected PAL resident image for overlay BSS")
+    segments = overlays.elf_segments(resident)
+    member = (Path(ROOT) / "orig" / "overlays" / target["disc_name"]).read_bytes()
+    actual = overlays.parse_mwo3(member, target["afs_index"], target["afs_offset"], segments)
+    if actual != target:
+        raise ValueError("Overlay image or BSS reservation disagrees with the PAL catalog")
+    start, size = actual["bss_address"], actual["bss_bytes"]
+    if not segments[actual["overlay_id"]][6] & 2 or any(
+            kind == 1 and filesz and addr < start + size and start < addr + filesz
+            for kind, _, addr, _, filesz, _, _, _ in segments):
+        raise ValueError("Overlay BSS overlaps file-backed storage or is not writable")
+    return [(start, start + size)]
+
+
+def reset_array_address(obj, index, address, text_addr, orig_text, gp, bss_ranges):
+    """Verify a named BSS word array cleared in full by a straight-line retail reset routine."""
     section = obj["sections"][index]
+    size, align = section["size"], section["alignment"]
+    if (section["name"] != ".bss" or section["type"] != 8 or section["flags"] != 3
+            or size < 4 or size % 4 or align < 4 or align & (align - 1) or obj["relocs"].get(index)):
+        return None
+    labels = [i for i, (_, _, sec, _) in enumerate(obj["symbols"]) if sec == index]
+    if len(labels) != 1:
+        return None
+    label, = labels
+    name, offset, _, local = obj["symbols"][label]
+    if offset or local or obj["symbol_info"][label] != (size, 0x11):  # STB_GLOBAL, STT_OBJECT
+        return None
+    base = symbols.address_of(name)
+    if (base is None or not (re.fullmatch(r"D_[0-9A-Fa-f]{8}", name)
+                            or (symbols.name_of(base) == name and symbols.kind_of(name) == "data"))
+            or base % align or sum(lo <= base and base + size <= hi for lo, hi in bss_ranges) != 1):
+        return None
+    code = [i for i, sec in enumerate(obj["sections"]) if sec["name"] == ".text" and sec["size"]]
+    if len(code) != 1:
+        return None
+    text, = code
+    raw = obj["sections"][text]["data"]
+    start = address - text_addr
+    if len(raw) % 4 or start < 0 or start + len(raw) > len(orig_text):
+        return None
+    if any(sym == label for sec, refs in obj["relocs"].items() if sec != text for _, _, sym in refs):
+        return None
+    refs = obj["relocs"].get(text, [])
+    by_offset = {off: (kind, sym) for off, kind, sym in refs}
+    if len(by_offset) != len(refs) or any(off % 4 or not 0 <= off <= len(raw) - 4 for off in by_offset):
+        return None
+    linked = relocate(obj, text, {index: base, text: address}, symbols.address_of, gp)
+    retail = orig_text[start:start + len(raw)]
+    if linked != retail or len(raw) < 8:
+        return None
+
+    # MW pairs each sw relocation with a live lui. Read the effective address from the retail
+    # registers and displacement as well as the relocation, including the return's delay slot.
+    high, written = {}, set()
+    for off in range(0, len(raw), 4):
+        word, = struct.unpack_from("<I", retail, off)
+        op, rs, rt = word >> 26, (word >> 21) & 31, (word >> 16) & 31
+        ref = by_offset.get(off)
+        if off == len(raw) - 8:
+            if word != 0x03e00008 or ref:  # jr ra
+                return None
+        elif op == 0x0f and rs == 0 and rt not in (0, 28, 31) and ref == (match.R_MIPS_HI16, label):
+            high[rt] = (word & 0xffff) << 16
+        elif op == 0x2b and rt == 0 and rs in high and ref == (match.R_MIPS_LO16, label):
+            displacement, = struct.unpack_from("<h", retail, off)
+            slot = high[rs] + displacement - base
+            if slot < 0 or slot + 4 > size or slot % 4:
+                return None
+            written.add(slot)
+        elif op == 0x2b and rt == 0 and rs == 28 and ref and ref[0] == match.R_MIPS_GPREL16:
+            # A reset can also clear a separate, named GP-relative depth counter.
+            displacement, = struct.unpack_from("<h", retail, off)
+            if obj["symbols"][ref[1]][2] != 0 or not (gp + displacement + 4 <= base or base + size <= gp + displacement):
+                return None
+        elif word or ref:  # Only nop is harmless in this straight-line form.
+            return None
+    return base if len(written) == size // 4 else None
+
+
+def registered_buffer_places(obj, indices, address, text_addr, orig_text, gp, bss_ranges):
+    """Place two adjacent NOBITS buffers whose addresses and lengths retail passes to a descriptor."""
+    if len(indices) != 2:
+        return None
+    places, labels = {}, {}
+    for index in indices:
+        section = obj["sections"][index]
+        size, alignment = section["size"], section["alignment"]
+        if (section["name"] != ".bss" or section["type"] != 8 or section["flags"] != 3
+                or size <= 0 or alignment <= 0 or alignment & (alignment - 1) or obj["relocs"].get(index)):
+            return None
+        owners = [i for i, (_, _, sec, _) in enumerate(obj["symbols"]) if sec == index]
+        if len(owners) != 1:
+            return None
+        owner, = owners
+        name, offset, _, local = obj["symbols"][owner]
+        base = symbols.address_of(name)
+        if (offset or local or obj["symbol_info"][owner] != (size, 0x11)
+                or base is None or base % alignment
+                or not (re.fullmatch(r"D_[0-9A-Fa-f]{8}", name)
+                        or (symbols.kind_of(name) == "data" and symbols.name_of(base) == name))):
+            return None
+        places[index] = base
+        labels[owner] = (base, size)
+    first, second = indices
+    end = places[second] + obj["sections"][second]["size"]
+    if (places[first] + obj["sections"][first]["size"] != places[second]
+            or sum(lo <= places[first] and end <= hi for lo, hi in bss_ranges) != 1):
+        return None
+
+    code = [i for i, s in enumerate(obj["sections"]) if s["name"] == ".text" and s["size"]]
+    if len(code) != 1:
+        return None
+    text, = code
+    raw = obj["sections"][text]["data"]
+    start = address - text_addr
+    if len(raw) != 28 or start < 0 or start + len(raw) > len(orig_text):
+        return None
+    refs = obj["relocs"].get(text, [])
+    at = {off: (kind, sym) for off, kind, sym in refs}
+    if (len(refs) != 5 or set(at) != {0, 4, 8, 16, 20}
+            or any(sym in labels for sec, entries in obj["relocs"].items() if sec != text
+                   for _, _, sym in entries)):
+        return None
+    target_symbol = at[20][1]
+    name, value, section, local = obj["symbols"][target_symbol]
+    target = symbols.address_of(name)
+    if at[20][0] != match.R_MIPS_26 or value or section or local or target is None or symbols.kind_of(name) != "func":
+        return None
+    original = orig_text[start:start + len(raw)]
+    if relocate(obj, text, {**places, text: address}, symbols.address_of, gp) != original:
+        return None
+    words = struct.unpack("<7I", original)
+    jump_target = ((address + 24) & 0xf0000000) | ((words[5] & 0x03ffffff) << 2)
+    if words[5] >> 26 != 2 or jump_target != target:
+        return None
+    used = set()
+    for pointer, high, low, length in ((4, 0, 2, 3), (6, 1, 4, 6)):
+        hi, lo, count = words[high], words[low], words[length]
+        kind, sym = at[high * 4]
+        if (kind != match.R_MIPS_HI16 or sym not in labels or sym in used
+                or at[low * 4] != (match.R_MIPS_LO16, sym)
+                or hi >> 16 != 0x3c00 + pointer or lo >> 16 != 0x2400 + 33 * pointer):
+            return None
+        used.add(sym)
+        # LUI/ADDIU supplies the address. ORI or ADDIU from zero sets its byte length.
+        base = (hi & 0xffff) << 16
+        base = (base + struct.unpack_from("<h", original, low * 4)[0]) & 0xffffffff
+        if count >> 16 == 0x3400 + pointer + 1:
+            size = count & 0xffff
+        elif count >> 16 == 0x2400 + pointer + 1:
+            size = struct.unpack_from("<h", original, length * 4)[0]
+        else:
+            return None
+        if (base, size) != labels[sym]:
+            return None
+
+    # A length argument alone does not prove a buffer. Verify that the tail callee stores
+    # both pairs, in order, into one separate writable descriptor.
+    try:
+        span = match.function_span(target)
+    except SystemExit:
+        return None
+    offset = target - text_addr
+    if not 36 <= span <= 48 or span % 4 or offset < 0 or offset + span > len(orig_text):
+        return None
+    setter = orig_text[offset:offset + span]
+    ops = struct.unpack_from("<9I", setter)
+    if ops[7] != 0x03e00008 or any(setter[36:]):
+        return None
+    slots = []
+    for arg, store in enumerate((1, 3, 5, 8), start=4):
+        high, word = ops[(arg - 4) * 2], ops[store]
+        reg = (high >> 16) & 31
+        if (high >> 21 != 0x1e0 or reg in (0, 4, 5, 6, 7, 28, 31)
+                or word >> 16 != 0xac00 + 32 * reg + arg):
+            return None
+        slots.append((((high & 0xffff) << 16) + struct.unpack_from("<h", setter, store * 4)[0]) & 0xffffffff)
+    descriptor = slots[0]
+    if (descriptor % 4 or slots != list(range(descriptor, descriptor + 16, 4))
+            or not (descriptor + 16 <= places[first] or end <= descriptor)
+            or sum(lo <= descriptor and descriptor + 16 <= hi for lo, hi in bss_ranges) != 1):
+        return None
+    return places
+
+
+def verified_bss_places(obj, indices, address, text_addr, orig_text, gp, bss_ranges):
+    if len(indices) == 1:
+        index, = indices
+        base = reset_array_address(obj, index, address, text_addr, orig_text, gp, bss_ranges)
+        return None if base is None else {index: base}
+    return registered_buffer_places(obj, indices, address, text_addr, orig_text, gp, bss_ranges)
+
+
+def local_counter_address(obj, index, address, text_addr, orig_text, gp, bss_ranges):
+    """Verify a MW function-local static against its width, zero-fill address and retail accesses."""
+    section = obj["sections"][index]
+    size = section["size"]
+    # lbu/sb for a byte state, lw/sw for a word counter.
+    opcodes = {1: {0x24, 0x28}, 4: {0x23, 0x2b}}.get(size)
     if (section["name"] != ".sbss" or section["type"] != 8 or section["flags"] & 7 != 3
-            or section["size"] != 4 or section["alignment"] != 4 or obj["relocs"].get(index)):
+            or opcodes is None or section["alignment"] != size or obj["relocs"].get(index)):
         return None
     if sum(s["name"] == ".sbss" and s["size"] > 0 for s in obj["sections"]) != 1:
         return None
@@ -248,11 +486,18 @@ def local_counter_address(obj, index, address, text_addr, orig_text, gp, bss_ran
     if len(labels) != 1:
         return None
     name, value, local = labels[0]
-    named = re.fullmatch(r"D_([0-9A-Fa-f]{8})\$\d+", name)
+    named = re.fullmatch(r"([A-Za-z_][A-Za-z0-9_]*)\$\d+", name)
     if not named or not local or value != 0:
         return None
-    base = int(named[1], 16)
-    if base % 4 or not any(lo <= base and base + 4 <= hi for lo, hi in bss_ranges):
+    identifier = named[1]
+    generic = re.fullmatch(r"D_([0-9A-Fa-f]{8})", identifier)
+    if generic:
+        base = int(generic[1], 16)
+    else:
+        base = symbols.address_of(identifier)
+        if base is None or symbols.kind_of(identifier) != "data" or symbols.name_of(base) != identifier:
+            return None
+    if base % size or not any(lo <= base and base + size <= hi for lo, hi in bss_ranges):
         return None
     accesses = set()
     for code_index, refs in obj["relocs"].items():
@@ -270,29 +515,128 @@ def local_counter_address(obj, index, address, text_addr, orig_text, gp, bss_ran
             retail, = struct.unpack_from("<I", orig_text, pos)
             op = word >> 26
             displacement, = struct.unpack_from("<h", orig_text, pos)
-            if (op not in (0x23, 0x2b) or (word >> 21) & 31 != 28 or word & 0xffff
+            if (op not in opcodes or (word >> 21) & 31 != 28 or word & 0xffff
                     or word >> 16 != retail >> 16 or gp + displacement != base):
                 return None
             accesses.add(op)
-    return base if accesses == {0x23, 0x2b} else None
+    return base if accesses == opcodes else None
+
+
+def exclusive_bss_placements(section_places, parsed):
+    """Remove every claimant of overlapping zero-fill storage across both BSS sections."""
+    owners = {}
+    conflicts = set()
+    for section in (".bss", ".sbss"):
+        for addr, base in section_places.get(section, {}).items():
+            for byte in range(base, base + parsed[addr]["sections"][section]):
+                owner = owners.setdefault(byte, (section, addr))
+                if owner != (section, addr):
+                    conflicts.update((owner, (section, addr)))
+    for section, addr in conflicts:
+        del section_places[section][addr]
+
+
+def exclusive_counter_placements(placements, parsed):
+    sections = {".sbss": placements.copy()}
+    exclusive_bss_placements(sections, parsed)
+    return sections[".sbss"]
+
+
+def named_gp_halfword_array(obj, index, address, text_addr, orig_text, gp, data_ranges):
+    """Recover a one- or two-clip initializer from every original GP-relative address use."""
+    section = obj["sections"][index]
+    size = section["size"]
+    if (section["name"] != ".sdata" or section["type"] != 1 or section["flags"] & 7 != 3
+            or size not in (2, 4) or section["alignment"] != 4 or len(section["data"]) != size
+            or obj["relocs"].get(index)):
+        return None
+    labels = [i for i, (_, _, sec, _) in enumerate(obj["symbols"]) if sec == index]
+    if len(labels) != 1 or "symbol_info" not in obj:
+        return None
+    label, = labels
+    name, value, _, local = obj["symbols"][label]
+    named = re.fullmatch(r"D_([0-9A-Fa-f]{8})", name)
+    if not named or not local or value or obj["symbol_info"][label] != (size, 1):  # STB_LOCAL, STT_OBJECT
+        return None
+    base = int(named[1], 16)
+    if base % 4:
+        return None
+    found = False
+    for code_index, relocs in obj["relocs"].items():
+        code = obj["sections"][code_index]
+        for offset, kind, symbol in relocs:
+            if symbol != label:
+                continue
+            pos = address - text_addr + offset
+            if (kind != match.R_MIPS_GPREL16 or code["name"] != ".text" or offset % 4
+                    or not 0 <= offset <= len(code["data"]) - 4 or not 0 <= pos <= len(orig_text) - 4):
+                return None
+            word = struct.unpack_from("<I", code["data"], offset)[0]
+            original = struct.unpack_from("<I", orig_text, pos)[0]
+            # addiu rt,gp,0 takes the object's address. The retail immediate supplies its base.
+            if (word >> 21 != (9 << 5 | 28) or not (word >> 16) & 31 or word & 0xffff
+                    or word >> 16 != original >> 16 or gp + struct.unpack_from("<h", orig_text, pos)[0] != base):
+                return None
+            found = True
+    if found and any(start <= base and data[base-start:base-start+size] == section["data"]
+                     for start, data in data_ranges):
+        return base
+    return None
+
+
+def split_gp_halfword_arrays(obj, parts, address, text_addr, orig_text, gp, data_ranges):
+    """Check each named table's placement and every gap ld inserts between input sections."""
+    from object_info import aligned_offset
+    places = {}
+    combined = bytearray()
+    for index in parts:
+        section = obj["sections"][index]
+        base = named_gp_halfword_array(obj, index, address, text_addr, orig_text, gp, data_ranges)
+        if base is None:
+            return None
+        if not places:
+            start = base
+        end = start + len(combined)
+        if base != aligned_offset(end, section["alignment"]):
+            return None
+        combined.extend(bytes(base - end))
+        combined.extend(section["data"])
+        places[index] = base
+    if places and any(begin <= start and raw[start-begin:start-begin+len(combined)] == combined
+                      for begin, raw in data_ranges):
+        return places, (start, len(combined))
+    return None
 
 
 def literal_pool_address(obj, index, address, text_addr, orig_text, gp, data_ranges):
-    """Place GP-relative literals and compiler-generated byte array initializers."""
+    """Place GP literals and byte objects whose original loads establish every byte."""
     section = obj["sections"][index]
     byte_array = section["name"] == ".sdata"
+    named_address = None
     unit = {".lit4": 4, ".lit8": 8, ".sdata": 1}[section["name"]]
     if not section["size"] or section["size"] % unit or obj["relocs"].get(index):
         return None
     if byte_array:
-        # MWCC gives local array initializer templates names such as @15.
-        # A named variable may be shared or modified elsewhere in the program.
-        labels = [(name, local) for name, _, sec, local in obj["symbols"] if sec == index]
-        if not any(re.fullmatch(r"@\d+", name) for name, _ in labels):
+        base = named_gp_halfword_array(obj, index, address, text_addr, orig_text, gp, data_ranges)
+        if base is not None:
+            return base
+        labels = [(name, value, local) for name, value, sec, local in obj["symbols"] if sec == index]
+        if any(name == ".sdata" and (value or not local) for name, value, local in labels):
             return None
-        if any(not local or (name != ".sdata" and not re.fullmatch(r"@\d+", name))
-               for name, local in labels):
+        objects = [(name, value, local) for name, value, local in labels if name != ".sdata"]
+        if not objects:
             return None
+        if not all(local and re.fullmatch(r"@\d+", name) for name, _, local in objects):
+            # The glyph renderer shares a named RGBA value. Its symbol, every
+            # original GP displacement and the complete initializer must agree.
+            if len(objects) != 1:
+                return None
+            name, value, _ = objects[0]
+            named = re.fullmatch(r"D_([0-9A-Fa-f]{8})", name)
+            if (not named or value or section["type"] != 1 or section["flags"] & 7 != 3
+                    or len(section["data"]) != section["size"]):
+                return None
+            named_address = int(named[1], 16)
     read_bytes = set()
     bases = set()
     for code_index, relocs in obj["relocs"].items():
@@ -324,6 +668,8 @@ def literal_pool_address(obj, index, address, text_addr, orig_text, gp, data_ran
     if len(bases) != 1 or (byte_array and len(read_bytes) != section["size"]):
         return None
     base = bases.pop()
+    if named_address is not None and base != named_address:
+        return None
     if base % max(unit, section["alignment"]):
         return None
     for start, data in data_ranges:
@@ -352,10 +698,21 @@ def place_rodata(addrs, data_addr, orig_data, orig_text, text_addr, section=".ro
     for addr in addrs:
         path = os.path.join(local, f"func_{addr:08X}.o")
         elf = read_elf(path)
-        if pools or section == ".sbss":
+        if pools or section in (".sbss", ".bss"):
             indices = [i for i, s in enumerate(elf["sections"]) if s["name"] == section and s["size"]]
-            if len(indices) == 1:
-                gp = project.CONFIG["game"]["gp"]
+            gp = project.CONFIG["game"]["gp"]
+            if section == ".bss":
+                places = verified_bss_places(elf, indices, addr, text_addr, orig_text, gp, overlay_bss_ranges())
+                if places:
+                    out[addr] = places[indices[0]]
+            elif section == ".sdata" and len(indices) > 1:
+                group = split_gp_halfword_arrays(elf, indices, addr, text_addr, orig_text, gp, data_ranges)
+                if group is not None:
+                    _, span = group
+                    out[addr] = span[0]
+                    if grouped is not None:
+                        grouped.setdefault(addr, {})[section] = span
+            elif len(indices) == 1:
                 if pools:
                     base = literal_pool_address(elf, indices[0], addr, text_addr, orig_text, gp, data_ranges)
                 else:
@@ -365,6 +722,30 @@ def place_rodata(addrs, data_addr, orig_data, orig_text, text_addr, section=".ro
             continue
         parts = ([i for i, s in enumerate(elf["sections"]) if s["name"] == section and s["data"]]
                  if section in (".rodata", ".data") else [])
+        if parts:
+            pair = literal_table_sections(elf)
+            if pair is not None:
+                places = literal_table_places(elf, pair, addr, text_addr, orig_text, data_addr, orig_data)
+                if places:
+                    out[addr] = places[parts[0]]
+                continue
+            groups = split_initializer_sections(elf)
+            if groups:
+                places = split_initializer_places(elf, groups, addr, text_addr, orig_text, data_addr, orig_data,
+                                                  [(data_addr, orig_data), *resident_data_for_overlay()])
+                if places:
+                    if grouped is not None:
+                        grouped.setdefault(addr, {})[section] = places[section]
+                    out[addr] = places[section][0]
+                continue
+        # Some MW objects address their callback table through an exported symbol.
+        # Its name and every reference in the retail instructions must agree on the address.
+        if section == ".data" and len(parts) == 1 and named_initializer_symbols(elf, parts[0]):
+            group = named_initializer_group(elf, parts[0], addr, text_addr, orig_text, data_addr, orig_data,
+                                            [(data_addr, orig_data), *resident_data_for_overlay()])
+            if group is not None:
+                out[addr] = group[0]
+            continue
         if len(parts) > 1:
             group = initialized_data_group(elf, parts, addr, text_addr, orig_text, data_addr,
                                            orig_data, project.CONFIG["game"]["gp"],
@@ -428,20 +809,52 @@ def read_elf(path):
     secs = [struct.unpack_from("<10I", d, shoff + i * shentsize) for i in range(shnum)]
     text = lambda base, off: d[base + off:d.index(b"\0", base + off)].decode()
     names = [text(secs[shstrndx][4], s[0]) for s in secs]
-    sections = [{"name": n, "type": s[1], "flags": s[2], "size": s[5], "alignment": s[8],
+    sections = [{"name": n, "type": s[1], "flags": s[2], "address": s[3], "size": s[5], "alignment": s[8],
                  "data": d[s[4]:s[4] + s[5]] if s[1] != 8 else bytes(s[5])} for n, s in zip(names, secs)]
-    symbols, relocs = [], {}
+    symbols, symbol_info, relocs = [], [], {}
     for s in secs:
         if s[1] == 2:
             for off in range(s[4], s[4] + s[5], 16):
-                st_name, value, _, info, _, shndx = struct.unpack_from("<IIIBBH", d, off)
+                st_name, value, size, info, _, shndx = struct.unpack_from("<IIIBBH", d, off)
                 name = text(secs[s[6]][4], st_name) or (names[shndx] if shndx < len(names) else "")
                 symbols.append((name, value, shndx, info >> 4 == 0))
+                symbol_info.append((size, info))
     for s in secs:
         if s[1] == 9:
             relocs[s[7]] = [(o, i & 0xFF, i >> 8) for o, i in
                             (struct.unpack_from("<II", d, s[4] + 8 * r) for r in range(s[5] // 8))]
-    return {"sections": sections, "symbols": symbols, "relocs": relocs}
+    return {"sections": sections, "symbols": symbols, "symbol_info": symbol_info, "relocs": relocs}
+
+
+def verify_linked_bss(path, shared, parsed):
+    """Check each recovered object survived the full link as correctly sized, named NOBITS storage."""
+    arrays = [(n, addr, base) for n, (addr, section, base) in enumerate(shared) if section == ".bss"]
+    if not arrays:
+        return
+    elf = read_elf(path)
+    indices = {s["name"]: i for i, s in enumerate(elf["sections"])}
+    for n, addr, base in arrays:
+        name = f".shared_{n}_{addr:08x}"
+        index = indices.get(name)
+        size = parsed[addr]["sections"][".bss"]
+        if index is None:
+            raise ValueError(f"Missing linked BSS section {name}")
+        section = elf["sections"][index]
+        if (section["type"], section["flags"], section["address"], section["size"]) != (8, 3, base, size):
+            raise ValueError(f"Wrong linked BSS extent or flags for {name}")
+        obj = read_elf(os.path.join(OUT, "robj", f"func_{addr:08X}.o"))
+        expected = {(label, symbols.address_of(label), obj["symbol_info"][i])
+                    for i, (label, _, sec, local) in enumerate(obj["symbols"])
+                    if not local and sec < len(obj["sections"]) and obj["sections"][sec]["name"] == ".bss"}
+        actual = {(label, value, elf["symbol_info"][i])
+                  for i, (label, value, sec, local) in enumerate(elf["symbols"]) if sec == index and not local}
+        end = base
+        for label, location, (length, kind) in sorted(expected, key=lambda item: item[1]):
+            if kind != 0x11 or length <= 0 or location != end:
+                raise ValueError(f"Invalid BSS storage extent for {label} in {name}")
+            end += length
+        if end != base + size or actual != expected:
+            raise ValueError(f"Missing or changed storage symbols at {base:08x} in {name}")
 
 
 def relocate(obj, index, place, resolve, gp=None):
@@ -492,7 +905,7 @@ def jump_table_group(obj, parts, addr, text_addr, orig_text, data_addr, orig_dat
 
 
 def initialized_data_group(obj, parts, addr, text_addr, orig_text, data_addr, orig_data,
-                           gp=None, gp_ranges=()):
+                           gp=None, gp_ranges=(), readonly=None, named_self_refs=False, companions=()):
     """Verify the alignment, references, contents and padding of same-name input sections."""
     from object_info import aligned_offset
 
@@ -507,10 +920,11 @@ def initialized_data_group(obj, parts, addr, text_addr, orig_text, data_addr, or
         return None
     original_code = orig_text[start:start + len(code)]
     references = obj["relocs"].get(text, [])
-    places = {text: addr}
+    places = dict(readonly or {})
+    places[text] = addr
     for j, (hi, kind, symbol) in enumerate(references):
         _, value, section, _ = obj["symbols"][symbol]
-        if section not in parts or kind != match.R_MIPS_HI16:
+        if (section not in parts and section not in companions) or kind != match.R_MIPS_HI16:
             continue
         lo = next((off for off, ty, target in references[j + 1:]
                    if ty == match.R_MIPS_LO16 and target == symbol), None)
@@ -525,8 +939,12 @@ def initialized_data_group(obj, parts, addr, text_addr, orig_text, data_addr, or
         target = pointer(original_code) - pointer(code) - value
         if places.setdefault(section, target) != target:
             return None
-    if not parts or any(i not in places for i in parts):
+    if not parts or any(i not in places for i in (*parts, *companions)):
         return None
+    if companions:
+        ranges = sorted((places[i], places[i] + sections[i]["size"]) for i in (*parts, *companions))
+        if any(end > after for (_, end), (after, _) in zip(ranges, ranges[1:])):
+            return None
     base = end = places[parts[0]]
     for i in parts:
         if places[i] != aligned_offset(end, sections[i]["alignment"]):
@@ -536,16 +954,31 @@ def initialized_data_group(obj, parts, addr, text_addr, orig_text, data_addr, or
         return None
     size = end - base
     data = bytearray(size)
-    for i in parts:
+    for i in (*parts, *companions):
         # Jump tables point into this function. A data initializer may also
         # contain a callback with a known address in the game.
-        targets = (text, 0) if sections[i]["name"] == ".data" else (text,)
-        if any(kind != R_MIPS_32 or obj["symbols"][symbol][2] not in targets
-               for _, kind, symbol in obj["relocs"].get(i, [])):
-            return None
+        targets = (text, 0, *(readonly or {})) if sections[i]["name"] == ".data" or i in companions else (text,)
+        for offset, kind, symbol in obj["relocs"].get(i, []):
+            _, value, target, _ = obj["symbols"][symbol]
+            if kind != R_MIPS_32 or offset % 4 or not 0 <= offset <= sections[i]["size"] - 4:
+                return None
+            if named_self_refs and target == i:
+                addend = value + struct.unpack_from("<I", sections[i]["data"], offset)[0]
+                if not 0 <= addend < sections[i]["size"]:
+                    return None
+            elif target not in targets:
+                return None
         part = relocate(obj, i, places, symbols.address_of)
         if part is None:
             return None
+        if i in companions:
+            start = places[i] - data_addr
+            if (places[i] != aligned_offset(places[i], sections[i]["alignment"]) or start < 0 or
+                    orig_data[start:start + len(part)] != part or
+                    any(not 0 <= value < len(part) or symbols.address_of(name) != places[i] + value
+                        for name, value in named_initializer_symbols(obj, i))):
+                return None
+            continue
         offset = places[i] - base
         data[offset:offset + len(part)] = part
     if orig_data[base - data_addr:base - data_addr + size] != data:
@@ -560,12 +993,152 @@ def initialized_data_group(obj, parts, addr, text_addr, orig_text, data_addr, or
     return (base, size) if relocate(obj, text, places, symbols.address_of, gp) == original_code else None
 
 
+def named_initializer_symbols(obj, section):
+    # The full build localizes exports after compiling. Their original names survive.
+    return [(name, value) for name, value, index, local in obj["symbols"]
+            if index == section and (not local or symbols.address_of(name) is not None)]
+
+
+def split_initializer_sections(obj):
+    """Find split writable tables accompanied by read-only data or a switch table."""
+    groups = {name: [i for i, s in enumerate(obj["sections"]) if s["name"] == name and s["data"]]
+              for name in (".data", ".rodata")}
+    return groups if len(groups[".data"]) > 1 and groups[".rodata"] else {}
+
+
+def split_initializer_places(obj, groups, addr, text_addr, orig_text, data_addr, orig_data, gp_ranges):
+    """Prove both blocks, including their internal alignment gaps, from the original references."""
+    spans = {}
+    for name, other in ((".data", ".rodata"), (".rodata", ".data")):
+        parts = groups[name]
+        flags = 3 if name == ".data" else 2
+        if any(obj["sections"][i]["type"] != 1 or obj["sections"][i]["flags"] & 7 != flags for i in parts):
+            return None
+        group = initialized_data_group(obj, parts, addr, text_addr, orig_text, data_addr, orig_data,
+                                       project.CONFIG["game"]["gp"], gp_ranges, companions=groups[other])
+        if group is None:
+            return None
+        spans[name] = group
+    (first, size), (second, _) = sorted(spans.values())
+    return spans if first + size <= second else None
+
+
+def named_initializer_group(obj, section, addr, text_addr, orig_text, data_addr, orig_data, gp_ranges):
+    """Verify every code reference, initializer, and named address within one writable section."""
+    names = named_initializer_symbols(obj, section)
+    if not names:
+        return None
+    # Some menu functions also address a separate read-only layout or switch table.
+    # Resolve it from the code and check its own relocated contents at that address.
+    companions = [i for i, s in enumerate(obj["sections"]) if s["name"] == ".rodata" and s["size"]]
+    group = initialized_data_group(obj, [section], addr, text_addr, orig_text, data_addr, orig_data,
+                                   project.CONFIG["game"]["gp"], gp_ranges,
+                                   named_self_refs=True, companions=companions)
+    if group and all(0 <= offset <= group[1] and symbols.address_of(name) == group[0] + offset
+                     for name, offset in names):
+        return group
+    return None
+
+
+def literal_table_sections(obj):
+    """Indices of a .data table and its local .rodata; an ambiguous pair is empty."""
+    tables = [i for i, s in enumerate(obj["sections"]) if s["name"] == ".data" and s["data"]]
+    constants = [i for i, s in enumerate(obj["sections"]) if s["name"] == ".rodata" and s["data"]]
+    if any(obj["symbols"][sym][2] in constants for i in tables for _, _, sym in obj["relocs"].get(i, [])):
+        return (tables[0], constants[0]) if len(tables) == len(constants) == 1 else ()
+    return None
+
+
+def literal_table_places(obj, pair, addr, text_addr, orig_text, data_addr, orig_data):
+    """Place a named pointer table and the local constants its original slots address."""
+    if not pair:
+        return None
+    table, literals = pair
+    sections = obj["sections"]
+    data, ro = sections[table], sections[literals]
+    if data["type"] != 1 or ro["type"] != 1 or data["flags"] & 7 != 3 or ro["flags"] & 7 != 2:
+        return None
+    if data["size"] % 4:
+        return None
+    if any(s["size"] and s["flags"] & 2 and s["name"] not in HARMLESS and i not in pair
+           for i, s in enumerate(sections)):
+        return None
+
+    # The name gives us the original table to inspect. The code must independently
+    # produce that same base in initialized_data_group below.
+    bases = set()
+    for name, value in named_initializer_symbols(obj, table):
+        address = symbols.address_of(name)
+        if address is None or not 0 <= value < data["size"]:
+            return None
+        bases.add(address - value)
+    if len(bases) != 1:
+        return None
+    table_addr = bases.pop()
+    table_offset = table_addr - data_addr
+    if not 0 <= table_offset <= len(orig_data) - data["size"]:
+        return None
+    if table_addr % max(4, data["alignment"]):
+        return None
+
+    bases = set()
+    slots = set()
+    for offset, kind, sym in obj["relocs"].get(table, []):
+        if kind != R_MIPS_32 or offset % 4 or not 0 <= offset <= data["size"] - 4 or offset in slots:
+            return None
+        slots.add(offset)
+        _, value, index, _ = obj["symbols"][sym]
+        if index == literals:
+            addend = value + struct.unpack_from("<I", data["data"], offset)[0]
+            if not 0 <= addend < ro["size"]:
+                return None
+            pointer = struct.unpack_from("<I", orig_data, table_offset + offset)[0]
+            bases.add(pointer - addend)
+    if len(bases) != 1:
+        return None
+    literal_addr = bases.pop()
+    literal_offset = literal_addr - data_addr
+    if literal_addr % max(1, ro["alignment"]) or not 0 <= literal_offset <= len(orig_data) - ro["size"]:
+        return None
+    if max(table_addr, literal_addr) < min(table_addr + data["size"], literal_addr + ro["size"]):
+        return None
+    # A formatter's read-only block can end with a switch table. Each slot must
+    # branch to an instruction in this same function and match the retail word.
+    code_sections = [i for i, s in enumerate(sections) if s["name"] == ".text" and s["size"]]
+    if len(code_sections) != 1:
+        return None
+    text = code_sections[0]
+    slots = set()
+    for offset, kind, symbol in obj["relocs"].get(literals, []):
+        _, value, index, _ = obj["symbols"][symbol]
+        if (kind != R_MIPS_32 or index != text or offset % 4 or offset in slots or
+                not 0 <= offset <= ro["size"] - 4):
+            return None
+        target = value + struct.unpack_from("<I", ro["data"], offset)[0]
+        if target % 4 or not 0 <= target <= sections[text]["size"] - 4:
+            return None
+        slots.add(offset)
+    contents = relocate(obj, literals, {text: addr}, symbols.address_of)
+    if orig_data[literal_offset:literal_offset + ro["size"]] != contents:
+        return None
+    for name, value, index, local in obj["symbols"]:
+        if index == literals:
+            address = symbols.address_of(name)
+            if not local or address is not None:
+                if not 0 <= value < ro["size"] or address != literal_addr + value:
+                    return None
+    group = initialized_data_group(obj, [table], addr, text_addr, orig_text, data_addr, orig_data,
+                                   gp=project.CONFIG["game"]["gp"], readonly={literals: literal_addr})
+    return {table: table_addr, literals: literal_addr} if group == (table_addr, data["size"]) else None
+
+
 def grouped_data_script(groups):
     # ld aligns each input section at its actual load address. A neutral GP
     # preserves the original addend of each GPREL16 relocation in this -r link.
     sections = [".text 0 : { *(.text) }"]
     for name, (base, _) in sorted(groups.items()):
-        sections.append(f"{name} 0x{base:x} : {{ *({name}) }}")
+        if name != ".sdata":  # split GP arrays all align to four bytes, including their verified base
+            sections.append(f"{name} 0x{base:x} : {{ *({name}) }}")
     sections.append(".sdata 0 : { *(.sdata) }")
     return "_gp = 0; SECTIONS { " + " ".join(sections) + " }"
 
@@ -867,6 +1440,7 @@ def main():
     # bytes, or a header change (the stdlib shim on 2026-10-14) leaves objects that a fresh checkout,
     # and the CI, can no longer compile.
     headers = hashlib.sha1()
+    headers.update(b"preserve-global-bss-v1\0")
     inc = os.path.join(ROOT, "include")
     for dirpath, dirs, files in os.walk(inc):
         dirs.sort()
@@ -893,10 +1467,21 @@ def main():
         # 2026-10-09; mtimes cannot tell). Per source: the old object and record go first, the
         # source is copied afresh, and the new object exists only if the compile and the objcopy
         # both succeeded (a failure removes what either left). Temporary names are per object.
+        # Keep exported BSS objects visible to their other translation units and to the
+        # final ELF ownership check. All other global definitions keep the existing policy.
         loops.append(f"""
 while read -r f o stem h; do [ "$(cat "../obj/$o.src" 2>/dev/null)" = "$f {name or 'default'} $h" ] || echo "$f $o $stem $h"; done < {to_wsl(listing)} > ../todo_all.txt
 head -n {a.limit if a.limit else 1000000} ../todo_all.txt > ../todo.txt; echo "stale: $(wc -l < ../todo_all.txt), compiling: $(wc -l < ../todo.txt)"
-cat ../todo.txt | xargs -r -P{a.jobs} -L1 bash -c 'f="$0"; o="../obj/$1"; rm -f "$o.o" "$o.src"; cp -f "{to_wsl(project.SRC)}/$f" "$f" && {project.compiler_command(name)} "$f" -o "$o.raw" 2>"$o.err" && mips-linux-gnu-objcopy {STRIP} --wildcard -G "$2*" -G "$1*" "$o.raw" "$o.o" && echo "$f {name or 'default'} $3" > "$o.src" || rm -f "$o.o" "$o.src"; rm -f "$o.raw"; true'
+cat ../todo.txt | xargs -r -P{a.jobs} -L1 bash -c 'set -o pipefail
+f="$0"; o="../obj/$1"; rm -f "$o.o" "$o.src"
+cp -f "{to_wsl(project.SRC)}/$f" "$f" &&
+{project.compiler_command(name)} "$f" -o "$o.raw" 2>"$o.err" &&
+# GNU objcopy requires a nonempty symbol list even when the function owns no BSS.
+echo "$1" > "$o.globals" &&
+mips-linux-gnu-nm -P -g --defined-only "$o.raw" | sed -nE "s/^([^ ]+) B .*/\\1/p" >> "$o.globals" &&
+mips-linux-gnu-objcopy {STRIP} --wildcard -G "$2*" -G "$1*" --keep-global-symbols="$o.globals" "$o.raw" "$o.o" &&
+echo "$f {name or 'default'} $3" > "$o.src" || rm -f "$o.o" "$o.src"
+rm -f "$o.raw" "$o.globals"; true'
 """)
     print(wsl(f"""
 d="{WSL_DIR}"; mkdir -p "$d/src" "$d/obj"
@@ -919,7 +1504,7 @@ cd "$d/src"
 
     # Validate each current source's data before selecting covering groups. A
     # rejected parent must not suppress usable standalone sources that follow it.
-    data_candidates = {name: [] for name in (".rodata", ".data", ".gcc_except_table", ".sbss", *GP_DATA_SECTIONS)}
+    data_candidates = {name: [] for name in (".rodata", ".data", ".gcc_except_table", ".sbss", ".bss", *GP_DATA_SECTIONS)}
     for addr in sources:
         for section in data_candidates:
             if parsed.get(addr, {}).get("sections", {}).get(section):
@@ -935,14 +1520,7 @@ cd "$d/src"
     for addr, groups in grouped_tables.items():
         for section, (_, size) in groups.items():
             parsed[addr]["sections"][section] = size
-    # Function-local words from different objects must have distinct storage.
-    counter_owners = {}
-    for addr, base in section_places[".sbss"].items():
-        counter_owners.setdefault(base, []).append(addr)
-    for owners in counter_owners.values():
-        if len(owners) > 1:
-            for addr in owners:
-                del section_places[".sbss"][addr]
+    exclusive_bss_placements(section_places, parsed)
     # C++ objects that bring a vtable bring its companions too (type-info function, implicit
     # destructor, type name): all are placed where the original holds them, or the source is
     # refused. The function's own size leaves the companion code out; that code is linked NOLOAD
@@ -978,8 +1556,7 @@ cd "$d/src"
     data_plan, shared, end = [], [], data_addr
     for addr, section, base in sorted(placements, key=lambda item: item[2]):
         if base < end or base >= data_addr + data_size:
-            # File-backed sharing follows an original-byte check. A verified
-            # .sbss word uses NOLOAD at its original zero-fill address.
+            # File-backed sharing follows an original-byte check. Verified BSS uses NOLOAD.
             shared.append((addr, section, base))
             continue
         data_plan.append((addr, section, base))
@@ -1128,6 +1705,7 @@ cp {IMAGE} built_text.bin built_data.bin {to_wsl(OUT)}/
 """)
     built_text = open(os.path.join(OUT, "built_text.bin"), "rb").read()
     built_data = open(os.path.join(OUT, "built_data.bin"), "rb").read()
+    verify_linked_bss(os.path.join(OUT, IMAGE), shared, parsed)
     orig_text = elf[text_off:text_off + text_size]
     orig_data = elf[data_off:data_off + data_size]
 
@@ -1142,16 +1720,21 @@ cp {IMAGE} built_text.bin built_data.bin {to_wsl(OUT)}/
     sha = lambda b: hashlib.sha1(b).hexdigest()
 
     function_sizes = {}
+    function_spans = {}
     with open(match.FUNCTIONS) as inventory_file:
         for row in csv.DictReader(inventory_file):
             address, span = int(row["address"], 16), int(row["max_size"])
             if text_addr <= address and address + span <= text_addr + len(orig_text):
+                function_spans[address] = span
                 function_sizes[address] = 4 * len(match.trim_padding(
                     match.words_at(text_addr, orig_text, address, span)))
+    member_sizes = (terminal_group_members(status, objects, parsed, function_spans, text_addr, orig_text)
+                    if text_ok and data_ok else {})
+    function_sizes.update(member_sizes)
     status = record_source_coverage(status, objects, function_sizes)
     linked_bytes = sum(objects[a] for a in objects if status[a] == "linked")
     data_sizes = {}
-    for addr, section, _ in data_plan:
+    for addr, section, _ in data_plan + [item for item in shared if item[1] == ".bss"]:
         if status[addr] == "linked":
             key = f"{addr:08x}"
             data_sizes[key] = data_sizes.get(key, 0) + parsed[addr]["sections"][section]
@@ -1168,6 +1751,7 @@ cp {IMAGE} built_text.bin built_data.bin {to_wsl(OUT)}/
               "linked_functions": sum(s == "linked" for s in status.values()),
               "linked_code_bytes": linked_bytes, "code_bytes": text_size,
               "sizes": {f"{a:08x}": s for a, s in sorted(objects.items())},
+              "group_member_sizes": {f"{a:08x}": size for a, size in sorted(member_sizes.items())},
               "data_bytes": data_size, "data_from_source": sum(data_sizes.values()),
               "data_sizes": {k: v for k, v in sorted(data_sizes.items())},
               "data_sections": [{"function": f"{addr:08x}", "section": section,

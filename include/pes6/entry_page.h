@@ -8,7 +8,8 @@ typedef struct {
     u8 transition[8];
     u8 reserved10[0x100];
     u32 phase;
-    u8 reserved114[0x0c];
+    s32 layout;
+    u8 reserved118[8];
     unsigned char active : 1, labelsOpen : 1;
 } EntryPageDisplay;
 

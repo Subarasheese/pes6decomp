@@ -1,5 +1,6 @@
 /* compiler: mwcc-3.0.1b210 */
 #include "pes6/club_roster.h"
+#include "pes6/player_record_lookup.h"
 extern u8 *func_0022F190(void);
 extern s32 Pes6SaveData_IsUnavailable(void);
 extern u16 func_00225720(void);
@@ -20,7 +21,7 @@ static inline CareerPlayer *careerPlayerAt(u8 slot) {
         return 0;
     return (CareerPlayer *)(base + slot * sizeof(CareerPlayer) + 0x8a310);
 }
-u8 func_00229600(s32 id) {
+u8 func_00229600(u16 id) {
     s32 slot;
     Pes6MatchTeamData *team;
     CareerPlayer *src;

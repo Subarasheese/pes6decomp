@@ -1,12 +1,8 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/ime_slots.h"
 
-
-s32 func_00D0A7D0();                                /* extern */
-
-s32 func_00D11550(s32 arg0) {
-    if (arg0 == 0) {
+s32 func_00D11550(ImeContext *context, s32 slot) {
+    if (context == 0)
         return 2;
-    }
-    return func_00D0A7D0();
+    return func_00D0A7D0(context, slot);
 }

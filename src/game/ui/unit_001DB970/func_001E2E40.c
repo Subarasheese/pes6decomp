@@ -1,4 +1,6 @@
-extern void func_001E2F90();
-void func_001E2E40(int a0, int a1) {
-    func_001E2F90(a0, 1);
+/* compiler: mwcc-3.0.1b210 */
+#include "pes6/menu_text_wrap.h"
+
+void func_001E2E40(MenuTextLayout *layout) {
+    func_001E2F90(layout, 1);
 }

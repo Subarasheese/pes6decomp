@@ -7,14 +7,10 @@
 typedef struct HmacContext HmacContext;
 typedef struct {
     const EVP_MD *method;
-    u8 reserved04[4];
+    s32 field04;
     u32 stateSize;
     void *state;
 } RcomEvpDigest;
-struct HmacContext {
-    u8 reserved00[4];
-    RcomEvpDigest *digest;
-};
 typedef struct {
     u8 reserved00[4];
     RcomEvpDigest *digest;

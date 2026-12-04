@@ -1,20 +1,20 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "types.h"
+#include "pes6/lobby_member_directory.h"
 
 extern s8 *strncpy(s8 *, s8 *, u32);
 extern s32 D_00A7DD50[];
 
-int func_009C2A10(int arg0, int arg1) {
+s32 func_009C2A10(char *text, s32 capacity) {
     int value;
 
     if (D_00A7DD50[0] == 0) {
         value = 0;
-    } else if (arg0 == 0) {
+    } else if (text == 0) {
         value = 0;
-    } else if (arg1 < 0) {
+    } else if (capacity < 0) {
         value = 0;
     } else {
-        strncpy((s8 *)arg0, (s8 *)(D_00A7DD50[0] + 8), arg1);
+        strncpy((s8 *)text, (s8 *)(D_00A7DD50[0] + 8), capacity);
         value = 1;
     }
     return value;

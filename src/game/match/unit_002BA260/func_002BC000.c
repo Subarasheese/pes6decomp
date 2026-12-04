@@ -5,7 +5,8 @@ extern u8 D_00591BE4[];
 extern s32 func_0029AC20(void), func_00BBB9F0(void);
 extern u16 func_00BBCBC0(void);
 extern f32 func_00BBCB90(void);
-extern void func_002A6B20(void), func_00BBBC10(void);
+extern u8 func_002A6B20(void);
+extern void func_00BBBC10(void);
 void func_002BC000(void) {
     f32 step = *D_003E74CC / 60.0f;
     if (func_0029AC20()) {

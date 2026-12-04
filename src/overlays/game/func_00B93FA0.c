@@ -1,5 +1,6 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "pes6/match_player.h"
+#include "pes6/target_heading.h"
+#include "pes6/heading.h"
 typedef struct {
     u8 reserved00[0x50], active;
 } SetPiecePlan;
@@ -13,8 +14,6 @@ typedef struct {
 } SetPieceFacing;
 extern s32 func_00BF6270(void);
 extern SetPieceActor *func_00B2A420(s32 id);
-extern s32 func_009B33F0(Pes6MatchPlayer *a, Pes6MatchPlayer *b),
-    func_009B3220(u16 heading, u16 target, s32 limit);
 extern void func_00209A00(Pes6PlayerInfo *, s32 clip, s32 frame),
     func_00207390(Pes6PlayerInfo *, s32);
 void func_00B93FA0(SetPieceActor *ctx) {

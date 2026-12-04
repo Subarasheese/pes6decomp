@@ -1,18 +1,16 @@
 /* compiler: mwcc-3.0.1b210 */
 #include "pes6/m2c.h"
+#include "pes6/saved_roster.h"
 
 extern u8 func_00225820(void);
-extern u8 func_002243B0(s32, u8);
-extern void * func_00223C10(s32, s32);
 void *func_00223E00(s32);                           /* extern */
-s32 func_00224BC0(s32, u8);                        /* extern */
 
 s32 func_00B04E90(void) {
     s32 temp_a0;
     s32 var_s3;
     s32 temp_s4;
     s32 var_s2;
-    s32 temp_s1;
+    u8 temp_s1;
     void *temp_v0;
     void *temp_v0_2;
 
@@ -22,7 +20,8 @@ s32 func_00B04E90(void) {
     do {
         temp_s4 = func_00224BC0(temp_s1, var_s2) & 0xFFFF;
         if (temp_s4 != 0) {
-            temp_v0 = func_00223C10(temp_s1, func_002243B0(temp_s1, var_s2));
+            s32 position = (u8)func_002243B0(temp_s1, var_s2);
+            temp_v0 = func_00223C10(temp_s1, position);
             if (temp_v0 != NULL) {
                 temp_v0_2 = func_00223E00(temp_s4);
                 if (temp_v0_2 != NULL) {

@@ -2,6 +2,7 @@
 #define PES6_CUP_SCROLL_H
 
 #include "types.h"
+#include "pes6/league_navigation.h"
 
 typedef struct {
     u8 pad00[4];
@@ -13,9 +14,8 @@ typedef struct {
     void *groupLabel[CUP_LABELS];
 } CupScroll;
 extern CupScroll *CUP_GET_PAGE(void);
-extern s32 func_00949340(s16 *, s32, s32);
 extern void func_00973B80(void *, float, float);
-s32 CUP_SCROLL(s32 scale, s16 current, s32 step) {
+s32 CUP_SCROLL(s32 scale, s16 current, s16 step) {
     s16 distance, prior;
     CupScroll *page;
     s32 i;

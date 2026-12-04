@@ -5,12 +5,13 @@
 
 enum { TRAINING_HANDLER_SLOTS = 16 };
 
-typedef void (*TrainingHandler)(void);
-typedef struct {
+typedef struct TrainingHandlerSlot TrainingHandlerSlot;
+typedef void (*TrainingHandler)(TrainingHandlerSlot *slot);
+struct TrainingHandlerSlot {
     s32 state;
     void *context;
     TrainingHandler callback;
-} TrainingHandlerSlot;
+};
 
 typedef struct {
     TrainingHandlerSlot slots[TRAINING_HANDLER_SLOTS];

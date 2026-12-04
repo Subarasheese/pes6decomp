@@ -1,30 +1,30 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "pes6/m2c.h"
-extern void func_00B2A6E0(s32, f32 *, u16 *, s32);
-extern void func_00B84790(s32, s32, s32, s32, s32, f32);
-extern char D_00591E6C[];
-extern char D_00591E70[];
-extern char D_00591E74[];
-extern char D_00CBCC70[];
-extern char D_00CBCC90[];
-extern char D_00CBCCB0[];
-void func_00B84580(s32 *obj, s32 idx, s32 a2) {
-    f32 buf[2];
-    u16 h;
-    f32 s21 = *(f32 *)(*(u8 **)obj + 0xE0);
-    u16 s0 = *(u16 *)(*(u8 **)obj + 0x26);
-    f32 s20 = *(f32 *)(*(u8 **)obj + 0xE8);
-    u8 *p;
-    func_00B2A6E0((s32)obj, buf, &h, a2);
-    *(f32 *)(*(u8 **)obj + 0xE0) = buf[0];
-    *(f32 *)(*(u8 **)obj + 0xE8) = buf[1];
-    *(u16 *)(*(u8 **)obj + 0x26) = h;
-    p = *(u8 **)obj;
-    func_00B84790((s32)obj, *(u16 *)(*(u8 **)(p + 4) + 0x30), *(u16 *)(p + 0x26), *(u8 *)(*(u8 **)(p + 4) + 0x2D), 1, (f32)(idx * 2));
-    *(f32 *)(D_00CBCC70 + idx * 4) = *(f32 *)D_00591E6C;
-    *(f32 *)(D_00CBCC90 + idx * 4) = *(f32 *)D_00591E70;
-    *(f32 *)(D_00CBCCB0 + idx * 4) = *(f32 *)D_00591E74;
-    *(f32 *)(*(u8 **)obj + 0xE0) = s21;
-    *(f32 *)(*(u8 **)obj + 0xE8) = s20;
-    *(u16 *)(*(u8 **)obj + 0x26) = s0;
+#include "pes6/set_piece_rotation.h"
+
+extern f32 D_00591E6C[], D_00591E70[], D_00591E74[], D_00CBCC90[], D_00CBCCB0[];
+extern void func_00B2A6E0(PairedContext *ctx, f32 outXZ[2], u16 *outHeading, u32 endFrame);
+extern void func_00B84790(PairedContext *ctx, u16 clip, u16 heading, u8 mirrored, s32 mode,
+                          f32 frame);
+
+void func_00B84580(PairedContext *ctx, s32 slot, s32 frame) {
+    f32 point[2];
+    u16 heading;
+    f32 savedX = ctx->actor->x;
+    u16 savedHeading = ctx->actor->heading;
+    f32 savedZ = ctx->actor->z;
+    PairedActor *actor;
+
+    func_00B2A6E0(ctx, point, &heading, frame);
+    ctx->actor->x = point[0];
+    ctx->actor->z = point[1];
+    ctx->actor->heading = heading;
+    actor = ctx->actor;
+    func_00B84790(ctx, actor->playback->clip, actor->heading, actor->playback->mirrored, 1,
+                  (f32)(slot * 2));
+    D_00CBCC70.sampleX[slot] = D_00591E6C[0];
+    D_00CBCC90[slot] = D_00591E70[0];
+    D_00CBCCB0[slot] = D_00591E74[0];
+    ctx->actor->x = savedX;
+    ctx->actor->z = savedZ;
+    ctx->actor->heading = savedHeading;
 }

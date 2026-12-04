@@ -1,4 +1,5 @@
 /* compiler: mwcc-3.0.1b210 */
+#include "pes6/loading_request.h"
 #include "types.h"
 typedef struct {
     u8 p00[0x28];
@@ -14,7 +15,7 @@ extern s16 *func_008472D0(void);
 extern s32 func_008589F0(s16), func_008588C0(s32), func_00858790(s16), func_00858450(s32),
     func_00858580(s32), func_00825610(void), func_0083C4D0(void), func_008428B0(void);
 extern s64 func_00154080(s32);
-extern void func_001BE5B0(s32), Pes6FormationMenu_Close(void), func_00361E90(s32, s32), func_00859460(void *),
+extern void Pes6FormationMenu_Close(void), func_00361E90(s32, s32), func_00859460(void *),
     func_00309440(s32), func_00309460(s32, s32);
 s8 func_0080F7C0(void) {
     s32 a, b, c, d, e;

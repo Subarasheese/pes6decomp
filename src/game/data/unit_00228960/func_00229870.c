@@ -16,7 +16,7 @@ static inline u8 *get_b2(void) {
     return q + 0xA680;
 }
 
-u8 func_00229870(void) {
+s32 func_00229870(void) {
     u8 *p;
 
     if (Pes6SaveData_IsUnavailable() == 1) {

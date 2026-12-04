@@ -14,11 +14,12 @@ typedef struct {
 } PlayerModelView;
 
 typedef struct {
-    u8 reserved00[10];
-    u8 texture;
+    u8 reserved00[9];
+    u8 references, texture;
 } PlayerModelTexture;
 
 extern PlayerModelTexture *D_00521D50[];
+extern PlayerModelTexture *func_001A9A20(PlayerModelView *view);
 extern s32 func_00141000(const TextureValueOwner *owner);
 extern void func_0017BFF0(void *model, s32 index, s8 style);
 extern void func_0017DE90(ModelValues *model, s32 index, s32 id, s32 value);

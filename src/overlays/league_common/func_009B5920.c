@@ -1,9 +1,4 @@
 /* compiler: ee-gcc-2.9 */
-#include "types.h"
+#include "pes6/league_choice.h"
 
-extern u32 func_009B7C90(void);
-
-u32 func_009B5920(void)
-{
-    return func_009B7C90();
-}
+LeagueChoice *func_009B5920(void) { return func_009B7C90(); }

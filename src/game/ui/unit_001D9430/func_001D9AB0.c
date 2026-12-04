@@ -1,3 +1,9 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "types.h"
-s32 func_001D9AB0(void *p) { if (p == 0) return 0; return *(s32 *)((u8 *)p + 8) + 0x34; }
+#include "pes6/menu_texture_region.h"
+
+TexturePoint *func_001D9AB0(MenuTextureDescriptor *descriptor)
+{
+    if (descriptor == 0)
+        return 0;
+    return descriptor->region->points;
+}

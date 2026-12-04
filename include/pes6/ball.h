@@ -61,7 +61,16 @@ typedef struct Pes6Ball {
         float unkB7C;
         float trajectoryZ[PES6_BALL_TRAJECTORY_SAMPLES]; /* 0xB7C */
     };
-    u8 padEFC[0x574];
+    u8 padEFC[0x544];
+    struct {
+        u8 spin[4], speed[4];
+        f32 vy;
+        u8 curl[2], curlDirection, state;
+        u16 direction;
+        u8 reserved1452[2];
+        f32 x, y, z;
+    } prediction; /* 0x1440 */
+    u8 pad1460[0x10];
     s32 field1470; /* Used to weight a recorded shot. */
 } Pes6Ball;
 
@@ -79,7 +88,10 @@ typedef struct Pes6MatchState {
     u8 lastTouch;      /* 0x3F 0x591E57 */
     u8 pad40[0xC];
     u8 lastSide[3];    /* 0x4C, three match actor IDs in touch order */
-    u8 pad4F[0xAD];
+    union {
+        u8 pad4F[0xAD];
+        struct { u8 reserved4f[0xe0 - 0x4f], firstChange[2]; };
+    };
     u8 unkFC;          /* 0xFC 0x591F14 */
 } Pes6MatchState;
 extern Pes6MatchState Pes6MatchState_Current;

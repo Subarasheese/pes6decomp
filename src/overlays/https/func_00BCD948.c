@@ -67,7 +67,7 @@ extern int func_00BA2B20(BIO *bio);
 extern void func_00BA31B8(BIO *bio);
 extern void func_00BAA588(void *);
 extern void func_00BDA038(STACK *);
-extern void func_00BD9470(SSL *);
+extern int func_00BD9470(SSL *);
 extern void func_00BD8F78(void *);
 extern void func_00BCEFE8(SSL *);
 extern void func_00BDA010(STACK *, void (*freeEntry)(void *));

@@ -13,7 +13,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / 'config/overlays.json'
-HEADER = 0x80
+MWO3_HEADER_SIZE = 0x40
+CODE_OFFSET = 0x80
 MAIN_SHA1 = 'ea3bad52bcc53acc5f007d0d286644245946260c'
 
 
@@ -40,7 +41,7 @@ def afs_members(data):
     seen = []
     for i in range(count):
         off, size = struct.unpack_from('<II', data, 8 + i * 8)
-        if off < 8 + count * 8 or size < HEADER or off + size > len(data):
+        if off < 8 + count * 8 or size < CODE_OFFSET or off + size > len(data):
             raise ValueError(f'Invalid AFS member {i}')
         if any(off < end and start < off + size for start, end in seen):
             raise ValueError('Overlapping AFS members')
@@ -49,13 +50,15 @@ def afs_members(data):
 
 
 def parse_mwo3(data, index, offset, segments):
-    if len(data) < HEADER or data[:4] != b'MWo3':
+    if len(data) < CODE_OFFSET or data[:4] != b'MWo3':
         raise ValueError('Expected MWo3 overlay header')
-    _, ident, base, text_end, data_size, bss_size, bss, bss_alias = struct.unpack_from('<8I', data)
-    name = data[32:HEADER].split(b'\0', 1)[0].decode('ascii')
+    _, ident, base, text_size, data_size, bss_size, bss, bss_alias = struct.unpack_from('<8I', data)
+    name = data[32:MWO3_HEADER_SIZE].split(b'\0', 1)[0].decode('ascii')
     if not re.fullmatch(r'[A-Za-z0-9_]+\.ovl', name):
         raise ValueError('Invalid overlay name')
-    if not HEADER <= text_end <= len(data) or text_end % 4 or data_size > len(data) - text_end:
+    # The stored length includes the alignment gap before the first instruction.
+    text_end = MWO3_HEADER_SIZE + text_size
+    if not CODE_OFFSET <= text_end <= len(data) or text_end % 4 or data_size > len(data) - text_end:
         raise ValueError('Invalid overlay sections')
     loaded = (text_end + data_size + 0x7f) & ~0x7f
     if loaded > len(data) or any(data[loaded:]):
@@ -67,13 +70,13 @@ def parse_mwo3(data, index, offset, segments):
     ph = segments[ident]
     if ph[0] != 1 or ph[2] != base or ph[4] != 0 or ph[5] < loaded + bss_size:
         raise ValueError('Overlay disagrees with its resident PT_LOAD reservation')
-    executable = any(data[HEADER:text_end])
+    executable = any(data[CODE_OFFSET:text_end])
     return dict(name=Path(name).stem.lower(), disc_name=name, kind='mwo3', afs_index=index,
-                afs_offset=offset, overlay_id=ident, load_address=base, code_start=base + HEADER,
-                code_end=base + text_end, code_offset=HEADER, text_bytes=text_end - HEADER if executable else 0,
+                afs_offset=offset, overlay_id=ident, load_address=base, code_start=base + CODE_OFFSET,
+                code_end=base + text_end, code_offset=CODE_OFFSET, text_bytes=text_end - CODE_OFFSET if executable else 0,
                 data_bytes=data_size, file_bytes=len(data), load_bytes=loaded, bss_address=bss, bss_bytes=bss_size,
                 reservation_bytes=ph[5], executable=executable, sha1=sha(data),
-                text_sha1=sha(data[HEADER:text_end]), data_sha1=sha(data[text_end:loaded]), gp=0x3ef370)
+                text_sha1=sha(data[CODE_OFFSET:text_end]), data_sha1=sha(data[text_end:loaded]), gp=0x3ef370)
 
 
 def ntgui_info(data):
@@ -160,7 +163,7 @@ def prepare(iso):
         d.mkdir(parents=True, exist_ok=True)
         if t['kind'] == 'mwo3':
             original = (raw/(t['name']+'.ovl')).read_bytes()
-            payload = original[HEADER:t['load_bytes']]
+            payload = original[CODE_OFFSET:t['load_bytes']]
             entry = t['code_start']
         else:
             original = inputs['NTGUI2EU.ELF']
@@ -250,6 +253,18 @@ def env_for(name):
     return dict(os.environ, PES6_TARGET=name)
 
 
+def terminal_extent(assembly, tail):
+    """Return a terminal function's instruction size, excluding proven section alignment."""
+    match = re.search(r'^nonmatching ' + re.escape(assembly.stem) + r', (0x[0-9a-fA-F]+)$',
+                      assembly.read_text(), re.MULTILINE)
+    if not match:
+        raise ValueError(f'{assembly}: missing terminal function size')
+    size = int(match[1], 16)
+    if not 0 < size <= len(tail) or size % 4 or any(tail[size:]):
+        raise ValueError(f'{assembly}: invalid size or nonzero words after the terminal function')
+    return size
+
+
 def inventory(name):
     t = target(name)
     d = ROOT/'build/targets'/name
@@ -257,10 +272,14 @@ def inventory(name):
     write_splat_config(t, d, payload)
     with (d/'splat.log').open('w') as log:
         subprocess.run([sys.executable,'-m','splat','split','--disassemble-all',str(d/'splat.yaml')],cwd=ROOT,check=True,stdout=log,stderr=subprocess.STDOUT)
-    starts = sorted(int(path.stem[5:], 16) for path in assembly_paths(t, d/'splat/asm/matchings'))
+    function_asm = {int(path.stem[5:], 16): path for path in assembly_paths(t, d/'splat/asm/matchings')}
+    starts = sorted(function_asm)
     if not starts:
         raise ValueError(f'{name}: no functions found')
     data = payload[:t['code_end']-t['code_start']]
+    last = starts[-1]
+    tail = data[last-t['code_start']:]
+    last_size = terminal_extent(function_asm[last], tail) if t['kind'] == 'mwo3' else None
     calls = {}
     for (w,) in struct.iter_unpack('<I',data):
         if w>>26 == 3:
@@ -269,6 +288,12 @@ def inventory(name):
     with (ROOT/'config/overlays'/name/'functions.csv').open('w') as f:
         out=csv.writer(f,lineterminator="\n");out.writerow(['address','max_size','calls','size'])
         for i,a in enumerate(starts):
+            if a == last and last_size is not None:
+                # The 0x80-aligned section end can extend past the last function.
+                # Keep room for the function's ordinary 16-byte object alignment.
+                span = min(len(tail), (last_size + 15) & ~15)
+                out.writerow([f'0x{a:08x}',span,calls.get(a,0),last_size])
+                continue
             end=starts[i+1] if i+1<len(starts) else t['code_end']
             words=list(struct.unpack('<'+'I'*((end-a)//4),data[a-t['code_start']:end-t['code_start']]))
             while len(words)>1 and words[-1]==0 and words[-2]==0: words.pop()
@@ -308,7 +333,7 @@ def main():
         payload = (d/'built_text.bin').read_bytes() + (d/'built_data.bin').read_bytes()
         if t['kind'] == 'mwo3':
             original = (ROOT/'orig/overlays'/(a.target+'.ovl')).read_bytes()
-            rebuilt = original[:HEADER] + payload + original[t['load_bytes']:]
+            rebuilt = original[:CODE_OFFSET] + payload + original[t['load_bytes']:]
         else:
             original = (ROOT/'orig/NTGUI2EU.ELF').read_bytes()
             rebuilt = bytearray(original)

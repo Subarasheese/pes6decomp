@@ -1,14 +1,12 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
-M2C_UNK func_001F85A0(M2C_UNK *, M2C_UNK *);
-M2C_UNK *func_002228B0(s32, M2C_UNK, s32, M2C_UNK);
+#include "pes6/player_name_encoding.h"
+extern void *func_002228B0(u16 player, s32 field, s32 source, s32 write);
 extern char D_00539530[];
-M2C_UNK *func_00222850(s32 arg0, s32 arg1) {
-    M2C_UNK *var_v0;
-    var_v0 = func_002228B0(arg0, 0, arg1, 0);
-    if (arg1 != 4) {
-        func_001F85A0(var_v0, ((void *)D_00539530));
-        var_v0 = ((void *)D_00539530);
+const void *func_00222850(u16 player, s32 kind) {
+    void *name = func_002228B0(player, 0, kind, 0);
+    if (kind != 4) {
+        func_001F85A0(name, (u8 *)D_00539530);
+        name = D_00539530;
     }
-    return var_v0;
+    return name;
 }

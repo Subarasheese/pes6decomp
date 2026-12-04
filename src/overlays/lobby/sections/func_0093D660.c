@@ -1,9 +1,5 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#pragma inline_depth(16)
+#include "pes6/lobby_convention_team_select.h"
 
-
-s32 func_009613D0();                                /* extern */
-
-s32 func_0093D660(void) {
-    return func_009613D0() & 0xFF;
-}
+s32 func_0093D660(u16 team) { return func_009613D0(team); }

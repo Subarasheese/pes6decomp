@@ -1,10 +1,10 @@
 /* compiler: mwcc-3.0.1b210 */
+#include "pes6/emblem_grid.h"
 
-#include "pes6/menu_layer_mask.h"
-
-void func_002E36D0(MenuLayers *layers, u8 value) {
-    if (!layers)
+void func_002E36D0(EmblemCell *cell, u8 visible)
+{
+    if (!cell)
         return;
-    layers->parentMask = value;
-    updateMenuLayerMasks(layers);
+    cell->visible = visible;
+    showEmblemCell(cell);
 }

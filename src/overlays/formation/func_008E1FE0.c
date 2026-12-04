@@ -4,7 +4,7 @@ extern const char *func_001F08B0(s32);
 extern void *func_008BA000(const f32 *, f32);
 extern void func_008E1AB0(FormationList *), func_008E19B0(FormationList *), func_008B4680(s32);
 extern const s32 D_008EC4D0[], D_008EC490[];
-void func_008E1FE0(FormationList *page, const void *layout, u8 side) {
+void func_008E1FE0(FormationList *page, const void *layout, s32 side) {
     s32 i;
     f32 position[4];
     resetFormationList(page);

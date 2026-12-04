@@ -1,12 +1,14 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/menu_dialog_controls.h"
 
-
-M2C_UNK func_002F4240(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-
-void func_00AECCD0(void *arg0) {
-    if (arg0 != NULL) {
-        func_002F4240(M2C_FIELD(arg0, s32 *, 0), 1, 0, 1);
-        M2C_FIELD(arg0, s32 *, 0x10) = 0;
+typedef struct {
+    void *widget;
+    u8 reserved04[12];
+    s32 state;
+} ConnectDialog;
+void func_00AECCD0(ConnectDialog *dialog) {
+    if (dialog) {
+        func_002F4240(dialog->widget, 1, 0, 1);
+        dialog->state = 0;
     }
 }

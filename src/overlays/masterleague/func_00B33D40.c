@@ -1,5 +1,5 @@
 /* compiler: mwcc-3.0.1b210 */
-extern const unsigned char *func_00970870(unsigned short);
+#include "pes6/player_params_access.h"
 
 int func_00B33D40(const unsigned short *left, const unsigned short *right) {
     const unsigned char *a;
@@ -12,8 +12,8 @@ int func_00B33D40(const unsigned short *left, const unsigned short *right) {
     if (!*right) {
         return -1;
     }
-    a = func_00970870(*left);
-    b = func_00970870(*right);
+    a = (const unsigned char *)func_00970870(*left);
+    b = (const unsigned char *)func_00970870(*right);
     right_value = b[0x7] & 0x7F;
     left_value = a[0x7] & 0x7F;
     if (left_value < right_value) {

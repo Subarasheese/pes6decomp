@@ -1,13 +1,9 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/ui_loading_screen.h"
 
-extern char Pes6NowLoading[];
-
-void func_001BE830(s32 arg0) {
-    void *p;
-
-    p = (void *)Pes6NowLoading;
-    if (p != NULL) {
-        M2C_FIELD(p, s32 *, 0x6C) = arg0;
-    }
+void func_001BE830(s32 fadeStep)
+{
+    NowLoading *loading = &Pes6NowLoading;
+    if (loading)
+        loading->image.fadeStep = fadeStep;
 }

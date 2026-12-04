@@ -25,7 +25,7 @@ static inline void registerLayoutBank(s32 heap, s32 id, LayoutFile *file) {
     bank->next = 0;
 }
 
-void func_001F7E10(LoadedLayout *request) {
+void func_001F7E10(LoadedResource *request) {
     s32 heap = request->heap;
     func_001F7880(request->file);
     registerLayoutBank(heap, request->id, request->file);

@@ -1,1 +1,6 @@
-int func_002EBEF0(int *a0) { return *( int *)((char *)a0 + 0x190C); }
+#include "pes6/card_selection_grid.h"
+
+s32 func_002EBEF0(CardSelectionGrid *grid)
+{
+    return grid->mode;
+}

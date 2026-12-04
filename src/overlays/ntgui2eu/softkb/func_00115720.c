@@ -1,7 +1,6 @@
 /* compiler: ee-gcc-2.9 */
-#include "pes6/m2c.h"
+#include "pes6/soft_keyboard_keys.h"
 
-
-s32 func_00115720(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0x50) | ((M2C_FIELD(arg0, u8 *, 0x52) << 5) & 0x80);
+s32 func_00115720(SoftwareKeyboard *keyboard) {
+    return keyboard->characterSet | ((keyboard->layout << 5) & 0x80);
 }

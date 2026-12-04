@@ -2,12 +2,12 @@
 #include "pes6/m2c.h"
 
 u8 *Pes6OptionData_GetBase(void);
-void func_001F84D0(s32, u8 *);
+#include "pes6/player_name_encoding.h"
 void func_001C4730(void *, void *, s32);
 
-void func_002209A0(s32 src) {
+void func_002209A0(const u8 *src) {
     u8 *cfg = Pes6OptionData_GetBase();
-    u8 buf[0x80];
+    u16 buf[0x40];
 
     func_001F84D0(src, buf);
     func_001C4730(cfg + 0x3CC, buf, 0x20);

@@ -1,11 +1,11 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/ime_slot_table.h"
 
-s32 func_00D08E10(void *arg0, s8 arg1) {
-    if (arg0 == NULL) {
+s32 func_00D08E10(ImeSlotTable *table, s8 visible)
+{
+    if (!table)
         return 0;
-    }
-    M2C_FIELD(arg0, s8 *, 0x52A) = arg1;
-    M2C_FIELD(arg0, s8 *, 0x525) = 1;
+    table->visible = visible;
+    table->dirty = 1;
     return 1;
 }

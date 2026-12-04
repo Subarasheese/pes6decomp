@@ -1,12 +1,7 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
-
-extern s32 func_001454C0(s32);
-M2C_UNK func_0014FC20(s32, s32, s32, s32, s32);     /* extern */
-
-void func_0017D530(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    s32 temp_s0;
-
-    temp_s0 = func_001454C0(arg0);
-    func_0014FC20(temp_s0, func_001454C0(arg1), arg2, arg3, arg4);
+#include "pes6/model_palette.h"
+#include "pes6/texture_palette_filters.h"
+void func_0017D530(s32 destId, s32 sourceId, const ImageVertexColor *color, s32 first, s32 count) {
+    Pes6TextureFile *dest = func_001454C0(destId);
+    func_0014FC20(dest, func_001454C0(sourceId), color, first, count);
 }

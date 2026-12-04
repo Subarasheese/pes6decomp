@@ -1,31 +1,22 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/menu_dialog_page.h"
+#include "pes6/menu_label_window.h"
 
-typedef struct {
-    u8 type;
-    u8 off;
-    u8 pad[0x1E];
-    void *h;
-} Obj;
-
-extern void func_001F18D0(void *);
-extern void func_001EEE60(void *);
-
-s32 func_002F1420(Obj *o) {
-    s32 r = 1;
-    if (o->off != 0) {
+s32 func_002F1420(DialogItem *item, const WidgetColor *color) {
+    s32 handled = 1;
+    if (item->locked != 0) {
         return 0;
     }
-    switch (o->type) {
+    switch (item->type) {
     case 1:
-        func_001F18D0(o->h);
+        func_001F18D0(item->handle, color);
         break;
     case 2:
-        func_001EEE60(o->h);
+        func_001EEE60(item->handle, color);
         break;
     default:
-        r = 0;
+        handled = 0;
         break;
     }
-    return r;
+    return handled;
 }

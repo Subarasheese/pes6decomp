@@ -1,7 +1,7 @@
 #ifndef PES6_IMAGE_LAYOUT_BANK_H
 #define PES6_IMAGE_LAYOUT_BANK_H
 
-#include "types.h"
+#include "pes6/resource_bank_load.h"
 
 typedef struct {
     u32 count;
@@ -27,13 +27,6 @@ typedef struct LayoutBank {
     LayoutInstance *first, *last;
 } LayoutBank;
 extern LayoutBank *D_003E9978, *D_003E997C;
-
-typedef struct {
-    s32 heap;
-    u8 reserved04[60];
-    s32 id;
-    LayoutFile *file;
-} LoadedLayout;
 
 static inline LayoutBank *findLayoutBank(s32 id) {
     LayoutBank *bank = D_003E9978;

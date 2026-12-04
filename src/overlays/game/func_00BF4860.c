@@ -1,7 +1,7 @@
 /* compiler: mwcc-3.0.1b151 */
 #include "types.h"
 extern s32 func_00C01090(s32);
-extern s32 func_00C00D60(u64), func_00C00B00(u64);
+extern s32 func_00C00D60(s32), func_00C00B00(s32);
 extern u8 D_00CBD766[], D_00CBD767[];
 void func_00BF4860(s32 event) {
     u32 selection, other;

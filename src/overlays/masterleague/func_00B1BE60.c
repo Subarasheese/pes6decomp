@@ -1,15 +1,7 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
-
-
-M2C_UNK func_00B1BC00(s32);                         /* extern */
-
+#include "pes6/master_transfer_directory.h"
 void func_00B1BE60(void) {
-    s32 var_s0;
-
-    var_s0 = 0;
-    do {
-        func_00B1BC00(var_s0 & 0xFF);
-        var_s0 += 1;
-    } while (var_s0 < 0x48);
+    s32 team;
+    for (team = 0; team < LEAGUE_TRANSFER_CLUBS; ++team)
+        func_00B1BC00((u8)team);
 }

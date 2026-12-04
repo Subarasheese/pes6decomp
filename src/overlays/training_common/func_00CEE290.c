@@ -1,7 +1,7 @@
 /* compiler: mwcc-3.0.1b210 */
 #include "pes6/m2c.h"
 
-extern u16 func_00CEAD10(void);
+#include "pes6/training_card_selection.h"
 extern void func_00264790(void *, u8);
 M2C_UNK func_00263F20(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_00CEFAF0();                            /* extern */

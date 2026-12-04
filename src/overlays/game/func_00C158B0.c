@@ -1,5 +1,5 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "types.h"
+#include "pes6/match_event_actors.h"
 
 typedef struct {
     u8 pad_0[0x1];
@@ -10,8 +10,6 @@ typedef struct {
     f32 field_8;
 } Fields;
 
-extern s32 func_00C15110(s32, s32, s32, s32 *, s32);
-extern s32 func_00C153C0(s32, s32, s32, s32 *, s32);
 extern s32 func_00C18D20(s32);
 extern char D_00591E58[];
 extern char D_00591E60[];
@@ -22,7 +20,7 @@ extern char D_00CB35D0[];
 extern char D_00CB35D8[];
 extern char D_00CB35E0[];
 
-s32 func_00C158B0(s32 arg0, s32 arg1, Fields *arg2) {
+s32 func_00C158B0(s32 arg0, u8 *arg1, Fields *arg2) {
     s32 value;
 
     value = 0;

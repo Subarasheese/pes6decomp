@@ -1,17 +1,16 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/training_card_selection.h"
 
-extern void func_00CEB400(void);
-M2C_UNK func_002ED130(s32);                         /* extern */
-M2C_UNK func_00CE3F00(s32);                         /* extern */
-extern s32 D_003E7E1C;
-extern char D_00CFFCFC[];
+#include "pes6/training_menu_layers.h"
 
-void func_00CEAD20(void) {
-    if ((*(s32 *)D_00CFFCFC) != 0) {
-        func_002ED130((*(s32 *)D_00CFFCFC));
-        (*(s32 *)D_00CFFCFC) = 0;
+extern void func_00CEB400(void), func_00CE3F00(TrainingMenuLayers *layers);
+
+void func_00CEAD20(void)
+{
+    if (D_00CFFCFC.grid) {
+        func_002ED130(D_00CFFCFC.grid);
+        D_00CFFCFC.grid = 0;
     }
     func_00CEB400();
-    func_00CE3F00(D_003E7E1C + 8);
+    func_00CE3F00(&D_003E7E1C->layers);
 }

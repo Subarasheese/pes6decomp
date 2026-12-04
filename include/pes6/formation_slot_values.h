@@ -1,0 +1,9 @@
+#ifndef PES6_FORMATION_SLOT_VALUES_H
+#define PES6_FORMATION_SLOT_VALUES_H
+
+#include "types.h"
+
+enum { FORMATION_SLOT_COUNT = 8 };
+extern u32 D_008F5880[FORMATION_SLOT_COUNT];
+
+#endif

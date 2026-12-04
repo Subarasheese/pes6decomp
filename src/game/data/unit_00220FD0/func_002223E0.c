@@ -1,6 +1,6 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
-M2C_UNK *func_002228B0(s32, M2C_UNK, s32, M2C_UNK);
-M2C_UNK *func_002223E0(s32 arg0, s32 arg1) {
-    return func_002228B0(arg0, 1, arg1, 0);
+#include "types.h"
+extern void *func_002228B0(u16 player, s32 field, s32 source, s32 write);
+const char *func_002223E0(u16 player, s32 kind) {
+    return func_002228B0(player, 1, kind, 0);
 }

@@ -194,7 +194,9 @@ typedef union {
         u8 reserved04[0x21];
         u8 field25;
         u16 field26;
-        u8 reserved28[0x23];
+        u8 reserved28[0x21];
+        s8 roomStatus;
+        u8 reserved4a;
         s8 field4B;
         s32 field4C;
         char field50;
@@ -244,7 +246,9 @@ typedef union {
         u8 reserved00[0x21];
         u8 field21;
         u16 field22;
-        u8 reserved24[0x54];
+        u8 reserved24[0x52];
+        s8 roomStatus;
+        u8 reserved77;
         s8 field78;
         u8 reserved79[0x3];
         s32 field7C;

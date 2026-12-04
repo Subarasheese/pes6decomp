@@ -57,43 +57,14 @@
  * copied and put under another distribution licence
  * [including the GNU Public Licence.]
  */
-#include "pes6/https/ssleay_091b_types.h"
+#include "pes6/https/certificate_store.h"
 
-extern void func_00BC0A88(void *);
-typedef struct x509_lookup_method_st {
-    char *name;
-    int (*new_item)();
-    void (*func_00BC0A88)();
-    int (*init)();
-    int (*shutdown)();
-    int (*ctrl)();
-    int (*get_by_subject)();
-    int (*get_by_issuer_serial)();
-    int (*get_by_fingerprint)();
-    int (*get_by_alias)();
-} X509_LOOKUP_METHOD;
-typedef struct x509_store_st {
-    int cache;
-    LHASH *certs;
-    STACK *get_cert_methods;
-    int (*verify)();
-    int (*verify_cb)();
-    CRYPTO_EX_DATA ex_data;
-    int references;
-    int depth;
-} X509_STORE;
-typedef struct x509_lookup_st {
-    int init;
-    int skip;
-    X509_LOOKUP_METHOD *method;
-    char *method_data;
-    X509_STORE *store_ctx;
-} X509_LOOKUP;
+extern void func_00BC0A88(void *block);
 
 void func_00BDD210(X509_LOOKUP *ctx) {
     if (ctx == 0)
         return;
-    if ((ctx->method != 0) && (ctx->method->func_00BC0A88 != 0))
-        ctx->method->func_00BC0A88(ctx);
+    if ((ctx->method != 0) && (ctx->method->free_item != 0))
+        ctx->method->free_item(ctx);
     func_00BC0A88((char *)ctx);
 }

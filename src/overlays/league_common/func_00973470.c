@@ -1,8 +1,7 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "types.h"
+#include "pes6/league_menu_rows.h"
+#include "pes6/menu_layer_mask.h"
 
-extern void func_001EF900(void *, s8);
-
-void func_00973470(s8 *arg0, s8 arg1) {
-    func_001EF900(*(void * *)((s8 *)(arg0) + 0xC), arg1);
+void func_00973470(s8 *label, u8 visible) {
+    func_001EF900(*(void **)(label + 0xc), visible);
 }

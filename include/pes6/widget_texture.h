@@ -12,6 +12,7 @@ typedef struct {
 
 extern void *func_001E6E10(s32 texture);
 extern void func_001EEAC0(WidgetGeometry *widget, void *texture);
+extern void func_001EE790(WidgetGeometry *widget, const TexturePoint *points);
 extern void func_001EE630(WidgetGeometry *widget, const WidgetRect *rect);
 
 static inline void resizeWidget(WidgetGeometry *widget, f32 width, f32 height) {

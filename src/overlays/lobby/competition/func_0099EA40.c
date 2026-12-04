@@ -1,17 +1,16 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "types.h"
+#include "pes6/lobby_competition_slots.h"
 
-int func_0099EA40(void *arg0) {
-    int value;
-
-    if (arg0 == 0) {
-        value = -1;
-        return value;
+s32 func_0099EA40(const CompetitionSlots *slots)
+{
+    s32 selection;
+    if (slots == 0) {
+        selection = -1;
+        return selection;
     }
-    if (*(int *)arg0 == 0) {
-        value = -1;
-    } else {
-        value = *(int *)((int)arg0 + 0x34);
-    }
-    return value;
+    if (slots->active == 0)
+        selection = -1;
+    else
+        selection = slots->selection;
+    return selection;
 }

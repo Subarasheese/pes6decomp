@@ -32,6 +32,13 @@ They were compared with the resident PAL binary after compilation and relocation
 [3s-decomp source](https://github.com/crowded-street/3s-decomp/tree/be9b9bc69dc19822a8eca9ce3e72ba560d5a3835),
 [AGPL-3.0 license](LICENSES/3s-AGPL-3.0.txt).
 
+## Resident heap allocator
+
+The PAL heap allocator adapts Doug Lea's public-domain dlmalloc 2.7.2. Each
+game heap carries its own arena, with 16-byte allocation alignment. The
+recovered chunk operations were compiled and linked at their PAL addresses.
+[Doug Lea's dlmalloc 2.7.2 source](https://gee.cs.oswego.edu/pub/misc/malloc-2.7.2.c).
+
 ## Sources ported from gt4-decomp
 
 PES6 and Gran Turismo 4 link the same Sony SDK release (libkernel, the SIF RPC
@@ -154,9 +161,11 @@ The HTTPS overlay sources carrying an SSLeay or OpenSSL provenance comment
 identify the public file and function used for reconstruction. The shared
 structures in `include/pes6/https/` come from the same SSLeay headers.
 Function and data references use the PAL addresses. The tags identify the
-source used for each function. [SSLeay 0.9.1b](https://github.com/openssl/openssl/tree/SSLeay_0_9_1b),
+source used for each function. [SSLeay 0.9.0b](https://github.com/openssl/openssl/tree/SSLeay_0_9_0b),
+[SSLeay 0.9.1b](https://github.com/openssl/openssl/tree/SSLeay_0_9_1b),
 [OpenSSL 0.9.2b](https://github.com/openssl/openssl/tree/OpenSSL_0_9_2b),
 [OpenSSL 0.9.3a](https://github.com/openssl/openssl/tree/OpenSSL_0_9_3a),
+[OpenSSL 0.9.4](https://github.com/openssl/openssl/tree/OpenSSL_0_9_4),
 [OpenSSL 0.9.5a](https://github.com/openssl/openssl/tree/OpenSSL_0_9_5a).
 
 This product includes cryptographic software written by Eric Young

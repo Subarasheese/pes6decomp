@@ -1,11 +1,10 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "types.h"
+#include "pes6/lobby_room_entry.h"
 
-extern s32 D_00A7DC10[];
-
-s32 func_009B8570(void) {
-    if (D_00A7DC10[0] == 0) {
+const char *func_009B8570(void)
+{
+    LobbyRoomEntry *entry = D_00A7DC10[0];
+    if (entry == 0)
         return 0;
-    }
-    return D_00A7DC10[0] + 0xC8;
+    return entry->password;
 }

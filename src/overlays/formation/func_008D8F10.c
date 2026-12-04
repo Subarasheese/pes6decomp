@@ -1,13 +1,7 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "types.h"
+#include "pes6/formation_slot_values.h"
 
-extern u8 D_008F5880[];
-
-void func_008D8F10(u8 param_1, u32 param_2)
-
-{
-    if (param_1 < 8) {
-        *(u32 *)(&D_008F5880[0] + (u32)param_1 * 4) = param_2;
-    }
-    return;
+void func_008D8F10(u8 index, u32 value) {
+    if (index < FORMATION_SLOT_COUNT)
+        D_008F5880[index] = value;
 }

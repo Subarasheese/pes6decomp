@@ -1,12 +1,11 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "types.h"
 
-extern s32 func_001F08B0(s32);
-M2C_UNK func_0099DDA0(s32 *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+extern char *func_001F08B0(u32 message);
+extern s32 func_0099DDA0(char **messages, s32 count, s32 first, s32 second);
 
-void func_0099DD60(s32 arg0) {
-    s32 sp1C;
-
-    sp1C = func_001F08B0(arg0);
-    func_0099DDA0(&sp1C, 1, 0, 0);
+s32 func_0099DD60(u32 message)
+{
+    char *text = func_001F08B0(message);
+    return func_0099DDA0(&text, 1, 0, 0);
 }

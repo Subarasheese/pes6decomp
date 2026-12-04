@@ -1,27 +1,19 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/paired_player_action.h"
+extern void func_00BDC140(PairedContext *ctx), func_00BDBFD0(PairedContext *ctx);
+extern void func_00BDBEA0(struct ClipTransitionActor **actor);
 
-
-void **func_00B2A420(u8);                           /* extern */
-M2C_UNK func_00BDBEA0(void **, u16);                /* extern */
-M2C_UNK func_00BDBFD0(void **, u16);                /* extern */
-M2C_UNK func_00BDC140(void **, u16);                /* extern */
-
-void func_00BDC4F0(u8 *arg0) {
-    u16 temp_a1;
-    void **temp_v0;
-
-    temp_v0 = func_00B2A420(*arg0);
-    temp_a1 = M2C_FIELD(*temp_v0, u16 *, 0x18);
-    switch (temp_a1) {                              /* irregular */
+void func_00BDC4F0(const u8 *playerId) {
+    PairedContext *ctx = func_00B2A420(*playerId);
+    switch ((u16)ctx->actor->action) {
     case 0:
-        func_00BDC140(temp_v0, temp_a1);
+        func_00BDC140(ctx);
         return;
     case 1:
-        func_00BDBFD0(temp_v0, temp_a1);
+        func_00BDBFD0(ctx);
         return;
     case 2:
-        func_00BDBEA0(temp_v0, temp_a1);
+        func_00BDBEA0(&ctx->clipActor);
         return;
     }
 }

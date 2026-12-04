@@ -1,19 +1,13 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/master_finance_page.h"
 
-extern u32 func_00B66CA0(void);
-s32 SD_call(s32);
-
+extern s32 SD_call(s32 sound);
 s32 func_00B66E20(void) {
-    u32 value;
-
-    value = func_00B66CA0();
-    if (value == 0) {
+    MasterFinancePage *page = func_00B66CA0();
+    if (!page)
         return 1;
-    }
-    if (!(M2C_FIELD(value, u8 *, 0x1C) == 1)) {
+    if (page->busy != 1)
         return 0;
-    }
     SD_call(0x84008401);
     return 1;
 }

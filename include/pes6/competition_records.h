@@ -1,27 +1,22 @@
 #ifndef PES6_COMPETITION_RECORDS_H
 #define PES6_COMPETITION_RECORDS_H
 
-#include "types.h"
+#include "pes6/cup_saved_fixture.h"
+#include "pes6/league_standing.h"
 
 enum {
     CUP_ROUND_COUNT = 7,
     CUP_MATCH_COUNT = 97,
     CUP_SLOT_COUNT = 96,
-    COMPETITION_STAGE_COUNT = 20,
-    LEAGUE_TEAM_COUNT = 113
+    COMPETITION_STAGE_COUNT = 20
 };
 
 typedef struct {
-    u8 reserved00[3], currentFixture, firstMatch, fixtureCount, reserved06[3],
+    u8 reserved00, state, reserved02, currentFixture, firstMatch, fixtureCount, reserved06[3],
         sizeCode, reserved0A[2];
 } KnockoutRound;
 
-typedef struct {
-    u8 stage, pairing, reserved02[3], teams[2];
-    u8 reserved07[0x16 - 7];
-    u8 : 1, secondLeg : 1, : 3, completed : 1, : 2;
-    u8 reserved17;
-} KnockoutMatch;
+typedef CupSavedFixture KnockoutMatch;
 
 typedef struct {
     u8 reserved00, selectedRound, reserved02[0xc2], slots[CUP_SLOT_COUNT], reserved124[2];
@@ -33,11 +28,6 @@ typedef struct {
     u8 current, reserved01, teamCount, sides, count, gamesPerDay, repeats, cycles, multiplier,
         reserved09[2], entryCount;
 } CompetitionStage;
-
-typedef struct {
-    u16 goalsFor, goalsAgainst;
-    u8 wins, losses, draws, points, value08, value09, reserved0A[2];
-} LeagueStanding;
 
 typedef struct {
     u8 slots[LEAGUE_TEAM_COUNT], stageSlots[LEAGUE_TEAM_COUNT], reservedE2[0x1363 - 0xe2];
@@ -112,7 +102,7 @@ static inline u8 leagueTeamSlot(u8 index) {
 }
 
 extern u16 func_00225680(u8 slot);
-extern u8 func_00225940(u8 slot);
+extern s32 func_00225940(u8 slot);
 
 static inline KnockoutMatch *knockoutFixture(u8 index, u8 match) {
     KnockoutCompetition *cup = knockoutCompetition();

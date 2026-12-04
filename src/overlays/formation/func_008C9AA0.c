@@ -1,5 +1,5 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "types.h"
+#include "pes6/formation_opponent.h"
 
 extern u8 func_008D1D20(u8 *);
 

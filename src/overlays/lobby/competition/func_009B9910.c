@@ -1,7 +1,7 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/lobby_room_entry.h"
 
-extern s32 func_009B8570(void);
-void func_009B9910(void) {
-    func_009B8570();
+const char *func_009B9910(void)
+{
+    return func_009B8570();
 }

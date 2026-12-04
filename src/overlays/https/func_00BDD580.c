@@ -56,26 +56,9 @@
  * copied and put under another distribution licence
  * [including the GNU Public Licence.]
  */
-typedef struct stack_st {
-    int num;
-    char **data;
-    unsigned char reserved_08[12];
-} STACK;
-extern int func_00BD9E98(STACK *st, char *data);
-typedef struct x509_lookup_method_st X509_LOOKUP_METHOD;
-typedef struct x509_store_st {
-    unsigned char reserved_00[8];
-    STACK *get_cert_methods;
-    unsigned char reserved_0c[20];
-} X509_STORE;
-typedef struct x509_lookup_st {
-    unsigned char reserved_00[8];
-    X509_LOOKUP_METHOD *method;
-    unsigned char reserved_0c[4];
-    X509_STORE *store_ctx;
-} X509_LOOKUP;
-extern X509_LOOKUP *func_00BDD190(X509_LOOKUP_METHOD *method);
-extern void func_00BDD210(X509_LOOKUP *ctx);
+#include "pes6/https/certificate_store.h"
+
+extern int func_00BD9E98(STACK *stack, char *value);
 
 X509_LOOKUP *func_00BDD580(X509_STORE *v, X509_LOOKUP_METHOD *m) {
     int i;

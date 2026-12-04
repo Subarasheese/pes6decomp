@@ -35,4 +35,13 @@ static inline char *lobby_format_label(char *out, const char *format, s32 index,
     sprintf(out, format, label);
     return out;
 }
+/* Two ranking layouts each supply one message for each of the five displayed columns. */
+enum { RANKING_MESSAGE_COLUMNS = 5 };
+extern s32 D_00A005E0[][RANKING_MESSAGE_COLUMNS];
+
+static inline char *lobby_format_ranking_column(char *out, const char *format, s32 index, s32 column)
+{
+    sprintf(out, format, func_001F08B0(D_00A005E0[index][column]));
+    return out;
+}
 #endif

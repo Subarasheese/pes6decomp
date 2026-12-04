@@ -1,20 +1,8 @@
 /* compiler: mwcc-3.0.1b210 */
 #pragma no_branch_likely on
-#include "pes6/m2c.h"
+#include "pes6/menu_text_wrap.h"
 
-M2C_UNK Pes6Heap_Free(s32);                         /* extern */
-M2C_UNK func_001E2E40();                            /* extern */
-extern char D_0052AED4[];
-extern char D_0052AEDC[];
-
-void func_001E2F30(void) {
-    func_001E2E40();
-    if ((*(s32 *)D_0052AED4) != 0) {
-        Pes6Heap_Free((*(s32 *)D_0052AED4));
-        (*(s32 *)D_0052AED4) = 0;
-    }
-    if ((*(s32 *)D_0052AEDC) != 0) {
-        Pes6Heap_Free((*(s32 *)D_0052AEDC));
-        (*(s32 *)D_0052AEDC) = 0;
-    }
+void func_001E2F30(MenuTextLayout *layout) {
+    func_001E2E40(layout);
+    releaseTextGroups();
 }

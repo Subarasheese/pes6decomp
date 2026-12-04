@@ -19,7 +19,7 @@ static inline Blk *get_block(void) {
     return NULL;
 }
 
-u8 Pes6Settings_Get_B05_b3_w3(void) {
+s32 Pes6Settings_Get_B05_b3_w3(void) {
     Blk *p = get_block();
 
     if (Pes6SaveData_IsUnavailable() == 1) {

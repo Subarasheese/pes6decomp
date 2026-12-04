@@ -1,9 +1,9 @@
 /* compiler: mwcc-3.0.1b210 */
 #include "pes6/formation_menu.h"
 
-extern void func_008C55C0(void *group, s32 mode, u8 side, const void *layout);
+extern void func_008C55C0(void *group, s32 mode, s32 side, const void *layout);
 
-void func_008C5DF0(void *data, s32 mode, u8 side, const void *layout) {
+void func_008C5DF0(void *data, s32 mode, s32 side, const void *layout) {
     FormationGroup *group = data;
     s32 i;
 

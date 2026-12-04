@@ -1,30 +1,22 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "pes6/m2c.h"
+#include "pes6/match_highlight_event_tests.h"
 
-extern u8 func_00C132B0(void *);
-extern u32 func_00C137B0(u32);
-void *func_00C13280(void *);                        /* extern */
-u32 func_00C13740(u32, M2C_UNK);                    /* extern */
-s32 func_00C13840();                                /* extern */
+extern MatchEvent *func_00C137B0(MatchEvent *record);
+extern MatchEvent *func_00C13740(MatchEvent *record, s32 type);
+extern MatchEvent *func_00C13840(void);
 
-s32 func_00C5D4D0(u32 arg0, u32 arg1, s32 arg2) {
-    s32 var_s2;
-    u32 var_s1;
-
-    var_s2 = 0;
-    if ((arg0 != -1U) && (arg1 != -1U) && (arg0 != func_00C13840())) {
-        var_s1 = func_00C13740(func_00C137B0(arg0), 0xF);
-        if (var_s1 <= arg1) {
-loop_5:
-            if (((arg2 & 0xFF) == (func_00C132B0((void *) var_s1) & 0xFF)) && (M2C_FIELD(func_00C13280((void *) var_s1), u8 *, 4) & 1)) {
-                var_s2 = 1;
-            } else {
-                var_s1 = func_00C13740(var_s1, 0xF);
-                if (var_s1 <= arg1) {
-                    goto loop_5;
-                }
+s32 func_00C5D4D0(MatchEvent *first, MatchEvent *last, s32 actor) {
+    s32 result = 0;
+    if (first != NO_EVENT && last != NO_EVENT && first != func_00C13840()) {
+        MatchEvent *event = func_00C13740(func_00C137B0(first), 15);
+        while (event <= last) {
+            if ((u8)actor == (u8)func_00C132B0((u8 *)event) &&
+                (func_00C13280(event)->subtype & 1)) {
+                result = 1;
+                break;
             }
+            event = func_00C13740(event, 15);
         }
     }
-    return var_s2;
+    return result;
 }

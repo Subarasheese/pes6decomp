@@ -1,11 +1,7 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/set_piece_actor_presentation.h"
 
-
-void func_00BD3B80(void *arg0, s8 arg1) {
-    void *temp_a0;
-
-    M2C_FIELD(M2C_FIELD(arg0, void **, 4), s8 *, 0x11) = arg1;
-    temp_a0 = M2C_FIELD(arg0, void **, 4);
-    M2C_FIELD(temp_a0, s32 *, 0) = (s32) (M2C_FIELD(temp_a0, s32 *, 0) | 2);
+void func_00BD3B80(PairedContext *ctx, u8 mirrored) {
+    ctx->control->requestedMirror = mirrored;
+    ctx->control->state |= 2;
 }

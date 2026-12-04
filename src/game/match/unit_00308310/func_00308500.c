@@ -1,15 +1,11 @@
-/* compiler: mwcc-3.0.1b151 */
-#include "pes6/m2c.h"
+/* compiler: mwcc-3.0.1b151-sdata0 */
+#include "pes6/match_callback_slot.h"
 
-
-extern char D_005EFDE4[];
-extern char D_005EFDF4[];
-
-s32 func_00308500(s32 arg0, s32 arg1) {
-    if ((*(s32 *)D_005EFDF4) != 0) {
+s32 func_00308500(s32 id, MatchCallback callback)
+{
+    if (D_005EFDF4 != 0)
         return -1;
-    }
-    (*(s32 *)D_005EFDF4) = arg0;
-    (*(s32 *)D_005EFDE4) = arg1;
+    D_005EFDF4 = id;
+    D_005EFDE4 = callback;
     return 0;
 }

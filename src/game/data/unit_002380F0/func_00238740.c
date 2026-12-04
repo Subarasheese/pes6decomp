@@ -1,14 +1,20 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
-void *Pes6SaveData_GetEntry7980(s32);                           /* extern */
-s32 Pes6SaveData_IsUnavailable();                                /* extern */
+#include "pes6/cup_team_order.h"
+#include "pes6/saved_roster.h"
 
-void func_00238740(s32 arg0, s8 arg1) {
-    void *temp_s0;
+typedef struct {
+    u8 reserved00[2];
+    u8 count02;
+    u8 reserved03[8];
+    u8 count0B;
+} CupGroupCounts;
 
-    temp_s0 = Pes6SaveData_GetEntry7980(arg0 & 0xFF);
-    if ((Pes6SaveData_IsUnavailable() != 1) && (temp_s0 != NULL)) {
-        M2C_FIELD(temp_s0, s8 *, 0xB) = arg1;
-        M2C_FIELD(temp_s0, s8 *, 2) = arg1;
+extern CupGroupCounts *Pes6SaveData_GetEntry7980(s32 group);
+
+void func_00238740(s32 group, u8 count) {
+    CupGroupCounts *entry = Pes6SaveData_GetEntry7980(group & 0xff);
+    if (Pes6SaveData_IsUnavailable() != 1 && entry) {
+        entry->count0B = count;
+        entry->count02 = count;
     }
 }

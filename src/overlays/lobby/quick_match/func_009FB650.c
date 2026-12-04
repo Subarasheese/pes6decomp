@@ -1,15 +1,12 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/lobby_quick_match_buffers.h"
 
-
-extern char D_00A89C00[];
-extern char D_00A89C04[];
-extern char D_00A89C08[];
-extern char D_00A89C0C[];
+QuickMatchBuffer D_00A89C00[2] = {{0}};
 
 void func_009FB650(void) {
-    (*(s32 *)D_00A89C00) = 0;
-    (*(s32 *)D_00A89C04) = 0;
-    (*(s32 *)D_00A89C08) = 0;
-    (*(s32 *)D_00A89C0C) = 0;
+    s32 i;
+    for (i = 0; i < 2; i++) {
+        D_00A89C00[i].data = 0;
+        D_00A89C00[i].size = 0;
+    }
 }

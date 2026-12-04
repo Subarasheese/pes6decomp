@@ -4,13 +4,15 @@
 #include "types.h"
 
 typedef struct TransformDelegate TransformDelegate;
+typedef s32 TransformDelegateUpdate(TransformDelegate *delegate, u8 *output, u32 *written,
+                                    u32 capacity, const u8 *input, u32 size, void *random,
+                                    void *options);
 typedef struct {
     void (*destroy)(TransformDelegate *);
     s32 (*method04)(TransformDelegate *, s32, s32);
     s32 (*method08)(TransformDelegate *, s32, s32, s32);
     s32 (*method0c)(TransformDelegate *, s32, s32, s32);
-    s32 (*updateA)(TransformDelegate *, s32, s32, s32, s32, s32, s32, s32);
-    s32 (*updateB)(TransformDelegate *, s32, s32, s32, s32, s32, s32, s32);
+    TransformDelegateUpdate *updateA, *updateB;
     s32 (*finishA)(TransformDelegate *, s32, s32, s32, s32, s32);
     s32 (*finishB)(TransformDelegate *, s32, s32, s32, s32, s32);
 } DelegateMethods;

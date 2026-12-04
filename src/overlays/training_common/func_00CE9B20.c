@@ -1,7 +1,7 @@
 /* compiler: mwcc-3.0.1b210 */
 #include "pes6/training_handler_bank.h"
-extern void func_00CE9A60(void), func_00CE9AC0(void), func_00CE9A00(void), func_00CE99C0(void),
-    func_00CE9990(void);
+extern void func_00CE9A60(TrainingHandlerSlot *command), func_00CE9AC0(TrainingHandlerSlot *command), func_00CE9A00(TrainingHandlerSlot *command), func_00CE99C0(TrainingHandlerSlot *command),
+    func_00CE9990(TrainingHandlerSlot *command);
 
 void func_00CE9B20(void) {
     D_003EB2D4->slots[0].callback = func_00CE9A60;

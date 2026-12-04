@@ -1,0 +1,46 @@
+s32 LEAGUE_TEXT_UPDATE(void) {
+    s32 nextScene;
+    LeagueTextFlags *flags;
+
+    nextScene = -1;
+    flags = (LeagueTextFlags *)func_009614F0();
+    switch (Pes6SaveData_Current->phase) {
+    case 0:
+        if (func_0093D780() != 0) {
+            func_009710C0();
+            func_009710A0(0);
+            func_00958000(0x7F);
+            func_0094C790(1);
+        }
+        break;
+    case 1:
+        func_00970DE0((const char *)func_001F08B0(leagueTextMessage(flags)));
+        func_00970E20();
+        func_0094C790(2);
+        break;
+    case 2:
+        if (func_00970D60() != 0) {
+            func_0094C790(3);
+        }
+        break;
+    case 3:
+        if (func_00970C20() == 1) {
+            func_00970DB0();
+            func_0094C790(4);
+        }
+        break;
+    case 4:
+        if (func_00970D10() != 0) {
+            func_0094C790(5);
+        }
+        break;
+    case 5:
+        func_00971050();
+        nextScene = finishLeagueText(flags);
+        break;
+    }
+    if (nextScene != -1) {
+        func_0094C790(0);
+    }
+    return nextScene;
+}

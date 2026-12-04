@@ -1,7 +1,7 @@
 #ifndef PES6_NTGUI_FONT_METRICS_H
 #define PES6_NTGUI_FONT_METRICS_H
 
-#include "types.h"
+#include "pes6/soft_keyboard_font.h"
 
 typedef struct {
     u8 reserved00[0x18];
@@ -11,8 +11,6 @@ typedef struct {
     u8 reserved5C[4];
     f32 x, y;
 } NtguiFontMetrics;
-
-extern void *D_006024F0;
 
 /* The font state pointer is reloaded for each access. */
 #define NTGUI_FONT_MEMBER(type, field) \

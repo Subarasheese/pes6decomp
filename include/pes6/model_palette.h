@@ -8,6 +8,7 @@ extern void *D_00520314[], *D_00520318[];
 extern u16 D_0052031C[], D_0052031E[];
 extern s16 D_0051FFB2[];
 Pes6TextureFile *func_001454C0(s32 id);
+ImageVertexColor *func_0014AE80(Pes6TextureFile *texture);
 void func_00145590(Pes6TextureFile *texture), func_00147010(Pes6TextureFile *texture, s32 id);
 void Pes6Heap_Free(void *pointer);
 void *func_00153FE0(s32 heap, s32 size);

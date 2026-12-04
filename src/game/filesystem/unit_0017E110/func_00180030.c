@@ -1,4 +1,6 @@
 /* compiler: mwcc-3.0.1b210 */
-void func_00180030(int *a0, int a1) {
-    *(int *)((char *)a0 + 0x64) = *(int *)((char *)a0 + 0x60);
+#include "pes6/file_request_queue.h"
+
+void func_00180030(FileJob *job) {
+    job->buffers[1] = job->buffers[0];
 }

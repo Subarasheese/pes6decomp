@@ -1,17 +1,14 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/kit_edit_pattern.h"
 
-extern u8 *func_002F7F80(void);
-
-s32 func_00C13FF0(s32 arg0) {
-    u8 *temp_v0;
-
-    if ((arg0 < 0) || (arg0 >= 0x59)) {
+s32 func_00C13FF0(s32 index) {
+    EditPattern *p;
+    if (index < 0 || index >= 89)
         return 0;
-    }
-    temp_v0 = func_002F7F80();
-    if (temp_v0 == NULL) {
+    p = func_002F7F80(index);
+    if (p == 0) {
         return 0;
+    } else {
+        return p->enabled != 0;
     }
-    return *temp_v0 != 0;
 }

@@ -1,21 +1,22 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
-void func_002CA0F0(void *arg0) {
-    if (arg0 != NULL) {
-        M2C_FIELD(arg0, s8 *, 0) = 2;
-        M2C_FIELD(arg0, s8 *, 1) = 2;
-        M2C_FIELD(arg0, s8 *, 2) = 2;
-        M2C_FIELD(arg0, s8 *, 3) = 2;
-        M2C_FIELD(arg0, s8 *, 4) = 2;
-        M2C_FIELD(arg0, s8 *, 5) = 2;
-        M2C_FIELD(arg0, s8 *, 6) = 2;
-        M2C_FIELD(arg0, s8 *, 7) = 2;
-        M2C_FIELD(arg0, s8 *, 8) = 2;
-        M2C_FIELD(arg0, s8 *, 9) = 2;
-        M2C_FIELD(arg0, s8 *, 0xA) = 2;
-        M2C_FIELD(arg0, s8 *, 0xB) = 2;
-        M2C_FIELD(arg0, s8 *, 0xC) = 2;
-        M2C_FIELD(arg0, s8 *, 0xD) = 2;
-        M2C_FIELD(arg0, s8 *, 0xE) = 2;
+#include "pes6/formation_assessment.h"
+
+void func_002CA0F0(SquadRoleSettings *settings) {
+    if (settings) {
+        settings->settings[0] = 2;
+        settings->settings[1] = 2;
+        settings->settings[2] = 2;
+        settings->settings[3] = 2;
+        settings->settings[4] = 2;
+        settings->settings[5] = 2;
+        settings->settings[6] = 2;
+        settings->settings[7] = 2;
+        settings->settings[8] = 2;
+        settings->settings[9] = 2;
+        settings->settings[10] = 2;
+        settings->settings[11] = 2;
+        settings->settings[12] = 2;
+        settings->settings[13] = 2;
+        settings->settings[14] = 2;
     }
 }

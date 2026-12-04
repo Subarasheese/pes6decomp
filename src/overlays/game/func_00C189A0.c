@@ -1,4 +1,5 @@
 /* compiler: mwcc-3.0.1b151 */
+#include "pes6/match_clock_duration.h"
 #include "pes6/match_lineup_statistics.h"
 typedef struct {
     u32 ticks;
@@ -9,7 +10,6 @@ extern MatchClockSample D_00CCAF50;
 extern s32 Pes6MatchClock_Remaining[];
 extern u8 D_00591F13[];
 extern s32 func_00C18EE0(void);
-extern u8 func_009A0270(void);
 extern void func_00C18760(u8);
 void func_00C189A0(void) {
     MatchClockSample *state = &D_00CCAF50;

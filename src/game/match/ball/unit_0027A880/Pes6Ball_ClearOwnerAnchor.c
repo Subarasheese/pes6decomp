@@ -1,12 +1,12 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
-extern void *Pes6Ball_Current;
-extern void *Pes6BallOwnerRecord;
+#include "pes6/ball.h"
+#include "pes6/ball_action.h"
 
-void Pes6Ball_ClearOwnerAnchor(void) {
-    M2C_FIELD(Pes6BallOwnerRecord, s8 *, 0x28B) = 0;
-    M2C_FIELD(Pes6BallOwnerRecord, u8 *, 0x288) = 0xFF;
-    M2C_FIELD(Pes6BallOwnerRecord, f32 *, 0x290) = (f32) M2C_FIELD(Pes6Ball_Current, f32 *, 0x10);
-    M2C_FIELD(Pes6BallOwnerRecord, f32 *, 0x294) = (f32) M2C_FIELD(Pes6Ball_Current, f32 *, 0x14);
-    M2C_FIELD(Pes6BallOwnerRecord, f32 *, 0x298) = (f32) M2C_FIELD(Pes6Ball_Current, f32 *, 0x18);
+void Pes6Ball_ClearOwnerAnchor(void)
+{
+    Pes6BallOwnerRecord->next.pending = 0;
+    Pes6BallOwnerRecord->next.actor = 0xff;
+    Pes6BallOwnerRecord->next.anchor[0] = Pes6Ball_Current->pos[0];
+    Pes6BallOwnerRecord->next.anchor[1] = Pes6Ball_Current->pos[1];
+    Pes6BallOwnerRecord->next.anchor[2] = Pes6Ball_Current->pos[2];
 }

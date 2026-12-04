@@ -1,12 +1,12 @@
 /* compiler: mwcc-3.0.1b210 */
 #include "pes6/lobby_request.h"
+#include "pes6/lobby_member_entry.h"
 
-extern s32 func_00945390(s32 request, s32 value);
+extern s32 func_00945390(s32 request, const char *text);
 
-s32 func_0093B6C0(s32 request, s32 value)
-{
+s32 func_0093B6C0(s32 request, const char *text) {
     s32 result = 0;
-    s32 state = func_00945390(request, value);
+    s32 state = func_00945390(request, text);
 
     switch (state) {
     case 0:

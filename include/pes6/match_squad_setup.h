@@ -1,7 +1,7 @@
 #ifndef PES6_MATCH_SQUAD_SETUP_H
 #define PES6_MATCH_SQUAD_SETUP_H
 
-#include "types.h"
+#include "pes6/player_recovery_condition.h"
 
 typedef struct {
     u8 kickingFoot : 1;
@@ -76,16 +76,18 @@ typedef struct {
     u8 bytes[8];
 } Pes6SquadState8;
 typedef struct {
-    Pes6SquadState8 first, second;
+    u8 reserved100[2], flag102, reserved103;
+    s32 active104;
+    s32 recoveryClock, incidentClock;
+    s32 flag110;
+    u8 reserved114[16];
+} Pes6SquadMatchStatus;
+typedef struct {
+    RecoveryCondition recovery;
+    Pes6SquadState8 second;
     union {
         u8 last[36];
-        struct {
-            u8 reserved100[2], flag102, reserved103;
-            s32 active104;
-            u8 reserved108[8];
-            s32 flag110;
-            u8 reserved114[16];
-        } match;
+        Pes6SquadMatchStatus match;
     } tail;
 } Pes6SquadExtraState;
 typedef struct {

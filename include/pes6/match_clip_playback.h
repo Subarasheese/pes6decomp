@@ -37,7 +37,7 @@ extern s32 func_00208280(s32 clip), func_002082C0(s32 clip), func_002082F0(s32 c
 extern s32 func_00207AC0(u16 clip, s32 percent, s32 fullClip, f32 rate);
 extern void func_00207390(HeadingMotion *motion, s32 ticks);
 
-static inline void selectClip(HeadingMotion *playback, s32 clip, u32 frame) {
+static inline void selectClip(HeadingMotion *playback, u16 clip, u32 frame) {
     u16 current;
     if (playback->clip != (u16)clip)
         playback->changed = 1;
@@ -45,17 +45,27 @@ static inline void selectClip(HeadingMotion *playback, s32 clip, u32 frame) {
     playback->clip = clip;
     playback->frame = (f32)frame;
     playback->ticks = 0;
-    playback->descriptor = func_00208310((u16)clip);
+    playback->descriptor = func_00208310(clip);
     current = playback->clip;
-    if (!(playback->clip < 0x59a || clipLibrary()->clips[(u16)clip]))
+    if (!(playback->clip < 0x59a || clipLibrary()->clips[clip]))
         return;
     if (!(playback->frame <= (f32)clipLibrary()->length[(u16)current].frames) ||
         playback->frame < 0.f)
         playback->frame = 0.f;
 }
 
+static inline void activateClipBlend(HeadingMotion *playback)
+{
+    PlaybackFlags *flags = playback->owner->flags;
+    playback->advance = 1;
+    playback->active = 1;
+    if (!playback->sideChanged) {
+        playback->sideChanged = 1;
+        flags->bits ^= 1;
+    }
+}
+
 static inline void startBlend(HeadingMotion *playback, u16 clip, s32 frame, s32 ticks) {
-    playback->rate = clipLibrary()->rate;
     playback->previousClip = playback->backupClip;
     playback->previousFrame = playback->backupFrame;
     playback->previousKey = playback->backupKey;

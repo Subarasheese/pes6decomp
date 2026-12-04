@@ -1,10 +1,7 @@
-/* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
-s32 Pes6Texture_GetClut();                                /* extern */
-
-s32 func_0014AE80(s32 arg0) {
-    if (arg0 == 0) {
+/* compiler: mwcc-3.0.1b151 */
+#include "pes6/model_palette.h"
+ImageVertexColor *func_0014AE80(Pes6TextureFile *texture) {
+    if (texture == 0)
         return 0;
-    }
-    return Pes6Texture_GetClut();
+    return Pes6Texture_GetClut(texture);
 }

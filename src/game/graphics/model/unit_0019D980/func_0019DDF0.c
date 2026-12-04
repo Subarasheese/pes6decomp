@@ -1,39 +1,36 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "pes6/m2c.h"
+#include "pes6/cue_image_set.h"
 
-extern float func_001A3840(void);
-extern u8 *D_005202E0[];
+extern f32 func_001A3840(void);
 
-void func_0019DDF0(s32 arg0, void *arg1) {
-    f32 var_f0;
-    s32 temp_a0;
-    void *temp_s1;
-
-    if (D_005202E0[0] == NULL) return;
-    {
-        temp_a0 = arg0 & 0xFF;
-        if (temp_a0 >= (s32) *D_005202E0[0]) {
-            return;
-        }
-        temp_s1 = D_005202E0[0] + (temp_a0 * 0x64) + 0x20;
-        if (func_001A3840() <= 0.5f) {
-            M2C_FIELD(temp_s1, f32 *, 0) = (f32) M2C_FIELD(arg1, f32 *, 0);
-            M2C_FIELD(temp_s1, f32 *, 8) = (f32) M2C_FIELD(arg1, f32 *, 4);
-            M2C_FIELD(temp_s1, f32 *, 0x18) = (f32) M2C_FIELD(arg1, f32 *, 0);
-            M2C_FIELD(temp_s1, f32 *, 0x20) = (f32) (M2C_FIELD(arg1, f32 *, 4) + M2C_FIELD(arg1, f32 *, 0xC));
-            M2C_FIELD(temp_s1, f32 *, 0x30) = (f32) (M2C_FIELD(arg1, f32 *, 0) + M2C_FIELD(arg1, f32 *, 8));
-            M2C_FIELD(temp_s1, f32 *, 0x38) = (f32) M2C_FIELD(arg1, f32 *, 4);
-            M2C_FIELD(temp_s1, f32 *, 0x48) = (f32) (M2C_FIELD(arg1, f32 *, 0) + M2C_FIELD(arg1, f32 *, 8));
-            M2C_FIELD(temp_s1, f32 *, 0x50) = M2C_FIELD(arg1, f32 *, 4) + M2C_FIELD(arg1, f32 *, 0xC);
-        } else {
-            M2C_FIELD(temp_s1, f32 *, 0) = (f32) (M2C_FIELD(arg1, f32 *, 0) + M2C_FIELD(arg1, f32 *, 8));
-            M2C_FIELD(temp_s1, f32 *, 8) = (f32) M2C_FIELD(arg1, f32 *, 4);
-            M2C_FIELD(temp_s1, f32 *, 0x18) = (f32) M2C_FIELD(arg1, f32 *, 0);
-            M2C_FIELD(temp_s1, f32 *, 0x20) = (f32) M2C_FIELD(arg1, f32 *, 4);
-            M2C_FIELD(temp_s1, f32 *, 0x30) = (f32) (M2C_FIELD(arg1, f32 *, 0) + M2C_FIELD(arg1, f32 *, 8));
-            M2C_FIELD(temp_s1, f32 *, 0x38) = (f32) (M2C_FIELD(arg1, f32 *, 4) + M2C_FIELD(arg1, f32 *, 0xC));
-            M2C_FIELD(temp_s1, f32 *, 0x48) = (f32) M2C_FIELD(arg1, f32 *, 0);
-            M2C_FIELD(temp_s1, f32 *, 0x50) = M2C_FIELD(arg1, f32 *, 4) + M2C_FIELD(arg1, f32 *, 0xC);
-        }
+void func_0019DDF0(s32 slot, const f32 *bounds)
+{
+    CueImageSet *set = D_005202E0[0];
+    s32 index;
+    CueVertex *v;
+    if (!set)
+        return;
+    index = (u8)slot;
+    if (index >= (s32)set->count)
+        return;
+    v = set->images[index].vertices;
+    if (func_001A3840() <= 0.5f) {
+        v[0].x = bounds[0];
+        v[0].y = bounds[1];
+        v[1].x = bounds[0];
+        v[1].y = bounds[1] + bounds[3];
+        v[2].x = bounds[0] + bounds[2];
+        v[2].y = bounds[1];
+        v[3].x = bounds[0] + bounds[2];
+        v[3].y = bounds[1] + bounds[3];
+    } else {
+        v[0].x = bounds[0] + bounds[2];
+        v[0].y = bounds[1];
+        v[1].x = bounds[0];
+        v[1].y = bounds[1];
+        v[2].x = bounds[0] + bounds[2];
+        v[2].y = bounds[1] + bounds[3];
+        v[3].x = bounds[0];
+        v[3].y = bounds[1] + bounds[3];
     }
 }

@@ -1,11 +1,9 @@
+/* compiler: mwcc-3.0.1b151 */
+#include "pes6/texture_inflate.h"
 
-extern void Pes6Heap_Free();
-void func_0014AE60(int a0, int a1)
+#include "pes6/heap.h"
+
+void func_0014AE60(voidpf opaque, voidpf allocation)
 {
-  int new_var2;
-  int new_var;
-  new_var2 = a0;
-  new_var = new_var2;
-  new_var2 = a1;
-  Pes6Heap_Free(new_var2, new_var2);
+    Pes6Heap_Free(allocation);
 }

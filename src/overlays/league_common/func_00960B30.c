@@ -43,7 +43,7 @@ void func_00960B30(void) {
     LeagueSeasonWork *season;
     func_001AA5E0(1, 0);
     D_003E7B0C->field24 = 0;
-    D_003E7B0C->field25 = 1;
+    D_003E7B0C->selection = 1;
     if (save && (func_00246550(0xAA) == 1 || func_00227FC0() == 5)) {
         save->optionEnabled = 1;
     }

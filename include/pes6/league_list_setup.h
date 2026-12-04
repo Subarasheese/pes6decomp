@@ -8,7 +8,7 @@ extern s8 *func_009732F0(s32 count, s32 mode);
 extern void LEAGUE_LIST_BUILD(void);
 extern void LEAGUE_LIST_DISPLAY_TAB(u8 tab);
 extern void LEAGUE_LIST_DISPLAY_ROWS(u8 tab, u8 row);
-extern s32 LEAGUE_LIST_SCROLL(s32 scale, s16 current, s32 step);
+extern s32 LEAGUE_LIST_SCROLL(s32 scale, s16 current, s16 step);
 extern void LEAGUE_LIST_HIGHLIGHT(u8 tab, u8 row);
 
 void LEAGUE_LIST_INIT(void) {

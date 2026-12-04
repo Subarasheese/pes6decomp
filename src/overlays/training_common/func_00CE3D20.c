@@ -1,13 +1,13 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/training_menu_labels.h"
 
-typedef struct { void *a; s32 b; s32 c; void *d; } S;
-extern void Pes6Heap_Free(void *);
+#include "pes6/heap.h"
 
-void func_00CE3D20(S *arg0) {
-    Pes6Heap_Free(arg0->a);
-    arg0->a = NULL;
-    arg0->b = 0;
-    Pes6Heap_Free(arg0->d);
-    arg0->d = NULL;
+void func_00CE3D20(TrainingMenuLabels *labels)
+{
+    Pes6Heap_Free(labels->labels);
+    labels->labels = 0;
+    labels->count = 0;
+    Pes6Heap_Free(labels->ids);
+    labels->ids = 0;
 }

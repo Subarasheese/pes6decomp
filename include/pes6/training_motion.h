@@ -17,6 +17,19 @@ extern u8 D_00591E67[];
 extern u8 D_00591E4F[];
 extern u8 D_00591E50[];
 
+typedef struct {
+    TrainingSideSelection selection;
+    s32 secondary;
+} TrainingSideDetails;
+
+static inline void trainingReadOpponents(TrainingSideSelection *selection)
+{
+    s32 id = D_00592810[0];
+    Pes6MatchPlayer *player = Pes6MatchPlayer_Get(id);
+    selection->first = D_00591E4F[player->side * 2];
+    selection->second = D_00591E4F[(player->side ^ 1) * 2];
+}
+
 static inline s32 trainingMotionActive(const TrainingMotion *motion, int first, int second) {
     s32 active = 0;
     float zero = 0.0f;

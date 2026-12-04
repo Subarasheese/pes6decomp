@@ -1,7 +1,13 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
-void func_001EDAE0(void *arg0, s8 arg1) {
-    if (arg0 != NULL) {
-        M2C_FIELD(arg0, s8 *, 0x38) = arg1;
-    }
+#include "pes6/menu_widget_groups.h"
+
+typedef struct {
+    u8 reserved[0x38];
+    s8 visible;
+} LabelVisibility;
+
+void func_001EDAE0(void *label, u8 enabled)
+{
+    if (label)
+        ((LabelVisibility *)label)->visible = (s8)enabled;
 }

@@ -1,9 +1,8 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
-M2C_UNK func_001B94C0();                            /* extern */
+#include "pes6/match_resource_list.h"
 
-void func_001B9610(s32 arg0) {
-    if (arg0 != 0) {
-        func_001B94C0();
-    }
+void func_001B9610(MatchLoadRecord *records, s32 count)
+{
+    if (records)
+        func_001B94C0(records, count);
 }

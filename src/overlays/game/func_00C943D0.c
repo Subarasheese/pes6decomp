@@ -1,11 +1,9 @@
 /* compiler: ee-gcc-2.9-Os-G0 */
-/* Low-confidence non-matching reconstruction; types, layouts and ABI remain provisional. */
-#include "pes6/m2c.h"
+#include "types.h"
 
+extern s32 *D_00CA8E04, *D_00CCD93C;
 
-extern char D_00CA8E04[];
-extern char D_00CCD93C[];
-
-void func_00C943D0(void) {
-    (*(s32 *)D_00CCD93C) = (*(s32 *)D_00CA8E04);
+s32 *func_00C943D0(void)
+{
+    return D_00CCD93C = D_00CA8E04;
 }

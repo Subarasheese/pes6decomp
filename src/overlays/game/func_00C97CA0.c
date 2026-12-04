@@ -6,7 +6,7 @@ extern void func_002A96D0(void);
 extern void func_002A8830(s32);
 extern int func_002DCA30(void);
 extern void func_002A9570(int);
-extern s32 func_002A6B20(void);
+extern u8 func_002A6B20(void);
 extern void func_00BBB960(u32);
 void func_002A7D00(s32, s32);
 s32 func_00BBB8C0(s32);

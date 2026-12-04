@@ -1,12 +1,11 @@
 /* compiler: mwcc-3.0.1b151 */
 #include "pes6/ball.h"
-#include "pes6/match_player.h"
+#include "pes6/match_player_selection.h"
 
 extern f32 D_005926D8[];
 
 extern s32 func_00A07B40(void);
 extern s32 func_00A0D0F0(Pes6MatchPlayer *actor);
-extern s32 func_00997EF0(Pes6MatchPlayer *actor);
 extern s32 func_002AE670(s32 span);
 extern void func_002802C0(Pes6MatchPlayer *actor, s32 amount);
 extern s32 func_0027DA80(Pes6MatchPlayer *actor, s32 action);

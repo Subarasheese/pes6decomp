@@ -1,7 +1,6 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "types.h"
+#include "pes6/formation_confirmation.h"
 
-u8 func_008E2A30(u8 *p)
-{
-    return *(u8 *)(p + 0);
+u8 func_008E2A30(const FormationConfirmation *dialog) {
+    return dialog->selection;
 }

@@ -1,9 +1,9 @@
 /* compiler: mwcc-3.0.1b210 */
 #include "pes6/m2c.h"
 
-extern void func_001BC350(int);
+extern void func_001BC350(void);
 extern void func_001BC2B0(void);
-void func_00960F00(s32 arg0) {
-    func_001BC350(arg0);
+void func_00960F00(void) {
+    func_001BC350();
     func_001BC2B0();
 }

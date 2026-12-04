@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "pes6/player_rating.h"
+#include "pes6/match_squad_selection.h"
 
 enum {
     FORMATION_SQUAD = 32,
@@ -43,6 +44,7 @@ typedef struct {
 typedef union {
     Pes6PlayerRating ratings[0x2c];
     u32 words[11];
+    SquadPlayerProfile profile;
 } FormationPlayerData;
 
 /* The formation page passes this record beginning at team offset 0x73e. */
@@ -63,7 +65,12 @@ typedef struct {
     void *handles[FORMATION_SQUAD];
     u8 owned[FORMATION_SQUAD];
     FormationPlayerData *players;
-    u8 reserved2F8[0x73e - 0x2f8];
+    union {
+        u8 reserved2F8[0x738 - 0x2f8];
+        struct { u16 profileIds[FORMATION_SQUAD]; };
+    };
+    u8 allowAdjustment;
+    union { u8 reserved739[0x73e - 0x739]; struct { u8 previewOption, reserved73A[4]; }; };
     FormationTactics tactics;
     FormationInstructions originalInstructions;
 } FormationOptions;
@@ -110,11 +117,37 @@ typedef struct {
     s8 counts[14];
 } RoleCounts;
 
+void func_002C8220(RoleCounts *counts, u8 role);
+void func_002C82C0(RoleCounts *counts, const FormationInstructions *instructions);
+void func_002C96C0(FormationInstructions *instructions, s32 slot, const RoleCounts *counts);
+void func_0028C300(FormationInstructions *instructions);
+void func_002CA080(RoleCounts *counts);
+
+static inline void initializeRoleCounts(RoleCounts *counts) {
+    s32 i;
+    for (i = 0; i < 14; i++)
+        counts->counts[i] = 0;
+    counts->defaults[0] = 3;
+    counts->defaults[1] = 16;
+    counts->defaults[2] = 23;
+    counts->defaults[3] = 33;
+    counts->defaults[4] = 30;
+    counts->defaults[5] = 38;
+}
+
+static inline void countFormationRoles(RoleCounts *counts, const FormationInstructions *instructions) {
+    s32 i;
+    initializeRoleCounts(counts);
+    for (i = 0; i < FORMATION_STARTERS; i++)
+        func_002C8220(counts, instructions->role[i]);
+}
+
 typedef struct {
     u8 lineup[32];
     const FormationPlayerData *players[32];
     u8 eligible[32], takers[5], roles[11], captainEligible[32], captain;
 } SetPieceSelection;
+void func_0028CB20(SetPieceSelection *selection);
 
 typedef struct {
     u8 kind, reserved01, field02, field03, field04, lineup[32], primary[32], flags[32], status[32],

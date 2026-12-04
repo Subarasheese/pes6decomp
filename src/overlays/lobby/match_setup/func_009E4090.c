@@ -1,4 +1,4 @@
-/* compiler: mwcc-3.0.1b198 */
+/* compiler: mwcc-3.0.1b210-sdata0-merged-sections */
 #pragma inline_depth(16)
 #include "pes6/lobby_caption.h"
 

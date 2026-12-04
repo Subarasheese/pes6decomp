@@ -1,13 +1,7 @@
 /* compiler: mwcc-3.0.1b210 */
 #pragma opt_strength_reduction off
 #include "types.h"
-typedef struct {
-    u8 reserved00[0x14];
-    s32 enabled, selection;
-    u8 reserved1c[0x10];
-    char buffer[257];
-} LobbyInputPage;
-extern LobbyInputPage *func_00969AF0(void);
+#include "pes6/lobby_group_session.h"
 extern const char *func_001F08B0(s32);
 extern void func_0099C760(void), func_0099C730(s32), func_009B40A0(s32), func_009B1A60(s32),
     func_009C3180(s32), func_009C2ED0(s32, const char *), func_009C2DC0(s32, const char *),
@@ -15,12 +9,12 @@ extern void func_0099C760(void), func_0099C730(s32), func_009B40A0(s32), func_00
     func_009717C0(s32);
 extern void *func_001C48E8(void *, s32, u32);
 void func_0096F910(void) {
-    LobbyInputPage *p = func_00969AF0();
+    LobbyGroupSession *p = func_00969AF0();
     func_0099C760();
     func_0099C730(0x020c0009);
-    p->selection = 0;
+    p->result = 0;
     p->enabled = 1;
-    func_001C48E8(p->buffer, 0, sizeof(p->buffer));
+    func_001C48E8(p->text, 0, sizeof(p->text));
     func_009B40A0(0);
     func_009B1A60(0);
     func_009C3180(2);

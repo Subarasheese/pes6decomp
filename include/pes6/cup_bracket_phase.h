@@ -17,7 +17,8 @@ typedef struct {
 } CupScreen;
 extern CupScreen *CUP_PHASE_GET(void);
 extern void *func_00229310(void);
-extern void CUP_PHASE_STAGE(void), CUP_PHASE_VISIBLE(s32), CUP_PHASE_OTHER(void), CUP_PHASE_INIT(void),
+extern u8 CUP_PHASE_STAGE(void);
+extern void CUP_PHASE_VISIBLE(s32), CUP_PHASE_OTHER(void), CUP_PHASE_INIT(void),
     SD_call(u32), CUP_PHASE_REDRAW(s32), func_00972020(void *, s32), CUP_PHASE_FINISH(void);
 extern s32 CUP_PHASE_STEP(s32, s16, s32);
 s32 CUP_PHASE_UPDATE(void) {

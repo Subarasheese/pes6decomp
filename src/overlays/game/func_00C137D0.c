@@ -1,8 +1,5 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "types.h"
-
-extern char D_00CBFAA0[];
-
-char *func_00C137D0(s32 arg0) {
-    return ((char *)D_00CBFAA0) + (arg0 * 4);
+#include "pes6/match_event_buffer.h"
+MatchEvent *func_00C137D0(s32 index) {
+    return &D_00CBFAA0.entries[index];
 }

@@ -1,9 +1,8 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "types.h"
+#include "pes6/formation_pitch.h"
 
-typedef struct {
-    s16 values[4];
-} FormationEntry;
-extern FormationEntry D_008EBC50[];
+extern FormationTextureRect D_008EBC50[];
 
-void func_008BB260(FormationEntry *dst, s32 index) { *dst = D_008EBC50[index]; }
+void func_008BB260(FormationTextureRect *out, s32 index) {
+    *out = D_008EBC50[index];
+}

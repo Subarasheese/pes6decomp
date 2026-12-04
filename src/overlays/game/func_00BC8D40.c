@@ -1,7 +1,6 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "types.h"
+#include "pes6/match_highlights.h"
 
-void func_00BC8D40(u8 *p, u8 v)
-{
-    *(u8 *)(p + 7) = v;
+void func_00BC8D40(HighlightRequest *request, u8 keep) {
+    request->keep = keep;
 }

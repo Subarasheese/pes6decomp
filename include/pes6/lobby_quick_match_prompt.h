@@ -1,7 +1,7 @@
 #ifndef PES6_LOBBY_QUICK_MATCH_PROMPT_H
 #define PES6_LOBBY_QUICK_MATCH_PROMPT_H
 
-#include "types.h"
+#include "pes6/lobby_allocation.h"
 
 typedef struct LobbyDialog LobbyDialog;
 typedef struct {
@@ -13,8 +13,6 @@ typedef struct {
     LobbyDialog *dialog;
 } QuickMatchShortPrompt;
 
-extern void *func_0099C7E0(u32 size);
-extern void func_0099C7C0(void *page);
 extern LobbyDialog *func_009B8300(s32 mode);
 extern void func_00213920(LobbyDialog *dialog, s32 title, s32 current, const s32 *labels, s32 count);
 extern void func_002136B0(LobbyDialog *dialog, s16 item);

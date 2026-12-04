@@ -1,8 +1,5 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "types.h"
-
-extern s32 func_002D7930(s32);
-
-s32 func_00624750(s32 arg0) {
-    return func_002D7930(arg0);
+#include "pes6/team_category.h"
+s32 func_00624750(u16 team) {
+    return func_002D7930(team);
 }

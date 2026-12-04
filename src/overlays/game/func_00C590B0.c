@@ -1,11 +1,6 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "pes6/m2c.h"
-
-
-M2C_UNK func_00C58560();                            /* extern */
-
-void func_00C590B0(s32 arg0, s32 arg1, s32 arg2) {
-    if ((arg0 != 0) && (arg1 != -1) && (arg2 != -1)) {
-        func_00C58560();
-    }
+#include "pes6/match_rating_events.h"
+void func_00C590B0(WeightedMatchEvents *list, MatchEvent *first, MatchEvent *last) {
+    if (list && first != NO_EVENT && last != NO_EVENT)
+        func_00C58560(list, first, last);
 }

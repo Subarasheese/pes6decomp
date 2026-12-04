@@ -36,7 +36,7 @@ u8 func_00223EB0(u8 slot, u16 playerId, u8 stat) {
             case 45:
             case 57:
             case 58:
-                result = player->packedStat08 & 15;
+                result = player->packedStat08.bytes[0] & 15;
                 break;
             case 0:
             case 1:
@@ -55,13 +55,13 @@ u8 func_00223EB0(u8 slot, u16 playerId, u8 stat) {
             case 32:
             case 44:
             case 56:
-                result = player->packedStat06 & 31;
+                result = player->packedStat06.raw & 31;
                 break;
             case 36:
             case 37:
             case 38:
             case 39:
-                result = player->packedStat0A & 15;
+                result = player->packedStat0A.bytes[0] & 15;
                 break;
             default:
                 result = 0;

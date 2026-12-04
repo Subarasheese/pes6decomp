@@ -1,21 +1,20 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
-s32 func_001BB370(s32);                             /* extern */
-s32 func_001BB4D0(s32);                             /* extern */
-s32 func_001BBD70(s32);                             /* extern */
+#pragma inline_depth(16)
+#include "pes6/ui_process.h"
 
-void func_001BC080(s32 *arg0) {
-    s32 var_v1;
+static inline UiProcess *firstUiProcess(UiProcessList *group)
+{
+    UiProcess *first = 0;
+    if (group)
+        first = func_001BB370(func_001BB4D0(group->list));
+    return first;
+}
 
-    if (arg0 != NULL) {
-        var_v1 = 0;
-        if (arg0 != NULL) {
-            var_v1 = func_001BB370(func_001BB4D0(*arg0));
-        }
-        if (var_v1 != 0) {
-            do {
-                var_v1 = func_001BBD70(var_v1);
-            } while (var_v1 != 0);
-        }
+void func_001BC080(UiProcessList *group)
+{
+    if (group) {
+        UiProcess *process = firstUiProcess(group);
+        while (process)
+            process = func_001BBD70(process);
     }
 }

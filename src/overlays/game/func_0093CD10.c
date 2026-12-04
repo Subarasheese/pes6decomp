@@ -1,8 +1,5 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "types.h"
-typedef struct {
-    s16 components[3];
-} MotionFrameRecord;
+#include "pes6/motion_frame_record.h"
 typedef struct {
     u8 unused : 1;
     u8 recordCode : 5;

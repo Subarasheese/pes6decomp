@@ -1,9 +1,10 @@
 #ifndef PES6_LEAGUE_SEED_DRAW_H
 #define PES6_LEAGUE_SEED_DRAW_H
 
-#include "types.h"
+#include "pes6/competition_match_flags.h"
 typedef struct {
-    u8 reserved00[0x124];
+    u8 rounds, selectedRound, reserved02[0xc4 - 2];
+    u8 teams[0x60];
     u8 active : 1;
     u8 : 7;
 } LeagueSeedOrder;
@@ -12,25 +13,19 @@ typedef struct {
     u8 offsets[];
 } LeagueSeedDraw;
 typedef struct {
-    u8 reserved00[4];
+    u8 reserved00, field01, field02, reserved03;
     u8 flags;
     u8 reserved05;
-    u8 : 4;
+    u8 flag0 : 1, flag1 : 1, flag2 : 1, flag3 : 1;
     u8 alternateDrawAssigned : 1;
     u8 drawAssigned : 1;
     u8 seeded : 1;
     u8 : 1;
 } LeagueSeedRound;
 typedef struct {
-    u8 reserved[0xa];
+    u8 reserved00[8], firstSlot, teamCount;
     u8 containsPlayer;
 } LeagueSeedSide;
-typedef struct {
-    u8 reserved[0x20];
-    u32 flags;
-} LeagueSeedState;
-
-extern LeagueSeedState *D_003E77B0;
 extern const u8 D_009C0540[16];
 extern LeagueSeedOrder *func_0022C1E0(void);
 extern LeagueSeedDraw *func_002293F0(void);
@@ -38,8 +33,8 @@ extern LeagueSeedRound *func_00229380(void);
 extern LeagueSeedSide *func_0022C140(s32);
 extern void func_002332F0(void);
 extern u8 func_00236680(u8 group);
-extern void func_00239F50(s32 side, s32 slot, s32 team);
-extern s32 func_00225B20(s32 team);
+extern void func_00239F50(s32 side, s32 slot, u8 team);
+extern s32 func_00225B20(u8 team);
 
 static inline void markControlledSide(void) {
     LeagueSeedSide *side = func_0022C140(0);
@@ -67,7 +62,7 @@ static inline void assignLeagueSeeds(s32 firstGroup) {
     s32 member;
     LeagueSeedDraw *draw;
     LeagueSeedRound *round;
-    s32 team;
+    u8 team;
     s32 position;
 
     order = func_0022C1E0();

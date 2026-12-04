@@ -1,11 +1,5 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "types.h"
-typedef struct {
-    s32 id;
-    void *allocation;
-    s32 payload[140];
-} MatchResourceSlot;
-extern MatchResourceSlot D_0059FBF0[];
+#include "pes6/match_model_load.h"
 extern void func_002A6D80(u32 index, s32 value);
 void func_0027C9C0(s32 first, s32 second) {
     MatchResourceSlot saved;

@@ -1,7 +1,7 @@
 /* compiler: mwcc-3.0.1b210 */
 #pragma inline_depth(16)
 #include "pes6/lobby_directories.h"
-extern s32 func_0099AD10(char *, char *, char *, s32, s32);
+#include "pes6/lobby_calendar.h"
 s32 func_009463B0(s32 index, s32 month, s32 day) {
     LobbyListingRecord *row = lobby_listing_at(index);
     if (!row)

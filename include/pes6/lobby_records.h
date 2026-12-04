@@ -77,7 +77,8 @@ static inline LobbyGroupRecord *lobby_group_at(u32 index) {
 }
 
 typedef struct {
-    u8 reserved00[0x2];
+    s8 flags;
+    u8 reserved01;
     u16 field02;
     u8 reserved04[0x22];
     u8 text26[0x42];
@@ -226,8 +227,9 @@ typedef struct {
     u16 field42;
 } LobbySlotRecord;
 typedef struct {
-    s32 count;
-    u8 gap[8];
+    u16 field00, field02;
+    s32 field04;
+    u8 reserved08[4];
     LobbySlotRecord records[];
 } LobbySlotList;
 static inline LobbySlotList *lobby_slot_list(void) {

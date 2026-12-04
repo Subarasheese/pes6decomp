@@ -1,23 +1,9 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/saved_player_record.h"
 
-typedef struct {
-    u32 a : 10;
-    u32 b : 11;
-    u32 c : 11;
-    u32 d : 10;
-    u32 e : 22;
-    u8 pad8[4];
-    s8 level;
-} Rec;
-
-Rec *func_00223E00(void);
-
-u16 func_00228230(void) {
-    Rec *r = func_00223E00();
-
-    if (r == NULL) {
+u16 func_00228230(u16 player) {
+    SavedPlayerRecord *record = func_00223E00(player);
+    if (record == 0)
         return 0;
-    }
-    return r->d;
+    return record->value04Low;
 }

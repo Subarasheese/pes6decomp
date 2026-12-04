@@ -2,7 +2,7 @@
 #include "pes6/m2c.h"
 
 extern void func_00BCF3E0(void);
-M2C_UNK func_00B909D0();                            /* extern */
+#include "pes6/edit_message_controller.h"
 M2C_UNK func_00B91520();                            /* extern */
 M2C_UNK func_00BC3E30();                            /* extern */
 M2C_UNK func_00BC6890();                            /* extern */

@@ -1,5 +1,4 @@
-/* compiler: ee-gcc-2.9 */
-#include "types.h"
-extern void func_009BD440(void *);
-extern void *D_00A7DB78[];
-void func_0099F4D0(void) { func_009BD440(D_00A7DB78[0]); }
+/* compiler: mwcc-3.0.1b210 */
+#include "pes6/lobby_competition_slots.h"
+
+s32 func_0099F4D0(void) { return func_009BD440(D_00A7DB78[0]); }

@@ -9,7 +9,7 @@ typedef struct {
 
 u8 func_00CD01F0(s32, s32, u8);
 extern u8 *func_00CDCB90(void);
-s8 func_00CE8B20(s32);
+s32 func_00CE8B20(s32);
 
 void func_00CEDC90(TrainingSelection *selection) {
     s32 side;

@@ -1,13 +1,9 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/master_team_grid.h"
 
-extern u32 func_00B68690(void);
 s32 func_00B68190(void) {
-    u32 temp_v0;
-
-    temp_v0 = func_00B68690();
-    if (temp_v0 == 0) {
+    MasterTeamGrid *page = func_00B68690();
+    if (page == 0)
         return 0;
-    }
-    return M2C_FIELD(temp_v0, s32 *, 0x148);
+    return page->result;
 }

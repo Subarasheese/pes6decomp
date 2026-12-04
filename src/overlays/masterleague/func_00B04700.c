@@ -1,8 +1,8 @@
 /* compiler: mwcc-3.0.1b210 */
 #include "pes6/m2c.h"
-extern u8 *func_00223C10(void);
-s32 func_00B04700(void) {
-    u8 *p = func_00223C10();
+#include "pes6/saved_roster.h"
+s32 func_00B04700(u8 team, u8 player) {
+    u8 *p = func_00223C10(team, player);
     s32 t;
     if (p == NULL) return 0;
     t = *p & 0xF;

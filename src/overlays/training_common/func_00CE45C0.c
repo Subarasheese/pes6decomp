@@ -1,37 +1,29 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/training_command_callbacks.h"
 
-extern void Pes6Heap_Free(void *);
-extern void *D_003EB2D0;
-extern void *D_003EB2D4;
-extern void *D_003EB2D8;
-extern void *D_003EB2DC;
-extern void *D_003EB2E0;
-extern void *D_003EB2E4;
-extern void *D_003EB2E8;
-extern void *D_003EB2EC;
-extern void *D_003EB2F0;
-extern void *D_003EB2F4;
+#include "pes6/heap.h"
+
+extern void *D_003EB2DC, *D_003EB2E0, *D_003EB2E4;
 
 void func_00CE45C0(void) {
     Pes6Heap_Free(D_003EB2D0);
-    D_003EB2D0 = NULL;
+    D_003EB2D0 = 0;
     Pes6Heap_Free(D_003EB2D4);
-    D_003EB2D4 = NULL;
+    D_003EB2D4 = 0;
     Pes6Heap_Free(D_003EB2D8);
-    D_003EB2D8 = NULL;
+    D_003EB2D8 = 0;
     Pes6Heap_Free(D_003EB2E8);
-    D_003EB2E8 = NULL;
+    D_003EB2E8 = 0;
     Pes6Heap_Free(D_003EB2EC);
-    D_003EB2EC = NULL;
+    D_003EB2EC = 0;
     Pes6Heap_Free(D_003EB2F0);
-    D_003EB2F0 = NULL;
+    D_003EB2F0 = 0;
     Pes6Heap_Free(D_003EB2DC);
-    D_003EB2DC = NULL;
+    D_003EB2DC = 0;
     Pes6Heap_Free(D_003EB2E0);
-    D_003EB2E0 = NULL;
+    D_003EB2E0 = 0;
     Pes6Heap_Free(D_003EB2F4);
-    D_003EB2F4 = NULL;
+    D_003EB2F4 = 0;
     Pes6Heap_Free(D_003EB2E4);
-    D_003EB2E4 = NULL;
+    D_003EB2E4 = 0;
 }

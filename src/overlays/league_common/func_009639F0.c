@@ -1,5 +1,6 @@
 /* compiler: mwcc-3.0.1b210 */
 #include "pes6/m2c.h"
+#include "pes6/league_transfer_save.h"
 
 extern s32 Pes6File_AllChannelsIdle(void);
 extern s32 func_00210DF0(void);
@@ -8,7 +9,6 @@ extern void func_0094C790(s32);
 extern void func_00955FB0(void);
 extern void func_0095EA40(s64);
 extern s32 func_0095EA70(s32);
-extern void func_00994D00(s32, s32);
 extern void func_00B4E200(void);
 extern s32 func_00B4E270(void);
 extern void func_00B4E2B0(void);

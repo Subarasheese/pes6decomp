@@ -8,7 +8,7 @@ static inline u8 *playerAttributes(u8 slot, u8 index) {
         return 0;
     if (!p)
         return 0;
-    return p->attributes;
+    return p->attributes.bytes;
 }
 s32 func_00224420(u8 slot, u8 index) {
     u8 *p;

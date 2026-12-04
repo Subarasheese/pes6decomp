@@ -1,28 +1,18 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "pes6/m2c.h"
+#include "pes6/scene_exit_callback.h"
 
-M2C_UNK func_002DED70(void *);                      /* extern */
-extern void *D_003E9DE8;
-
-s32 func_002DEBC0(void) {
-    void *temp_s0;
-
-    if (D_003E9DE8 != NULL) {
-loop_1:
-        temp_s0 = D_003E9DE8;
-        if (M2C_FIELD(temp_s0, s32 (**)(), 0x10) != NULL) {
-            M2C_FIELD(temp_s0, s32 *, 8) = 2;
-            if (M2C_FIELD(temp_s0, s32 (**)(), 0x10)() == 0) {
-                return 2;
-            }
+s32 func_002DEBC0(void)
+{
+    SceneExitEntry *entry;
+    while (D_003E9DE8 != 0) {
+        entry = D_003E9DE8;
+        if (entry->callback != 0) {
+            entry->state = SCENE_EXIT_RUNNING;
+            if (!entry->callback())
+                return SCENE_EXIT_RUNNING;
         }
-        M2C_FIELD(temp_s0, s32 *, 8) = 3;
-        func_002DED70(temp_s0);
-        if (D_003E9DE8 == NULL) {
-            goto block_5;
-        }
-        goto loop_1;
+        entry->state = SCENE_EXIT_FINISHED;
+        func_002DED70(entry);
     }
-block_5:
-    return 3;
+    return SCENE_EXIT_FINISHED;
 }

@@ -24,6 +24,11 @@ typedef struct {
     ScrollbarAnchor anchor;
 } TrainingScrollView;
 
+extern TrainingScrollView D_00CFF420;
+extern void func_00CEA620(TrainingScrollView *view, u8 visible);
+extern TrainingScrollView *func_00CE4EB0(void);
+extern s32 func_00CEA7C0(TrainingScrollView *view), func_00CEA910(TrainingScrollView *view);
+
 static inline f32 trainingRowHeight(const TrainingScrollView *view)
 {
     return view ? view->rowHeight : 0.0f;

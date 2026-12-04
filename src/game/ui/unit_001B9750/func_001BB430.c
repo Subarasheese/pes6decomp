@@ -1,4 +1,3 @@
-int func_001BB430(int a0) {
-    int v2;
-    return ((a0) == (0)) ? (0) : (*( int *)((char *)a0 + 0xc));
-}
+#include "pes6/ui_list.h"
+
+UiList *func_001BB430(UiListNode *node) { return node ? node->owner : 0; }

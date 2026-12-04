@@ -3,7 +3,7 @@
 
 extern float func_002A9590(void);
 extern float func_002A95A0(void);
-M2C_UNK func_002A6B20();                            /* extern */
+extern u8 func_002A6B20(void);
 extern char D_005E2F60[];
 
 /* Warning: Gap in callee-saved word stack region.

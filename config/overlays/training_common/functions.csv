@@ -717,4 +717,4 @@ address,max_size,calls,size
 0x00cf93a0,16,0,8
 0x00cf93b0,64,0,64
 0x00cf93f0,16,6,12
-0x00cf9400,64,0,12
+0x00cf9400,16,0,8

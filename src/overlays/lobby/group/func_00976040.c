@@ -1,9 +1,6 @@
-/* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
-
-
-extern char D_00A68D28[];
+/* compiler: mwcc-3.0.1b198-sdata0 */
+#include "pes6/lobby_group_dialog.h"
 
 void func_00976040(void) {
-    (*(s32 *)D_00A68D28) -= 1;
+    --D_00A68D28;
 }

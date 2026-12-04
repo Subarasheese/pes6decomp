@@ -1,23 +1,12 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/resident_heap.h"
 
-typedef struct {
-    u8 pad0[0x10];
-    u64 a;
-    u64 b;
-} Counter;
-
-extern Counter *D_003FB420[];
-
-void func_0012D4F0(s32 index, s32 enable) {
-    Counter *counter = D_003FB420[index];
-
-    if (counter == NULL) {
+void func_0012D4F0(s32 slot, void *allocation) {
+    ResidentHeap *heap = D_003FB420.slots[slot];
+    if (!heap)
         return;
-    }
-    if (enable == 0) {
+    if (!allocation)
         return;
-    }
-    counter->a++;
-    counter->b++;
+    heap->liveAllocations++;
+    heap->totalAllocations++;
 }

@@ -1,13 +1,5 @@
-
-int func_0013E1E0()
-{
-  int new_var;
-  int v2;
-  v2 = *((int *) 0x004FDC04);
-  v2 = *((short *) (v2 + 0xc));
-  if (new_var)
-  {
-    return v2;
-    new_var = 1;
-  }
+/* compiler: mwcc-3.0.1b210 */
+#include "pes6/gs_render_buffer.h"
+s32 func_0013E1E0(void) {
+    return D_004FDC04[0]->field0c;
 }

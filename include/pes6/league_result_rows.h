@@ -4,22 +4,17 @@
 #include "pes6/fixture_display.h"
 #include "pes6/league_fixture_schedule.h"
 
-typedef struct {
-    u8 reserved00[0x24], field24, field25, reserved26[2], stage, division, reserved2A, day;
-    u8 reserved2C[8], view;
-} LeagueFixtureSelection;
+#include "pes6/league_fixture_selection.h"
 
-extern LeagueFixtureSelection *D_003E7B0C;
-extern s32 func_00234870(u8 day, u8 match, u8 side, u8 group);
 extern u8 func_00983E70(u8 group);
 extern u8 func_00983E20(u8 group);
 extern u16 func_00225680(u8 slot);
-extern u8 func_00225940(u8 slot);
+extern s32 func_00225940(u8 slot);
 extern s32 func_00236E90(u8 slot, u8 day);
 extern void func_009BAEA0(u8 row);
 extern u8 func_00225820(void);
 extern u8 func_00229A70(void);
-extern s32 func_00238330(s32 team);
+extern u8 func_00238330(u8 team);
 
 static inline void fillLeagueFixtureScore(LeagueFixturePage *p, u8 row, u8 home, u8 away) {
     p->goals[row][0].leg = func_00236E90(home, p->round - 1);

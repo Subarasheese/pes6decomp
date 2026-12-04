@@ -1,9 +1,7 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/training_scroll_view.h"
 
-
-extern char D_00CFF420[];
-
-M2C_UNK *func_00CE4EB0(void) {
-    return ((void *)D_00CFF420);
+TrainingScrollView *func_00CE4EB0(void)
+{
+    return &D_00CFF420;
 }

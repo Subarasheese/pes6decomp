@@ -1,11 +1,10 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "types.h"
+#include "pes6/edit_canvas.h"
 
-extern void *func_001C4730(void *, const void *, unsigned int);
-
-extern char D_00CE48F0[];
-
-s32 func_00BBC000(s32 arg0, s32 arg1) {
-    func_001C4730((char *) arg1, ((char *)D_00CE48F0) + (arg0 * 0x10), 0x10U);
-    return arg1;
+extern void *func_001C4730(void *destination, const void *source, u32 bytes);
+extern EditBounds D_00CE48F0[];
+EditBounds *func_00BBC000(s32 region, EditBounds *bounds)
+{
+    func_001C4730(bounds, &D_00CE48F0[region], sizeof(*bounds));
+    return bounds;
 }

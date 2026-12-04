@@ -56,10 +56,8 @@
  * copied and put under another distribution licence
  * [including the GNU Public Licence.]
  */
-typedef struct err_state_st {
-    unsigned long pid;
-} ErrorState;
+#include "pes6/https/error_state.h"
 
-unsigned long func_00BB37B8(ErrorState *state) {
+unsigned long func_00BB37B8(ERR_STATE *state) {
     return state->pid * 13;
 }

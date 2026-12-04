@@ -1,25 +1,18 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "pes6/m2c.h"
+#include "pes6/team_texture_pixels.h"
+#include "pes6/heap.h"
 
-extern void Pes6Heap_Free(s32 *);
-extern s32 *Pes6Heap_Alloc(s32, s32);
-extern void func_001F6000();
-extern void func_001F6500();
-extern s32 *D_003E9974;
-
-s32 func_001F5310(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 *object;
-
-    if ((arg0 != 0) && (arg1 != 0)) {
-        object = Pes6Heap_Alloc(1, 0x30);
-        D_003E9974 = object;
-        *object = arg0;
-        M2C_FIELD(D_003E9974, s32 *, 4) = arg1;
-        M2C_FIELD(D_003E9974, s32 *, 8) = arg2;
-        M2C_FIELD(D_003E9974, s32 *, 0xC) = arg3;
+s32 func_001F5310(u8 *pixels, u32 *palette, s32 format, s32 key)
+{
+    if (pixels != 0 && palette != 0) {
+        D_003E9974 = Pes6Heap_Alloc(1, sizeof(*D_003E9974));
+        D_003E9974->pixels = pixels;
+        D_003E9974->palette = palette;
+        D_003E9974->format = format;
+        D_003E9974->key = key;
         func_001F6500();
         func_001F6000();
-        Pes6Heap_Free(M2C_FIELD(D_003E9974, s32 **, 0x24));
+        Pes6Heap_Free(D_003E9974->scratch);
         Pes6Heap_Free(D_003E9974);
         return 1;
     }

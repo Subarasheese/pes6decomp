@@ -1,12 +1,9 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/entry_sprite_page.h"
 
-s32 func_002F96F0(s32, s32);
-s32 func_002F9F20(s32, s32, s32, s32, s32, s32);
-extern s32 D_003EA548;
-extern s32 *D_003EA54C[2];
+extern void func_002F9F20(void *widget, s32 side, s32 style, void *root, s32 corner, s32 origin);
 
-void func_0091B050(s32 arg0, s32 unused1, s32 arg2, s32 arg3) {
-    func_002F9F20(arg0, M2C_FIELD(D_003EA54C[D_003EA548], s32 *, 0x28), 0,
-                  func_002F96F0(*D_003EA54C[D_003EA548], 0), arg2, arg3);
+void func_0091B050(void *widget, s32 unused, s32 corner, s32 origin) {
+    MenuWidgetEntry *root = func_002F96F0(currentEntrySpritePage()->screen.widgets, 0);
+    func_002F9F20(widget, currentEntrySpritePage()->team, 0, root, corner, origin);
 }

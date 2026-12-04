@@ -1,18 +1,14 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "pes6/m2c.h"
+#include "pes6/overlay_module.h"
 
-extern void FlushCache(s32);
-extern void *func_001C48E8(void *, int, unsigned int);
-extern s32 func_001FCE50(s32, s32, s32, s32);
+extern void FlushCache(s32 operation);
+extern void *func_001C48E8(void *dest, s32 value, u32 size);
 
-void func_001FCEE0(s8 *arg0, s32 arg1) {
-    s32 temp_s0;
-
-    temp_s0 = M2C_FIELD(arg0, s32 *, 0x14);
+void func_001FCEE0(Pes6OverlayHeader *header, s32 loadedSize) {
+    u32 bssSize = header->bssSize;
     FlushCache(0);
     FlushCache(2);
-    if (temp_s0 != 0) {
-        func_001C48E8((s32 *) &arg0[arg1], 0, temp_s0);
-    }
-    func_001FCE50(M2C_FIELD(arg0, s32 *, 0x18), M2C_FIELD(arg0, s32 *, 0x1C), 0, 0);
+    if (bssSize)
+        func_001C48E8((u8 *)header + loadedSize, 0, bssSize);
+    func_001FCE50((Pes6ModuleCallback *)header->bss, (Pes6ModuleCallback *)header->bssAlias, 0, 0);
 }

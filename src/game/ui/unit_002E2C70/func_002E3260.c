@@ -1,9 +1,7 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
-M2C_UNK func_001ED880(s32);                         /* extern */
+#include "pes6/emblem_grid.h"
 
-void func_002E3260(s32 *arg0) {
-    if (arg0 != NULL) {
-        func_001ED880(*arg0);
-    }
+void func_002E3260(EmblemGrid *grid, f32 depth)
+{
+    setEmblemGridDepth(grid, depth);
 }

@@ -1,5 +1,5 @@
 /* compiler: ee-gcc-2.9-as210-G0 */
-/* OpenSSL_0_9_1c, ssl/ssl_lib.c (SSL_pending). See THIRD_PARTY.md. */
+/* OpenSSL 0.9.4, ssl/ssl_lib.c (SSL_get_default_timeout). See THIRD_PARTY.md. */
 /* Copyright (C) 1995-1998 Eric Young (eay@cryptsoft.com)
  * All rights reserved.
  *
@@ -56,15 +56,8 @@
  * copied and put under another distribution licence
  * [including the GNU Public Licence.]
  */
-typedef struct ssl_method_st {
-    unsigned char reserved_00[80];
-    int (*ssl_pending)();
-    unsigned char reserved_54[4];
-} SSL_METHOD;
-typedef struct ssl_st {
-    unsigned char reserved_00[8];
-    SSL_METHOD *method;
-    unsigned char reserved_0c[188];
-} SSL;
+#include "pes6/https/ssl_lifetime.h"
 
-int func_00BCDCD8(SSL *s) { return s->method->ssl_pending(s); }
+long func_00BCDCD8(SSL *ssl) {
+    return ssl->method->get_timeout();
+}

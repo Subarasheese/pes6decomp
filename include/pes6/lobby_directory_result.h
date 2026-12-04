@@ -4,12 +4,16 @@
 #include "types.h"
 
 typedef struct {
-    void *entry;
+    const char *name;
     s32 status;
-    u8 text[8];
-    u8 field10, field11;
+    s8 badgeType;
+    u8 reserved09[3];
+    s32 statusIcon;
+    u8 showStatus, showMark;
 } LobbyDirectoryResult;
+typedef char check_lobby_directory_result[sizeof(LobbyDirectoryResult) == 0x14 ? 1 : -1];
 
+extern char *func_0093BC80(s32 index);
 extern void *func_0093C020(s32 index);
 extern s32 func_0093C030(void);
 extern void *func_0093C0B0(s32 index);

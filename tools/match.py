@@ -395,19 +395,71 @@ def link_problem(addr, src, sources=None):
 
 
 def resolve_literal_references(path, relocs, address, text_addr, text):
-    """Resolve GP-relative constants and function-local words at their verified target addresses."""
+    """Resolve local constants, words and named pointer tables at their verified target addresses."""
     import build
     elf = build.read_elf(path)
     ranges = None
     gp = project.CONFIG["game"]["gp"]
     bases = {}
+    arrays = [i for i, s in enumerate(elf["sections"]) if s["name"] == ".bss" and s["size"]]
+    if arrays:
+        places = build.verified_bss_places(elf, arrays, address, text_addr, text, gp, build.overlay_bss_ranges())
+        if not places:
+            return False
+        bases.update(places)
+    groups = build.split_initializer_sections(elf)
+    gp_arrays = [i for i, s in enumerate(elf["sections"]) if s["name"] == ".sdata" and s["size"]]
+    if len(gp_arrays) > 1:
+        start = project.CONFIG["game"]["text_end"]
+        ranges = [(start, text[start - text_addr:]), *build.resident_data_for_overlay()]
+        group = build.split_gp_halfword_arrays(elf, gp_arrays, address, text_addr, text, gp, ranges)
+        if group is None:
+            return False
+        bases.update(group[0])
+    if not bases and not gp_arrays and not groups and not any(kind == R_MIPS_LITERAL or name == ".data" or
+                              (kind == R_MIPS_GPREL16 and not is_text and symbols.address_of(name) is None)
+                              for kind, name, value, is_text in relocs.values()):
+        return True
+    if groups or any(name == ".data" for _, name, _, _ in relocs.values()):
+        pair = build.literal_table_sections(elf)
+        data_addr = project.CONFIG["game"]["text_end"]
+        split = data_addr - text_addr
+        if pair is not None:
+            places = build.literal_table_places(elf, pair, address, text_addr, text[:split], data_addr, text[split:])
+            if not places:
+                return False
+            bases.update(places)
+        elif groups:
+            from object_info import aligned_offset
+            data = text[split:]
+            ranges = [(data_addr, data), *build.resident_data_for_overlay()]
+            spans = build.split_initializer_places(elf, groups, address, text_addr, text[:split],
+                                                   data_addr, data, ranges)
+            if not spans:
+                return False
+            for name, parts in groups.items():
+                end = spans[name][0]
+                for i in parts:
+                    section = elf["sections"][i]
+                    bases[i] = aligned_offset(end, section["alignment"])
+                    end = bases[i] + section["size"]
+        else:
+            parts = [i for i, s in enumerate(elf["sections"]) if s["name"] == ".data" and s["size"]]
+            if len(parts) == 1 and build.named_initializer_symbols(elf, parts[0]):
+                data = text[split:]
+                ranges = [(data_addr, data), *build.resident_data_for_overlay()]
+                group = build.named_initializer_group(elf, parts[0], address, text_addr, text[:split],
+                                                       data_addr, data, ranges)
+                if not group:
+                    return False
+                bases[parts[0]] = group[0]
     for index, section in enumerate(elf["sections"]):
         if section["name"] == ".sbss" and section["size"]:
             base = build.local_counter_address(elf, index, address, text_addr, text, gp, build.zero_fill_ranges())
             if base is None:
                 return False
             bases[index] = base
-        elif section["name"] in build.GP_DATA_SECTIONS and section["size"]:
+        elif index not in bases and section["name"] in build.GP_DATA_SECTIONS and section["size"]:
             if ranges is None:
                 data_start = project.CONFIG["game"]["text_end"]
                 ranges = [(data_start, text[data_start - text_addr:]), *build.resident_data_for_overlay()]
@@ -421,7 +473,8 @@ def resolve_literal_references(path, relocs, address, text_addr, text):
         for off, kind, symbol in refs:
             _, value, section, _ = elf["symbols"][symbol]
             if section in bases:
-                relocs[off] = R_MIPS_GPREL16, f"D_{bases[section] + value:08X}", 0, False
+                kind = R_MIPS_GPREL16 if kind == R_MIPS_LITERAL else kind
+                relocs[off] = kind, f"D_{bases[section] + value:08X}", 0, False
             elif kind == R_MIPS_LITERAL:
                 return False
     return True
@@ -457,11 +510,9 @@ def judge(addr, src, obj=None, sources=None):
     obj = obj or compile_c(src)
     try:
         blob, srelocs, funcs = read_object(obj, want_symbols=True)
-        if funcs and any(kind == R_MIPS_LITERAL or
-                         (kind == R_MIPS_GPREL16 and not is_text and symbols.address_of(name) is None)
-                         for kind, name, value, is_text in srelocs.values()):
+        if funcs and srelocs:
             if not resolve_literal_references(obj, srelocs, addr - funcs[0][1], text_addr, text):
-                return False, "REJECTED: GP-relative data address, storage or contents differ from the original"
+                return False, "REJECTED: local data address, storage or contents differ from the original"
     finally:
         os.remove(obj)
     if not funcs:

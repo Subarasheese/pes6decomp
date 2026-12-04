@@ -1,19 +1,18 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "types.h"
+#include "pes6/match_side_options.h"
 
-int func_003266C0(int *arg0, int *arg1, int arg2) {
-    int value;
-
-    if (arg2 == 0xff) {
-        *arg0 = 0;
-        value = 0;
+s32 func_003266C0(s32 *out, const MatchOptions *options, s32 side)
+{
+    s32 found;
+    if (side == 0xff) {
+        *out = 0;
+        found = 0;
     } else {
-        if ((*arg1 == 0xb) || (*arg1 == 0x11)) {
-            *arg0 = arg1[arg2 + 0x239];
-        } else {
-            *arg0 = arg1[arg2 * 0xf + 0x21];
-        }
-        value = 1;
+        if (options->kind == 11 || options->kind == 17)
+            *out = options->flags[side];
+        else
+            *out = options->side[side].flags;
+        found = 1;
     }
-    return value;
+    return found;
 }

@@ -2,7 +2,7 @@
 #include "types.h"
 
 extern s32 Pes6Team_ResolveSpecialId(s32);
-extern s32 func_002D7920(s32);
+#include "pes6/team_category.h"
 
 s32 func_00BC4590(s32 arg0) {
     if ((u32)((Pes6Team_ResolveSpecialId(arg0) & 0xFFFF) - 0xB8) < 2U) {

@@ -1,8 +1,9 @@
 /* compiler: mwcc-3.0.1b210 */
 #include "pes6/lobby_request.h"
-extern s32 func_0081D6D0(s32);
-extern s32 func_0087AA30(LobbyChannel *, s32);
-s32 func_0094B160(s32 channel, s32 payload) {
+#include "pes6/lobby_group_text.h"
+extern s32 func_0081D6D0(const char *text);
+extern s32 func_0087AA30(void *channel, const void *data);
+s32 func_0094B160(s32 channel, const char *text) {
     s32 pending;
     LobbyChannel *connection;
     s32 valid;
@@ -14,13 +15,13 @@ s32 func_0094B160(s32 channel, s32 payload) {
         func_0082CA50(0x6c, -1);
     if (!(channel >= 0 && channel < 9))
         func_0082CA50(0x6c, -1);
-    valid = func_0081D6D0(payload);
+    valid = func_0081D6D0(text);
     if (valid == 0)
         func_0082CA50(0x6c, -1);
     switch (func_0082CA10(0x6c)) {
     case 0:
         if (func_00862110(connection, channel) == 1) {
-            if (func_0087AA30(&connection[channel], payload) == 0) {
+            if (func_0087AA30(&connection[channel], text) == 0) {
                 func_0082C840(0x7b);
                 func_0082C6D0(0x7b);
                 func_0082C690(0x7b, 0);

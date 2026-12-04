@@ -16,23 +16,30 @@ typedef struct {
 } NetlibRosterEntry;
 
 typedef struct {
-    u8 reserved00[0x10];
+    u32 profile;
+    u8 reserved04[0xc];
     u16 count;
-    u8 reserved12[0x53 - 0x12];
+    char name[64];
+    u8 reserved52;
     s8 selection;
     u16 selectionIds[3];
-    u8 reserved5a[0x8e - 0x5a];
+    u8 reserved5a[0x8c - 0x5a];
+    u16 code;
     NetlibRosterEntry entries[40];
 } NetlibRoster;
 
 typedef struct {
     NetlibRoster roster;
+    char name[64];
+    u8 reserved850[0x894 - 0x850];
 } NetlibRosterState;
 
+typedef char check_netlib_roster_size[sizeof(NetlibRoster) == 0x810 ? 1 : -1];
+typedef char check_netlib_roster_state_size[sizeof(NetlibRosterState) == 0x894 ? 1 : -1];
+extern s32 func_0095CD10(NetlibRosterState *state, const NetlibRoster *roster);
 extern NetlibRosterState D_008A8C28, D_008A8394;
 
-static inline NetlibRosterEntry *netlibRosterEntry(NetlibRoster *roster, s32 index)
-{
+static inline NetlibRosterEntry *netlibRosterEntry(NetlibRoster *roster, s32 index) {
     if (!roster)
         return 0;
     if (index < 0 || index >= 40 || roster->count <= index)
@@ -40,8 +47,7 @@ static inline NetlibRosterEntry *netlibRosterEntry(NetlibRoster *roster, s32 ind
     return &roster->entries[index];
 }
 
-static inline NetlibRoster *netlibActiveRoster(NetlibRosterState *state)
-{
+static inline NetlibRoster *netlibActiveRoster(NetlibRosterState *state) {
     NetlibRosterState *active = func_00D0BAF0() == 0 ? 0 : state;
     return active == 0 ? 0 : &active->roster;
 }

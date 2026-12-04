@@ -1,16 +1,10 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "types.h"
-typedef struct {
-    void *first, *second;
-    s32 position;
-    u8 ownsStorage : 1;
-    u8 : 7;
-} MatchResourcePair;
-extern void *Pes6Heap_Alloc(s32 count, s32 bytes), *func_001BB730(void);
-extern void func_001BB710(void *resource);
+#include "pes6/heap.h"
+#include "pes6/menu_resource_group.h"
+extern void func_001BB710(UiList *list);
 MatchResourcePair *func_00256F40(MatchResourcePair *pair) {
     s32 allocated = 0;
-    void *first, *second;
+    UiList *first, *second;
     if (!pair) {
         pair = Pes6Heap_Alloc(1, sizeof(*pair));
         allocated = 1;

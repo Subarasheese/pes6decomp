@@ -13,4 +13,12 @@ typedef struct {
 } LobbyHost;
 extern void *func_001C48E8(void *, s32, u32);
 extern s32 func_00825640(s32 channel, LobbyMessage *message);
+
+static inline u32 lobbyRequestValue(void) {
+    LobbyHost *host = (LobbyHost *)D_008A4398[0];
+    if (host == 0)
+        return 0;
+    return host->requestValue;
+}
+
 #endif

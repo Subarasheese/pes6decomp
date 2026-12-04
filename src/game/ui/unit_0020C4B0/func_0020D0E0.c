@@ -1,16 +1,14 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
-s32 func_0020C570(s32, s32);                        /* extern */
-extern char D_00537AF8[];
+#include "pes6/menu_sprite_texture.h"
 
-s32 func_0020D0E0(s32 arg0, s32 arg1) {
-    s32 temp_a1;
-    s32 var_v0;
+extern MenuSpriteList *D_00537AF8[];
 
-    temp_a1 = arg1 + (arg0 << 5);
-    var_v0 = 0;
-    if (temp_a1 < 0x40) {
-        var_v0 = func_0020C570((*(s32 *)D_00537AF8), temp_a1);
-    }
-    return var_v0;
+void *func_0020D0E0(s32 side, s32 slot, TextureCoordinate **coordinates, TexturePoint **points,
+    u16 *width, u16 *height)
+{
+    s32 index = (s32)((u32)slot + ((u32)side << 5));
+    void *texture = 0;
+    if (index < 64)
+        texture = func_0020C570(D_00537AF8[0], index, coordinates, points, width, height);
+    return texture;
 }

@@ -2,7 +2,8 @@
 #include "pes6/competition_records.h"
 extern LeagueCompetition *D_003E77B4;
 extern s32 func_00234870(u8 day, u8 match, u8 side, u8 stage), func_00233EF0(u8 slot, u8 day);
-extern u8 func_00228F20(u8 slot), func_00229010(u8 slot);
+extern s32 func_00228F20(u8 slot);
+extern u8 func_00229010(u8 slot);
 s32 func_0098D9F0(u8 stage, u8 day) {
     s32 i;
     u8 pairs = D_003E77B4->stages[stage].gamesPerDay;

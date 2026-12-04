@@ -3146,4 +3146,4 @@ address,max_size,calls,size
 0x009fdf20,192,3,180
 0x009fdfe0,448,1,444
 0x009fe1a0,64,1,56
-0x009fe1e0,96,1,40
+0x009fe1e0,48,1,36

@@ -1,23 +1,9 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "types.h"
+#include "pes6/league_event_calendar.h"
 
 typedef struct { u8 pad[5]; u8 teams; } LeagueRound;
 
-extern u8 *func_00226000(void);
 extern const LeagueRound *func_00229380(void);
-
-enum { EVENT_PAGES = 15, EVENTS_PER_PAGE = 6, PAGE_STRIDE = 224, EVENT_OFFSET = 0xDE };
-
-static inline void append_event(u8 event) {
-    s32 page = *func_00226000() % EVENT_PAGES;
-    s32 slot;
-    for (slot = 0; slot < EVENTS_PER_PAGE; slot++) {
-        if ((func_00226000() + page * PAGE_STRIDE)[EVENT_OFFSET + slot % EVENTS_PER_PAGE] == 0) {
-            (func_00226000() + page * PAGE_STRIDE)[EVENT_OFFSET + slot % EVENTS_PER_PAGE] = event;
-            break;
-        }
-    }
-}
 
 void func_00976910(u8 competition, u8 round, u8 result) {
     const LeagueRound *details = func_00229380();
@@ -38,62 +24,62 @@ void func_00976910(u8 competition, u8 round, u8 result) {
         case 1:
             if (teams == 2) {
                 if (result == 2)
-                    append_event(29);
+                    appendLeagueCalendarEvent(29);
                 else
-                    append_event(28);
+                    appendLeagueCalendarEvent(28);
             } else {
                 if (result == 2)
-                    append_event(33);
+                    appendLeagueCalendarEvent(33);
             }
             break;
         case 2:
             if (teams > 2 && teams < 5) {
                 if (result == 2)
-                    append_event(29);
+                    appendLeagueCalendarEvent(29);
                 else
-                    append_event(28);
+                    appendLeagueCalendarEvent(28);
             } else if (teams > 4 && teams < 9) {
                 if (result == 2)
-                    append_event(30);
+                    appendLeagueCalendarEvent(30);
             } else if (teams > 8 && teams < 17) {
                 if (result == 2)
-                    append_event(31);
+                    appendLeagueCalendarEvent(31);
             } else if (teams > 16 && teams < 33) {
                 if (result == 2)
-                    append_event(32);
+                    appendLeagueCalendarEvent(32);
             }
             break;
         case 3:
             if (teams > 4 && teams < 9) {
                 if (result == 2)
-                    append_event(29);
+                    appendLeagueCalendarEvent(29);
                 else
-                    append_event(28);
+                    appendLeagueCalendarEvent(28);
             } else if (teams > 8 && teams < 17) {
                 if (result == 2)
-                    append_event(30);
+                    appendLeagueCalendarEvent(30);
             } else if (teams > 16 && teams < 33) {
                 if (result == 2)
-                    append_event(31);
+                    appendLeagueCalendarEvent(31);
             }
             break;
         case 4:
             if (teams > 8 && teams < 17) {
                 if (result == 2)
-                    append_event(29);
+                    appendLeagueCalendarEvent(29);
                 else
-                    append_event(28);
+                    appendLeagueCalendarEvent(28);
             } else if (teams > 16 && teams < 33) {
                 if (result == 2)
-                    append_event(30);
+                    appendLeagueCalendarEvent(30);
             }
             break;
         case 5:
             if (teams > 16 && teams < 33) {
                 if (result == 2)
-                    append_event(29);
+                    appendLeagueCalendarEvent(29);
                 else
-                    append_event(28);
+                    appendLeagueCalendarEvent(28);
             }
             break;
         }
@@ -102,17 +88,17 @@ void func_00976910(u8 competition, u8 round, u8 result) {
         switch (round) {
         case 1:
             if (result == 2)
-                append_event(17);
+                appendLeagueCalendarEvent(17);
             break;
         case 2:
             if (result == 2)
-                append_event(18);
+                appendLeagueCalendarEvent(18);
             break;
         case 3:
             if (result == 2)
-                append_event(19);
+                appendLeagueCalendarEvent(19);
             else
-                append_event(20);
+                appendLeagueCalendarEvent(20);
             break;
         }
         break;
@@ -120,21 +106,21 @@ void func_00976910(u8 competition, u8 round, u8 result) {
         switch (round) {
         case 1:
             if (result == 2)
-                append_event(21);
+                appendLeagueCalendarEvent(21);
             break;
         case 2:
             if (result == 2)
-                append_event(22);
+                appendLeagueCalendarEvent(22);
             break;
         case 3:
             if (result == 2)
-                append_event(23);
+                appendLeagueCalendarEvent(23);
             break;
         case 4:
             if (result == 2)
-                append_event(24);
+                appendLeagueCalendarEvent(24);
             else
-                append_event(25);
+                appendLeagueCalendarEvent(25);
             break;
         }
         break;
@@ -142,21 +128,21 @@ void func_00976910(u8 competition, u8 round, u8 result) {
         switch (round) {
         case 1:
             if (result == 2)
-                append_event(10);
+                appendLeagueCalendarEvent(10);
             break;
         case 2:
             if (result == 2)
-                append_event(9);
+                appendLeagueCalendarEvent(9);
             break;
         case 3:
             if (result == 2)
-                append_event(8);
+                appendLeagueCalendarEvent(8);
             break;
         case 4:
             if (result == 2)
-                append_event(7);
+                appendLeagueCalendarEvent(7);
             else
-                append_event(6);
+                appendLeagueCalendarEvent(6);
             break;
         }
         break;
@@ -164,17 +150,17 @@ void func_00976910(u8 competition, u8 round, u8 result) {
         switch (round) {
         case 1:
             if (result == 2)
-                append_event(14);
+                appendLeagueCalendarEvent(14);
             break;
         case 2:
             if (result == 2)
-                append_event(13);
+                appendLeagueCalendarEvent(13);
             break;
         case 3:
             if (result == 2)
-                append_event(12);
+                appendLeagueCalendarEvent(12);
             else
-                append_event(11);
+                appendLeagueCalendarEvent(11);
             break;
         }
         break;

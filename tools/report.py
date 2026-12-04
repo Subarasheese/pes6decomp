@@ -31,8 +31,7 @@ def measures(funcs, total_data=None, data=None):
     total = sum(f["size"] for f in funcs)
     matched = sum(f["size"] for f in funcs if f["matched"])
     complete = sum(f["size"] for f in funcs if f["complete"])
-    # Data from source: the constants (.rodata) of the linked functions, placed at their original
-    # addresses by tools/build.py and byte-compared there (build/full/report.json data_sizes).
+    # The full build supplies unique file-backed data and verified zero-fill storage per function.
     if data is None:
         data = sum(f.get("data", 0) for f in funcs if f["complete"])
     if total_data is None:
@@ -89,6 +88,7 @@ def main():
     build = json.load(open(os.path.join(project.BUILD, "full", "report.json")))
     status = build["functions"]
     sizes = build.get("sizes", {})
+    member_sizes = build.get("group_member_sizes", {})
     data_sizes = build.get("data_sizes", {})
     asm = inventory.asm_functions()
     done = {f"{a:08x}" for a in project.sources(refresh=True)}
@@ -108,7 +108,7 @@ def main():
         key = f"{addr:08x}"
         span = min(int(r["max_size"]), max(0, text_end - addr))
         words = match.trim_padding(match.words_at(text_addr, text, addr, span)) if span else []
-        size = int(sizes.get(key, 4 * len(words)))
+        size = int(member_sizes.get(key, sizes.get(key, 4 * len(words))))
         matched = key in done or status.get(key, "").startswith("linked as part of func_")
         funcs.append({"addr": addr, "size": size, "matched": matched,
                       "complete": status.get(key) == "linked" or status.get(key, "").startswith("linked as part"),

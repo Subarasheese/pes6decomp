@@ -1,5 +1,6 @@
 /* compiler: mwcc-3.0.1b151 */
 #include "pes6/m2c.h"
+#include "pes6/lobby_group_dialog.h"
 
 typedef struct { f32 x, y; } V2;
 extern void func_009B1510(s32, s64);
@@ -7,7 +8,6 @@ extern void func_009B0C40(s32);
 M2C_UNK func_001C7F58(s32, M2C_UNK *);              /* extern */
 M2C_UNK func_001C8590(s32, s32, M2C_UNK);           /* extern */
 s32 func_0093C2E0();                                /* extern */
-M2C_UNK func_00976080(M2C_UNK);                     /* extern */
 M2C_UNK func_009B0920(s32);                         /* extern */
 M2C_UNK func_009B0D70(s32);                         /* extern */
 M2C_UNK func_00D0C540();                            /* extern */

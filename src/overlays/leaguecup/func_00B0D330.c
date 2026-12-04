@@ -7,11 +7,11 @@ typedef struct {
 } CupOverviewPage;
 extern u32 func_00B0CD50(void);
 extern const LeagueMenuBounds D_00B328B0;
-extern f32 D_003E7C20;
+extern LeagueMenuHint D_003E7C20;
 
 s32 func_00B0D330(void)
 {
-    f32 value = D_003E7C20;
+    LeagueMenuHint hint = D_003E7C20;
     LeagueMenuBounds bounds = D_00B328B0;
     CupOverviewPage *page = (CupOverviewPage *)func_00B0CD50();
 
@@ -22,6 +22,6 @@ s32 func_00B0D330(void)
     case 4:
         return 0;
     }
-    func_0095ED30(&value, 1, &bounds);
+    func_0095ED30(hint.messages, 1, &bounds);
     return 0;
 }

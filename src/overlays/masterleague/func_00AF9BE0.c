@@ -1,7 +1,6 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/edit_player_params.h"
+#include "pes6/player_params_access.h"
 #include "pes6/master_player_ratings.h"
-extern const Pes6EditPlayerParams *Pes6Player_GetParams(u16 id);
 void func_00AF9BE0(void) {
     u16 id;
     for (id = 1; id < 0x11f5; ++id) {

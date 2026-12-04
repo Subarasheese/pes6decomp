@@ -1,7 +1,13 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
-void func_001DEF30(void *arg0, s8 arg1) {
-    if (arg0 != NULL) {
-        M2C_FIELD(arg0, s8 *, 0x77) = arg1;
-    }
+#include "types.h"
+
+typedef struct {
+    u8 reserved[0x77];
+    u8 opacity;
+} LabelOpacity;
+void func_001DEF30(void *handle, u8 alpha)
+{
+    LabelOpacity *widget = handle;
+    if (widget)
+        widget->opacity = alpha;
 }

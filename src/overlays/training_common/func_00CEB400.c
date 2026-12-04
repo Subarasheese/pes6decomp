@@ -1,7 +1,5 @@
 /* compiler: mwcc-3.0.1b210 */
 #include "pes6/training_handler_bank.h"
-#include "pes6/m2c.h"
-
 
 void func_00CEB400(void) {
     func_00CE9F00(2, 0xE, 0);

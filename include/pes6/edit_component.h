@@ -17,9 +17,17 @@ typedef void (*EditComponentUpdate)(EditComponent *);
 struct EditComponent {
     s32 index;
     EditComponentUpdate update;
-    EditComponentResources *resources;
-    s32 closeRequested;
-    u8 active, dirty, field12, field13, field14, reserved15;
+    union {
+        EditComponentResources *resources;
+        union { s32 model; void *target; } subject;
+    };
+    union { s32 closeRequested, state; };
+    u8 active;
+    union { u8 dirty, apply; };
+    u8 field12;
+    union { u8 field13, option; };
+    union { u8 field14, selection; };
+    u8 reserved15;
     s16 field16;
 };
 
@@ -39,6 +47,7 @@ typedef struct {
 
 extern EditResourceStorage D_00CDFF60;
 
+s32 func_00B91390(EditComponent *entry);
 EditComponentResources *func_00B93480(s32 index);
 void func_00B93260(EditComponentResources *resources);
 

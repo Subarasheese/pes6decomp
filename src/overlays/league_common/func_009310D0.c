@@ -1,11 +1,10 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "types.h"
+#include "pes6/player_recovery_condition.h"
 
-void func_009310D0(void *arg0, void *arg1) {
-    if (!((arg0 != 0) && (arg1 != 0))) {
+void func_009310D0(const RecoveryCondition *condition, u8 *saved) {
+    if (!(condition && saved))
         return;
-    }
-    *(u8 *)arg1 = *(u8 *)arg0;
-    *(u8 *)((int)arg1 + 1) = *(u8 *)((int)arg0 + 1);
-    *(u8 *)((int)arg1 + 2) = *(u8 *)((int)arg0 + 2);
+    saved[0] = condition->factorIndex;
+    saved[1] = condition->group;
+    saved[2] = condition->stage;
 }

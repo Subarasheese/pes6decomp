@@ -1,9 +1,7 @@
 /* compiler: mwcc-3.0.1b210 */
+#include "pes6/menu_dialog_controls.h"
 #include "pes6/card_menu_display.h"
 
-extern void func_002F4030(u8 *widget, s32 bank, s32 slot, const WidgetColor *color);
-extern void func_002F3F30(u8 *widget, s32 bank, s32 slot, const WidgetColor *color);
-extern void func_002F3E20(u8 *widget, s32 bank, s32 slot, const WidgetColor *color);
 
 void func_006561B0(s32 page, s32 slot, const WidgetColor *color)
 {

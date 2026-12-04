@@ -1,9 +1,6 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "types.h"
+#include "pes6/master_competition_awards.h"
 
-extern s32 func_00B60B80(u32, u32, u32);
-
-s32 func_00B60B70(u32 a0, u32 a1)
-{
-    return func_00B60B80(a0, a1, 0);
+u16 func_00B60B70(s32 group, u8 team) {
+    return func_00B60B80(group, team, 0);
 }

@@ -1,15 +1,14 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "types.h"
+#include "pes6/lobby_allocation.h"
 
-extern s32 func_00154070(s32);
-extern void *func_001C48E8(void *, int, unsigned int);
+extern s32 func_00154070(u32 size);
+extern void *func_001C48E8(void *destination, s32 byte, u32 size);
 
-s32 func_0099C7F0(s32 arg0) {
-    s32 temp_v0;
-
-    temp_v0 = func_00154070(arg0);
-    if ((temp_v0 != 0) && (arg0 != 0)) {
-        func_001C48E8((s32 *) temp_v0, 0, arg0);
+void *func_0099C7F0(s32 size)
+{
+    void *buffer = (void *)func_00154070(size);
+    if (buffer != 0 && size != 0) {
+        func_001C48E8(buffer, 0, size);
     }
-    return temp_v0;
+    return buffer;
 }

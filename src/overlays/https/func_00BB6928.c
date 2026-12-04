@@ -1,8 +1,8 @@
 /* compiler: ee-gcc-2.9-G0 */
-#include "types.h"
+#include "pes6/https/byte_generator.h"
 
-extern char D_00C3D628[];
+extern EVP_MD D_00C3D628;
 
-s32 func_00BB6928(void) {
-    return (s32)((void *)D_00C3D628);
+const EVP_MD *func_00BB6928(void) {
+    return &D_00C3D628;
 }

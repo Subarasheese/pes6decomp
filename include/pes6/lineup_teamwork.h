@@ -14,11 +14,11 @@ typedef struct {
     u8 reserved3e[10];
 } Pes6TeamworkParams;
 typedef char check_teamwork_params_size[sizeof(Pes6TeamworkParams) == 0x48 ? 1 : -1];
-extern u8 *Pes6Player_GetParams(s32 player), *func_00970870(s32 player);
+#include "pes6/player_params_access.h"
 extern s32 func_00210DF0(void);
-extern u8 func_0024E920(s32 first, const Pes6TeamworkParams *a, s32 second,
+extern u8 func_0024E920(u16 first, const Pes6TeamworkParams *a, u16 second,
                         const Pes6TeamworkParams *b);
-extern u8 func_0024EA00(s32 first, s32 second);
-extern s32 func_0024EAC0(s32 first, s32 second);
+extern u8 func_0024EA00(u16 first, u16 second);
+extern s32 func_0024EAC0(u16 first, u16 second);
 
 #endif

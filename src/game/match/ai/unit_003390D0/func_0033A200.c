@@ -10,13 +10,9 @@ typedef struct {
     u8 reserved48[0x888];
     u8 active[2];
 } TeamRankState;
-typedef struct {
-    u8 reserved00[0x44];
-    TeamRankState *ranks;
-} TeamRankJob;
 extern s32 func_00326070(TeamRankState *ranks);
-s32 func_0033A200(struct Pes6BitSet *bits, TeamRankJob *job) {
-    TeamRankState *r = job->ranks;
+s32 func_0033A200(struct Pes6BitSet *bits, MatchJob *job) {
+    TeamRankState *r = job->payload[2];
     s32 selected = (u8)Pes6Job_GetArg(job, 0);
     s32 rank = Pes6Job_GetArg(job, 2);
     s32 mode = Pes6Job_GetArg(job, 1);

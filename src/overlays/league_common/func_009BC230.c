@@ -13,7 +13,7 @@ void func_009BC230(void) {
     groups = func_00983E20(D_003E7B0C->division);
     page->entries = league->stages[stage].pairs * groups;
     group = func_00229A70();
-    if ((u8)func_00238330(func_00225820()) == 4)
+    if ((u8)func_00238330((u8)(func_00225820() & 0xffU)) == 4)
         group = 4;
     page->roundType = league->stages[stage].rounds;
     func_00983E70(D_003E7B0C->division);

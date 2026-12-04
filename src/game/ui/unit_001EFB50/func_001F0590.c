@@ -27,7 +27,7 @@ void func_001F0590(s32 id) {
     {
         ResourceLoadOptions options = {0};
         if (!findItem(id)) {
-            options.id = args[0];
+            options.heaps[0] = args[0];
             func_0017F9A0(id, func_001F0650, args + 1, 4, &options);
         }
     }

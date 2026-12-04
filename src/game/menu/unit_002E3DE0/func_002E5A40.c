@@ -1,14 +1,13 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
-s32 func_001F2050(s32);                             /* extern */
-M2C_UNK func_001F3D10(s32, M2C_UNK);                /* extern */
+#include "pes6/menu_ratings.h"
 
-void func_002E5A40(void *arg0, void *arg1) {
-    s32 temp_v0;
+extern MenuWindow *func_001F2050(MenuWindow *parent);
+extern s32 func_001F3D10(MenuWindow *window, u8 enabled);
 
-    M2C_FIELD(arg0, void **, 0) = arg1;
-    M2C_FIELD(arg0, s8 *, 0x14) = 1;
-    temp_v0 = func_001F2050(M2C_FIELD(M2C_FIELD(arg0, void **, 0), s32 *, 0x18));
-    M2C_FIELD(arg0, s32 *, 0x18) = temp_v0;
-    func_001F3D10(temp_v0, 1);
+void func_002E5A40(MenuRatingRow *row, MenuRatings *panel)
+{
+    row->panel = panel;
+    row->visible = 1;
+    row->window = func_001F2050(row->panel->window);
+    func_001F3D10(row->window, 1);
 }

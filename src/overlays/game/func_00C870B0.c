@@ -1,29 +1,18 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "types.h"
+#include "pes6/match_hud_position.h"
 
-extern float func_00C890E0(s32);
-extern void func_00C891A0(s32, float, float);
-
-extern char D_003F7794[];
-extern char D_00CCCDC4[];
-extern char D_00CCCDD0[];
-extern char D_00CCCDD4[];
-
-void func_00C870B0(void) {
-    float constantValue = 35.0f;
-
-    f32 value;
-    f32 value2;
-
-    if ((*(u8 *)D_00CCCDD4) == 0) {
-        if ((*(u8 *)D_00CCCDD0) & 1) {
-            value = func_00C890E0(2);
-            if (!(value <= 0.0f)) {
-                value2 = (*(f32 *)D_00CCCDC4) + constantValue;
-                (*(f32 *)D_00CCCDC4) = value2;
-                func_00C891A0(2, (((f32)(*(s16 *)D_003F7794) - value) / 2.0f) - 256.0f, value2);
+void func_00C870B0(void)
+{
+    f32 offset = 35.0f;
+    if (D_00CCCDC4[0].shifted == 0) {
+        if (D_00CCCDC4[0].active) {
+            f32 width = func_00C890E0(2);
+            if (!(width <= 0.0f)) {
+                f32 y = D_00CCCDC4[0].y + offset;
+                D_00CCCDC4[0].y = y;
+                func_00C891A0(2, ((f32)D_003F7794[0] - width) / 2.0f - 256.0f, y);
             }
         }
-        (*(u8 *)D_00CCCDD4) = 1;
+        D_00CCCDC4[0].shifted = 1;
     }
 }

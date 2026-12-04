@@ -1,28 +1,16 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
-
-extern u8 func_00225820(void);
+#include "pes6/master_transfer_history.h"
+#include "pes6/master_league_team_selection.h"
 extern s32 func_00226710(void);
-void *func_00994760();                              /* extern */
-M2C_UNK func_00B18990(s32, s32);                    /* extern */
-
 void func_00B18B90(void) {
-    s32 temp_s1;
-    s32 var_s2;
-    void *temp_s0;
-
-    temp_s1 = func_00225820() & 0xFF;
-    temp_s0 = func_00994760();
-    if (((func_00226710() & 0xFF) != 0x1C) && ((func_00226710() & 0xFF) != 0x20)) {
+    u8 team = func_00225820() & 255U;
+    MasterLeagueTeamSelection *menu = func_00994760();
+    s32 slot;
+    if ((func_00226710() & 255U) != 28 && (func_00226710() & 255U) != 32)
         return;
-    }
-    if (temp_s0 == NULL) {
+    if (!menu)
         return;
-    }
-    var_s2 = 0;
-    M2C_FIELD(temp_s0, s32 *, 0x61AC0) = 0;
-    do {
-        func_00B18990(temp_s1, var_s2 & 0xFF);
-        var_s2 += 1;
-    } while (var_s2 < 0x20);
+    menu->installments = 0;
+    for (slot = 0; slot < 32; ++slot)
+        func_00B18990(team, slot & 255U);
 }

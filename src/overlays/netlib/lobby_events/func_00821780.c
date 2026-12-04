@@ -1,9 +1,9 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/lobby_saved_strings.h"
 
+extern LobbySavedStrings D_008A43F0[];
 
-extern char D_008A43F0[];
-
-M2C_UNK *func_00821780(void) {
-    return ((void *)D_008A43F0);
+LobbySavedStrings *func_00821780(void)
+{
+    return D_008A43F0;
 }

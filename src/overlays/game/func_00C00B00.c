@@ -11,7 +11,7 @@ extern u8 D_00CBD8A5[];
 extern u8 D_00CBD8A6[];
 extern u8 D_00CBD8A7[];
 
-s32 func_00C00B00(u64 param_1) {
+s32 func_00C00B00(s32 param_1) {
     s32 value;
 
     value = 0;

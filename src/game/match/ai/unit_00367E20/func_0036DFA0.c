@@ -1,7 +1,7 @@
-int func_0036DFA0(int a0, int a1) {
-    int v3;
-    int v2;
-    v3 = *( int *)((char *)a1 + 0x4);
-    v2 = *( int *)((char *)a0 + 0x4);
-    return (v3) - (v2);
+/* compiler: mwcc-3.0.1b210 */
+#include "pes6/formation_assessment.h"
+
+s32 func_0036DFA0(const void *first, const void *second) {
+    const FormationPlayerAssessment *a = first, *b = second;
+    return b->ability[1] - a->ability[1];
 }

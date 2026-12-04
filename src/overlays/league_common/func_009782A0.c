@@ -1,9 +1,9 @@
 /* compiler: mwcc-3.0.1b210 */
 #include "pes6/lineup_teamwork.h"
 
-extern void func_00223C60(s32 player, u8 value);
+extern void func_00223C60(u16 player, u8 value);
 
-void func_009782A0(s32 player)
+void func_009782A0(u16 player)
 {
     const Pes6TeamworkParams *params = (const Pes6TeamworkParams *)func_00970870(player);
     u8 teamwork;

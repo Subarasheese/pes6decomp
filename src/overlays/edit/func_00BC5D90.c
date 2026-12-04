@@ -1,7 +1,7 @@
 /* compiler: mwcc-3.0.1b210 */
 #include "pes6/m2c.h"
 
-extern void *func_00222850(s32, s32);
+extern const void *func_00222850(u16, s32);
 
 static inline s32 kind(u16 arg0) {
     if (arg0 >= 0x40 && arg0 < 0xCC) {
@@ -16,6 +16,4 @@ static inline s32 kind(u16 arg0) {
     return 0;
 }
 
-void func_00BC5D90(s32 arg0, u16 arg1) {
-    func_00222850(arg0, kind(arg1));
-}
+void func_00BC5D90(u16 arg0, u16 arg1) { func_00222850(arg0, kind(arg1)); }

@@ -8,12 +8,12 @@ typedef struct {
     u8 busy;
 } CupPanelState;
 extern u32 func_00B0A9F0(void);
-extern f32 D_003E7C1C;
+extern LeagueMenuHint D_003E7C1C;
 extern const LeagueMenuBounds D_00B326A0;
 
 s32 func_00B09A20(void)
 {
-    f32 value = D_003E7C1C;
+    LeagueMenuHint hint = D_003E7C1C;
     LeagueMenuBounds bounds = D_00B326A0;
     CupPanelState *page = (CupPanelState *)func_00B0A9F0();
 
@@ -23,6 +23,6 @@ s32 func_00B09A20(void)
         return 0;
     if (page->busy == 1)
         return 0;
-    func_0095ED30(&value, 1, &bounds);
+    func_0095ED30(hint.messages, 1, &bounds);
     return 0;
 }

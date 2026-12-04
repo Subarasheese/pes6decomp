@@ -20,6 +20,8 @@ typedef struct {
 typedef struct {
     f32 x, y, z;
 } MatchPosition;
+extern void func_001A55C0(MatchPosition *eye), func_001A54F0(MatchPosition *target);
+extern void func_001A5620(const MatchPosition *eye), func_001A5550(const MatchPosition *target);
 typedef struct {
     u32 reserved[3];
     u32 flags;
@@ -29,7 +31,8 @@ extern MatchCameraState D_005E24B0;
 extern u8 D_00591BE4[];
 extern void *func_001C48E8(void *dest, s32 value, u32 size);
 extern void func_00297390(void), func_002A96D0(void), func_00295C90(void), func_00295D40(void),
-    func_00295DE0(void), func_002A6B20(void);
+    func_00295DE0(void);
+extern u8 func_002A6B20(void);
 extern void func_002A9470(u8 actor), func_002A7A30(s32 preset), func_002A8830(s32 mode),
     func_002A94D0(s32 target), func_002A9570(s32 view), func_001A4800(s32 enabled);
 extern void func_002A8940(f32 parameter), func_002A8C00(f32 amount), func_002A9210(f32 x),
@@ -42,7 +45,7 @@ extern void func_002A11B0(MatchPosition *position, u8 actor), func_002A7D00(u8 f
 extern u8 *func_002A96B0(s32 preset);
 extern void func_00BBC060(u8 actor, u8 target, u8 flags, s32 view);
 extern void func_00BBC290(u8 actor, s8 target, u8 flags, s32 view, f32 duration);
-extern void func_00BBC510(u8 actor, u8 other, u8 preset, f32 parameter, f32 duration);
+extern void func_00BBC510(u8 actor, u8 other, s32 preset, f32 parameter, f32 duration);
 extern void func_00BBBD40(u8 actor, f32 duration);
 static inline u32 matchPresetTracksActor(u8 preset) {
     const MatchCameraPreset *entry = (const MatchCameraPreset *)func_002A96B0(preset);

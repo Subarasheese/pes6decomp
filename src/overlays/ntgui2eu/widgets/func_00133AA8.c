@@ -1,22 +1,18 @@
 /* compiler: ee-gcc-2.9 */
-#include "pes6/m2c.h"
+#include "pes6/ntgui_word_array.h"
 
+extern void *func_00134F28(s32 size), *func_00134F88(void *allocation, s32 size);
 
-s32 func_00134F28(s32);                             /* extern */
-s32 func_00134F88(s32, s32);                        /* extern */
+void func_00133AA8(WidgetWordArray *array)
+{
+    s32 *items = array->items;
+    s32 capacity = array->capacity + array->growth;
+    s32 *replacement;
 
-void func_00133AA8(void *arg0) {
-    s32 temp_a0;
-    s32 temp_v1;
-    s32 var_v0;
-
-    temp_a0 = M2C_FIELD(arg0, s32 *, 0);
-    temp_v1 = M2C_FIELD(arg0, s32 *, 4) + M2C_FIELD(arg0, s32 *, 0x10);
-    M2C_FIELD(arg0, s32 *, 4) = temp_v1;
-    if (temp_a0 != 0) {
-        var_v0 = func_00134F88(temp_a0, temp_v1 * 4);
-    } else {
-        var_v0 = func_00134F28(temp_v1 * 4);
-    }
-    M2C_FIELD(arg0, s32 *, 0) = var_v0;
+    array->capacity = capacity;
+    if (items != 0)
+        replacement = func_00134F88(items, capacity * sizeof(*items));
+    else
+        replacement = func_00134F28(capacity * sizeof(*items));
+    array->items = replacement;
 }

@@ -1,7 +1,6 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "types.h"
 
-extern s32 func_00824E90(s32);
-void func_008322F0(s32 arg0) {
-    func_00824E90(arg0);
-}
+extern s32 func_00824E90(u16 team);
+
+s32 func_008322F0(u16 team) { return func_00824E90(team); }

@@ -1,14 +1,8 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
-
-extern void *func_00223E00(s32);
-
-s32 func_00B029E0(s32 arg0) {
-    void *temp_v0;
-
-    temp_v0 = func_00223E00(arg0);
-    if (temp_v0 == NULL) {
+#include "pes6/saved_player_record.h"
+s32 func_00B029E0(u16 player) {
+    SavedPlayerRecord *record = func_00223E00(player);
+    if (record == 0)
         return 0;
-    }
-    return (M2C_FIELD(temp_v0, u8 *, 6) & 0x3F) == 3;
+    return (record->flags06 & 0x3f) == 3;
 }

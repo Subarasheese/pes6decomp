@@ -1,8 +1,6 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/match_highlights.h"
 
-extern char D_00CBD3B2[];
-
-u8 func_00BC8B90(s32 arg0) {
-    return *(((u8 *)D_00CBD3B2) + ((arg0 & 0xFF) * 0x34));
+s32 func_00BC8B90(s32 clip) {
+    return D_00CBD3B0[(u8)clip].field02;
 }

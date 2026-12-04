@@ -1,25 +1,17 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "types.h"
-
-extern u8 func_00C132C0(u8 *);
-extern void func_00C57220(s32, s32, void *);
-extern void func_00C578F0(s32, void *, void *, float);
-
-void func_00C57BC0(s32 channel, s32 index, void *entry) {
-    u8 kind;
-    if (((channel != 0) && (index != (-1))) && (entry != (void *)-1)) {
-        kind = func_00C132C0(entry);
+#include "pes6/match_rating_events.h"
+void func_00C57BC0(WeightedMatchEvents *list, MatchEvent *first, MatchEvent *last) {
+    if (list && first != NO_EVENT && last != NO_EVENT) {
+        u8 kind = match_event_kind(last);
         switch (kind) {
         case 3:
-            func_00C57220(channel, index, entry);
+            func_00C57220(list, first, last);
             break;
-
         case 4:
-            func_00C578F0(channel, entry, entry, 1.0);
+            func_00C578F0(list, last, last, 1.0f);
             break;
-
         case 5:
-            func_00C578F0(channel, entry, entry, 1.0);
+            func_00C578F0(list, last, last, 1.0f);
             break;
         }
     }

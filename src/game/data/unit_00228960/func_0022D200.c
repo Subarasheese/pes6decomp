@@ -4,7 +4,7 @@
 extern u16 D_003E9A14;
 extern u16 D_0053A810[32];
 extern s32 func_00226710(void);
-extern s32 func_00230100(u8);
+extern s32 func_00230100(s32 kind);
 
 u16 func_0022D200(u8 team, u16 player) {
     u16 last = 0, rank = 0;

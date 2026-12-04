@@ -1,7 +1,7 @@
 /* compiler: mwcc-3.0.1b210 */
 #include "pes6/lineup_teamwork.h"
-extern s32 func_00223D30(s32 player);
-s32 func_0024EAC0(s32 first, s32 second) {
+extern s32 func_00223D30(u16 player);
+s32 func_0024EAC0(u16 first, u16 second) {
     Pes6TeamworkParams a, b;
     if ((u16)first == (u16)second)
         return 0;

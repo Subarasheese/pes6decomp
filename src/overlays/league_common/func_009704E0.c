@@ -1,17 +1,14 @@
 /* compiler: mwcc-3.0.1b210 */
 #pragma opt_common_subs off
-#include "types.h"
-extern u16 *func_00224E20(s32 group, u8 slot);
-s32 func_009704E0(s32 group) {
+#include "pes6/saved_roster.h"
+u8 func_009704E0(u8 team) {
     s32 slot;
-    if ((group & 255) >= 80)
+    if (team >= SAVED_TEAM_COUNT)
         return 255;
-    slot = 0;
-    do {
-        u16 *entry = func_00224E20(group, (u8)slot);
-        if (entry && !*entry)
+    for (slot = 0; slot < SAVED_SQUAD_SIZE; ++slot) {
+        SavedTeamPlayer *p = func_00224E20(team, (u8)slot);
+        if (p && !p->playerId)
             return (u8)slot;
-        ++slot;
-    } while (slot < 32);
+    }
     return 255;
 }

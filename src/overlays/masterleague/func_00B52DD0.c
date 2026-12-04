@@ -1,50 +1,34 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
-
-M2C_UNK func_00225680(s32);                         /* extern */
-s32 func_00225820();                                /* extern */
-s32 func_00984AD0(M2C_UNK, s32);                    /* extern */
-s32 func_0099B630(M2C_UNK);                         /* extern */
-extern s32 D_003EAE9C;
-extern s32 D_003EAEA0;
-extern s32 D_003EAEA4;
-extern s32 D_003EAEA8;
-
-void func_00B52DD0(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *arg5) {
-    s32 temp_s0;
-    s32 temp_s1;
-
-    temp_s1 = func_00225820() & 0xFF;
-    func_00225680(temp_s1);
-    if (arg1 == 1) {
-        temp_s0 = arg0 & 0xFF;
+#include "pes6/saved_roster.h"
+#include "pes6/master_calendar_division.h"
+#include "pes6/league_event_teams.h"
+extern s32 D_003EAE9C, D_003EAEA0, D_003EAEA4, D_003EAEA8;
+void func_00B52DD0(s32 day, s32 update, s32 *main, s32 *first, s32 *second, s32 *third) {
+    u8 team;
+    s32 current;
+    team = func_00225820() & 255U;
+    func_00225680(team);
+    if (update == 1) {
+        current = (u8)day;
         D_003EAE9C = 0;
         D_003EAEA0 = 0;
         D_003EAEA4 = 0;
         D_003EAEA8 = 0;
-        if ((temp_s0 >= (func_0099B630(9) & 0xFF)) && (func_00984AD0(9, temp_s1) == 1)) {
+        if (current >= (u8)func_0099B630(9) && func_00984AD0(9, team) == 1)
             D_003EAE9C = 1;
-        }
-        if ((temp_s0 >= (func_0099B630(8) & 0xFF)) && (func_00984AD0(8, temp_s1) == 1)) {
+        if (current >= (u8)func_0099B630(8) && func_00984AD0(8, team) == 1)
             D_003EAEA0 = 1;
-        }
-        if ((temp_s0 >= (func_0099B630(7) & 0xFF)) && (func_00984AD0(7, temp_s1) == 1)) {
+        if (current >= (u8)func_0099B630(7) && func_00984AD0(7, team) == 1)
             D_003EAEA4 = 1;
-        }
-        if ((temp_s0 >= (func_0099B630(6) & 0xFF)) && (func_00984AD0(6, temp_s1) == 1)) {
+        if (current >= (u8)func_0099B630(6) && func_00984AD0(6, team) == 1)
             D_003EAEA8 = 1;
-        }
     }
-    if (arg2 != NULL) {
-        *arg2 = D_003EAE9C;
-    }
-    if (arg3 != NULL) {
-        *arg3 = D_003EAEA0;
-    }
-    if (arg4 != NULL) {
-        *arg4 = D_003EAEA4;
-    }
-    if (arg5 != NULL) {
-        *arg5 = D_003EAEA8;
-    }
+    if (main)
+        *main = D_003EAE9C;
+    if (first)
+        *first = D_003EAEA0;
+    if (second)
+        *second = D_003EAEA4;
+    if (third)
+        *third = D_003EAEA8;
 }

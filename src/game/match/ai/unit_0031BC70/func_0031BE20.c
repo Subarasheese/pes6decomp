@@ -1,9 +1,9 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "types.h"
+#include "pes6/match_condition.h"
 #include "pes6/bitset.h"
 extern s16 func_0030DAF0(s32 side);
 extern s32 func_00341910(s32, s32, s32);
-s32 func_0031BE20(struct Pes6BitSet *flags) {
+s32 func_0031BE20(struct Pes6BitSet *flags, ConditionContext *job) {
     s32 source = func_00341910(1, 2, 10);
     s32 home = func_0030DAF0(0), away = func_0030DAF0(1);
     s32 total = home + away, any, opposite;

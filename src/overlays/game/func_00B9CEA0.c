@@ -6,7 +6,7 @@ extern void func_00B2ACF0(PairedContext *), func_00B89910(PairedContext *),
     func_00209820(PairedPlayback *), func_00B35E10(PairedContext *, float *, float *),
     func_00BD4040(PairedContext *, s32), func_00BD3BA0(PairedContext *, s32, s32);
 extern s32 func_00207D10(PairedPlayback *);
-extern u8 func_00BD45B0(u16);
+extern s32 func_00BD45B0(u16);
 void func_00B9CEA0(PairedContext *ctx) {
     func_00B2ACF0(ctx);
     func_00B89910(ctx);

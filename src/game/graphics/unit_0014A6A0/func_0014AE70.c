@@ -1,3 +1,9 @@
-/* compiler: mwcc-3.0.1b210 */
-#include "types.h"
-void Pes6Heap_Alloc(void *, void *); void func_0014AE70(void *u, void *a, void *b) { Pes6Heap_Alloc(a, b); }
+/* compiler: mwcc-3.0.1b151 */
+#include "pes6/texture_inflate.h"
+
+#include "pes6/heap.h"
+
+voidpf func_0014AE70(voidpf opaque, uInt count, uInt size)
+{
+    return Pes6Heap_Alloc(count, size);
+}

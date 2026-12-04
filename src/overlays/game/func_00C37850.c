@@ -1,8 +1,6 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/player_pattern.h"
 
-extern char D_00CCB700[];
-
-u8 func_00C37850(s32 arg0) {
-    return *(u8 *)(((u8 *)D_00CCB700) + ((arg0 - 1) * 0x94));
+s32 func_00C37850(s32 id) {
+    return D_00CCB690[patternSlotIndex(id)].players[0];
 }

@@ -6,9 +6,9 @@ s32 func_0082C690(s32, s32);
 s32 func_0082C840(s32);
 s32 func_0082C920(s32);
 extern s32 func_00836E20(void);
-s32 func_00945090(s32, s32, s32);
+s32 func_00945090(s32 channel, s32 member, const char *text);
 
-s32 func_00945390(s32 arg0, s32 arg1) {
+s32 func_00945390(s32 member, const char *text) {
     s32 value;
 
     value = func_00836E20();
@@ -18,5 +18,5 @@ s32 func_00945390(s32 arg0, s32 arg1) {
         func_0082C690(0x6E, 0);
         return 2;
     }
-    return func_00945090(value, arg0, arg1);
+    return func_00945090(value, member, text);
 }

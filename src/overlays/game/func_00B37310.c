@@ -1,5 +1,5 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "types.h"
+#include "pes6/paired_action_owner.h"
 
 extern u8 D_00CBCB2A[];
 

@@ -6,7 +6,8 @@ extern void func_0021FE80(s32, s32);
 M2C_UNK func_0021FEB0(M2C_UNK);                     /* extern */
 extern char D_0052D160[];
 extern char D_0052FF80[];
-extern char D_00B34380[];
+#include "pes6/player_db.h"
+extern Pes6PlayerRecord D_00B34380[];
 extern char D_00B400F0[];
 extern char D_00B40400[];
 extern char D_00B40590[];

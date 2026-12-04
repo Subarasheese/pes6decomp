@@ -1,9 +1,6 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "types.h"
 
+extern s32 func_0095D3C0(void);
 
-s64 func_0095D3C0();                                /* extern */
-
-s64 func_0093D6E0(void) {
-    return (s64) (func_0095D3C0() << 0x38) >> 0x38;
-}
+s32 func_0093D6E0(void) { return (s8)func_0095D3C0(); }

@@ -13,7 +13,7 @@ void func_00B90A10(PairedContext *ctx) {
             ctx->actor->repeats = 0;
             ctx->actor->actionGroup = 0xff;
             ctx->control->enabled = 1;
-            func_0027A600(ctx->actor, 0);
+            func_0027A600(ctx->matchPlayer, 0);
             ctx->control->countdown = 0;
             ctx->control->flag0e = 0;
             ctx->actor->heading = partner->actor->heading;
