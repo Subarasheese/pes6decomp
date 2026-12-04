@@ -1,12 +1,12 @@
 /* compiler: mwcc-3.0.1b151 */
 #include "pes6/label_position.h"
+#include "pes6/menu_text_layout.h"
 
-void func_001DF250(PositionedLabel *label, const LabelPosition *position)
-{
-    if (!label || !position)
+void func_001DF250(MenuTextLayout *label, const FontScale *spacing) {
+    if (!label || !spacing)
         return;
-    if (label->position.x == position->x && label->position.y == position->y)
+    if (label->spacing.x == spacing->x && label->spacing.y == spacing->y)
         return;
-    label->position = *position;
-    label->flags |= 1;
+    label->spacing = *spacing;
+    label->dirty |= 1;
 }

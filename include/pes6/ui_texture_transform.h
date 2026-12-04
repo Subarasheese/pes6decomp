@@ -30,7 +30,10 @@ static inline s32 freeTransformTextureKey(void) {
         }
     return key;
 }
-#ifdef UI_TEXTURE_COPY_FUNCTION
+extern UiTexture *func_001E8FF0(s32 textureKey, s32 entry, s32 heap);
+#if defined(UI_TEXTURE_COPY_ON_HEAP_FUNCTION)
+UiTexture *UI_TEXTURE_COPY_ON_HEAP_FUNCTION(s32 sourceKey, s32 entry, s32 original)
+#elif defined(UI_TEXTURE_COPY_FUNCTION)
 UiTexture *UI_TEXTURE_COPY_FUNCTION(s32 textureKey, s32 entry)
 #else
 static inline UiTexture *duplicateTextureForKey(s32 textureKey, s32 entry)
@@ -38,10 +41,15 @@ static inline UiTexture *duplicateTextureForKey(s32 textureKey, s32 entry)
 {
     UiTexture *result;
     Pes6TextureFile *handle;
+#ifndef UI_TEXTURE_COPY_ON_HEAP_FUNCTION
     s32 original;
+#endif
     s32 current;
-
+#ifdef UI_TEXTURE_COPY_ON_HEAP_FUNCTION
+    s32 textureKey=sourceKey;
+#else
     original = func_001540C0();
+#endif
     result = 0;
     if (func_001E6E10(textureKey) != 0) {
         current = func_001540C0();
@@ -53,7 +61,7 @@ static inline UiTexture *duplicateTextureForKey(s32 textureKey, s32 entry)
     }
     return result;
 }
-#ifndef UI_TEXTURE_COPY_FUNCTION
+#if !defined(UI_TEXTURE_COPY_FUNCTION) && !defined(UI_TEXTURE_COPY_ON_HEAP_FUNCTION)
 static inline UiTexture *duplicateTransformTexture(UiTexture *texture, s32 key) {
     duplicateTextureForKey(texture->file->cacheKey, key);
     return func_001E6E10(key);

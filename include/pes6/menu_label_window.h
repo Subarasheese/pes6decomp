@@ -2,6 +2,7 @@
 #define PES6_MENU_LABEL_WINDOW_H
 #include "pes6/menu_window.h"
 #include "pes6/widget_color.h"
+#include "pes6/label_position.h"
 struct MenuTextLayout;
 typedef struct {
     MenuWindow window;
@@ -20,6 +21,7 @@ void func_001F1C30(void *window), func_001F1990(void *window);
 void func_001F1810(void *window, s32 alignment), func_001F1860(void *window, s32 alignment);
 void func_001F18D0(void *window, const WidgetColor *color),
     func_001F1950(void *window, const char *text);
+void func_001F16E0(void *window,const FontScale *spacing),func_001F17C0(void *window);
 void func_001F18B0(void *window, s32 alpha);
 static inline void setLabelColor(MenuLabelWindow *label, const WidgetColor *color) {
     if (label && color)

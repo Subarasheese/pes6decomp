@@ -1,13 +1,8 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
-
-
-M2C_UNK func_00B28100();                            /* extern */
-M2C_UNK func_00B28800();                            /* extern */
-extern s32 D_003EAE2C;
-
+#include "pes6/master_scout_ability_page.h"
+extern void func_00B28800(void);
 void func_00B28A50(void) {
-    if (D_003EAE2C != 0) {
+    if (D_003EAE2C) {
         func_00B28100();
         func_00B28800();
     }

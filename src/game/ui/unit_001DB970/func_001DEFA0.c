@@ -1,10 +1,11 @@
 /* compiler: mwcc-3.0.1b210 */
 #include "pes6/label_position.h"
+#include "pes6/menu_text_layout.h"
 
-void func_001DEFA0(PositionedLabel *label, LabelPosition *position) {
+void func_001DEFA0(MenuTextLayout *label, FontScale *spacing) {
     if (!label)
         return;
-    if (!position)
+    if (!spacing)
         return;
-    *position = label->position;
+    *spacing = label->spacing;
 }

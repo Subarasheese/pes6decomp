@@ -6,8 +6,10 @@
 #include "pes6/menu_frame.h"
 
 typedef struct {
-    u8 type, locked;
-    u8 reserved02[0x20 - 2];
+    u8 type, locked, flags;
+    s8 mode;
+    u8 imageIndex, reserved05[0x10 - 5];
+    WindowBounds bounds;
     void *handle;
 } DialogItem;
 typedef struct {
@@ -27,7 +29,8 @@ typedef struct {
     f32 indicatorScale;
     WidgetGeometry *indicators[2];
     MenuFrame indicatorFrame;
-    u8 primaryCount, labelCount, choiceCount, hasIndicator;
+    s8 primaryCount, labelCount, choiceCount;
+    u8 hasIndicator;
     struct MenuCursor *cursor;
     f32 scale, field49C, field4A0;
 } DialogPage;
@@ -40,12 +43,18 @@ typedef struct {
     MenuWindow *windows[3], *layers;
     DialogPage pages[2];
     s32 mode;
+    MenuWindow *markerWindow;
+    WidgetGeometry *marker;
 } MenuDialogPlacement;
 typedef char check_dialog_page_size[sizeof(DialogPage) == 0x4a4 ? 1 : -1];
-typedef char check_dialog_placement_size[sizeof(MenuDialogPlacement) == 0xa00 ? 1 : -1];
+typedef char check_dialog_placement_size[sizeof(MenuDialogPlacement) == 0xa08 ? 1 : -1];
 s32 func_002F1420(DialogItem *item, const WidgetColor *color),
     func_002F1760(DialogItem *item, const char *text);
 void func_002F1800(DialogItem *item, s8 locked), func_002F1920(DialogItem *item, u8 visible);
+void func_002F1970(DialogItem *item, MenuWindow *parent),
+    func_002F2D80(DialogPage *page, MenuWindow *parent);
+s32 func_002F1A00(DialogItem *item, u8 flags, s8 mode, MenuWindow *parent, s32 font,
+                  const char *text);
 void func_002EFF90(void *region, s8 shown);
 static inline s32 dialogIndex(s32 index, s32 count) {
     return index > count - 1 ? count - 1 : (index < 0 ? 0 : index);

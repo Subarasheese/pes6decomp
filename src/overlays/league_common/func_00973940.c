@@ -1,23 +1,17 @@
-/* compiler: mwcc-3.0.1b151 */
-#include "types.h"
-
-extern s32 func_001D7A20(void *, s32, s32);
-extern s32 func_001D7E40(s32, s32);
-extern void func_001D7F10(void *);
-extern s32 func_001D7F90(s32);
-
-s32 func_00973940(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 value;
-
-    value = func_001D7F90(arg0);
-    if (value != 0) {
-        func_001D7E40(value, arg1);
-        if (func_001D7A20((void *)value, arg3, arg2) == 0) {
-            func_001D7F10((void *)value);
-            return 0;
-        }
-        func_001D7F10((void *)value);
-        return arg3;
+/* compiler: mwcc-3.0.1b210 */
+#include "pes6/league_row_position.h"
+#include "pes6/widget_resource.h"
+extern void func_001D7E40(void *widget, s32 frame), func_001D7F10(void *widget);
+extern s32 func_001D7A20(void *widget, LeagueRowPosition *position, u16 anchor);
+void *func_00973940(void *root, s32 frame, u16 anchor, LeagueRowPosition *position) {
+    void *widget = func_001D7F90(root);
+    if (!widget)
+        return 0;
+    func_001D7E40(widget, frame);
+    if (!func_001D7A20(widget, position, anchor)) {
+        func_001D7F10(widget);
+        return 0;
     }
-    return 0;
+    func_001D7F10(widget);
+    return position;
 }

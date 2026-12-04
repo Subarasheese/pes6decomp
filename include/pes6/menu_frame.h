@@ -50,6 +50,8 @@ void func_002E1920(MenuFrame *frame, f32 x, f32 y);
 void func_002E19F0(MenuFrame *frame, f32 depth);
 void func_002E1A30(MenuFrame *frame, s32 style);
 void func_002E1C50(MenuFrame *frame, u8 enabled);
+void func_002E1CA0(MenuFrame *frame);
+void func_001F23E0(MenuWindow *window,void *image);
 void func_002E1D10(MenuFrame *frame, s32 mode, s32 style, MenuWindow *parent);
 void func_002E1EB0(MenuFrame *frame, s32 mode, s32 style);
 void func_002E2030(MenuFrame *frame, const WindowBounds *bounds);

@@ -25,6 +25,7 @@ s32 func_002DFEA0(void *work, s32 argument, UiProcess *process);
 s32 mnCmncsrSetSub(void *work), func_002DFE90(void *work);
 
 MenuCursor *func_002DF9D0(s32 style, MenuWindow *parent), *func_002DFC30(s32 style);
+void func_002DF960(void *cursor);
 void func_002DEF50(MenuCursor *cursor, u8 opacity);
 void func_002DF0A0(MenuCursor *cursor, const WindowBounds *bounds);
 void func_002E0900(MenuCursor *cursor), func_002E0BE0(MenuCursor *cursor), func_002E0DC0(MenuCursor *cursor);
