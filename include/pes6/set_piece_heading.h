@@ -5,7 +5,7 @@
 #include "pes6/paired_player_action.h"
 
 struct Pes6MatchPlayer;
-extern u16 func_009B3480(struct Pes6MatchPlayer *, f32, f32), func_009B3070(u16, u16);
+extern u16 func_009B3480(struct Pes6MatchPlayer *, f32, f32);
 extern void func_00B35E10(PairedContext *, f32 *, f32 *);
 extern s32 func_00BBB8C0(s32);
 extern s32 func_00B9E580(u16 clip);

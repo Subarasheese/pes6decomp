@@ -2,14 +2,13 @@
 #pragma inline_depth(16)
 #include "pes6/paired_action_commands.h"
 
-extern PairedActor Pes6MatchPlayers[];
 extern u32 func_00BF6260(void);
 extern s32 func_00BA87B0(PairedContext *ctx, s32 command);
 
 static inline u16 turnToPlayer(PairedContext *ctx, PairedActor *other)
 {
     return func_009B3070(ctx->actor->heading,
-        func_009B33F0((const struct Pes6MatchPlayer *)ctx->actor, (const struct Pes6MatchPlayer *)other));
+        func_009B33F0(ctx->matchPlayer, (const struct Pes6MatchPlayer *)other));
 }
 
 static inline void beginApproach(PairedContext *ctx)
@@ -22,9 +21,9 @@ static inline void beginApproach(PairedContext *ctx)
 
 void func_00B55180(PairedContext *ctx)
 {
-    PairedActor *lead = &Pes6MatchPlayers[func_00BF6270() != 0xff ? (s32)func_00BF6270() % 23 : 1];
-    PairedActor *partner = &Pes6MatchPlayers[func_00BF6260() != 0xff ? (s32)func_00BF6260() % 23 : 1];
-    PairedActor *first = Pes6MatchPlayers;
+    PairedActor *lead = (PairedActor *)&Pes6MatchPlayers[func_00BF6270() != 0xff ? (s32)func_00BF6270() % 23 : 1];
+    PairedActor *partner = (PairedActor *)&Pes6MatchPlayers[func_00BF6260() != 0xff ? (s32)func_00BF6260() % 23 : 1];
+    PairedActor *first = (PairedActor *)Pes6MatchPlayers;
     PairedActor *actor = ctx->actor;
 
     func_00BD3CF0(ctx, actor->aimX, actor->aimZ);

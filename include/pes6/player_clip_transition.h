@@ -1,6 +1,7 @@
 #ifndef PES6_PLAYER_CLIP_TRANSITION_H
 #define PES6_PLAYER_CLIP_TRANSITION_H
 #include "pes6/heading_motion.h"
+#include "pes6/heading.h"
 
 typedef struct ClipTransitionActor {
     u8 pad00[4];
@@ -22,7 +23,6 @@ extern s32 func_00207D10(HeadingMotion *playback);
 extern s32 func_00B67DA0(ClipTransitionActor **actor);
 extern void func_002075B0(HeadingMotion *playback, s32 id, s32 arg2, s32 blend);
 extern s32 func_001C02F0(s32 value);
-extern u16 func_009B3070(u16 heading, u16 target);
 
 static inline void limit_step(s32 *value, s32 before) {
     if (*value > before + 512)

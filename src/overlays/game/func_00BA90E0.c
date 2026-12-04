@@ -2,7 +2,7 @@
 #include "pes6/paired_player_action.h"
 #include "pes6/player_clip_transition.h"
 
-void func_00BA90E0(PairedContext *ctx, u16 heading, f32 frames) {
+void func_00BA90E0(PairedContext *ctx, s32 heading, f32 frames) {
     PairedActor *actor;
     s32 direction;
     u16 step;

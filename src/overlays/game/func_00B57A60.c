@@ -83,7 +83,7 @@ void func_00B57A60(Pes6MatchPlayer *player)
                 if (pairedDistanceSquared((const PairedActor *)partner, ctx->actor) < 0x40000 &&
                     ctx->actor->id != partner->id) {
                     ctx->actor->targetHeading =
-                        (func_009B33F0(ctx->matchPlayer, partner) + 0x8000) % 0x10000;
+                        ((u16)func_009B33F0(ctx->matchPlayer, partner) + 0x8000) % 0x10000;
                 }
                 ctx->control->command = 0x39;
             }

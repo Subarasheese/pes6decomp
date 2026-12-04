@@ -6,14 +6,14 @@ typedef struct {
     void *label;
     u8 reserved04[0x2c];
     void *icon;
-} LobbyMemberRow;
+} LobbyMemberRowWidgets;
 typedef struct {
     void *label;
     u8 reserved04[8];
 } LobbyMemberRowDetail;
 typedef struct {
     void *resource, *title, *heading, *left[5], *right[5];
-    LobbyMemberRow rows[24];
+    LobbyMemberRowWidgets rows[24];
     LobbyMemberRowDetail details[24];
     void *cursor;
     u8 reserved638[0x10];

@@ -4,7 +4,7 @@
 #include "pes6/menu_frame.h"
 #include "pes6/ui_process.h"
 
-typedef struct {
+typedef struct MenuCursor {
     s32 style, mode;
     u8 phase;
     s8 frame;

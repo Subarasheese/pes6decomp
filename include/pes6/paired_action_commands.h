@@ -2,11 +2,11 @@
 #define PES6_PAIRED_ACTION_COMMANDS_H
 
 #include "pes6/paired_player_action.h"
+#include "pes6/heading.h"
+#include "pes6/target_heading.h"
 
 struct Pes6MatchPlayer;
 extern s32 func_009B33A0(struct Pes6MatchPlayer *player, s32 x, s32 z);
-extern u16 func_009B33F0(const struct Pes6MatchPlayer *from, const struct Pes6MatchPlayer *to);
-extern u16 func_009B3070(u16 first, u16 second);
 extern s32 func_00BBB990(s32 angle, s32 radius), func_00BBB9C0(s32 angle, s32 radius);
 extern s32 func_00BBB8C0(s32 range);
 

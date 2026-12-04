@@ -5,10 +5,10 @@ LobbyDirectoryResult *func_009B1840(s32 index, LobbyDirectoryResult *result)
 {
     if (index < 0 || index >= func_0093C740())
         return 0;
-    result->entry = func_0093C6A0(index);
+    result->name = func_0093C6A0(index);
     result->status = 0;
-    result->text[0] = 0;
-    result->field10 = 0;
-    result->field11 = 0;
+    result->badgeType = 0;
+    result->showStatus = 0;
+    result->showMark = 0;
     return result;
 }
