@@ -1,8 +1,8 @@
 /* compiler: mwcc-3.0.1b210 */
 #include "types.h"
 
-extern u8 * func_00229380(void);
-extern s32 func_0096EA00(void);
+extern u8 *func_00229380(void);
+extern u8 func_0096EA00(void);
 extern char D_00591C09[];
 
 s32 func_00934710(s32 arg0) {

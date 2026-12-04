@@ -4,7 +4,7 @@
 #include "types.h"
 
 typedef struct {
-    u8 reserved00[0x24], field24, selection, reserved26[2], stage, division, reserved2A, day;
+    u8 mode, reserved01[0x23], field24, selection, reserved26[2], stage, division, reserved2A, day;
     u8 reserved2C[8], view;
 } LeagueFixtureSelection;
 

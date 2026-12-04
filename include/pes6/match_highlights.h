@@ -36,9 +36,9 @@ typedef struct {
     HighlightPlayerConfig config[2][HIGHLIGHT_PLAYERS];
 } HighlightClip;
 typedef struct {
-    u8 side, phase, field02, actor, reserved04[2], secondActor, kind, field08, event, priority,
-        reserved0B;
-    u8 roster[2][HIGHLIGHT_PLAYERS], reserved22[10];
+    u8 side, phase, field02, actor, period, reserved05, secondActor, kind, field08, event, priority,
+        minute;
+    u8 roster[2][HIGHLIGHT_PLAYERS], goals[2], reserved24[8];
     s32 serial;
     u16 value30;
     u8 reserved32[2];
@@ -55,6 +55,7 @@ typedef struct {
     u8 header[0x14];
     HighlightRequest requests[HIGHLIGHTS];
 } HighlightQueue;
+extern s32 func_00BC8B90(s32 clip);
 extern HighlightClip *D_00CBD390[];
 extern HighlightInfo D_00CBD3B0[];
 extern HighlightQueue D_00CBD5D0;

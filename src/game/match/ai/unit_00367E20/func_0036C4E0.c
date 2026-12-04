@@ -2,14 +2,13 @@
 #include "pes6/match_period_competition.h"
 #include "pes6/match_score_report.h"
 #include "pes6/match_highlights.h"
-
 #include "pes6/match_score_event.h"
 extern MatchScoreEvent D_0061EEB0;
 extern char D_003E70F0[];
 extern void *func_001C48E8(void *dst, s32 value, u32 size);
 extern s32 func_00341910(s32, s32, s32), func_0030F2B0(s32 *phase);
 extern s32 func_0030DA70(s32 side);
-extern s32 func_00369250(MatchScoreEvent *out, SideMatchState *sides), func_0036C410(MatchJob *job);
+extern s32 func_0036C410(MatchJob *job);
 extern s32 Pes6Job_SetPayloadWord(void *job, s32 value, s32 index);
 
 s32 func_0036C4E0(SideMatchState *sides, s32 kind, s32 active) {

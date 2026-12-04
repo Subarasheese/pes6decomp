@@ -2,6 +2,7 @@
 #define PES6_MATCH_SCORE_EVENT_H
 
 #include "pes6/match_job_message.h"
+#include "pes6/match_event_record.h"
 
 typedef struct {
     u8 clip, reserved01[3], previousSide, period, minute, side, scoringSide, reserved09[3];
@@ -30,6 +31,12 @@ s32 func_0036A230(struct Pes6BitSet *bits, const MatchScoreEvent *event);
 s32 func_00369EF0(struct Pes6BitSet *bits, const MatchScoreEvent *event);
 
 typedef char check_match_score_event_size[sizeof(MatchScoreEvent) == 0x54 ? 1 : -1];
+MatchEvent *func_00C59D90(s32 clip);
+s32 func_003687A0(MatchScoreDetail *detail);
+s32 func_00368850(s32 *out, const s16 goals[2], s32 side, s32 clip);
+s32 func_00368980(s32 *out, s32 type, s32 clip);
+s32 func_00368AD0(s32 *out, s32 group, u32 flags, s32 clip);
+s32 func_00368E60(u8 *actor, s32 *relation, MatchEvent *first, MatchEvent *last, s32 clip);
 extern s32 func_00BC8BC0(void);
 extern u32 func_00BC8D30(void);
 s32 func_0036B030(MatchJob *job), func_0036C170(MatchJob *job), func_0036BDE0(MatchJob *job);

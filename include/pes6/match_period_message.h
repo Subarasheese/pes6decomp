@@ -5,7 +5,8 @@
 typedef struct {
     u8 reserved00[8];
     s32 previousResult[2], currentResult[2];
-    u8 reserved18[0x14];
+    u8 reserved18[0x10];
+    s16 goals[2];
     s32 active[2];
     u8 reserved34[2], previousSide, side, reserved38[0x0c], reportState;
 } SideMatchState;
@@ -42,7 +43,9 @@ typedef struct {
 
 /* Fields of the job manager written by the period, rank and player-group messages. */
 typedef struct {
-    u8 reserved00[0x1008];
+    u8 reserved00[0xffc];
+    s32 highlightPeriod;
+    u8 reserved1000[8];
     s32 side, currentSide;
     u8 reserved1010[4];
     s32 previousSide;
@@ -63,6 +66,7 @@ s32 func_00325930(const TeamCompetition *round);
 s32 func_00333710(void *match, s32 side);
 s32 func_00333740(void *match, s32 side);
 s32 func_003336F0(void *match);
+s32 func_003336A0(const SideMatchState *sides, s32 side);
 s32 func_00341AA0(s32 *playerCount, s32 side);
 
 #endif

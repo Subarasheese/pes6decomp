@@ -14,7 +14,7 @@
 extern void func_001D7D60(void *widget, s8 enabled);
 #if LEAGUE_LIST_RESOURCE == 0x102A9
 extern u8 D_00591C09[];
-extern s32 func_0096EA00(void);
+extern u8 func_0096EA00(void);
 extern u16 func_00225720(void);
 extern void func_009AE050(u8 competition, u8 division, u8 tab, u16 *teamId, u8 *slot, u8 *index);
 #else

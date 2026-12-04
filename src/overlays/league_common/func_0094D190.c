@@ -1,6 +1,5 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/league_roster_flags.h"
-extern void func_0094CFE0(u8 team, u8 index);
+#include "pes6/league_player_fitness.h"
 void func_0094D190(u8 team) {
     u8 i;
     if (team == 255)

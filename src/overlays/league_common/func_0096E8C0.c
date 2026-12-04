@@ -15,7 +15,7 @@ void func_0096E8C0(u8 team, u8 side) {
             return;
     }
     for (i = 0; i < MATCH_STAT_SQUAD; ++i) {
-        if (stats->players[side][i].participation > 0) {
+        if (stats->players[side][i].minutesPlayed > 0) {
             SavedTeamPlayer *player = func_00224E20(team, func_002243B0(team, i) & 255U);
             if (!player)
                 return;

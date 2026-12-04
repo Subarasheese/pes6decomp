@@ -8,4 +8,6 @@ typedef struct {
     u8 playerSlot;
 } MatchAISelection;
 
+s32 func_003700D0(const MatchAISelection *state), func_00370120(const MatchAISelection *state);
+
 #endif

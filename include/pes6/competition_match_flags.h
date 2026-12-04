@@ -6,7 +6,8 @@
 typedef struct {
     u8 reserved00[0x20];
     u32 flags;
-    u8 reserved24[0x30 - 0x24];
+    u8 roundPending : 1, : 7;
+    u8 reserved25[0x30 - 0x25];
     u32 unlockedOptions;
     u32 playerOptions[4];
     u8 reserved44[0x584 - 0x44];

@@ -9,18 +9,34 @@ extern LeagueSchedule *D_003E77B4;
 #define STREAK_FIELD winningStreak
 #endif
 
-void LEAGUE_UPDATE_LONGEST_STREAK(void) {
+#ifdef LEAGUE_UPDATE_CURRENT_STREAK
+#define STREAK_LIMIT day
+#define STREAK_FUNCTION LEAGUE_UPDATE_CURRENT_STREAK
+#else
+#define STREAK_LIMIT rounds
+#define STREAK_FUNCTION LEAGUE_UPDATE_LONGEST_STREAK
+#endif
+
+void STREAK_FUNCTION(void) {
+#ifdef LEAGUE_UPDATE_CURRENT_STREAK
+    s32 group, match, j;
+#else
     s32 group, j, match;
+#endif
     u8 streak, standing;
     standing = 0;
     for (group = 0; group < D_003E77B4->stageCount; ++group) {
         u8 first = func_00236680(group);
+#ifdef LEAGUE_UPDATE_CURRENT_STREAK
+        for (j = 0; j < D_003E77B4->stages[group].teams; ++j, ++standing) {
+#else
         for (j = 0; j < D_003E77B4->stages[group].teams; ++j) {
+#endif
             match = 0;
             streak = 0;
-            if (D_003E77B4->stages[group].rounds > 0) {
+            if (D_003E77B4->stages[group].STREAK_LIMIT > 0) {
                 u8 team = (u8)(first + j);
-                for (; match < D_003E77B4->stages[group].rounds; ++match) {
+                for (; match < D_003E77B4->stages[group].STREAK_LIMIT; ++match) {
 #ifdef LEAGUE_LOSING_STREAK
                     if ((u8)func_00234580((u8)match, team) != 0xfe) {
 #else
@@ -37,17 +53,23 @@ void LEAGUE_UPDATE_LONGEST_STREAK(void) {
                             ++streak;
                             break;
                         default:
+#ifndef LEAGUE_UPDATE_CURRENT_STREAK
                             if (D_003E77B4->standings[standing].STREAK_FIELD < streak)
                                 D_003E77B4->standings[standing].STREAK_FIELD = streak;
+#endif
                             streak = 0;
                             break;
                         }
                     }
                 }
             }
+#ifdef LEAGUE_UPDATE_CURRENT_STREAK
+            D_003E77B4->standings[standing].STREAK_FIELD = streak;
+#else
             if (D_003E77B4->standings[standing].STREAK_FIELD < streak)
                 D_003E77B4->standings[standing].STREAK_FIELD = streak;
             ++standing;
+#endif
         }
     }
 }

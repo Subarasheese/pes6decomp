@@ -22,7 +22,7 @@ typedef union {
 } SavedTeamPackedCount;
 
 typedef struct {
-    u8 reserved00[3];
+    u8 reserved00, condition, fatigue;
     u8 flags : 5, appearanceState : 3;
 } LeagueRosterAttributes;
 
