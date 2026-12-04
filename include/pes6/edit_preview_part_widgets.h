@@ -19,7 +19,7 @@ extern s32 func_00B8FFF0(void *resource, void **slot, s32 index),
 extern void func_001D7840(void *group, s8 mode), func_001D7D80(void *group, s16 frame),
     func_00B8FAF0(void *widget, s32 message), func_00B8FAB0(void *widget, const WidgetColor *color);
 extern void func_00BC4610(WidgetColor *color, s32 selected, s32 alternate);
-extern s32 func_00B906F0(MenuCursor **cursor, s32 index, void *group, u32 anchor);
+extern s32 func_00B906F0(MenuCursor **cursor, s32 index, void *group, u16 anchor);
 extern void func_00B90520(void *cursor, s32 mode),
     func_00B90640(MenuCursor *cursor, void *group, u16 anchor),
     func_00B90560(MenuCursor *cursor, void *group, u16 anchor, s32 column, s32 row);

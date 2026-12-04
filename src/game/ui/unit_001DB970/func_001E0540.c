@@ -9,7 +9,7 @@ static inline s32 glyphPaletteMatches(const WidgetColor *a, const WidgetColor *b
 }
 
 GlyphAtlasEntry *func_001E0540(s32 slot, u32 character, u8 indexed, const WidgetColor *palette) {
-    FontGlyphAtlas *font = &D_003E9960[func_001DD4E0(slot)];
+    FontGlyphAtlas *font = &D_003E9960[func_001DD4E0(slot, character)];
     GlyphAtlasGrid *grid = &font->grids[indexed];
     GlyphAtlasSheet *sheet = grid->first;
     if (sheet == 0)

@@ -14,16 +14,17 @@ typedef struct {
             u8 reserved2a[9], row, number, style;
         };
     };
+    u8 alternateAnchor;
 } EditPartPlacement;
 typedef struct {
     s8 x, y;
     u8 enabled, texture, reserved04[4];
     WidgetColor primary[4];
-
 } EditPreviewStyle;
 typedef struct {
     s8 x, y;
-    u8 enabled, reserved03, scale, reserved05;
+    u8 enabled, font, scale;
+    s8 tracking;
     u16 name[13];
     WidgetColor secondary[4];
 } EditNamedStyle;
@@ -39,6 +40,8 @@ typedef struct {
     s32 part, page, action;
     u8 reserved2e0[4];
     s32 column, row, firstRow;
+    u8 reserved2f0;
+    s8 textureRow;
 } EditPreviewChoice;
 extern EditPreviewChoice *func_00C1A790(void);
 extern void func_00BC4040(const EditPackedColor *packed, WidgetColor *out);

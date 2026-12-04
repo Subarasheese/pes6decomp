@@ -13,7 +13,7 @@ static inline void releaseEditCursor(MenuCursor **cursor)
     }
 }
 
-s32 func_00B906F0(MenuCursor **cursor, s32 index, void *widget, u32 anchor)
+s32 func_00B906F0(MenuCursor **cursor, s32 index, void *widget, u16 anchor)
 {
     if (!cursor)
         return 0;

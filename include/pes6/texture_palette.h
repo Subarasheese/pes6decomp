@@ -5,7 +5,8 @@
 
 /* The two offsets are relative to the start of the texture header. */
 typedef struct Pes6TextureFile {
-    u8 reserved00[0x0c];
+    u8 reserved00[8];
+    u32 byteSize;
     s32 cacheKey;
     u16 pixelOffset, clutOffset, width, height;
     u8 reserved18, format;

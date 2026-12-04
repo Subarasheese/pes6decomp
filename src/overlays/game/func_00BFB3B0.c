@@ -1,12 +1,12 @@
 /* compiler: mwcc-3.0.1b151 */
 #pragma opt_propagation off
+#include "pes6/match_event_phase.h"
 #include "pes6/match_event_submission.h"
 
 extern u8 D_00CBD269[];
 extern s32 func_00BF65B0(void);
 extern void func_00C010E0(s32 event);
 extern s32 func_00C01090(s32 event);
-extern void func_00BFA810(s32 player, s32 enabled);
 
 s32 func_00BFB3B0(void) {
     s32 event = MATCH_EVENT_NONE;

@@ -4,7 +4,7 @@
 #include "pes6/edit_preview_part_widgets.h"
 extern u32 func_00B90790(void **slots, u32 mode, void *parent, u32 id),
     func_00B907F0(void **slot, u32 mode);
-extern void func_00B92EB0(void *item, void *parent, u16 anchor, s32 column, s32 row, s32 mode);
+extern void func_00B92EB0(void *item, void *parent, u16 anchor, s32 column, s32 row, s32 steps);
 extern f32 func_001D79A0(void *widget, u16 anchor);
 extern void func_001D7880(void *widget, f32 depth);
 static inline void initEditPreviewAnchor(EditComponentResources *r, s32 slotIndex,

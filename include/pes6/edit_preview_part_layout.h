@@ -3,7 +3,7 @@
 
 #include "pes6/edit_preview_part_widgets.h"
 extern void *D_003EB1C0 __attribute__((section(".sbss")));
-extern void func_00BC72C0(void **state, s32 index, void *frame, s32 anchor);
+extern s32 func_00BC72C0(void **slot, s32 index, void *frame, u16 anchor);
 static inline void openEditPartIcons(EditComponentResources *r, void *parent, const u16 *ids) {
     while (*ids != 0xffff) {
         u16 id = *ids;

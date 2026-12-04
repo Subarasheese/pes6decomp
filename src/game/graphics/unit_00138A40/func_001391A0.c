@@ -1,21 +1,21 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "pes6/m2c.h"
+#include "pes6/vif_packet.h"
 
 extern void InvalidDCache(unsigned int, unsigned int);
-u32 func_00139220(u32);                             /* extern */
-u32 func_00146CA0();                                /* extern */
+u32 func_00139220(u32);
+s32 func_00146CA0(s32 bytes);
 
-u32 func_001391A0(void) {
-    u32 var_s1;
-    u32 temp_v0;
+u32 func_001391A0(s32 bytes) {
+    s32 power;
+    u32 address;
 
-    var_s1 = func_00146CA0();
-    if (var_s1 < 0xCU) {
-        var_s1 = 0xC;
+    power = func_00146CA0(bytes);
+    if (power < 12U) {
+        power = 12;
     }
     do {
-        temp_v0 = func_00139220(var_s1);
-    } while (temp_v0 == 0);
-    InvalidDCache(temp_v0, (temp_v0 + (1 << var_s1)) - 1);
-    return temp_v0;
+        address = func_00139220(power);
+    } while (address == 0);
+    InvalidDCache(address, (address + (1 << power)) - 1);
+    return address;
 }

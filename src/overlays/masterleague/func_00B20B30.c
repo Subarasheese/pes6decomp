@@ -4,7 +4,7 @@
 
 extern void *func_00229DF0(void);
 M2C_UNK func_00939470();         /* extern */
-M2C_UNK func_00B1D610();         /* extern */
+extern void func_00B1D610(void); /* extern */
 extern void func_00B1D980(void); /* extern */
 M2C_UNK func_00B2CEF0();         /* extern */
 

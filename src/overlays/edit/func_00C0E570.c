@@ -1,9 +1,8 @@
 /* compiler: mwcc-3.0.1b210-sdata0-merged-sections */
 #pragma inline_depth(24)
-#include "pes6/edit_preview_part_widgets.h"
+#include "pes6/edit_preview_anchors.h"
 #include "pes6/scrollbar.h"
 const s32 D_00CBFD50[4] = {43, 45, 41, 4};
-extern void func_00B92EB0(void *widget, void *group, u16 anchor, s32 column, s32 row, s32 mode);
 extern void func_00B90110(void *handle, s16 x, s16 y, s16 width, s16 height);
 extern s32 func_00BE8AF0(void **slot, void *parent, s32 size, s32 mode, s32 rows, s32 columns);
 extern s32 func_00B90360(void **slot, void *parent, s32 panel, s32 up, s32 down);
