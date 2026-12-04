@@ -1,14 +1,9 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/league_formation_snapshot.h"
 
-extern s32 func_002260F0(s32);
-M2C_UNK func_0095BDD0(s32, s32, s32);               /* extern */
-
-void func_0095C320(s32 arg0, s32 arg1) {
-    s32 temp_v0;
-
-    temp_v0 = func_002260F0(arg0);
-    if (temp_v0 != 0) {
-        func_0095BDD0(arg0, arg1, temp_v0 + 0x4C);
-    }
+extern void func_0095BDD0(u8 slot, LeagueFormationSnapshot *formation, const void *savedFormation);
+void func_0095C320(u8 slot, LeagueFormationSnapshot *formation) {
+    SavedTeam *team = func_002260F0(slot);
+    if (team)
+        func_0095BDD0(slot, formation, (const u8 *)team + 0x4c);
 }

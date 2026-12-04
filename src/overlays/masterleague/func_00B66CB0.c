@@ -1,13 +1,7 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/master_finance_page.h"
 
-
-M2C_UNK func_001D5C40(M2C_UNK);                     /* extern */
-M2C_UNK func_0096DA00(s32);                         /* extern */
-M2C_UNK func_00B66DE0();                            /* extern */
-M2C_UNK func_00B671A0();                            /* extern */
-extern s32 D_003EAEE0;
-
+extern void func_001D5C40(s32 id), func_0096DA00(void *allocation), func_00B66DE0(void);
 void func_00B66CB0(void) {
     if (D_003EAEE0 != 0) {
         func_00B671A0();

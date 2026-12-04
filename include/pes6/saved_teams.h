@@ -48,7 +48,9 @@ typedef struct {
     u8 category;
     char name[49];
     s32 transferFunds;
-    u8 field38, reserved39[0x1b8 - 0x39];
+    u8 field38, reserved39[0x52 - 0x39];
+    u8 selectionOrder[SAVED_SQUAD_SIZE], reserved72[0xd6 - 0x72];
+    u8 formationRoles[11], reservedE1[0x1b8 - 0xe1];
     SavedTeamSettings settings;
     SavedTeamPlayer players[SAVED_SQUAD_SIZE];
     u8 field4A4, reserved4A5;

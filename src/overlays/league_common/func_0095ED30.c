@@ -1,9 +1,5 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "types.h"
-
-typedef struct {
-    f32 x, y, width, height;
-} LeagueMenuBounds __attribute__((aligned(16)));
+#include "pes6/league_menu_bounds.h"
 
 typedef struct {
     s32 type, index;

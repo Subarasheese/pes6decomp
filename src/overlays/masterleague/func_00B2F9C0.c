@@ -1,15 +1,8 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
-
-
-M2C_UNK func_00B2F780(s32);                         /* extern */
+#include "pes6/master_league_lineup.h"
 
 void func_00B2F9C0(void) {
-    s32 var_s0;
-
-    var_s0 = 0;
-    do {
-        func_00B2F780(var_s0 & 0xFF);
-        var_s0 += 1;
-    } while (var_s0 < 0x48);
+    s32 team;
+    for (team = 0; team < MASTER_LINEUP_CLUBS; ++team)
+        func_00B2F780((u8)team);
 }
