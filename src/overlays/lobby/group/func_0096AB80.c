@@ -5,7 +5,7 @@
 #include "pes6/netlib_dialog.h"
 #include "pes6/lobby_allocation.h"
 
-extern s32 func_0017F900(void);
+extern s32 Pes6File_AllChannelsIdle(void);
 extern s32 func_008193E0(s32 message, s32 selection);
 extern s32 func_008214E0(void);
 extern s32 func_0099C730(s32);
@@ -37,7 +37,7 @@ s32 func_0096AB80(void) {
         break;
     }
     case 2: {
-        if (func_0017F900()) {
+        if (Pes6File_AllChannelsIdle()) {
             func_009717C0(3);
         }
         break;

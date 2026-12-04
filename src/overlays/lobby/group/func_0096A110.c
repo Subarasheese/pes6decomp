@@ -3,7 +3,7 @@
 #include "pes6/lobby_member_directory.h"
 #include "pes6/netlib_dialog.h"
 
-extern s32 func_001C78F8(char *text, const char *format, ...);
+extern s32 sprintf(char *text, const char *format, ...);
 extern s32 func_008186E0(s32 text, s32 accept, s32 cancel, s32 selection, s32 mode);
 extern s32 func_0099D030(s64 enabled);
 extern void func_009AFC00(u32 selection);
@@ -12,7 +12,7 @@ extern s32 func_009AFF10(void);
 void func_0096A110(void) {
     char text[256];
     LobbyMemberEntry *page = D_00A68CB8;
-    func_001C78F8(text, (const char *)func_001F08B0(0x020d0011), func_0093AF20(func_009AFF10()));
+    sprintf(text, (const char *)func_001F08B0(0x020d0011), func_0093AF20(func_009AFF10()));
     {
         s32 accept = func_001F08B0(0x6c0006);
         switch (func_008186E0((s32)text, accept, func_001F08B0(0x6c0007), 0, 0)) {

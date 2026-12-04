@@ -7,7 +7,7 @@
 #include "pes6/lobby_allocation.h"
 
 extern void SD_call(u32 sound);
-extern s32 func_0017F900(void);
+extern s32 Pes6File_AllChannelsIdle(void);
 extern s32 func_008193E0(s32 message, s32 selection);
 extern s32 func_008214E0(void);
 extern s32 func_00821570(void);
@@ -56,7 +56,7 @@ s32 func_0096B400(void) {
         break;
     }
     case 2: {
-        if (func_0017F900()) {
+        if (Pes6File_AllChannelsIdle()) {
             func_009717C0(3);
         }
         break;

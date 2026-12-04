@@ -5,7 +5,7 @@
 #include "pes6/lobby_allocation.h"
 #include "pes6/clear_bytes.h"
 
-extern s32 func_001C78F8(char *text, const char *format, ...);
+extern s32 sprintf(char *text, const char *format, ...);
 extern s32 func_008191A0(const char *text, s32 selection);
 extern s32 func_008193E0(s32 message, s32 selection);
 extern s32 func_0099C730(s32);
@@ -72,10 +72,10 @@ s32 func_0096D7D0(void) {
         char text[256];
         clearBytes(text, sizeof(text));
         if (page->message == 0x020d0028) {
-            func_001C78F8(text, (const char *)func_001F08B0(page->message),
+            sprintf(text, (const char *)func_001F08B0(page->message),
                           (const char *)func_0093C0B0(func_009E0290()));
         } else {
-            func_001C78F8(text, (const char *)func_001F08B0(page->message));
+            sprintf(text, (const char *)func_001F08B0(page->message));
         }
         if (!func_00969B90()) {
             if (func_008191A0(text, -1)) {
