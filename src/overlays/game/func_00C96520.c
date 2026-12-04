@@ -19,7 +19,7 @@ static inline s32 actorCameraCondition(const Pes6MatchPlayer *player) {
 }
 
 void func_00C96520(void) {
-    Pes6MatchPlayer *actor, *ball;
+    const Pes6MatchPlayer *actor, *ball;
     actor = cameraEventActor();
     ball = Pes6MatchPlayers;
     if ((u8)Pes6MatchFlow_GetState(3) != 3)
