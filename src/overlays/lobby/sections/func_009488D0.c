@@ -1,9 +1,8 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
-
-s8 func_009488D0(void *arg0) {
-    if (arg0 == NULL) {
+#include "pes6/netlib_contact_detail.h"
+s8 func_009488D0(const NetlibContactDetail *detail) {
+    if (detail == 0) {
         return 0;
     }
-    return M2C_FIELD(arg0, s8 *, 0x17D);
+    return detail->field17D;
 }

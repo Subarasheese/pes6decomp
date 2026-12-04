@@ -1,6 +1,7 @@
 /* compiler: mwcc-3.0.1b210-sdata0-merged-sections */
 #pragma inline_depth(8)
 #include "pes6/lobby_member_entry.h"
+#include "pes6/lobby_member_rows.h"
 #include "pes6/netlib_dialog.h"
 
 extern u8 func_0081EB20(void);
@@ -8,8 +9,6 @@ extern u8 func_0081EAE0(void);
 extern s32 func_0081EB60(s32 direction);
 extern s32 func_0081EC20(s32 button);
 extern void SD_call(u32 sound);
-extern void func_009B01F0(s32 direction);
-extern void func_009B00D0(s32 horizontal, s32 vertical);
 
 void func_0096B2E0(void) {
     LobbyMemberEntry *page = D_00A68CB8;

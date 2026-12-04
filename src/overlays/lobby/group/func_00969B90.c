@@ -2,12 +2,8 @@
 #pragma inline_depth(8)
 #include "pes6/lobby_member_entry.h"
 
-typedef struct {
-    u8 reserved[0x180];
-    s32 disconnected, cancelled;
-    u8 reserved188[0x194 - 0x188];
-} LobbyGroupSession;
-extern LobbyGroupSession *D_00A68CA8;
+#include "pes6/lobby_group_session.h"
+
 static inline s32 groupDisconnected(void) {
     return D_00A68CA8 ? D_00A68CA8->disconnected : 0;
 }

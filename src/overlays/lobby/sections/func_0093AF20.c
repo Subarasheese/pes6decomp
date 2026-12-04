@@ -1,7 +1,7 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/lobby_member_directory.h"
 
-extern void * func_00946A40(s32);
-void func_0093AF20(s32 arg0) {
-    func_00946A40(arg0);
+extern char *func_00946A40(s32 index);
+char *func_0093AF20(s32 index) {
+    return func_00946A40(index);
 }

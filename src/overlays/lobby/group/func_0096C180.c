@@ -1,24 +1,24 @@
 /* compiler: mwcc-3.0.1b210 */
 #include "pes6/m2c.h"
+#include "pes6/lobby_group_session.h"
 
-extern s32 func_00969AF0(void);
-s32 func_00817AD0(M2C_UNK);                         /* extern */
-M2C_UNK func_00817C00();                            /* extern */
-s32 func_00969B90();                                /* extern */
-M2C_UNK func_009717C0(M2C_UNK);                     /* extern */
+s32 func_00817AD0(M2C_UNK);     /* extern */
+M2C_UNK func_00817C00();        /* extern */
+s32 func_00969B90();            /* extern */
+M2C_UNK func_009717C0(M2C_UNK); /* extern */
 
 void func_0096C180(void) {
-    s32 temp_s0;
+    LobbyGroupSession *temp_s0;
     s32 temp_v0;
 
     temp_s0 = func_00969AF0();
     temp_v0 = func_00817AD0(0x01FB0039);
-    switch (temp_v0) {                              /* irregular */
+    switch (temp_v0) { /* irregular */
     case 0:
         break;
     case 1:
     case 2:
-        M2C_FIELD(temp_s0, s32 *, 0x18) = 1;
+        temp_s0->result = 1;
         func_009717C0(0xA);
         break;
     case 3:
@@ -27,7 +27,7 @@ void func_0096C180(void) {
     }
     if (func_00969B90() != 0) {
         func_00817C00();
-        M2C_FIELD(temp_s0, s32 *, 0x18) = 1;
+        temp_s0->result = 1;
         func_009717C0(0xA);
     }
 }

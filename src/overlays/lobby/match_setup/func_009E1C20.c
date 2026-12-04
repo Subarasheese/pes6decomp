@@ -1,19 +1,16 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/menu_widget_bounds.h"
+#include "pes6/widget_resource.h"
+#include "pes6/sprite_resource.h"
 
-s32 func_001D5A10(M2C_UNK);
-s32 func_001D7A20(s32, s32, M2C_UNK);
-M2C_UNK func_001D7E40(s32, M2C_UNK);
-M2C_UNK func_001D7F10(s32);
-s32 func_001D7F90(s32);
-
-s32 func_009E1C20(s32 arg0) {
-    s32 temp_s1;
-    s32 temp_v0;
-
-    temp_v0 = func_001D7F90(func_001D5A10(0x103C9));
-    func_001D7E40(temp_v0, 1);
-    temp_s1 = func_001D7A20(temp_v0, arg0, 0);
-    func_001D7F10(temp_v0);
-    return temp_s1;
+extern void *func_001D5A10(s32 resourceId);
+extern void func_001D7E40(SpriteInstance *sprite, s32 group), func_001D7F10(void *sprite);
+extern s32 func_001D7A20(void *sprite, MenuWidgetBounds *bounds, u16 anchor);
+s32 func_009E1C20(MenuWidgetBounds *bounds) {
+    s32 found;
+    SpriteInstance *sprite = func_001D7F90(func_001D5A10(0x103c9));
+    func_001D7E40(sprite, 1);
+    found = func_001D7A20(sprite, bounds, 0);
+    func_001D7F10(sprite);
+    return found;
 }
