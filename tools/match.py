@@ -403,13 +403,10 @@ def resolve_literal_references(path, relocs, address, text_addr, text):
     bases = {}
     arrays = [i for i, s in enumerate(elf["sections"]) if s["name"] == ".bss" and s["size"]]
     if arrays:
-        if len(arrays) != 1:
+        places = build.verified_bss_places(elf, arrays, address, text_addr, text, gp, build.overlay_bss_ranges())
+        if not places:
             return False
-        index, = arrays
-        base = build.reset_array_address(elf, index, address, text_addr, text, gp, build.overlay_bss_ranges())
-        if base is None:
-            return False
-        bases[index] = base
+        bases.update(places)
     groups = build.split_initializer_sections(elf)
     if not bases and not groups and not any(kind == R_MIPS_LITERAL or name == ".data" or
                               (kind == R_MIPS_GPREL16 and not is_text and symbols.address_of(name) is None)

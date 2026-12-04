@@ -356,6 +356,120 @@ def reset_array_address(obj, index, address, text_addr, orig_text, gp, bss_range
     return base if len(written) == size // 4 else None
 
 
+def registered_buffer_places(obj, indices, address, text_addr, orig_text, gp, bss_ranges):
+    """Place two adjacent NOBITS buffers whose addresses and lengths retail passes to a descriptor."""
+    if len(indices) != 2:
+        return None
+    places, labels = {}, {}
+    for index in indices:
+        section = obj["sections"][index]
+        size, alignment = section["size"], section["alignment"]
+        if (section["name"] != ".bss" or section["type"] != 8 or section["flags"] != 3
+                or size <= 0 or alignment <= 0 or alignment & (alignment - 1) or obj["relocs"].get(index)):
+            return None
+        owners = [i for i, (_, _, sec, _) in enumerate(obj["symbols"]) if sec == index]
+        if len(owners) != 1:
+            return None
+        owner, = owners
+        name, offset, _, local = obj["symbols"][owner]
+        base = symbols.address_of(name)
+        if (offset or local or obj["symbol_info"][owner] != (size, 0x11)
+                or base is None or base % alignment
+                or not (re.fullmatch(r"D_[0-9A-Fa-f]{8}", name)
+                        or (symbols.kind_of(name) == "data" and symbols.name_of(base) == name))):
+            return None
+        places[index] = base
+        labels[owner] = (base, size)
+    first, second = indices
+    end = places[second] + obj["sections"][second]["size"]
+    if (places[first] + obj["sections"][first]["size"] != places[second]
+            or sum(lo <= places[first] and end <= hi for lo, hi in bss_ranges) != 1):
+        return None
+
+    code = [i for i, s in enumerate(obj["sections"]) if s["name"] == ".text" and s["size"]]
+    if len(code) != 1:
+        return None
+    text, = code
+    raw = obj["sections"][text]["data"]
+    start = address - text_addr
+    if len(raw) != 28 or start < 0 or start + len(raw) > len(orig_text):
+        return None
+    refs = obj["relocs"].get(text, [])
+    at = {off: (kind, sym) for off, kind, sym in refs}
+    if (len(refs) != 5 or set(at) != {0, 4, 8, 16, 20}
+            or any(sym in labels for sec, entries in obj["relocs"].items() if sec != text
+                   for _, _, sym in entries)):
+        return None
+    target_symbol = at[20][1]
+    name, value, section, local = obj["symbols"][target_symbol]
+    target = symbols.address_of(name)
+    if at[20][0] != match.R_MIPS_26 or value or section or local or target is None or symbols.kind_of(name) != "func":
+        return None
+    original = orig_text[start:start + len(raw)]
+    if relocate(obj, text, {**places, text: address}, symbols.address_of, gp) != original:
+        return None
+    words = struct.unpack("<7I", original)
+    jump_target = ((address + 24) & 0xf0000000) | ((words[5] & 0x03ffffff) << 2)
+    if words[5] >> 26 != 2 or jump_target != target:
+        return None
+    used = set()
+    for pointer, high, low, length in ((4, 0, 2, 3), (6, 1, 4, 6)):
+        hi, lo, count = words[high], words[low], words[length]
+        kind, sym = at[high * 4]
+        if (kind != match.R_MIPS_HI16 or sym not in labels or sym in used
+                or at[low * 4] != (match.R_MIPS_LO16, sym)
+                or hi >> 16 != 0x3c00 + pointer or lo >> 16 != 0x2400 + 33 * pointer):
+            return None
+        used.add(sym)
+        # LUI/ADDIU supplies the address. ORI or ADDIU from zero sets its byte length.
+        base = (hi & 0xffff) << 16
+        base = (base + struct.unpack_from("<h", original, low * 4)[0]) & 0xffffffff
+        if count >> 16 == 0x3400 + pointer + 1:
+            size = count & 0xffff
+        elif count >> 16 == 0x2400 + pointer + 1:
+            size = struct.unpack_from("<h", original, length * 4)[0]
+        else:
+            return None
+        if (base, size) != labels[sym]:
+            return None
+
+    # A length argument alone does not prove a buffer. Verify that the tail callee stores
+    # both pairs, in order, into one separate writable descriptor.
+    try:
+        span = match.function_span(target)
+    except SystemExit:
+        return None
+    offset = target - text_addr
+    if not 36 <= span <= 48 or span % 4 or offset < 0 or offset + span > len(orig_text):
+        return None
+    setter = orig_text[offset:offset + span]
+    ops = struct.unpack_from("<9I", setter)
+    if ops[7] != 0x03e00008 or any(setter[36:]):
+        return None
+    slots = []
+    for arg, store in enumerate((1, 3, 5, 8), start=4):
+        high, word = ops[(arg - 4) * 2], ops[store]
+        reg = (high >> 16) & 31
+        if (high >> 21 != 0x1e0 or reg in (0, 4, 5, 6, 7, 28, 31)
+                or word >> 16 != 0xac00 + 32 * reg + arg):
+            return None
+        slots.append((((high & 0xffff) << 16) + struct.unpack_from("<h", setter, store * 4)[0]) & 0xffffffff)
+    descriptor = slots[0]
+    if (descriptor % 4 or slots != list(range(descriptor, descriptor + 16, 4))
+            or not (descriptor + 16 <= places[first] or end <= descriptor)
+            or sum(lo <= descriptor and descriptor + 16 <= hi for lo, hi in bss_ranges) != 1):
+        return None
+    return places
+
+
+def verified_bss_places(obj, indices, address, text_addr, orig_text, gp, bss_ranges):
+    if len(indices) == 1:
+        index, = indices
+        base = reset_array_address(obj, index, address, text_addr, orig_text, gp, bss_ranges)
+        return None if base is None else {index: base}
+    return registered_buffer_places(obj, indices, address, text_addr, orig_text, gp, bss_ranges)
+
+
 def local_counter_address(obj, index, address, text_addr, orig_text, gp, bss_ranges):
     """Verify a MW function-local static against its width, zero-fill address and retail accesses."""
     section = obj["sections"][index]
@@ -517,12 +631,14 @@ def place_rodata(addrs, data_addr, orig_data, orig_text, text_addr, section=".ro
         elf = read_elf(path)
         if pools or section in (".sbss", ".bss"):
             indices = [i for i, s in enumerate(elf["sections"]) if s["name"] == section and s["size"]]
-            if len(indices) == 1:
-                gp = project.CONFIG["game"]["gp"]
+            gp = project.CONFIG["game"]["gp"]
+            if section == ".bss":
+                places = verified_bss_places(elf, indices, addr, text_addr, orig_text, gp, overlay_bss_ranges())
+                if places:
+                    out[addr] = places[indices[0]]
+            elif len(indices) == 1:
                 if pools:
                     base = literal_pool_address(elf, indices[0], addr, text_addr, orig_text, gp, data_ranges)
-                elif section == ".bss":
-                    base = reset_array_address(elf, indices[0], addr, text_addr, orig_text, gp, overlay_bss_ranges())
                 else:
                     base = local_counter_address(elf, indices[0], addr, text_addr, orig_text, gp, zero_fill_ranges())
                 if base is not None:
@@ -650,10 +766,19 @@ def verify_linked_bss(path, shared, parsed):
         section = elf["sections"][index]
         if (section["type"], section["flags"], section["address"], section["size"]) != (8, 3, base, size):
             raise ValueError(f"Wrong linked BSS extent or flags for {name}")
-        if not any(sec == index and value == base and symbols.address_of(label) == base and
-                   elf["symbol_info"][i] == (size, 0x11)
-                   for i, (label, value, sec, _) in enumerate(elf["symbols"])):
-            raise ValueError(f"Missing storage symbol at {base:08x} in {name}")
+        obj = read_elf(os.path.join(OUT, "robj", f"func_{addr:08X}.o"))
+        expected = {(label, symbols.address_of(label), obj["symbol_info"][i])
+                    for i, (label, _, sec, local) in enumerate(obj["symbols"])
+                    if not local and sec < len(obj["sections"]) and obj["sections"][sec]["name"] == ".bss"}
+        actual = {(label, value, elf["symbol_info"][i])
+                  for i, (label, value, sec, local) in enumerate(elf["symbols"]) if sec == index and not local}
+        end = base
+        for label, location, (length, kind) in sorted(expected, key=lambda item: item[1]):
+            if kind != 0x11 or length <= 0 or location != end:
+                raise ValueError(f"Invalid BSS storage extent for {label} in {name}")
+            end += length
+        if end != base + size or actual != expected:
+            raise ValueError(f"Missing or changed storage symbols at {base:08x} in {name}")
 
 
 def relocate(obj, index, place, resolve, gp=None):

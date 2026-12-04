@@ -231,6 +231,61 @@ class OverlayTests(unittest.TestCase):
         self.assertIsNone(place(limits=[(base, base + 4)]))
         self.assertIsNone(place(limits=[(base, base + 8)] * 2))
 
+    def test_registered_buffers_require_both_retail_addresses_lengths_and_stores(self):
+        import build
+        import match
+
+        entry, setter, base, descriptor = 0x700000, 0x700080, 0xa08000, 0xa08100
+        extent = [(base, descriptor + 16)]
+        refs = [(0, match.R_MIPS_HI16, 1), (8, match.R_MIPS_LO16, 1),
+                (4, match.R_MIPS_HI16, 0), (16, match.R_MIPS_LO16, 0), (20, match.R_MIPS_26, 2)]
+
+        def place(lengths=(0x40, 0x80), requested=(0x80, 0x40), limits=extent, refs=refs,
+                  stores=(4, 5, 6, 7), slots=(0, 4, 8, 12), destination=descriptor,
+                  first_base=base + 0x40, section_type=8, symbol_type=0x11, order=(1, 2),
+                  alignment=16, ret=0x03e00008, padding=0, setter_span=48, damaged=False):
+            raw = [0x3c040000, 0x3c060000, 0x24840000, 0x34050000 | requested[0],
+                   0x24c60000, 0x08000000, 0x24070000 | requested[1]]
+            caller = list(raw)
+            for hi, lo, pointer in ((0, 2, first_base), (1, 4, base)):
+                caller[hi] |= (pointer + 0x8000) >> 16
+                caller[lo] |= pointer & 0xffff
+            caller[5] |= setter >> 2
+            code = bytearray(setter - entry + 48)
+            struct.pack_into("<7I", code, 0, *caller)
+            body = []
+            for register, slot in zip(stores, slots):
+                address = destination + slot
+                body.append(0x3c030000 | ((address + 0x8000) >> 16))
+                body.append(0xac600000 | (register << 16) | (address & 0xffff))
+            body.insert(7, ret)
+            struct.pack_into("<12I", code, setter - entry, *body, padding, 0, 0)
+            if damaged:
+                code[9] ^= 1
+            obj = dict(
+                sections=[dict(name=".text", size=28, data=struct.pack("<7I", *raw)),
+                          *(dict(name=".bss", size=n, type=section_type, flags=3, alignment=alignment)
+                            for n in lengths)],
+                symbols=[(f"D_{base:08X}", 0, 1, False), (f"D_{first_base:08X}", 0, 2, False),
+                         (f"func_{setter:08X}", 0, 0, False)],
+                symbol_info=[(lengths[0], symbol_type), (lengths[1], symbol_type), (0, 0x10)],
+                relocs={0: refs})
+            with patch.object(match, "function_span", return_value=setter_span):
+                return build.verified_bss_places(obj, order, entry, entry, code, 0, limits)
+
+        self.assertEqual(place(), {1: base, 2: base + 0x40})
+        for mutation in (dict(lengths=(0x40, 0xc0)), dict(requested=(0x40, 0x80)),
+                         dict(first_base=base + 0x50), dict(order=(2, 1)),
+                         dict(refs=refs[:-1]), dict(refs=refs + [refs[0]]),
+                         dict(refs=[(0, match.R_MIPS_HI16, 0)] + refs[1:]),
+                         dict(stores=(4, 6, 5, 7)), dict(slots=(0, 4, 12, 8)),
+                         dict(destination=base), dict(destination=descriptor + 4),
+                         dict(limits=extent * 2), dict(limits=[(base, base + 0x80)]),
+                         dict(section_type=1), dict(symbol_type=0x10), dict(alignment=128),
+                         dict(ret=0), dict(padding=1), dict(setter_span=32), dict(damaged=True)):
+            with self.subTest(mutation=mutation):
+                self.assertIsNone(place(**mutation))
+
     def test_overlay_reset_array_conflict_with_small_bss_excludes_both(self):
         import build
         sections = {".bss": {0x1000: 0x8040}, ".sbss": {0x2000: 0x8044, 0x3000: 0x8048}}
