@@ -1,9 +1,9 @@
 /* compiler: mwcc-3.0.1b210 */
 #include "pes6/lobby_competition_slots.h"
 
-extern s32 func_00964180(void);
+#include "pes6/lobby_group_text.h"
 
-s32 func_009BD5E0(const CompetitionMenu *menu)
+s8 *func_009BD5E0(const CompetitionMenu *menu)
 {
     if (!menu)
         return 0;

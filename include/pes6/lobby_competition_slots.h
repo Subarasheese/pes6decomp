@@ -43,8 +43,9 @@ typedef struct {
 extern s32 D_00A7DB70[];
 extern CompetitionMenu *D_00A7DB78[];
 extern s32 func_0099EA40(const CompetitionSlots *slots);
-extern s32 func_009BD440(const CompetitionMenu *menu), func_009BD5E0(const CompetitionMenu *menu);
-extern s32 func_0099F4D0(void), func_0099F5B0(void), func_0099F900(s32 selection);
+extern s32 func_009BD440(const CompetitionMenu *menu);
+extern s8 *func_009BD5E0(const CompetitionMenu *menu), *func_0099F5B0(void);
+extern s32 func_0099F4D0(void), func_0099F900(s32 selection);
 extern s32 func_009BD780(const CompetitionMenu *menu, s32 index, const char *text);
 extern s32 func_009BD940(const CompetitionMenu *menu, s32 index, const char *text);
 extern s32 func_0099F660(s32 index, const char *text), func_0099F7B0(s32 index, const char *text);

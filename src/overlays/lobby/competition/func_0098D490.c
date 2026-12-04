@@ -19,7 +19,7 @@ extern const char *func_00958A40(s8 index), *func_00959050(s8 index);
 extern s32 func_00958C20(s8 index), func_00958CD0(s8 index), func_00958D80(s8 index);
 extern s32 func_00958E30(s8 index), func_00958EE0(s8 index), func_00958FA0(s8 index);
 extern s32 func_00959110(s32 channel, s32 payload), func_00959380(s32 channel, s32 payload);
-extern s32 func_00959870(void), func_00959880(void), func_009598C0(s32 index, s32 payload);
+extern s32 func_00959870(void), func_00959880(void), func_009598C0(s32 index, const s8 *name);
 extern s32 func_00959B50(s8 index), func_00959C10(void), func_00959C60(void);
 extern s32 func_0099C5C0(s32 mode), func_0099C730(s32 message), func_0099C760(void),
     func_0099D030(s64 mode);

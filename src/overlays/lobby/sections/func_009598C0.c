@@ -1,7 +1,7 @@
 /* compiler: mwcc-3.0.1b210 */
 #include "pes6/lobby_request.h"
-extern s32 func_00867A90(LobbyChannel *, s32, s32);
-s32 func_009598C0(s32 value, s32 payload) {
+extern s32 func_00867A90(void *channel, s32 slot, const void *name);
+s32 func_009598C0(s32 value, const s8 *name) {
     s32 pending;
     LobbyChannel *connection;
     pending = 0;
@@ -10,12 +10,12 @@ s32 func_009598C0(s32 value, s32 payload) {
         pending = 1;
     if (!connection)
         func_0082CA50(0xf, -1);
-    if (payload == 0)
+    if (name == 0)
         func_0082CA50(0xf, -1);
     switch (func_0082CA10(0xf)) {
     case 0:
         if (func_00862110(connection, 2) == 1) {
-            if (func_00867A90(&connection[2], value, payload) == 0) {
+            if (func_00867A90(&connection[2], value, name) == 0) {
                 func_0082C840(0xb);
                 func_0082C690(0xb, 0);
                 func_0082C980(0xf);

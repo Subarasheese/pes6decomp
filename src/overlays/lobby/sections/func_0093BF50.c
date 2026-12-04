@@ -1,25 +1,18 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/lobby_group_text.h"
 
-
-s32 func_0094B450();                                /* extern */
-
-s32 func_0093BF50(void) {
-    s32 temp_v0;
-    s32 var_s0;
-
-    var_s0 = 0;
-    temp_v0 = func_0094B450();
-    switch (temp_v0) {                              /* irregular */
+s32 func_0093BF50(const char *text) {
+    s32 result = 0;
+    switch (func_0094B450(text)) {
     case 0:
         break;
     case 4:
-        var_s0 = 1;
+        result = 1;
         break;
     default:
     case 1:
-        var_s0 = -1;
+        result = -1;
         break;
     }
-    return var_s0;
+    return result;
 }
