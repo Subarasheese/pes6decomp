@@ -6,7 +6,7 @@
 typedef struct {
     u8 reserved00[0x10], field10;
     s8 priority;
-    u8 field12, active[3], category[5], field1B, reserved1C[4];
+    u8 field12, active[3], category[5], field1B, initialFlag, reserved1D[3];
 } MasterLeagueTeamEntry;
 
 typedef struct {
@@ -27,8 +27,18 @@ typedef struct {
 extern MasterLeagueTeamEntry D_00B80B80[];
 extern MasterLeagueTeamSelection *func_00994760(void);
 
-static inline MasterLeagueTeamEntry *masterLeagueTeamRecord(s32 index)
-{
+static inline MasterLeagueTeamEntry *masterCatalogueRecord(u32 index, u32 row) {
+    MasterLeagueTeamEntry *entry;
+    if (index >= 615U)
+        entry = 0;
+    else if ((s32)index >= 616)
+        entry = 0;
+    else
+        entry = &D_00B80B80[row];
+    return entry;
+}
+
+static inline MasterLeagueTeamEntry *masterLeagueTeamRecord(s32 index) {
     MasterLeagueTeamEntry *entry;
     if (index >= 616)
         entry = 0;
@@ -37,8 +47,7 @@ static inline MasterLeagueTeamEntry *masterLeagueTeamRecord(s32 index)
     return entry;
 }
 
-static inline MasterLeagueTeamEntry *masterLeagueSelectedTeam(s32 team)
-{
+static inline MasterLeagueTeamEntry *masterLeagueSelectedTeam(s32 team) {
     s32 index = (u32)team & 0xFFFF;
     MasterLeagueTeamEntry *entry;
     if ((u32)index >= 615)
@@ -48,8 +57,7 @@ static inline MasterLeagueTeamEntry *masterLeagueSelectedTeam(s32 team)
     return entry;
 }
 
-static inline MasterLeagueTeamSlot *masterLeagueTeamSlot(u8 slot)
-{
+static inline MasterLeagueTeamSlot *masterLeagueTeamSlot(u8 slot) {
     MasterLeagueTeamSlot *entry;
     MasterLeagueTeamSelection *menu;
 
@@ -65,8 +73,7 @@ static inline MasterLeagueTeamSlot *masterLeagueTeamSlot(u8 slot)
     return entry;
 }
 
-static inline MasterLeagueTeamChoices *masterLeagueTeamChoices(void)
-{
+static inline MasterLeagueTeamChoices *masterLeagueTeamChoices(void) {
     MasterLeagueTeamSelection *menu = func_00994760();
     return menu == 0 ? 0 : &menu->choices;
 }

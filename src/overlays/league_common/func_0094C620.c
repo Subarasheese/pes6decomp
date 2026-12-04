@@ -1,9 +1,8 @@
 /* compiler: mwcc-3.0.1b210 */
 #include "pes6/cup_match_selection.h"
+#include "pes6/league_competition_pad.h"
 
 extern s32 func_00226710(void);
-extern void func_0094BE40(s32 home, s32 away);
-extern void func_0094C330(s32 home, s32 away);
 
 void func_0094C620(s32 home, s32 away) {
     s32 temp_v0;

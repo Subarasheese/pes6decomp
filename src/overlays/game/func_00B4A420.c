@@ -1,5 +1,6 @@
 /* compiler: mwcc-3.0.1b151 */
 #pragma inline_depth(12)
+#include "pes6/paired_actor_heading.h"
 #include "pes6/paired_action_commands.h"
 #include "pes6/paired_running_action.h"
 extern u8 D_00CBCDE3[], D_00CBCB36[];
@@ -76,7 +77,7 @@ static inline void selectGroupCommand(PairedContext *ctx) {
 
 static inline void chooseTurnCommand(PairedContext *ctx) {
     PairedActor *actor = ctx->actor;
-    if ((u16)func_009B3070(actor->heading, actor->targetHeading) < 0x4000) {
+    if ((u16)pairedTargetHeadingDistance(actor) < 0x4000) {
         switch (func_00BBB8C0(3)) {
         case 0:
             ctx->control->command = 0x39;

@@ -14,7 +14,8 @@ void func_00BE83E0(PairedActor *actor, s32 percent, f32 x, f32 z, f32 targetX, f
     u32 playerDistance = pointDistance(actor->x, actor->z, targetX, targetZ);
     u32 distance = pointDistance(x, z, targetX, targetZ);
     s32 heading = (u16)func_009B34C0(x, z, targetX, targetZ);
-    f32 toOrigin = (f32)(u32)func_009B3070(func_009B3480((Pes6MatchPlayer *)actor, x, z), heading);
+    f32 toOrigin =
+        (f32)(u32)func_009B3070(func_009B3480((Pes6MatchPlayer *)actor, x, z) & 0xffff, heading);
     f32 turn = (f32)(u32)func_009B3070(actor->heading, heading);
 
     if (!(toOrigin <= 28672.0f) && turn < 4096.0f) {

@@ -1,5 +1,6 @@
 /* compiler: mwcc-3.0.1b151-O3 */
 #pragma inline_depth(16)
+#include "pes6/paired_actor_heading.h"
 #include "pes6/paired_action_commands.h"
 
 #include "pes6/paired_directional_target.h"
@@ -80,7 +81,7 @@ void func_00B56510(PairedContext *ctx) {
             turnTowardActor(ctx, *support) <= 0x1000 && !func_00BA8740(0x51) &&
             !func_00BA8740(0x18) && ctx->actor->speed >= 0x800 && !D_0059237C[0]) {
             updatePairedAim(ctx);
-            if ((u16)func_009B3070(ctx->actor->heading, ctx->actor->targetHeading) > 0x4000) {
+            if ((u16)pairedTargetHeadingDistance(ctx->actor) > 0x4000) {
                 if (((*support)->role == 0x14 || (*support)->role == 0x4f) &&
                     (u32)(D_00CBCDE1[0] - 1) < 2 && ctx->actor->side != (*support)->side)
                     ctx->control->command = 0x51;

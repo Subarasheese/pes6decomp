@@ -65,7 +65,8 @@ typedef struct {
     void *handles[FORMATION_SQUAD];
     u8 owned[FORMATION_SQUAD];
     FormationPlayerData *players;
-    u8 reserved2F8[0x738 - 0x2f8], allowAdjustment, reserved739[0x73e - 0x739];
+    u8 reserved2F8[0x738 - 0x2f8], allowAdjustment;
+    union { u8 reserved739[0x73e - 0x739]; struct { u8 previewOption, reserved73A[4]; }; };
     FormationTactics tactics;
     FormationInstructions originalInstructions;
 } FormationOptions;

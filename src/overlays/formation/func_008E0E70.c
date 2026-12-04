@@ -1,15 +1,11 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/formation_confirmation.h"
 
+extern void func_008D81C0(FormationDiagram *), func_008E0DD0(FormationSelection *);
 
-M2C_UNK func_008D81C0(s32);                         /* extern */
-M2C_UNK func_008E0DD0(s32);                         /* extern */
-M2C_UNK func_008E16C0(s32);                         /* extern */
-M2C_UNK func_008E1EF0(s32);                         /* extern */
-
-void func_008E0E70(s32 arg0) {
-    func_008E1EF0(arg0 + 0x18);
-    func_008E16C0(arg0 + 0xD4);
-    func_008D81C0(arg0 + 0x13C);
-    func_008E0DD0(arg0);
+void func_008E0E70(FormationSelection *selection) {
+    func_008E1EF0(&selection->pages.list);
+    func_008E16C0(&selection->pages.pitch.legend);
+    func_008D81C0(&selection->pages.pitch.diagram);
+    func_008E0DD0(selection);
 }

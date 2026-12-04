@@ -1,5 +1,6 @@
 /* compiler: mwcc-3.0.1b151-O3 */
 #pragma inline_depth(16)
+#include "pes6/paired_actor_heading.h"
 #include "pes6/paired_action_commands.h"
 
 extern u8 D_00CBCDE2[], D_00CBCDE3[], D_00591BE4[];
@@ -38,13 +39,13 @@ void func_00B53A10(PairedContext *ctx) {
             ctx->actor->repeats = 0xff;
             ctx->actor->action = 0x0d;
         } else if (pairedDistanceSquared(lead->actor, ctx->actor) <= 0x640000 &&
-                   (u16)func_009B3070(ctx->actor->heading, lead->actor->heading) >= 0x4000) {
+                   (u16)pairedActorHeadingDistance(ctx->actor, lead->actor) >= 0x4000) {
             approachFromHeading(ctx, lead);
         } else if (pairedDistanceSquared(partner->actor, ctx->actor) <= 0x640000 &&
-                   (u16)func_009B3070(ctx->actor->heading, partner->actor->heading) >= 0x4000) {
+                   (u16)pairedActorHeadingDistance(ctx->actor, partner->actor) >= 0x4000) {
             approachFromHeading(ctx, partner);
         } else if (pairedDistanceSquared(first->actor, ctx->actor) <= 0x640000 &&
-                   (u16)func_009B3070(ctx->actor->heading, first->actor->heading) >= 0x4000) {
+                   (u16)pairedActorHeadingDistance(ctx->actor, first->actor) >= 0x4000) {
             approachFromHeading(ctx, first);
         } else {
             ctx->actor->repeats = D_00591BE4[0] * (func_00BBB8C0(2) + 1);

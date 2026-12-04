@@ -42,7 +42,9 @@ typedef struct {
 /* The legend starts 0xbc bytes after the list. Its first two words share storage
  * with the last two label slots cleared by the list reset. */
 typedef struct {
-    u8 side, first, second, active, reserved04[4], mode;
+    u8 side, first, second, active;
+    union { u8 reserved04[4]; const void *layout; };
+    union { u8 mode; s8 displayMode; };
     union {
         u8 reserved09[15];
         struct { u8 labelMasks[14], reserved17; };
@@ -57,15 +59,28 @@ typedef struct {
     } pages;
 } FormationSelection;
 
+typedef struct {
+    u8 selection, reserved01;
+    u16 delay;
+    u8 page[0x3c];
+} FormationConfirmation;
+
 typedef struct FormationMenuTeam {
-    u8 side, reserved01[0x18], selection;
+    u8 side;
+    union {
+        u8 reserved01[0x18];
+        struct { u8 reserved01_15[0x15], dialogPhase, reserved17[2]; };
+    };
+    u8 selection;
     union {
         u8 reserved1A[0x208 - 0x1a];
+        struct { u8 reservedToReviewFlags[0x53 - 0x1a], reviewFlags[14]; };
         struct { u8 reserved1A_5a[0x5B - 0x1A], instructionLock; };
     };
     FormationOptions options;
     union {
         u8 panel[0x24c4 - 0xb0c];
+        struct { u8 reservedToConfirmation[0x2484 - 0xb0c]; FormationConfirmation confirmation; };
         struct { u8 reservedToTacticsPanel[0x129c - 0xb0c], tacticsPanel[0x24c4 - 0x129c]; };
         struct { u8 playerList[0xf8c - 0xb0c], playerDetail[0x24c4 - 0xf8c]; };
     };

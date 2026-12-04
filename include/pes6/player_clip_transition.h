@@ -33,7 +33,9 @@ static inline void limit_step(s32 *value, s32 before) {
 
 static inline s32 withinFollowupHeading(ClipTransitionActor **actor) {
     ClipTransitionActor *current = *actor;
-    if (!((f32)func_001C02F0((u16)func_009B3070(current->heading, current->targetHeading))
+    s32 heading = current->heading;
+    u16 target = current->targetHeading;
+    if (!((f32)func_001C02F0((u16)func_009B3070(heading, target))
           < 18204.445f))
         return 0;
     return 1;

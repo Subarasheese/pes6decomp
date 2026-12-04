@@ -1,62 +1,45 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "pes6/m2c.h"
+#include "pes6/set_piece_partner_position.h"
 
-extern u8 func_00BF6270(void);
-void **func_00B2A420(u8);                           /* extern */
-s32 func_00BD8910(void *, void *, f32, f32, f32, f32, f32, f32, f32, f32); /* extern */
-extern char D_00CBCAD8[];
-extern char D_00CBCADC[];
+extern s32 func_00BD8910(f32 ax, f32 az, f32 bx, f32 bz, f32 cx, f32 cz, f32 dx, f32 dz);
 
-s32 func_00BD8510(void **arg0, f32 *arg1, f32 *arg2) {
-    f32 temp_f1_2;
-    f32 temp_f1_3;
-    s32 temp_f0;
-    s32 temp_f1;
-    s32 var_s0;
-    void **temp_v0;
-    void *temp_a0;
-    void *temp_a1;
-    void *temp_a1_2;
+s32 func_00BD8510(PairedContext *ctx, f32 *targetX, f32 *targetZ) {
+    PairedContext *lead = func_00B2A420(func_00BF6270());
+    u32 dx, dz;
+    s32 changed = 0;
 
-    temp_v0 = func_00B2A420(func_00BF6270());
-    temp_a1 = *arg0;
-    var_s0 = 0;
-    if (M2C_FIELD(temp_a1, u8 *, 0x12) == M2C_FIELD(*temp_v0, u8 *, 0x12)) {
+    if (ctx->matchPlayer->team == lead->matchPlayer->team)
         return 0;
+
+    dx = (s32)(*targetX - *(const volatile f32 *)D_00CBCAD8);
+    dz = (s32)(*targetZ - *(const volatile f32 *)D_00CBCADC);
+    if ((s32)(dx * dx + dz * dz) < 0x400000) {
+        if (ctx->actor->z > 0.0f)
+            *targetZ = 4364.5f;
+        else
+            *targetZ = -4364.5f;
+        changed = 1;
     }
-    {
-        temp_f1 = (s32) (*arg1 - (*(f32 *)D_00CBCAD8));
-        temp_f0 = (s32) (*arg2 - (*(f32 *)D_00CBCADC));
-        if (((temp_f1 * temp_f1) + (temp_f0 * temp_f0)) < 0x400000) {
-            if (M2C_FIELD(temp_a1, f32 *, 0xE8) > 0.0f) {
-                *arg2 = 4364.5f;
-            } else {
-                *arg2 = -4364.5f;
-            }
-            var_s0 = 1;
-        }
-        temp_a1_2 = *temp_v0;
-        temp_a0 = *arg0;
-        if (func_00BD8910(temp_a0, temp_a1_2, M2C_FIELD(temp_a0, f32 *, 0xE0), M2C_FIELD(temp_a0, f32 *, 0xE8), *arg1, *arg2, M2C_FIELD(temp_a1_2, f32 *, 0xE0), M2C_FIELD(temp_a1_2, f32 *, 0xE8), (*(f32 *)D_00CBCAD8), (*(f32 *)D_00CBCADC)) != 0) {
-            var_s0 = 1;
-            *arg2 = -*arg2;
-        }
-        temp_f1_2 = *arg1;
-        if (temp_f1_2 > 13465.0f) {
-            *arg1 = 13465.0f;
-            var_s0 = 1;
-        } else if (temp_f1_2 < -13465.0f) {
-            *arg1 = -13465.0f;
-            var_s0 = 1;
-        }
-        temp_f1_3 = *arg2;
-        if (temp_f1_3 > 8729.0f) {
-            *arg2 = 8729.0f;
-            var_s0 = 1;
-        } else if (temp_f1_3 < -8729.0f) {
-            *arg2 = -8729.0f;
-            var_s0 = 1;
-        }
-        return var_s0;
+
+    if (func_00BD8910(ctx->actor->x, ctx->actor->z, *targetX, *targetZ, lead->actor->x,
+                      lead->actor->z, D_00CBCAD8[0], D_00CBCADC[0])) {
+        changed = 1;
+        *targetZ = -*targetZ;
     }
+
+    if (*targetX > 13465.0f) {
+        *targetX = 13465.0f;
+        changed = 1;
+    } else if (*targetX < -13465.0f) {
+        *targetX = -13465.0f;
+        changed = 1;
+    }
+    if (*targetZ > 8729.0f) {
+        *targetZ = 8729.0f;
+        changed = 1;
+    } else if (*targetZ < -8729.0f) {
+        *targetZ = -8729.0f;
+        changed = 1;
+    }
+    return changed;
 }
