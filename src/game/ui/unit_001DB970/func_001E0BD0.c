@@ -25,16 +25,16 @@ GlyphAtlasSheet *func_001E0BD0(FontGlyphAtlas *font, GlyphAtlasGrid *grid, u8 in
     key = indexed * 50 + ((font->font->id - 1) * 150 + 0x55F0);
     p = grid->first;
     while (p) {
-        if (key != Pes6Texture_GetCacheKey(p->texture))
+        if (key != Pes6Texture_GetCacheKey(p->texture.file))
             break;
         p = p->next;
         ++key;
     }
     texture = func_001515E0(0, key, (u32)font->format, font->width, font->height);
     func_001E0DF0(font, sheet, texture, indexed);
-    sheet->texture = texture;
+    sheet->texture.file = texture;
     func_00145750(texture);
-    id = Pes6Texture_GetCacheKey(sheet->texture);
+    id = Pes6Texture_GetCacheKey(sheet->texture.file);
     before = grid->first;
     if (before == 0) {
         grid->first = sheet;
@@ -43,7 +43,7 @@ GlyphAtlasSheet *func_001E0BD0(FontGlyphAtlas *font, GlyphAtlasGrid *grid, u8 in
         sheet->next = 0;
     } else {
         do {
-            if (Pes6Texture_GetCacheKey(before->texture) > id)
+            if (Pes6Texture_GetCacheKey(before->texture.file) > id)
                 break;
             before = before->next;
         } while (before);

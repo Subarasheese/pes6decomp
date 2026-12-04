@@ -30,6 +30,9 @@ extern s32 func_00209C00(MenuTree *bank, s32 team), func_00209C10(MenuTree *bank
 extern void func_0020A2A0(MenuTree *bank, s32 style, s32 texture);
 extern void func_002E3A60(EmblemCell *cell);
 
+extern void func_002E3210(EmblemGrid *grid, u8 shown), func_002E3280(EmblemGrid *grid, f32 width, f32 height),
+    func_002E3330(EmblemGrid *grid, const WidgetPosition *position);
+extern EmblemGrid *func_002E2C70(s32 style, void *root, s32 anchor, s32 columns, s32 rows);
 extern EmblemGrid *func_002E3460(s32 style, const WidgetPosition *bounds, s32 columns, s32 rows);
 extern EmblemPosition *func_002E3780(EmblemCell *cell, EmblemPosition *position);
 extern void func_002E38B0(EmblemCell *cell, s32 team), func_002E3980(EmblemCell *cell, s32 texture);

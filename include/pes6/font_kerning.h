@@ -35,4 +35,19 @@ extern void func_001E44A0(FontKerning *kerning, s32 font), func_001E43B0(FontKer
 extern s32 func_001F43F0(s32 slot, s32 id, const char *name, u8 mode, const FontScale *scale);
 extern f32 func_001E4360(FontKerning *kerning, s32 code);
 
+static inline s32 isKerningCharacter(u32 code)
+{
+    if (((code >= 'A') && (code <= 'Z')) | ((code >= 'a') && (code <= 'z')))
+        return 1;
+    {
+        const s32 *special = D_003D2A20;
+        do {
+            if (code == *special)
+                return 1;
+            ++special;
+        } while (*special != -1);
+    }
+    return 0;
+}
+
 #endif

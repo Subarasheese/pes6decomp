@@ -24,8 +24,7 @@ struct GlyphAtlasSheet {
     GlyphAtlasSheet *prev, *next;
     GlyphAtlasGrid *grid;
     GlyphAtlasEntry *entries;
-    Pes6TextureFile *texture;
-    u8 reserved14[0xc];
+    GlyphAtlasTexture texture;
     WidgetColor palette[2];
     u16 references;
     u8 reserved2a[6];
@@ -33,11 +32,12 @@ struct GlyphAtlasSheet {
 struct GlyphAtlasEntry {
     GlyphAtlasSheet *sheet;
     GlyphAtlasTexture *texture;
-    u8 reserved08[8];
+    GlyphBitmap *bitmap;
+    u8 reserved0c[4];
     u64 uv[4];
     u32 character;
     u16 references;
-    u8 columns, rows, cellWidth, cellHeight, reserved3a[6];
+    u8 columns, rows, cellWidth, cellHeight, paddedWidth, paddedHeight, reserved3c[4];
 };
 
 typedef struct MenuTextGlyph {

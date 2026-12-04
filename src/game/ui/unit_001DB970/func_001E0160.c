@@ -1,21 +1,7 @@
 /* compiler: mwcc-3.0.1b151 */
 #include "pes6/font_glyph_atlas.h"
 #include "pes6/unpack_resource_file.h"
-typedef struct {
-    u8 x, y;
-} GlyphGridPadding;
 const GlyphGridPadding D_003D28B8[3] = {{0, 0}, {2, 4}, {2, 4}};
-static inline void retainFontGlyph(GlyphAtlasEntry *entry) {
-    GlyphAtlasSheet *sheet = entry->sheet;
-    GlyphAtlasGrid *grid = sheet->grid;
-    s32 column, row;
-    for (row = 0; row < entry->rows; ++row) {
-        GlyphAtlasEntry *cell = entry + grid->columns * row;
-        for (column = 0; column < entry->columns; ++column, ++cell)
-            ++cell->references;
-    }
-    ++sheet->references;
-}
 static inline void configureAtlasGrid(FontGlyphAtlas *atlas, GlyphAtlasGrid *grid,
                                       const MenuFontMetrics *metrics, u8 indexed, s32 shift) {
     grid->cellWidth = (metrics->cellWidth + 2 + D_003D28B8[indexed].x) >> shift;

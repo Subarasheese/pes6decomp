@@ -3,23 +3,7 @@
 #include "pes6/font_kerning.h"
 #include "pes6/menu_text_command.h"
 
-static inline s32 isKerningCharacter(u32 code)
-{
-    if (((code >= 'A') && (code <= 'Z')) | ((code >= 'a') && (code <= 'z')))
-        return 1;
-    {
-        const s32 *special = D_003D2A20;
-        do {
-            if (code == *special)
-                return 1;
-            ++special;
-        } while (*special != -1);
-    }
-    return 0;
-}
-
-f32 func_001E4920(s32 font, const u8 *text)
-{
+f32 func_001E4920(s32 font, const u8 *text) {
     FontKerning kerning;
     u32 first;
     u8 length;

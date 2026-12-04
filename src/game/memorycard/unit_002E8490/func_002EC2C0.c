@@ -4,7 +4,8 @@
 
 extern s32 D_003B3F88[], D_003B3F94[];
 extern s32 func_001D7A20(void *panel, WidgetPosition *rect, u16 anchor);
-extern void func_002E3330(void *emblem, WidgetPosition *position),
+struct EmblemGrid;
+extern void func_002E3330(struct EmblemGrid *emblem, const WidgetPosition *position),
     func_002E4500(void *details, WidgetPosition *position);
 
 void func_002EC2C0(CardSelectionGrid *grid, WidgetPosition *origin)

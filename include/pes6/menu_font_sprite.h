@@ -28,7 +28,7 @@ struct GlyphBitmap {
     u32 character;
     u16 compressedSize;
     u8 width, heightMetric, rowBytes, height;
-    u8 reserved0a[2];
+    u8 storageWidth, storageHeight;
     const u8 *compressed;
 };
 

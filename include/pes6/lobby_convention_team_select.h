@@ -51,7 +51,8 @@ extern s32 D_009FEFC0[], D_009FEFD0[9];
 extern const char D_00A02978[];
 extern f32 func_001D79A0(void *widget, u16 anchor);
 extern void *func_002E3370(void *emblem, s32 index);
-extern void func_002E3210(void *emblem, s32 visible), func_002E3A50(void *badge, s32 team);
+struct EmblemGrid;
+extern void func_002E3210(struct EmblemGrid *emblem, u8 visible), func_002E3A50(void *badge, s32 team);
 
 #define CONVENTION_RATING_MESSAGES {0x01FD0037, 0x01FD0038, 0x01FD0039, 0x01FD003A, 0x01FD003B, 0x01FD003C}
 
