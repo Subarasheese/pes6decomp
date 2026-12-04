@@ -6,12 +6,6 @@
 enum { FORMATION_SIDES = 2 };
 
 typedef struct {
-    u8 side, reserved01[0x18], selection, reserved1A[0x208 - 0x1a];
-    FormationOptions options;
-    u8 panel[0x24c4 - 0xb0c], list[0x3224 - 0x24c4];
-} FormationMenuTeam;
-typedef char assert_formation_menu_team_size[sizeof(FormationMenuTeam) == 0x3224 ? 1 : -1];
-typedef struct {
     f32 x, y, shift, scale;
 } FormationWindowLayout;
 
@@ -63,6 +57,30 @@ typedef struct {
     } pages;
 } FormationSelection;
 
+typedef struct FormationMenuTeam {
+    u8 side, reserved01[0x18], selection;
+    union {
+        u8 reserved1A[0x208 - 0x1a];
+        struct { u8 reserved1A_5a[0x5B - 0x1A], instructionLock; };
+    };
+    FormationOptions options;
+    union {
+        u8 panel[0x24c4 - 0xb0c];
+        struct { u8 playerList[0xf8c - 0xb0c], playerDetail[0x24c4 - 0xf8c]; };
+    };
+    union {
+        u8 list[0x3224 - 0x24c4];
+        struct {
+            u8 indicator[0x26dc - 0x24c4];
+            FormationSelection selector;
+            u8 reservedSelection[0x3220 - 0x26dc - sizeof(FormationSelection)];
+            struct FormationMenuTeam *opponent;
+        };
+    };
+} FormationMenuTeam;
+typedef char assert_formation_menu_team_size[sizeof(FormationMenuTeam) == 0x3224 ? 1 : -1];
+
+
 typedef struct {
     u8 reserved00[8];
     void *layout;
@@ -76,7 +94,12 @@ typedef struct {
     FormationSelectionDisplay display;
 } FormationSelectionPanel;
 
-void func_008E1C30(FormationList *list, u8 index, u8 mask);
+u8 func_008E0990(FormationSelection *selection, s32 index);
+void func_008E09A0(FormationSelection *selection, s32 index, s32 enabled);
+const u8 *func_008E0A20(const FormationSelection *selection);
+u8 func_008E1B90(FormationList *list, s32 index);
+void func_008E1BA0(FormationList *list, s32 index, s32 enabled);
+void func_008E1C30(FormationList *list, s32 index, u8 mask);
 void func_008C5D40(void *), func_008C5D70(void *);
 void func_008C5DF0(void *, s32, s32, const void *);
 void func_008C59E0(void *, const char *);

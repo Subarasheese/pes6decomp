@@ -4,7 +4,8 @@
 
 extern u8 D_00CBBE04[], D_00591E19[], D_00CBBE00[], D_00591BE4[], D_00592740[];
 extern u32 D_00591E14[];
-extern s32 Pes6MatchFlow_GetState(s32), func_009E62D0(s16 home, s16 away);
+extern u8 Pes6MatchFlow_GetState(s32);
+extern s32 func_009E62D0(s16 home, s16 away);
 extern void func_00C98090(void), func_00C983D0(void), func_00C985F0(void), func_00C98780(void);
 
 static inline s32 shootoutDecided(void) {

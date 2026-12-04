@@ -12,7 +12,7 @@ extern s32 func_00B1CBB0(u8 slot, u8 player);
 extern void func_00B1BEA0(u8 slot), func_00B1C0D0(u8 slot), func_00B1C340(u8 slot),
     func_00B1C5F0(u8 slot), func_00B1C6B0(u8 slot), func_00B1C900(u8 slot), func_00B1C9A0(u8 slot),
     func_00B1CC10(u8 slot), func_00B2F780(u8 slot);
-extern const Pes6EditPlayerParams *func_00970870(u16 player);
+#include "pes6/player_params_access.h"
 static inline const SquadPlayerProfile *masterLineupProfile(u16 player) {
     return (const SquadPlayerProfile *)func_00970870(player);
 }

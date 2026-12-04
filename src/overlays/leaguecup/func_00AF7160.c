@@ -1,22 +1,16 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "types.h"
-
-extern s32 func_0096F610(s32);
-extern u8 *func_001F85A0(u16 *, u8 *);
+#include "pes6/player_db.h"
+#include "pes6/player_name_encoding.h"
+extern s32 func_0096F610(u16 player);
+extern Pes6PlayerRecord D_00B34380[];
 extern char D_00B43520[];
-extern char D_00B34380[];
-
-int *func_00AF7160(int arg0) {
-    int value;
-    int *entry;
-
-    value = func_0096F610(arg0);
-    if (value == 0) {
-        entry = (int *)0x0;
+const void *func_00AF7160(u16 player) {
+    const void *result;
+    if (func_0096F610(player) == 0) {
+        result = 0;
     } else {
-        func_001F85A0((u16 *)(((arg0 & 0xffffU) - 6000) * 0x7c + (u32)D_00B34380),
-                      (u8 *)D_00B43520);
-        entry = (int *)D_00B43520;
+        func_001F85A0(D_00B34380[(u16)player - 6000].name, (u8 *)D_00B43520);
+        result = D_00B43520;
     }
-    return entry;
+    return result;
 }

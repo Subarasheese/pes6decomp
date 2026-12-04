@@ -1,11 +1,10 @@
 /* compiler: mwcc-3.0.1b210 */
+#include "pes6/player_params_access.h"
 #include "pes6/league_player_fitness.h"
 #include "pes6/postmatch_player_stats.h"
 #include "pes6/saved_roster.h"
-#include "pes6/edit_player_params.h"
 #include "pes6/player_record_lookup.h"
 #include "pes6/roster_lookup.h"
-extern const Pes6EditPlayerParams *func_00970870(u16 player);
 void func_0094D610(u8 team, u8 side) {
     u8 i;
     u16 player;

@@ -11,7 +11,8 @@ extern void func_002BBF20(const CueTrack *track), func_002BC2B0(void), func_002B
 extern u32 func_00BF6270(void), func_00BF6260(void);
 extern s32 func_00BF62A0(void), func_00BF6280(void);
 extern void func_001AAF40(void *state, s8 enabled), func_00C99300(Pes6MatchPlayer *actor);
-extern s32 Pes6MatchFlow_GetState(s32 category), func_002DCA30(void);
+extern u8 Pes6MatchFlow_GetState(s32 category);
+extern s32 func_002DCA30(void);
 extern void func_00BBB960(u32 seed);
 
 static inline void playerReplayVariation(Pes6MatchPlayer *player, s32 first) {

@@ -5,7 +5,7 @@
 #include "pes6/saved_roster.h"
 #include "pes6/edit_player_params.h"
 
-extern const Pes6EditPlayerParams *func_00970870(u16 player);
+#include "pes6/player_params_access.h"
 extern s32 func_00B04A90(u16 player);
 static inline u8 masterLeaguePlayerAge(u16 player) {
     const Pes6EditPlayerParams *params;

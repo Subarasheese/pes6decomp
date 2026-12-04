@@ -1,42 +1,39 @@
 /* compiler: mwcc-3.0.1b210 */
-/* Like func_00222540, but copies the record to the shared buffer D_00539530
- * and returns that buffer; arg selects an alternate record set (arg == 4
- * returns the func_002228B0 result directly). */
 #include "pes6/player_db.h"
-extern Pes6PlayerRecord *func_00223C00(void);
-extern Pes6PlayerRecord *func_0026D880(int id, int arg);
-extern Pes6PlayerRecord *func_002228B0(unsigned int id, int set, int arg, int unk);
+#include "pes6/player_name_encoding.h"
+extern void *func_00223C00(void);
+extern u16 *func_0026D880(u16 player, s32 language);
 extern void *func_00237530(int id);
-extern void func_001F85A0(Pes6PlayerRecord *src, void *dst);
+extern void *func_002228B0(u16 player, s32 field, s32 source, s32 write);
 extern char D_00539530[];
-
-Pes6PlayerRecord *func_002226A0(unsigned int id, int arg) {
+const void *func_002226A0(u16 id, s32 arg) {
     unsigned short pid = id;
-    Pes6PlayerRecord *record;
+    u16 *name;
     if (pid == 0) {
-        record = func_00223C00();
+        name = func_00223C00();
     } else if (pid < 5000) {
-        record = Pes6OptionData_GetPlayers() + (id & 0xFFFF);
-        if (record->name[0] == 0)
-            record = func_0026D880(id, arg);
+        name = Pes6OptionData_GetPlayers()[(u32)(u16)id].name;
+        if (name[0] == 0)
+            name = func_0026D880(id, arg);
     } else if (pid >= 0x8000 && pid < 0x80B8) {
-        record = Pes6OptionData_GetEditedPlayers() + (pid - 0x8000);
-        if (record->name[0] == 0)
-            record = func_00223C00();
+        name = Pes6OptionData_GetEditedPlayers()[pid - 0x8000].name;
+        if (name[0] == 0)
+            name = func_00223C00();
     } else if (pid >= 0x7020 && pid < 0x7040) {
-        record = (Pes6PlayerRecord *)((u8 *)func_00237530(0x126) + 0x174 + ((((id & 0xFFFF) - 0x7020) & 0xFFFF) * 124));
-        if (record->name[0] == 0)
-            record = func_00223C00();
+        name = (u16 *)((u8 *)func_00237530(0x126) + 0x174 +
+                       ((((u32)(u16)id - 0x7020) & 0xFFFF) * sizeof(Pes6PlayerRecord)));
+        if (name[0] == 0)
+            name = func_00223C00();
     } else {
-        record = func_002228B0(id, 0, arg, 0);
+        name = func_002228B0(id, 0, arg, 0);
         if (arg != 4) {
-            func_001F85A0(record, D_00539530);
-            record = (Pes6PlayerRecord *)D_00539530;
+            func_001F85A0(name, (u8 *)D_00539530);
+            name = (u16 *)D_00539530;
         }
-        return record;
+        return name;
     }
-    if (record == 0)
-        record = func_00223C00();
-    func_001F85A0(record, D_00539530);
-    return (Pes6PlayerRecord *)D_00539530;
+    if (name == 0)
+        name = func_00223C00();
+    func_001F85A0(name, (u8 *)D_00539530);
+    return D_00539530;
 }

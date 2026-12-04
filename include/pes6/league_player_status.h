@@ -33,4 +33,8 @@ extern void func_0094AB10(s32 kind, u16 player, u8 team, u8 enabled),
     func_0094AC30(s32 kind, u16 player, u8 team, u8 event);
 extern void func_0094B170(u16 record);
 
+extern u8 func_0094B400(u16 player, u8 team), func_00986480(u8 mode, u8 group, u16 player, u8 team);
+extern s32 func_0094AED0(s32 kind, u16 player, u8 team, u8 counter);
+extern s32 func_0094EF50(u16 player, u8 team, u8 first, u8 second);
+
 #endif

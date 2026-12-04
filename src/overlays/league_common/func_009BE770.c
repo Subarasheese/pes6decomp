@@ -1,4 +1,5 @@
 /* compiler: mwcc-3.0.1b210 */
+#include "pes6/player_params_access.h"
 #include "pes6/m2c.h"
 
 typedef struct {
@@ -28,8 +29,7 @@ extern void func_001D7840(s32, s32);
 extern void func_001D7D60(s32, s32);
 extern u8 func_00221D10(s32, u8, s32);
 extern s32 Pes6Team_GetPlayerId(s32, u8, s32);
-extern s32 func_0095C390(u16);
-extern Info *func_00970870(u16);
+extern char *func_0095C390(u16);
 extern void func_00973480(s32, s32);
 extern void func_009737C0(s32, s32);
 extern void func_009737E0(s32, s32, s32);
@@ -48,7 +48,7 @@ void func_009BE770(void) {
         func_001D7D60(p->xC, 1);
         func_001D7840(p->x8, 2);
         id = p->x7A;
-        info = func_00970870(id);
+        info = (Info *)func_00970870(id);
         func_009737E0(p->x44, 3, info->x24 + 0x94);
         func_009737E0(p->x48, 6, info->x3D + 0xF);
         if (info->team < 0xDD) {
@@ -65,6 +65,6 @@ void func_009BE770(void) {
             func_009737E0(p->x50, 0, num);
         }
         func_00973480(p->x18, info->x1_hi);
-        func_009737E0(p->x54, 1, func_0095C390(id));
+        func_009737E0(p->x54, 1, (s32)func_0095C390(id));
     }
 }

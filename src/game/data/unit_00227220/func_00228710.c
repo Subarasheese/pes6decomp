@@ -1,20 +1,19 @@
 /* compiler: mwcc-3.0.1b198 */
+#include "pes6/player_params_access.h"
 #include "pes6/player_ability_fields.h"
 extern s32 func_00210DF0(void);
-extern u8 *Pes6Player_GetParams(s32 player);
-extern u8 *func_00970870(s32 player);
 extern u64 func_002282E0(void *record, u32 position);
 
 extern const u16 D_003A9A20[];
-static inline u8 *valuationParams(s32 player) {
+static inline u8 *valuationParams(u16 player) {
     if (func_00210DF0() == 2) {
         if ((u16)player >= 0x7000 && (u16)player < 0x7020)
-            return func_00970870(player);
-        return Pes6Player_GetParams(player);
+            return (u8 *)func_00970870(player);
+        return (u8 *)Pes6Player_GetParams(player);
     }
-    return Pes6Player_GetParams(player);
+    return (u8 *)Pes6Player_GetParams(player);
 }
-u16 func_00228710(s32 player) {
+u16 func_00228710(u16 player) {
     u16 value = 0;
     u8 *params;
     s32 i, specialCount;

@@ -1,22 +1,14 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "types.h"
-
-extern s32 func_0096F610(s32);
-typedef struct {
-    u8 reserved00[0x34];
-    u8 details[0x7c - 0x34];
-} CupTeam;
-extern CupTeam D_00B34380[];
-
-void *func_00AF71D0(int id) {
-    int valid;
-    void *details;
-
-    valid = func_0096F610(id);
-    if (valid == 0) {
-        details = 0;
+#include "pes6/player_db.h"
+#include "pes6/player_name_encoding.h"
+extern s32 func_0096F610(u16 player);
+extern Pes6PlayerRecord D_00B34380[];
+Pes6EditPlayerParams *func_00AF71D0(u16 player) {
+    Pes6EditPlayerParams *result;
+    if (func_0096F610(player) == 0) {
+        result = 0;
     } else {
-        details = D_00B34380[((u16)id) - 6000].details;
+        result = &D_00B34380[(u16)player - 6000].attributes;
     }
-    return details;
+    return result;
 }

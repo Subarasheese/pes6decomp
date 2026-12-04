@@ -1,12 +1,12 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/edit_player_params.h"
+#include "pes6/player_params_access.h"
 typedef struct {
     u8 reserved[0x10bbc];
     Pes6EditPlayerParams added[37];
 } LeagueSave;
 extern Pes6EditPlayerParams *D_003EADCC;
 extern LeagueSave *Pes6SaveData_GetBlockE970(void);
-extern const Pes6EditPlayerParams *Pes6Player_GetParams(u16 playerId), *func_00970770(u16 playerId);
+extern const Pes6EditPlayerParams *func_00970770(u16 playerId);
 extern void *func_001C4730(void *dest, const void *source, u32 bytes);
 void func_00AF7080(void) {
     Pes6EditPlayerParams *table = D_003EADCC;

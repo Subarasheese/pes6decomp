@@ -1,9 +1,8 @@
 /* compiler: mwcc-3.0.1b198 */
+#include "pes6/player_params_access.h"
 #include "pes6/master_transfer_values.h"
 
-#include "pes6/edit_player_params.h"
 
-extern const Pes6EditPlayerParams *func_00970870(u16 player);
 extern u8 func_00938040(u16 player);
 
 s32 func_00B19C50(u8 team, s32 slot, u16 player) {

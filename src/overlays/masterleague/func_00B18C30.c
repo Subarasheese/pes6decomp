@@ -1,8 +1,7 @@
 /* compiler: mwcc-3.0.1b198 */
-#include "pes6/edit_player_params.h"
+#include "pes6/player_params_access.h"
 #include "pes6/master_transfer_values.h"
 
-extern const Pes6EditPlayerParams *func_00970870(u16 player);
 
 u8 func_00B18C30(u16 player) {
     u8 age;

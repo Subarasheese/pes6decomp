@@ -13,10 +13,10 @@ typedef struct {
     u8 offsets[];
 } LeagueSeedDraw;
 typedef struct {
-    u8 reserved00[4];
+    u8 reserved00, field01, field02, reserved03;
     u8 flags;
     u8 reserved05;
-    u8 : 4;
+    u8 flag0 : 1, flag1 : 1, flag2 : 1, flag3 : 1;
     u8 alternateDrawAssigned : 1;
     u8 drawAssigned : 1;
     u8 seeded : 1;

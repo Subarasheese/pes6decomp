@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "pes6/player_rating.h"
+#include "pes6/match_squad_selection.h"
 
 enum {
     FORMATION_SQUAD = 32,
@@ -43,6 +44,7 @@ typedef struct {
 typedef union {
     Pes6PlayerRating ratings[0x2c];
     u32 words[11];
+    SquadPlayerProfile profile;
 } FormationPlayerData;
 
 /* The formation page passes this record beginning at team offset 0x73e. */

@@ -15,7 +15,7 @@ void func_00236FE0(void) {
         }
         for (i = 0; i < (s32)sizeof(schedule->fixtureData2974); ++i)
             schedule->fixtureData2974[i] = 0;
-        for (i = 0; i < (s32)sizeof(schedule->reserved32B4); ++i)
-            schedule->reserved32B4[i] = 0;
+        for (i = 0; i < (s32)sizeof(schedule->fixtureData32B4); ++i)
+            schedule->fixtureData32B4[i] = 0;
     }
 }

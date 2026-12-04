@@ -18,7 +18,7 @@ typedef struct {
     u32 playedDays[(0x16f0 - 0x1368) / sizeof(u32)];
     u8 reserved16F0, selectedStage, currentTeams[2];
     u8 scores[LEAGUE_FIXTURE_ENTRIES], reserved2034[0x2974 - 0x2034];
-    u8 fixtureData2974[LEAGUE_FIXTURE_ENTRIES], reserved32B4[0x3cd6 - 0x32b4];
+    u8 fixtureData2974[LEAGUE_FIXTURE_ENTRIES], fixtureData32B4[0x3cd6 - 0x32b4];
     u8 results[LEAGUE_FIXTURE_ENTRIES];
     u8 stageGroups[LEAGUE_STAGE_GROUPS];
     u8 pairings[LEAGUE_PAIRINGS][2];

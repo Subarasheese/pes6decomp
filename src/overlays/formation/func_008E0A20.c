@@ -1,7 +1,6 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "types.h"
+#include "pes6/formation_menu.h"
 
-u32 func_008E0A20(u32 a0)
-{
-    return a0 + 9;
+const u8 *func_008E0A20(const FormationSelection *selection) {
+    return selection->labelMasks;
 }

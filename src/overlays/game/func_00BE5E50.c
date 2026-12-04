@@ -1,41 +1,28 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "pes6/m2c.h"
+#include "pes6/set_piece_actor_presentation.h"
+#include "pes6/player_clip_transition.h"
 
-extern s32 func_00207D80(void *, s32);
-extern void func_00B364D0(u32);
-M2C_UNK func_00207390(void *, M2C_UNK);             /* extern */
-M2C_UNK func_00209A00(void *, u16, s32);            /* extern */
-M2C_UNK func_009B37F0(void *);                      /* extern */
-M2C_UNK func_00B2ACF0();                            /* extern */
-s8 func_00B35BF0(void **);                          /* extern */
-M2C_UNK func_00B846A0(void **);                     /* extern */
-extern char D_00CBCD81[];
+extern void func_009B37F0(Pes6MatchPlayer *player), func_00B846A0(PairedContext *ctx);
 
-void func_00BE5E50(void **arg0) {
-    void *temp_a0;
-    void *temp_a0_2;
-    void *temp_v0;
-    void *temp_v0_2;
-
-    func_00B2ACF0();
-    if ((*(u8 *)D_00CBCD81) != 2) {
-        temp_a0 = M2C_FIELD(*arg0, void **, 4);
-        if (func_00207D80(temp_a0, M2C_FIELD(M2C_FIELD(temp_a0, void **, 4), u8 *, 2) * 2) != 0) {
-            temp_a0_2 = M2C_FIELD(*arg0, void **, 4);
-            func_00209A00(temp_a0_2, M2C_FIELD(temp_a0_2, u16 *, 0x30), (M2C_FIELD(M2C_FIELD(temp_a0_2, void **, 4), u8 *, 1) * 2) & 0xFFFF);
+void func_00BE5E50(PairedContext *ctx) {
+    HeadingMotion *playback;
+    func_00B2ACF0(&ctx->clipActor);
+    if (D_00CBCD81[0] != 2) {
+        playback = ctx->actor->playback;
+        if (func_00207D80(playback, playback->descriptor->phase2 * 2)) {
+            playback = ctx->actor->playback;
+            func_00209A00(playback, playback->clip, (u16)(playback->descriptor->phase1 * 2));
         }
     } else {
-        M2C_FIELD(M2C_FIELD(*arg0, void **, 4), s8 *, 0x2D) = func_00B35BF0(arg0);
-        M2C_FIELD(*arg0, u8 *, 0x66) = 0xFF;
-        func_00209A00(M2C_FIELD(*arg0, void **, 4), 0x59AU, 0);
-        func_00207390(M2C_FIELD(*arg0, void **, 4), 0xA);
-        func_009B37F0(*arg0);
-        func_00B846A0(arg0);
-        temp_v0 = *arg0;
-        M2C_FIELD(temp_v0, f32 *, 0xE0) = (f32) (M2C_FIELD(temp_v0, f32 *, 0xE0) - M2C_FIELD(temp_v0, f32 *, 0xF0));
-        temp_v0_2 = *arg0;
-        M2C_FIELD(temp_v0_2, f32 *, 0xE8) = (f32) (M2C_FIELD(temp_v0_2, f32 *, 0xE8) - M2C_FIELD(temp_v0_2, f32 *, 0xF8));
-        M2C_FIELD(*arg0, s16 *, 0x18) = 0x60;
-        func_00B364D0(2U);
+        ctx->actor->playback->mirrored = func_00B35BF0(ctx);
+        ctx->actor->actionGroup = 255;
+        func_00209A00(ctx->actor->playback, 0x59a, 0);
+        func_00207390(ctx->actor->playback, 10);
+        func_009B37F0(ctx->matchPlayer);
+        func_00B846A0(ctx);
+        ctx->matchPlayer->x -= ctx->matchPlayer->velocityX;
+        ctx->matchPlayer->z -= ctx->matchPlayer->velocityZ;
+        ctx->actor->action = 96;
+        func_00B364D0(2);
     }
 }

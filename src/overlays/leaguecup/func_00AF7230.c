@@ -1,18 +1,14 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "types.h"
-
-extern s32 func_0096F610(s32);
-extern char D_00B34380[];
-
-void *func_00AF7230(int arg0) {
-    int value;
-    void *pvVar2;
-
-    value = func_0096F610(arg0);
-    if (value == 0) {
-        pvVar2 = 0;
+#include "pes6/player_db.h"
+#include "pes6/player_name_encoding.h"
+extern s32 func_0096F610(u16 player);
+extern Pes6PlayerRecord D_00B34380[];
+Pes6PlayerRecord *func_00AF7230(u16 player) {
+    Pes6PlayerRecord *result;
+    if (func_0096F610(player) == 0) {
+        result = 0;
     } else {
-        pvVar2 = (void *)(((arg0 & 0xffffU) - 6000) * 0x7c + (u32)D_00B34380);
+        result = &D_00B34380[(u16)player - 6000];
     }
-    return pvVar2;
+    return result;
 }

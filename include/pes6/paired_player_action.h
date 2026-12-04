@@ -29,7 +29,7 @@ typedef struct {
         struct { u8 reserved3e[4]; u16 savedTargetHeading; u8 reserved44[0xa]; };
     };
     u8 repeats;
-    u8 pad4f, field50;
+    u8 secondaryRepeats, field50;
     u8 pad51[0x11];
     u8 field62;
     u8 pad63[3];
@@ -61,7 +61,7 @@ typedef struct {
     u8 pad08[4];
     u8 movementGroup, nextMovementGroup;
     u8 flag0e;
-    u8 pad0f[3];
+    u8 pad0f[2], requestedMirror;
     u8 mode12;
     u8 pad13[0x21];
     u32 distance;

@@ -12,7 +12,7 @@ typedef struct {
 extern void *func_001C48E8(void *dest, s32 value, u32 size);
 extern u8 func_00225820(void);
 extern u8 func_00938F10(u16 player);
-extern const Pes6EditPlayerParams *func_00970870(u16 player);
+#include "pes6/player_params_access.h"
 extern s32 func_00AFE370(u16 player), func_00B029E0(u16 player);
 extern s32 func_00B1E080(u8 slot, u16 player, u8 other);
 extern s32 func_00AF1BE0(u16 player);

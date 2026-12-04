@@ -5,7 +5,7 @@
 
 extern u8 D_00592740[];
 extern u32 func_00BF6270(void);
-extern s32 Pes6MatchFlow_GetState(s32 category);
+extern u8 Pes6MatchFlow_GetState(s32 category);
 
 static inline Pes6MatchPlayer *cameraEventActor(void)
 {

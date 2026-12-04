@@ -1,13 +1,8 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
-
-
-s32 func_0096F610(s32 arg0) {
-    s32 temp_v1;
-
-    temp_v1 = arg0 & 0xFFFF;
-    if ((temp_v1 >= 0x1770) && (temp_v1 < 0x18F7)) {
+#include "types.h"
+s32 func_0096F610(u16 player) {
+    s32 id = (u16)player;
+    if (id >= 6000 && id < 6391)
         return 1;
-    }
     return 0;
 }

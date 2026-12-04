@@ -1,22 +1,13 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
-
-
-M2C_UNK func_00223C60(s32, s32);                    /* extern */
-void *func_00970870(s32);                           /* extern */
-
+#include "pes6/player_params_access.h"
+extern void func_00223C60(u16 player, u8 value);
 void func_00978B10(void) {
-    s32 var_s0;
-    void *temp_v0;
-
-    var_s0 = 0;
+    u16 id = 0;
     do {
-        if ((var_s0 & 0xFFFF) < 0x12B0) {
-            temp_v0 = func_00970870(var_s0);
-            if (temp_v0 != NULL) {
-                func_00223C60(var_s0, M2C_FIELD(temp_v0, u8 *, 0x17) & 0x7F);
-            }
+        if ((u16)id < 0x12b0) {
+            const Pes6EditPlayerParams *p = func_00970870(id);
+            if (p)
+                func_00223C60(id, p->team);
         }
-        var_s0 = (var_s0 + 1) & 0xFFFF;
-    } while (var_s0 < 0x12B0);
+    } while (++id < 0x12b0);
 }

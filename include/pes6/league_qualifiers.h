@@ -15,10 +15,21 @@ static inline s32 leagueSlotQualifies(s32 slot) {
     return (s32)(func_00228F20(D_003E77B4->stageSlots[slot]) & 255U) > 0;
 }
 
-static inline void selectFirstQualifiedStage(void) {
+#ifdef LEAGUE_SELECT_FIRST_QUALIFIED_STAGE
+void LEAGUE_SELECT_FIRST_QUALIFIED_STAGE(void)
+#else
+static inline void selectFirstQualifiedStage(void)
+#endif
+{
     LeagueSchedule *schedule = func_00229460();
     s32 i;
-    if (schedule) {
+#ifdef LEAGUE_SELECT_FIRST_QUALIFIED_STAGE
+    if (!schedule)
+        return;
+#else
+    if (schedule)
+#endif
+    {
         D_003E7B0C->stage = 0;
         for (i = 0; i < schedule->teamCount; ++i) {
             if ((s32)(func_00228F20((u8)i) & 255U) > 0) {

@@ -1,9 +1,8 @@
 /* compiler: mwcc-3.0.1b210 */
+#include "pes6/player_params_access.h"
 #include "pes6/league_player_fitness.h"
 #include "pes6/competition_match_flags.h"
-#include "pes6/edit_player_params.h"
 
-extern const Pes6EditPlayerParams *func_00970870(u16 player);
 extern u8 func_00225820(void);
 u8 D_009BF3B0[7][5] = {{20, 25, 50, 5, 0}, {10, 25, 50, 15, 0}, {5, 20, 50, 25, 0},
                        {0, 20, 50, 25, 5}, {0, 15, 50, 25, 10}, {0, 5, 50, 25, 20},

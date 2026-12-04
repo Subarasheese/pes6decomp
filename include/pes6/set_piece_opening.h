@@ -8,7 +8,7 @@ extern u8 func_00B3C280(PairedContext *);
 extern s32 func_009B33A0(struct Pes6MatchPlayer *, s32, s32);
 extern f32 func_001CD9E0(f32);
 extern s32 func_002079F0(PairedPlayback *, s32), func_00B36450(void);
-extern void func_00B364D0(s32), func_00B846A0(PairedContext *), func_00B89870(PairedContext *);
+extern void func_00B364D0(u32), func_00B846A0(PairedContext *), func_00B89870(PairedContext *);
 extern void func_00BE2800(PairedContext *), func_00BD3BA0(PairedContext *, s32, s32);
 extern u16 D_00CBCD50[];
 extern u8 D_00CBCD8E[];

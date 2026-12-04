@@ -24,7 +24,7 @@ typedef union {
 typedef char league_player_value_size_check[sizeof(LeaguePlayerValue) == 4 ? 1 : -1];
 extern LeaguePlayerValue *func_00AFD640(u16 player);
 extern u8 *func_00994760(void);
-extern const Pes6EditPlayerParams *func_00970870(u16 player);
+#include "pes6/player_params_access.h"
 extern u8 func_00B2A780(const Pes6EditPlayerParams *params);
 extern u8 func_00938080(u16 player);
 
