@@ -1,1 +1,5 @@
-unsigned char func_002774A0(int *a0) { return *( unsigned char *)((char *)a0 + 0x6); }
+#include "pes6/player_recovery_condition.h"
+
+u8 func_002774A0(const RecoveryCondition *condition) {
+    return condition->reserved04[2];
+}

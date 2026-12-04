@@ -17,7 +17,7 @@ extern const void *func_00222850(u16 player, s32 variant), *func_002223E0(u16 pl
 extern u8 func_00221D10(u16 team, u8 index, s32 kind);
 extern u8 func_00842210(s32 index), func_00842110(s32 index);
 extern int Pes6Player_GetNationality(u16 player);
-extern void func_00278170(void *state), func_00278150(void *state), func_00278130(void *state),
+extern void func_00278170(void *state), func_00278130(void *state),
     func_00277E60(void *state);
 extern void func_002CA620(s32 side, s32 slot);
 extern s32 func_00230410(void);
@@ -94,9 +94,9 @@ void Pes6MatchSetup_FillSquads(void) {
                 Pes6SquadExtraState *extra = &row->extra;
                 if (D_00591C09[0] != 1 && D_00591C09[0] != 2 && D_00591C09[0] != 4 &&
                     D_00591C09[0] != 14)
-                    func_00278150(&extra->first);
+                    func_00278150(&extra->recovery);
                 else
-                    extra->first.bytes[3] = 0;
+                    extra->recovery.stageAdjustment = 0;
 
                 func_00278130(&extra->second);
                 func_00277E60(extra->tail.last);

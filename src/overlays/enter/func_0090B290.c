@@ -2,7 +2,7 @@
 #include "pes6/m2c.h"
 
 extern void func_001864B0(s32);
-extern s32 func_002A6B20(void);
+extern u8 func_002A6B20(void);
 M2C_UNK func_00204D90(u8);                          /* extern */
 extern char D_0092F0E8[];
 extern char D_0092F25A[];

@@ -1,1 +1,5 @@
-void func_00277C30(int *a0, signed char a1) { *( signed char *)((char *)a0 + 0x3) = a1; }
+#include "pes6/player_recovery_condition.h"
+
+void func_00277C30(RecoveryCondition *condition, s8 adjustment) {
+    condition->stageAdjustment = adjustment;
+}

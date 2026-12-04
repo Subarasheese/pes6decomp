@@ -14,4 +14,4 @@ static inline s32 leagueGroupForTeam(u8 team) {
     return (u8)((u32)slot >> 4);
 }
 
-s32 func_00238330(s32 team) { return leagueGroupForTeam((u8)team); }
+s32 func_00238330(u8 team) { return leagueGroupForTeam((u8)team); }

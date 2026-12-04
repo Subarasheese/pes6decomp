@@ -15,7 +15,7 @@ typedef struct {
     s32 kind;
     u8 reserved04[0x10];
     s32 stage;
-    u8 reserved18[4];
+    s32 field18;
     s32 round;
     u8 reserved20[0xc];
     s32 competition, mode;

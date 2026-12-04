@@ -4,7 +4,7 @@
 extern u8 *func_002293F0(void);
 extern u8 func_00236680(u8 group), func_00229010(u8 pos), func_0022BC60(u8 pos),
     func_00225820(void);
-extern s32 func_00238330(s32 team);
+extern s32 func_00238330(u8 team);
 void func_00B005F0(u8 mode) {
     u8 *teams = func_002293F0();
     void *order = func_0022C1E0();
@@ -16,7 +16,7 @@ void func_00B005F0(u8 mode) {
     if (!save)
         return;
     if (mode == 0) {
-        u8 group = func_00238330(func_00225820());
+        u8 group = func_00238330((u8)(func_00225820() & 0xffU));
         u16 leagueFirst = func_00236680(group);
         CupSavedRound *round = func_0022C140(group);
         u16 cupFirst, count;

@@ -1,4 +1,5 @@
-extern void func_001C48E8();
-void func_00278150(int a0, int a1, int a2) {
-    func_001C48E8(a0, 0, 8);
+#include "pes6/player_recovery_condition.h"
+extern void *memset(void *dst, s32 value, u32 size);
+void func_00278150(RecoveryCondition *condition) {
+    memset(condition, 0, sizeof(*condition));
 }

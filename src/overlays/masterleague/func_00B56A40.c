@@ -2,18 +2,18 @@
 #include "pes6/m2c.h"
 
 extern u8 func_00225820(void);
-extern s32 func_00238330(s32);
+extern s32 func_00238330(u8);
 s32 func_00B542D0();                                /* extern */
 s32 func_00B54300();                                /* extern */
 
 s32 func_00B56A40(void) {
-    s32 temp_a0;
+    u8 temp_a0;
     s32 temp_s0;
     s32 temp_s1;
 
     temp_s1 = func_00B54300();
     temp_s0 = func_00B542D0();
-    temp_a0 = func_00225820() & 0xFF;
+    temp_a0 = func_00225820();
     if (temp_s0 == 1) {
         if (temp_s1 == 0) {
             return 1;

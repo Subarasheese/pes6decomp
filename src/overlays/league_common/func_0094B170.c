@@ -13,14 +13,16 @@ void func_0094B170(u16 index) {
     RecoveryCondition condition;
     u8 i;
     if (index < LEAGUE_STATUS_SLOTS && save && save->players[index].player) {
-        u8 *saved = save->players[index].condition;
+        u8 *saved = save->players[index].injury.condition;
         func_00931110(saved, &condition);
-        if (save->players[index].recovery > 0) {
-            save->players[index].recovery = advanceRecovery(save->players[index].recovery);
-            save->players[index].condition[2] = func_00276FD0(
-                &condition, save->players[index].recovery, save->players[index].followup);
+        if (save->players[index].injury.recovery > 0) {
+            save->players[index].injury.recovery =
+                advanceRecovery(save->players[index].injury.recovery);
+            save->players[index].injury.condition[2] =
+                func_00276FD0(&condition, save->players[index].injury.recovery,
+                              save->players[index].injury.followup);
             func_00931110(saved, &condition);
-            if (save->players[index].recovery == 0) {
+            if (save->players[index].injury.recovery == 0) {
                 for (i = 0; i < SAVED_SQUAD_SIZE; ++i) {
                     if (save->players[index].player ==
                         func_00224BC0(save->players[index].team, i)) {
@@ -39,12 +41,13 @@ void func_0094B170(u16 index) {
                 }
             }
         } else if (func_00277210(&condition) == 1) {
-            if (save->players[index].followup > 0) {
-                save->players[index].followup = advanceRecovery(save->players[index].followup);
+            if (save->players[index].injury.followup > 0) {
+                save->players[index].injury.followup =
+                    advanceRecovery(save->players[index].injury.followup);
             }
         }
         func_009310D0(&condition, saved);
-        if (save->players[index].recovery == 0 && save->players[index].followup == 0)
-            save->players[index].condition[2] = 0;
+        if (save->players[index].injury.recovery == 0 && save->players[index].injury.followup == 0)
+            save->players[index].injury.condition[2] = 0;
     }
 }

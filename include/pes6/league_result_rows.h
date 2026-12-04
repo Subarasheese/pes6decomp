@@ -14,7 +14,7 @@ extern s32 func_00236E90(u8 slot, u8 day);
 extern void func_009BAEA0(u8 row);
 extern u8 func_00225820(void);
 extern u8 func_00229A70(void);
-extern s32 func_00238330(s32 team);
+extern s32 func_00238330(u8 team);
 
 static inline void fillLeagueFixtureScore(LeagueFixturePage *p, u8 row, u8 home, u8 away) {
     p->goals[row][0].leg = func_00236E90(home, p->round - 1);

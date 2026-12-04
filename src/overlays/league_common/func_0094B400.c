@@ -18,7 +18,7 @@ u8 func_0094B400(u16 player, u8 team) {
     if (index >= LEAGUE_STATUS_SLOTS)
         return 0;
     {
-        u8 *saved = save->players[index].condition;
+        u8 *saved = save->players[index].injury.condition;
         func_00931110(saved, &condition);
         if (func_00277210(&condition) == 1) {
             result = 0;

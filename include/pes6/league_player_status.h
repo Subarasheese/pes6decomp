@@ -9,8 +9,13 @@ typedef struct {
     u8 count : 6, reservedBit : 1, flag : 1;
 } LeaguePlayerStageStatus;
 typedef struct {
+    u8 condition[4], recovery, followup;
+} LeaguePlayerRecovery;
+
+typedef struct {
     u16 player;
-    u8 team, reserved03, condition[4], recovery, followup;
+    u8 team, reserved03;
+    LeaguePlayerRecovery injury;
     LeaguePlayerStageStatus stage[LEAGUE_STATUS_GROUPS];
 } LeaguePlayerStatus;
 typedef struct {

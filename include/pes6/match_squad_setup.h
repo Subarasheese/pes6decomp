@@ -1,7 +1,7 @@
 #ifndef PES6_MATCH_SQUAD_SETUP_H
 #define PES6_MATCH_SQUAD_SETUP_H
 
-#include "types.h"
+#include "pes6/player_recovery_condition.h"
 
 typedef struct {
     u8 kickingFoot : 1;
@@ -76,7 +76,8 @@ typedef struct {
     u8 bytes[8];
 } Pes6SquadState8;
 typedef struct {
-    Pes6SquadState8 first, second;
+    RecoveryCondition recovery;
+    Pes6SquadState8 second;
     union {
         u8 last[36];
         struct {

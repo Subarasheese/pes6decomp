@@ -8,7 +8,8 @@ typedef struct {
     u8 first[MATCH_STAT_PERIODS], reserved04[8], second[MATCH_STAT_PERIODS], reserved10[3], matchRating;
 } MatchPeriodCounts;
 typedef struct {
-    u8 reserved00[0x4c];
+    u8 homeGoals, reserved01, awayGoals, reserved03[0xc - 3];
+    u8 shootoutGoals[MATCH_STAT_SIDES], reserved0E[0x4c - 0xe];
     MatchPeriodCounts players[MATCH_STAT_SIDES][MATCH_STAT_SQUAD];
 } MatchPeriodStats;
 typedef char check_match_period_counts_size[sizeof(MatchPeriodCounts) == 0x14 ? 1 : -1];
