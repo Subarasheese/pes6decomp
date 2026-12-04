@@ -16,15 +16,20 @@ extern void func_00C6C980(u32 value);
 extern char D_003E6028[];
 extern u8 D_003E9F08, D_003E9F3C, D_003E9F50;
 
-static MatchJobStep scoreReports[] = {func_0033F7E0, func_0033F770, func_0033F6E0, func_0033D6F0,
-                                      0};
-static MatchJobStep periodReports[] = {func_0033DF10, func_0033DD30, func_0033DB00, func_0033DA40,
-                                       func_0033DA00, func_0033D730, func_0033D6F0, 0};
-static MatchJobStep extendedPeriodReports[] = {func_0033DE80, func_0033DDD0, func_0033DD30,
-                                               func_0033DB00, func_0033DA40, func_0033DA00,
-                                               func_0033D730, func_0033D6F0, 0};
-static MatchJobStep *reportSequences[2][2] = {{scoreReports, scoreReports},
-                                              {periodReports, extendedPeriodReports}};
+typedef struct {
+    MatchJobStep scoreReports[5];
+    MatchJobStep periodReports[8] __attribute__((aligned(16)));
+    MatchJobStep extendedPeriodReports[9] __attribute__((aligned(16)));
+    MatchJobStep *reportSequences[2][2] __attribute__((aligned(16)));
+} ScoreReportSequences;
+static ScoreReportSequences D_003B74B0 = {
+    {func_0033F7E0, func_0033F770, func_0033F6E0, func_0033D6F0, 0},
+    {func_0033DF10, func_0033DD30, func_0033DB00, func_0033DA40, func_0033DA00, func_0033D730,
+     func_0033D6F0, 0},
+    {func_0033DE80, func_0033DDD0, func_0033DD30, func_0033DB00, func_0033DA40, func_0033DA00,
+     func_0033D730, func_0033D6F0, 0},
+    {{D_003B74B0.scoreReports, D_003B74B0.scoreReports},
+     {D_003B74B0.periodReports, D_003B74B0.extendedPeriodReports}}};
 
 s32 func_0033FBD0(MatchJob *job) {
     switch ((u8)func_0024ED00()) {
@@ -35,7 +40,7 @@ s32 func_0033FBD0(MatchJob *job) {
 
         if (!func_00341910(0, 5, 10) || D_003E9F08 != 1 ||
             (!func_00333600(9) && !func_0030F140())) {
-            step = reportSequences[func_00333600(20)][D_003E9F3C][job->arg[3].word];
+            step = D_003B74B0.reportSequences[func_00333600(20)][D_003E9F3C][job->arg[3].word];
             if (!func_00332FA0()) {
                 if (D_003E9F50 && step == func_0033DB00) {
                     func_00C6C980(1);
