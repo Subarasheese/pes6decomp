@@ -20,11 +20,13 @@ typedef struct {
 } MasterLeagueTeamChoices;
 
 typedef struct {
-    u8 reserved00[0x61AC4];
+    u8 reserved00[0x61ab8];
+    s32 transferIncome, transferSpending, installments;
     MasterLeagueTeamChoices choices;
     MasterSeasonStat byPosition[4][5];
 } MasterLeagueTeamSelection;
 
+extern void func_00B18990(u8 team, u8 slot);
 extern MasterSeasonStat (*func_00AFEB70(void))[5];
 extern MasterLeagueTeamEntry D_00B80B80[];
 extern MasterLeagueTeamSelection *func_00994760(void);

@@ -1,7 +1,7 @@
 /* compiler: mwcc-3.0.1b210 */
 #include "pes6/master_transfer_history.h"
-extern void func_00B22310(s32 value), func_00B223A0(s32 value), func_00B22420(s32 team, s32 value);
-void func_00B16EC0(s32 first, s32 second, s32 payment, u16 bonus) {
+extern void func_00B22310(s32 value), func_00B223A0(s32 value);
+void func_00B16EC0(u8 first, u8 second, u16 payment, u16 bonus) {
     s32 fee;
     s32 controlled;
     s32 payingTeam;

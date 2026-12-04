@@ -1,9 +1,6 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/kit_edit_pattern.h"
 
-
-s8 *func_002F7F80();                                /* extern */
-
-s32 func_00BA43D0(void) {
-    return *func_002F7F80() != 0;
+s32 func_00BA43D0(s32 index) {
+    return (s8)func_002F7F80(index)->enabled != 0;
 }

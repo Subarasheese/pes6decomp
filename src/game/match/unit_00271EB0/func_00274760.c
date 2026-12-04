@@ -1,4 +1,5 @@
 /* compiler: mwcc-3.0.1b151 */
+#include "pes6/match_clock_duration.h"
 #include "pes6/match_lineup_statistics.h"
 #include "pes6/ball.h"
 typedef struct {
@@ -14,7 +15,6 @@ extern StartingColumn D_00591A97[];
 extern u8 D_00591EF6[];
 extern s32 func_002781A0(s32 side);
 extern void func_009832E0(u8 side), func_0028C320(s32 team);
-extern u8 func_009A0270(void);
 void func_00274760(s32 team, s32 slot, s32 check) {
     s32 i;
     s32 count;

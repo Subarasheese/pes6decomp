@@ -1,10 +1,10 @@
 /* compiler: mwcc-3.0.1b151 */
+#include "pes6/match_clock_duration.h"
 #include "pes6/m2c.h"
 #include "pes6/formation_review_state.h"
 
 extern void *func_002CA180(s32);
 extern int func_002DCA30(void);
-s32 func_009A0270();                               /* extern */
 s32 Pes6MatchFlow_GetState(M2C_UNK);               /* extern */
 s32 func_00C2FE10(FormationReviewState *, void *); /* extern */
 

@@ -7,7 +7,7 @@ M2C_UNK func_00221020(s32, s32);                    /* extern */
 M2C_UNK func_00221070(s32, s32);                    /* extern */
 M2C_UNK func_002D5020();                            /* extern */
 M2C_UNK func_002D5060();                            /* extern */
-s32 func_00BC4450(s32);                             /* extern */
+#include "pes6/edit_name_text.h"
 M2C_UNK func_00C1B380(M2C_UNK);                     /* extern */
 M2C_UNK func_00D13BE0();                            /* extern */
 M2C_UNK func_00D13D80(s32, M2C_UNK);                /* extern */
@@ -45,7 +45,7 @@ s32 func_00BFE830(s32 arg0, s32 arg1, s32 arg2) {
         switch (temp_v0) {                          /* switch 2; irregular */
         case 1:                                     /* switch 2 */
             func_00D13D80(arg1, 0x3D);
-            if ((func_001C4698(arg2, arg1, 0x3C) != 0) && (func_00BC4450(arg1) == 0)) {
+            if ((func_001C4698(arg2, arg1, 0x3C) != 0) && (func_00BC4450((const char *)arg1) == 0)) {
                 func_00221020(arg0, func_001C4698(arg1, temp_s1, 0x3C) & 0xFF);
                 func_00221070(arg0, arg1);
                 func_00C1B380(4);

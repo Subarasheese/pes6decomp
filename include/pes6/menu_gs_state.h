@@ -29,6 +29,7 @@ typedef struct {
 } MenuDrawState;
 typedef char check_menu_draw_state_size[sizeof(MenuDrawState) == 0x40 ? 1 : -1];
 extern MenuGsRegisters D_0052B0C8[];
+extern void func_001E5E20(void *state),func_001E5F20(void *state);
 extern void func_001E5970(void *state), func_001E5990(void *state);
 extern void func_001EC500(void *slot, s32 bytes), func_001EB320(s32 mode);
 extern MenuDrawState *func_001E5F60(void), *func_001E6020(void);

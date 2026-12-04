@@ -1,16 +1,9 @@
 /* compiler: mwcc-3.0.1b210-sdata0-merged-sections */
 #pragma inline_depth(24)
-#include "pes6/edit_preview_anchors.h"
+#include "pes6/edit_action_labels.h"
 #include "pes6/edit_preview_screens.h"
 
 const s32 D_00CBFA00[2] = {1, 2};
-static inline void openEditActionLabels(EditComponentResources *r, void *parent, const u16 *ids) {
-    while (*ids != 0xffff) {
-        u16 id = *ids;
-        func_00B8FD20(&r->groups[1][id], parent, id);
-        ++ids;
-    }
-}
 void func_00C118D0(EditComponentResources *r, EditPreviewChoice *choice, s16 frame, s32 parent,
                    const u16 *left, const u16 *right, const u16 *anchors, const s32 *actions) {
     u32 i;

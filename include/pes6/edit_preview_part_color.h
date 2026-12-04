@@ -14,7 +14,7 @@ typedef struct {
             u8 reserved2a[9], row, number, style;
         };
     };
-    u8 alternateAnchor;
+    u8 alternateAnchor, overlayEnabled;
 } EditPartPlacement;
 typedef struct {
     s8 x, y;

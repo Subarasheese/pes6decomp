@@ -2,16 +2,11 @@
 #pragma inline_depth(24)
 #include "pes6/edit_preview_screens.h"
 #include "pes6/edit_action_index.h"
-#include "pes6/player_name_encoding.h"
+#include "pes6/edit_name_text.h"
+#include "pes6/edit_action_labels.h"
 
-extern s32 func_00C13FF0(s32 style), func_00BC4450(const u8 *name);
+extern s32 func_00C13FF0(s32 style);
 extern void *func_001C48E8(void *out, s32 value, u32 size);
-extern void func_001D7D60(void *item, u8 shown);
-static inline void colorEditActionLabel(void *label, s32 selected, s32 disabled) {
-    WidgetColor color;
-    func_00BC4610(&color, selected, disabled);
-    func_00B8FAB0(label, &color);
-}
 void func_00C11C90(EditComponentResources *r, EditPreviewChoice *choice, s32 action, u16 right,
                    u16 left, s32 slot) {
     s32 disabled = 0;
@@ -35,7 +30,7 @@ void func_00C11C90(EditComponentResources *r, EditPreviewChoice *choice, s32 act
         u8 name[37];
         func_001C48E8(name, 0, sizeof(name));
         func_001F85A0(choice->second[index]->name, name);
-        disabled = func_00BC4450(name);
+        disabled = func_00BC4450((const char *)name);
     } break;
     }
     {
