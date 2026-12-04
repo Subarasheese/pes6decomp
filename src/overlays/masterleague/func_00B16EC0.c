@@ -1,40 +1,35 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
+#include "pes6/master_transfer_history.h"
+extern void func_00B22310(s32 value), func_00B223A0(s32 value), func_00B22420(s32 team, s32 value);
+void func_00B16EC0(s32 first, s32 second, s32 payment, u16 bonus) {
+    s32 fee;
+    s32 controlled;
+    s32 payingTeam;
+    s32 adjustment;
 
-extern u8 func_00225820(void);
-M2C_UNK func_00B22310(s32);                         /* extern */
-M2C_UNK func_00B223A0(s32);                         /* extern */
-M2C_UNK func_00B22420(s32, s32);                    /* extern */
-
-void func_00B16EC0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 temp_s0;
-    s32 temp_s3;
-    s32 temp_s4;
-    s32 temp_s5;
-
-    temp_s3 = func_00225820() & 0xFF;
-    temp_s0 = arg2 & 0xFFFF;
-    if (temp_s0 != 0) {
-        func_00B22420(arg0, -temp_s0);
-        temp_s3 &= 0xFF;
-        temp_s4 = arg0 & 0xFF;
-        if (temp_s3 == temp_s4) {
-            func_00B223A0(temp_s0);
+    controlled = func_00225820() & 0xFF;
+    fee = payment & 0xFFFF;
+    if (fee != 0) {
+        func_00B22420(first, -fee);
+        controlled &= 0xFF;
+        payingTeam = first & 0xFF;
+        if (controlled == payingTeam) {
+            func_00B223A0(fee);
         }
-        temp_s5 = arg3 & 0xFFFF;
-        if (temp_s5 != 0) {
-            if (temp_s3 == temp_s4) {
-                func_00B22420(arg0, temp_s5);
-                func_00B22310(temp_s5);
+        adjustment = bonus & 0xFFFF;
+        if (adjustment != 0) {
+            if (controlled == payingTeam) {
+                func_00B22420(first, adjustment);
+                func_00B22310(adjustment);
             }
-            if (temp_s3 == (arg1 & 0xFF)) {
-                func_00B22420(arg1, temp_s5);
-                func_00B22310(temp_s5);
+            if (controlled == (second & 0xFF)) {
+                func_00B22420(second, adjustment);
+                func_00B22310(adjustment);
             }
         }
-        func_00B22420(arg1, temp_s0);
-        if (temp_s3 == (arg1 & 0xFF)) {
-            func_00B22310(temp_s0);
+        func_00B22420(second, fee);
+        if (controlled == (second & 0xFF)) {
+            func_00B22310(fee);
         }
     }
 }

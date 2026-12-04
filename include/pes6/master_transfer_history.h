@@ -6,7 +6,7 @@
 extern s32 func_0096F810(u16 player);
 extern u8 func_0096F9D0(u16 player);
 extern void func_00B19070(const LeagueTransferLocation *from, LeagueTransferLocation *found);
-extern void func_00B16EC0(s32 first, s32 second, s32 payment, s32 bonus);
+extern void func_00B16EC0(s32 first, s32 second, s32 payment, u16 bonus);
 #include "pes6/master_player_contract.h"
 static inline u8 shiftTransferHistory(u16 player) {
     SavedPlayerRecord *record = func_00223E00(player);

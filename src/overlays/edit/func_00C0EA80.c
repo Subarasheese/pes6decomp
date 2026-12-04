@@ -6,6 +6,6 @@ const EditPreviewFrame D_00CBFD20[4] = {{1, 14, 0}, {2, 14, 0}, {46, 0, 0}, {-1,
 
 void func_00C0EA80(EditComponentResources *r, EditPreviewChoice *choice) {
     prepareEditPreview(r, choice);
-    placeEditPreviewCursor(r, choice->column, choice->enabled);
+    placeEditPreviewCursor(r, choice->column, choice->row);
     showEditPreviewPair(r, choice, 0, 5, 4);
 }

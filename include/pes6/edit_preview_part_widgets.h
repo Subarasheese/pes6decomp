@@ -50,11 +50,11 @@ static inline void setEditPreviewChoice(void **slot, void *parent, u32 selection
     }
 }
 static inline void showEditPreviewSelection(void *resource, void **parent, void **slot,
-                                            s32 enabled) {
+                                            s32 row) {
     WidgetColor color;
     func_00B8FFF0(resource, parent, 3);
     func_00B8FD20(slot, *parent, 0);
-    func_00BC4610(&color, enabled == 0, 0);
+    func_00BC4610(&color, row == 0, 0);
     func_00B8FAB0(*slot, &color);
 }
 static inline void bindEditPreviewCursor(MenuCursor *cursor, void *widget, s16 frame) {
@@ -65,11 +65,11 @@ static inline void moveEditPreviewCursor(MenuCursor *cursor, void *widget, s16 f
     func_001D7D80(widget, frame);
     func_00B90560(cursor, widget, 2, column, 0);
 }
-static inline void placeEditPreviewCursor(EditComponentResources *r, s32 column, s32 enabled) {
+static inline void placeEditPreviewCursor(EditComponentResources *r, s32 column, s32 row) {
     s16 frame;
     func_00B906F0(&D_00CF2028, 0, r->groups[0][1], 1);
     func_00B90520(D_00CF2028, 0);
-    if (!enabled) {
+    if (!row) {
         frame = 0;
         column = 0;
     } else
@@ -103,7 +103,7 @@ static inline void prepareEditPreview(EditComponentResources *r, EditPreviewChoi
     openEditPreviewFrame(r, 6);
     applyEditPreviewFrames(r, D_00CBFD20);
     setEditPreviewChoice(&r->groups[1][2], r->groups[0][6], choice->selection);
-    showEditPreviewSelection(r->handle, &r->groups[0][3], &r->groups[1][0], choice->enabled);
+    showEditPreviewSelection(r->handle, &r->groups[0][3], &r->groups[1][0], choice->row);
 }
 
 static inline void showEditPreviewPair(EditComponentResources *r, EditPreviewChoice *choice,

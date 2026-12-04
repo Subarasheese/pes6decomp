@@ -4,6 +4,6 @@
 
 void func_00C0FB20(EditComponentResources *r, EditPreviewChoice *choice) {
     prepareEditPreview(r, choice);
-    placeEditPreviewCursor(r, choice->column, choice->enabled);
+    placeEditPreviewCursor(r, choice->column, choice->row);
     showEditPreviewPair(r, choice, 1, 1, 0);
 }

@@ -14,25 +14,31 @@ typedef struct {
     u64 tex0;
 } GlyphAtlasTexture;
 
+typedef struct GlyphAtlasEntry GlyphAtlasEntry;
+typedef struct GlyphAtlasSheet GlyphAtlasSheet;
 typedef struct {
-    u8 reserved00[0xA], columns;
+    GlyphAtlasSheet *first, *last;
+    u8 cellWidth, cellHeight, columns, rows;
 } GlyphAtlasGrid;
-
-typedef struct {
-    u8 reserved00[8];
+struct GlyphAtlasSheet {
+    GlyphAtlasSheet *prev, *next;
     GlyphAtlasGrid *grid;
-    u8 reserved0c[0x1c];
+    GlyphAtlasEntry *entries;
+    Pes6TextureFile *texture;
+    u8 reserved14[0xc];
+    WidgetColor palette[2];
     u16 references;
-} GlyphAtlasSheet;
-
-typedef struct {
+    u8 reserved2a[6];
+};
+struct GlyphAtlasEntry {
     GlyphAtlasSheet *sheet;
     GlyphAtlasTexture *texture;
-    u8 reserved08[0x28];
+    u8 reserved08[8];
+    u64 uv[4];
     u32 character;
     u16 references;
     u8 columns, rows, cellWidth, cellHeight, reserved3a[6];
-} GlyphAtlasEntry;
+};
 
 typedef struct MenuTextGlyph {
     struct MenuTextGlyph *next;

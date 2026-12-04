@@ -1,20 +1,15 @@
 /* compiler: mwcc-3.0.1b210 */
-#include "pes6/m2c.h"
-extern char D_0052B0C8[];
-extern char D_0052B0D0[];
-extern char D_0052B0D8[];
-extern char D_0052B0E0[];
-extern char D_0052B0E8[];
-extern char D_0052B0F0[];
+#include "pes6/menu_gs_state.h"
 
-void func_001E5EC0(void *arg0) {
-    if (arg0 != NULL) {
-        M2C_FIELD(arg0, s64 *, 0) = (s64) (*(s64 *)D_0052B0C8);
-        M2C_FIELD(arg0, s64 *, 8) = (s64) (*(s64 *)D_0052B0D0);
-        M2C_FIELD(arg0, s64 *, 0x10) = (s64) (*(s64 *)D_0052B0D8);
-        M2C_FIELD(arg0, s64 *, 0x18) = (s64) (*(s64 *)D_0052B0E0);
-        M2C_FIELD(arg0, s64 *, 0x20) = (s64) (*(s64 *)D_0052B0E8);
-        M2C_FIELD(arg0, s64 *, 0x28) = (s64) (*(s64 *)D_0052B0F0);
-        M2C_FIELD(arg0, u8 *, 0x3C) = 0xFF;
+void func_001E5EC0(void *owner) {
+    MenuDrawState *state = owner;
+    if (state) {
+        state->registers.alpha = D_0052B0C8[0].alpha;
+        state->registers.clamp = D_0052B0C8[0].clamp;
+        state->registers.test = D_0052B0C8[0].test;
+        state->registers.zbuf = D_0052B0C8[0].zbuf;
+        state->registers.tex1.packed = D_0052B0C8[0].tex1.packed;
+        state->registers.scissor.packed = D_0052B0C8[0].scissor.packed;
+        state->dirty = 0xff;
     }
 }

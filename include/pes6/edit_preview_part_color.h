@@ -25,7 +25,7 @@ typedef struct {
     u8 reserved2c[0x2c8 - 0x2c];
     u32 selection;
     u8 reserved2cc[0x2e4 - 0x2cc];
-    s32 column, enabled;
+    s32 column, row, firstRow;
 } EditPreviewChoice;
 extern void func_00BC4040(const EditPackedColor *packed, WidgetColor *out);
 extern s32 func_00C16050(const EditPartPlacement *placement),

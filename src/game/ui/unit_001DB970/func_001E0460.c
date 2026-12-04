@@ -1,9 +1,8 @@
 /* compiler: mwcc-3.0.1b151 */
-#include "pes6/m2c.h"
-extern u8 *D_003E9960;
-void Pes6Heap_Free(void *p);
+#include "pes6/font_glyph_atlas.h"
+#include "pes6/heap.h"
 void func_001E0460(void) {
-    u8 *p;
+    FontGlyphAtlas *p;
     p = D_003E9960;
     if (p != 0) {
         Pes6Heap_Free(p);

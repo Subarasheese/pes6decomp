@@ -6,6 +6,6 @@ const s32 D_00CBF8C0[4] = {0x006b000b, 0x006b0003, 0x006b000c, 0x006b0004};
 
 void func_00C0EE20(EditComponentResources *r, EditPreviewChoice *choice) {
     prepareEditPreview(r, choice);
-    placeEditPreviewCursor(r, choice->column, choice->enabled);
+    placeEditPreviewCursor(r, choice->column, choice->row);
     showEditPreviewPair(r, choice, 0, 3, 2);
 }
