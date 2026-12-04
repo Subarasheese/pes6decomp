@@ -4,12 +4,15 @@
 #include "pes6/league_cursor.h"
 
 typedef struct {
-    u8 reserved00[0x2c];
+    u32 reserved00;
+    void *window, *rowLayer;
+    u8 reserved0C[0x2c - 0x0c];
     LeagueRowPosition positions[42];
     void *rows[42];
-    u8 reserved374[0x41c - 0x374];
+    s8 *badges[42];
     s8 *labels[42];
-    u8 reserved4C4[0x618 - 0x4c4];
+    u8 reserved4C4[0x614 - 0x4c4];
+    void *panel;
     union {
         s32 control;
         void *scrollbar;

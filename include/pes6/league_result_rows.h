@@ -4,12 +4,8 @@
 #include "pes6/fixture_display.h"
 #include "pes6/league_fixture_schedule.h"
 
-typedef struct {
-    u8 reserved00[0x24], field24, field25, reserved26[2], stage, division, reserved2A, day;
-    u8 reserved2C[8], view;
-} LeagueFixtureSelection;
+#include "pes6/league_fixture_selection.h"
 
-extern LeagueFixtureSelection *D_003E7B0C;
 extern u8 func_00983E70(u8 group);
 extern u8 func_00983E20(u8 group);
 extern u16 func_00225680(u8 slot);

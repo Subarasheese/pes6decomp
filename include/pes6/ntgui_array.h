@@ -20,4 +20,6 @@ typedef struct {
     s32 capacity, initialCapacity, count, growth;
 } WindowRecords;
 
+extern void func_00130B40(WindowRecords *records);
+
 #endif

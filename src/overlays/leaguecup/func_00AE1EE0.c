@@ -1,5 +1,6 @@
 /* compiler: mwcc-3.0.1b210 */
 #include "pes6/cup_page_update.h"
+#include "pes6/cup_resource_panel.h"
 
 extern u8 D_00591C09[];
 extern u8 func_00226240(void);
@@ -24,7 +25,6 @@ extern s32 func_00B083B0(void);
 extern s32 func_00B0AA60(void);
 extern s32 func_00B0BF60(void);
 extern u32 func_00B10D20(void);
-extern s32 func_00B10DF0(void);
 extern s32 func_00B15670(void);
 extern s32 func_00B23D20(void);
 extern s32 func_00B27BD0(void);

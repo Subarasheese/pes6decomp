@@ -1,8 +1,8 @@
 /* compiler: mwcc-3.0.1b210 */
 #include "pes6/competition_match_flags.h"
 
-typedef struct { u8 reserved00[0xc8]; u32 resource; s32 handle; } CupResourcePanel;
-extern CupResourcePanel *D_003EAD6C;
+#include "pes6/cup_resource_panel.h"
+
 extern u8 D_00591C09[];
 extern s32 func_0021E000(u32 resource);
 extern void func_001E7140(s32 resource), func_001D5C40(s32 group);

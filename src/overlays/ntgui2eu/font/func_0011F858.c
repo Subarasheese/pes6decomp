@@ -1,9 +1,4 @@
 /* compiler: ee-gcc-2.9 */
-#include "pes6/ntgui_font_range.h"
-
-void func_0011F858(NtguiCollection *collection, const NtguiFontRangeItem *item) {
-    if (collection->count >= collection->capacity)
-        func_0011F780(collection);
-    ((NtguiFontRangeItem *)collection->items)[collection->count] = *item;
-    ++collection->count;
-}
+#define NTGUI_FONT_RANGES
+#define NTGUI_APPEND func_0011F858
+#include "pes6/ntgui_collection_copy.inc"

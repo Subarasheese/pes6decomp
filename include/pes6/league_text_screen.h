@@ -3,6 +3,11 @@
 
 #include "pes6/league_menu_save.h"
 
+typedef struct {
+    u8 mode : 2, state : 2, : 4;
+    u8 : 4, pending : 1, : 3;
+} LeagueTextFlags;
+extern u8 *func_009614F0(void);
 extern s32 func_0093D780(void);
 extern void func_009710C0(void);
 extern void func_009710A0(s8 value);
