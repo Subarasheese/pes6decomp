@@ -1,18 +1,20 @@
 /* compiler: mwcc-3.0.1b210 */
 #include "pes6/m2c.h"
-
 extern void func_001A6E20(u8 *);
 extern void func_001A92C0(u8 *, s16 *);
+static inline void clear(u8 *q, s32 n) {
+    if (q != NULL) {
+        do {
+            *q++ = 0;
+        } while (--n);
+    }
+}
 
 void func_0093FCB0(s16 *arg0) {
     u8 sp10[0x220];
     s16 *dst;
-    s32 i;
     s32 n;
-
-    for (i = 0; i < 0x220; i++) {
-        sp10[i] = 0;
-    }
+    clear(sp10, 0x220);
     dst = (s16 *)(sp10 + 0x30);
     n = 0x15;
     do {
