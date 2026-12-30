@@ -1,5 +1,4 @@
 /* compiler: mwcc-3.0.1b151 */
-/* Non-matching reconstruction; types, layouts and ABI remain provisional. */
 #include "pes6/m2c.h"
 
 extern u32 func_00BF6270(void);
@@ -8,7 +7,7 @@ extern void func_0027A5B0(void *, u32);
 extern void * func_00B2A420(u32);
 extern void func_00B364B0(u32);
 M2C_UNK func_00207390(void *, M2C_UNK);             /* extern */
-M2C_UNK func_00209A00(void *, M2C_UNK, M2C_UNK, u16); /* extern */
+void func_00209A00(void *, u16, s32, s32); /* extern */
 s32 func_00B3AE50(void **);                         /* extern */
 M2C_UNK func_00B84330(void **, s32, u16, M2C_UNK, s32, M2C_UNK); /* extern */
 M2C_UNK func_00B897B0(void **);                     /* extern */
@@ -23,9 +22,9 @@ extern char D_00CBCD81[];
 extern char D_00CBCD8C[];
 
 void func_00B9CF80(void **arg0) {
-    M2C_UNK var_a1;
+    u16 var_a1;
     s32 temp_v1;
-    u16 var_a3;
+    s32 var_a3;
     u16 var_s1;
     u8 **temp_v0;
     u8 *temp_a2;
@@ -47,19 +46,19 @@ void func_00B9CF80(void **arg0) {
         temp_v1 = func_00B364A0() & 0xFF;
         switch (temp_v1) {                          /* irregular */
         case 2:
+            var_a1 = 0x4EF;
             var_s1 = (*(u16 *)D_00CBCD70);
             var_a3 = (*(u16 *)D_00CBCD10);
-            var_a1 = 0x4EF;
             break;
         case 3:
+            var_a1 = 0x4F1;
             var_s1 = (*(u16 *)D_00CBCD72);
             var_a3 = (*(u16 *)D_00CBCD12);
-            var_a1 = 0x4F1;
             break;
         case 4:
+            var_a1 = 0x4ED;
             var_s1 = (*(u16 *)D_00CBCD74);
             var_a3 = (*(u16 *)D_00CBCD14);
-            var_a1 = 0x4ED;
             break;
         default:
             var_a1 = 0x2ED;
@@ -68,7 +67,7 @@ void func_00B9CF80(void **arg0) {
             break;
         }
         temp_a2 = *temp_v0;
-        M2C_FIELD(*arg0, u16 *, 0x26) = (u16) (M2C_FIELD(temp_a2, u16 *, 0x26) + (var_a3 * ((M2C_FIELD(M2C_FIELD(temp_a2, void **, 4), u8 *, 0x2D) != 0) ? -1 : 1)));
+        M2C_FIELD(*arg0, u16 *, 0x26) = (u16) (M2C_FIELD(temp_a2, u16 *, 0x26) + (var_a3 * ((M2C_FIELD(M2C_FIELD(temp_a2, void **, 4), u8 *, 0x2D) == 0) ? 1 : -1)));
         M2C_FIELD(M2C_FIELD(*arg0, void **, 4), u8 *, 0x2D) = (u8) M2C_FIELD(M2C_FIELD(*temp_v0, void **, 4), u8 *, 0x2D);
         func_00209A00(M2C_FIELD(*arg0, void **, 4), var_a1, 0, var_a3);
         func_00207390(M2C_FIELD(*arg0, void **, 4), 0xA);
