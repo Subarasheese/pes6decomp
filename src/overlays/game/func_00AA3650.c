@@ -32,7 +32,7 @@ typedef struct {
 
 extern Pair D_00591E53[];
 extern char D_00591E4C[];
-extern Club D_0058E5B0[];
+extern Club Pes6MatchPlayers[];
 
 u32 func_00AA3650(Match *m, u32 dflt, u32 limit) {
     Club *c;
@@ -47,7 +47,7 @@ u32 func_00AA3650(Match *m, u32 dflt, u32 limit) {
     } else {
         i = 1;
     }
-    c = &D_0058E5B0[i];
+    c = &Pes6MatchPlayers[i];
     if (m->score[c->kind] < limit) {
         if (m->side != *(u8 *)D_00591E4C) {
             dflt = c->dflt;

@@ -22,13 +22,13 @@ typedef struct {
     u8 pad2D[0x13];
 } Ent993;
 
-extern Ent993 *D_003E7A08;
+extern Ent993 *Pes6BallOwnerRecord;
 
 u8 func_00993190(Actor993 *a) {
     s32 d = a->dir;
     s32 i;
     s32 hit = 0;
-    Ent993 *e = D_003E7A08;
+    Ent993 *e = Pes6BallOwnerRecord;
 
     for (i = 0; i < 10; i++, e++) {
         if (e->team != a->team || e->state != 4) {

@@ -15,7 +15,7 @@ typedef struct {
     u8 pad13[0x240 - 0x13];
 } MatchPlayer;
 
-extern BallOwner *D_003E7A08;
+extern BallOwner *Pes6BallOwnerRecord;
 extern char Pes6MatchPlayers[];
 
 extern void func_00256250(u8, s32, BallOwner *, s32);
@@ -23,7 +23,7 @@ extern void func_00256250(u8, s32, BallOwner *, s32);
 void func_00997260(void) {
     s32 on = 0;
     s32 mode = 0;
-    BallOwner *b = D_003E7A08;
+    BallOwner *b = Pes6BallOwnerRecord;
     s32 i;
 
     switch (b->state) {

@@ -20,7 +20,7 @@ typedef struct {
     s32 count;
 } EntryList;
 
-extern void *func_00154060(s32 kind, s32 size);
+extern void *Pes6Heap_Alloc(s32 kind, s32 size);
 
 static inline s32 entryValue(SrcEntry *e) {
     if (e->get == NULL) {
@@ -32,7 +32,7 @@ static inline s32 entryValue(SrcEntry *e) {
 OutEntry *func_00C85ED0(EntryList *list, s32 *outCount, s32 (*filter)(SrcEntry *)) {
     s32 found = 0;
     s32 n = list->count;
-    OutEntry *out = func_00154060(1, n * sizeof(OutEntry));
+    OutEntry *out = Pes6Heap_Alloc(1, n * sizeof(OutEntry));
     s32 i;
 
     if (out != NULL) {

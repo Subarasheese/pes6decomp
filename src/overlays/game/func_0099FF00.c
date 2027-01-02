@@ -6,7 +6,7 @@ typedef struct {
     f32 fF8;
 } Camera;
 
-extern Camera *D_003E7574;
+extern Camera *Pes6Ball_Current;
 extern f32 D_00591C04[];
 extern u8 D_00592380[];
 
@@ -21,6 +21,6 @@ void func_0099FF00(void) {
     func_00288590();
     t = func_00188980();
     k = D_00591C04[0];
-    D_003E7574->fF8 = k + 2.0f * (k * (t - 100.0f) / 100.0f);
+    Pes6Ball_Current->fF8 = k + 2.0f * (k * (t - 100.0f) / 100.0f);
     func_001C48E8(D_00592380, 0, 0x120);
 }

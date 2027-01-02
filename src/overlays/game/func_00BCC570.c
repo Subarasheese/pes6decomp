@@ -24,7 +24,7 @@ u8 func_00292D50(void);
 extern TeamInfo D_00591A90[];
 extern u8 D_00591BC3[];
 extern u8 D_00591EF8[];
-extern TeamSlots D_00592980[];
+extern TeamSlots Pes6MatchSquads[];
 
 s32 func_00BCC570(s32 team) {
     s32 limit;
@@ -37,7 +37,7 @@ s32 func_00BCC570(s32 team) {
     count = 0;
     n = func_00292D50();
     for (i = 11; i < n; i++) {
-        p = &D_00592980[team].p[D_00591A90[team].roster[i]];
+        p = &Pes6MatchSquads[team].p[D_00591A90[team].roster[i]];
         if (p->active && !p->out && !p->sent) {
             count++;
         }

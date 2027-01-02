@@ -18,7 +18,7 @@ typedef struct {
 } PairRow;
 
 u8 func_00C17E10(u8 team, u8 slot);
-extern Member D_0058E5B0[];
+extern Member Pes6MatchPlayers[];
 extern PairRow D_00CCBA20[];
 
 static inline s32 member_index(u8 id) {
@@ -34,7 +34,7 @@ s32 func_00C5A6D0(u8 id) {
     u8 k;
 
     if (id != 0xFF) {
-        m = &D_0058E5B0[member_index(id)];
+        m = &Pes6MatchPlayers[member_index(id)];
         k = func_00C17E10(m->team, m->slot);
         if (k != 0xFF) {
             r = D_00CCBA20[m->team].v[k].x;

@@ -15,7 +15,7 @@ typedef struct {
 void func_001BC360(s32);
 s32 func_001BC370(s32, s32, s32, s32, Menu *);
 void func_002F4CE0(void *, s32);
-void func_0026E840(u32);
+void SD_call(u32);
 extern char D_003AB4C0[];
 extern char D_003AB4C4[];
 extern char D_00591DB6[];
@@ -37,7 +37,7 @@ s32 func_00C99CC0(s32 arg0, Menu *m) {
         sel = 1;
     }
     if (sel != cur) {
-        func_0026E840(0x8400F802);
+        SD_call(0x8400F802);
     }
     m->sel = sel;
     item = m->items[(s16)sel];

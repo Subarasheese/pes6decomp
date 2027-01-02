@@ -21,8 +21,8 @@ typedef struct {
 } Ctx;
 
 u8 func_00990590(Ctx *c, u16 a, s32 b, s32 d, s32 e);
-extern Member D_0058E5B0[];
-extern u8 *D_003E7A08;
+extern Member Pes6MatchPlayers[];
+extern u8 *Pes6BallOwnerRecord;
 
 static inline s32 member_index(u8 id) {
     if (id != 0xFF) {
@@ -36,13 +36,13 @@ s32 func_00991D80(Ctx *c) {
     s32 opp;
     Member *m;
 
-    if (!D_003E7A08[side]) {
+    if (!Pes6BallOwnerRecord[side]) {
         return 0;
     }
     opp = side ^ 1;
-    m = &D_0058E5B0[member_index(c->lineup[opp][0])];
+    m = &Pes6MatchPlayers[member_index(c->lineup[opp][0])];
     if (!m->keeper) {
-        m = &D_0058E5B0[member_index(c->lineup[opp][1])];
+        m = &Pes6MatchPlayers[member_index(c->lineup[opp][1])];
         if (c->power[m->id] > 0x10000) {
             return 1;
         }
