@@ -9,7 +9,7 @@ typedef struct {
     s32 i4;
 } SoundState;
 
-extern void func_0026E840(s32);
+extern void SD_call(s32);
 extern char D_00CCBB40[];
 extern char D_00CCBB42[];
 
@@ -18,7 +18,7 @@ void func_00C6C880(void) {
     SoundState *s = (SoundState *)D_00CCBB40;
 
     if (*(u8 *)D_00CCBB42 == 0 && s->b3 != 0) {
-        func_0026E840(0x8200001A);
+        SD_call(0x8200001A);
         s->i4 = 0;
         s->b2 = 1;
     }
