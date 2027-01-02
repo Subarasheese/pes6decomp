@@ -1,0 +1,15 @@
+/* compiler: mwcc-3.0.1b210 */
+#include "pes6/m2c.h"
+
+void func_00C6FFA0(s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 D_003EA818;
+extern s32 D_003EA81C[2];
+
+/* Calls func_00C6FFA0 when the slot is set. */
+void func_00C6FF60(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
+    s32 i = D_003EA818 * 4;
+
+    if (*(s32 *)((char *)D_003EA81C + i) != 0) {
+        func_00C6FFA0(i, a1, a2, a3, a4, a5, a6, a7);
+    }
+}
