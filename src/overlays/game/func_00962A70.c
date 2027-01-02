@@ -28,15 +28,15 @@ typedef struct {
     f32 spd;
 } Obj;
 
-extern Team D_00592980[];
+extern Team Pes6MatchSquads[];
 
 u16 func_009B3070(u16, u16);
 
 u8 func_00962A70(Obj *p) {
     u8 r = 0;
 
-    if (D_00592980[p->team].s[p->idx].role >= 7) return 0;
-    if (!(D_00592980[p->team].s[p->idx].left & 1)) {
+    if (Pes6MatchSquads[p->team].s[p->idx].role >= 7) return 0;
+    if (!(Pes6MatchSquads[p->team].s[p->idx].left & 1)) {
         if (p->spd * p->dir < 0.0f) r = 1;
     } else {
         if (!(p->spd * p->dir <= 0.0f)) r = 1;

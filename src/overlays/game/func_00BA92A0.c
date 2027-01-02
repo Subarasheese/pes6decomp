@@ -15,7 +15,7 @@ typedef struct {
     u8 pad11[0x28 - 0x11];
 } Slot;
 
-extern Club D_0058E5B0[];
+extern Club Pes6MatchPlayers[];
 extern Slot D_00592800[8];
 extern u8 D_0059295B[];
 extern s32 D_003EA770;
@@ -31,7 +31,7 @@ void func_00BA92A0(s32 id) {
     s32 st;
     Slot *e;
 
-    c = &D_0058E5B0[(id != 0xFF) ? id % 23 : 1];
+    c = &Pes6MatchPlayers[(id != 0xFF) ? id % 23 : 1];
     D_003EA770 = 0;
     key = D_0059295B[c->team];
     if (key != 0xFF) {

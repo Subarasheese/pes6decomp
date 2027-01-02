@@ -27,8 +27,8 @@ typedef struct {
     u8 padD5[0x348 - 0xD5];
 } Stat;
 
-extern Member D_0058E5B0[];
-extern Stat D_00592980[][32];
+extern Member Pes6MatchPlayers[];
+extern Stat Pes6MatchSquads[][32];
 typedef struct {
     u8 pad0[0x67];
     u8 human[2];
@@ -45,11 +45,11 @@ s32 func_009F0020(void) {
     Member *m;
 
     team = *(u8 *)D_00591E4D;
-    c = &D_0058E5B0[(team != 0xFF) ? team % 23 : 1];
+    c = &Pes6MatchPlayers[(team != 0xFF) ? team % 23 : 1];
     scale = c->scale;
-    m = &D_0058E5B0[1];
+    m = &Pes6MatchPlayers[1];
     for (i = 0; i < 22; i++, m++) {
-        if (m->body->on != 0 && D_00592980[m->side][m->slot].on != 0 && m->role != 0xFF && m->team != team) {
+        if (m->body->on != 0 && Pes6MatchSquads[m->side][m->slot].on != 0 && m->role != 0xFF && m->team != team) {
             if (scale * m->x < (f32)((D_00591E00.human[m->side] == 0) ? -9241 : -8473)) {
                 return 1;
             }

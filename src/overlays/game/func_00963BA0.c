@@ -17,7 +17,7 @@ typedef struct {
     u32 power[0x17];
 } Ctx;
 
-extern Member D_0058E5B0[];
+extern Member Pes6MatchPlayers[];
 extern u8 D_00CB5372[];
 
 s32 func_0098F750(void);
@@ -31,7 +31,7 @@ s32 func_00963BA0(Ctx *c) {
     Member *m;
 
     if (D_00CB5372[c->side] && func_0098F750()) {
-        m = &D_0058E5B0[MEMBER_INDEX(c->who)];
+        m = &Pes6MatchPlayers[MEMBER_INDEX(c->who)];
         if (c->who == m->id) return 0;
         if (m->form < 50) return 0;
         if (func_00990590(c, c->pos[m->id], 0xC00, c->power[m->id], 2) == 0
